@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="document-version" content="v2">
+
+<title>Linux指令练习册·基础篇</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-size: 11pt; line-height: 1.5; color: #222; }
+h1 { font-size: 18pt; color: #003a8c; margin: 6px 0 2px; }
+h2 { font-size: 13.5pt; color: #fff; background: #003a8c; padding: 4px 10px; margin: 14px 0 6px; border-radius: 3px; }
+h3 { font-size: 11.5pt; color: #003a8c; margin: 10px 0 4px; border-left: 4px solid #003a8c; padding-left: 6px; }
+p { margin: 2px 0; }
+.note { font-size: 9pt; color: #666; }
+.code { font-family: Consolas,"Courier New",monospace; font-size: 10pt; }
+.cmd { color: #0a6b1e; font-weight: bold; }
+.out { color: #444; }
+.opt { color: #b45309; }
+.danger { color: #c00000; font-weight: bold; }
+.keyword { color: #003a8c; font-weight: bold; }
+.prompt { color: #0a6b1e; }
+.section-head { font-size: 12pt; font-weight: bold; color: #003a8c; background: #e8effa; padding: 3px 8px; margin: 12px 0 5px; border-radius: 3px; }
+table { width: 100%; border-collapse: collapse; margin: 3px 0; }
+th { background: #003a8c; color: #fff; font-size: 9.5pt; padding: 3px 6px; text-align: left; }
+td { border: 1px solid #ccc; padding: 1.5px 5px; vertical-align: top; font-size: 10pt; }
+td:first-child { white-space: nowrap; }
+.type-d { color: #0a6b1e; font-weight: bold; }
+.type-o { color: #003a8c; font-weight: bold; }
+.type-z { color: #b45309; font-weight: bold; }
+.type-b { color: #6b21a8; font-weight: bold; }
+.box { border: 1.5px solid #003a8c; border-radius: 4px; padding: 8px 10px; margin: 8px 0; background: #f7f9fd; }
+.box2 { border: 1.5px dashed #b45309; border-radius: 4px; padding: 8px 10px; margin: 8px 0; }
+.warn { border: 1.5px solid #c00000; border-radius: 4px; padding: 6px 10px; margin: 8px 0; background: #fdf5f5; }
+.ans { border: 1.5px solid #0a6b1e; border-radius: 4px; padding: 8px 10px; margin: 8px 0; background: #f7fdf7; }
+.newpage { page-break-before: always; }
+pre { font-family: Consolas,"Courier New",monospace; font-size: 10pt; line-height: 1.35; background: #f5f5f5; border: 1px solid #ddd; border-radius: 3px; padding: 6px 8px; margin: 5px 0; overflow-x: auto; }
+.rule { background: #fffbe6; border-left: 4px solid #b45309; padding: 4px 8px; margin: 5px 0; font-size: 10.5pt; }
+.footer { font-size: 9pt; color: #888; text-align: center; margin-top: 10px; border-top: 1px dashed #ccc; padding-top: 4px; }
+.step { color: #003a8c; font-weight: bold; }
+
+/* ===== 打印优化增强 ===== */
+table, pre, .errblock, .box, .box2, .warn, .rule, .quiz, .hw, .ans, .toc, .ticket, .build, tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+h1, h2, h3, .section-head, .dtitle, .toc-title {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+p { orphans: 3; widows: 3; }
+.tight { line-height: 1.27; }
+.xtight { line-height: 1.2; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ===== 分页锚点与挤压辅助 ===== */
+.pb { page-break-before: always; break-before: page; }
+.tight td { padding: 1px 4px; }
+.tight2 { line-height: 1.35; padding: 4px 6px; }
+.xtight td { line-height: 1.27; padding: 1px 4px; }
+.section-head.xtight { padding: 1px 8px; margin: 4px 0 2px; }
+
+/* ===== 打印优化 v2：长块自然跨页 + 打印换行 + 长表格重复表头 ===== */
+.ans-split { break-inside: auto; page-break-inside: auto; }
+.ans-split > p:first-child { break-after: avoid; page-break-after: avoid; }
+pre.pre-split { break-inside: auto; page-break-inside: auto; }
+.long-table { break-inside: auto; page-break-inside: auto; }
+.long-table thead { display: table-header-group; }
+.long-table tr { break-inside: avoid; page-break-inside: avoid; }
+@media print {
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; }
+}
+.toc { border: 1px solid #ccc; border-radius: 4px; padding: 8px 12px; margin: 8px 0; }
+
+.toc-title { background: none; color: #0a6b1e; border: none; margin: 0 0 6px; font-size: 14pt; }
+
+.toc a { color: #222; text-decoration: none; }
+
+.toc-row { display: flex; gap: 8px; padding: 2.5px 0; border-bottom: 1px dotted #ddd; font-size: 10.5pt; }
+
+.toc-row a { display: flex; gap: 8px; align-items: baseline; width: 100%; color: inherit; text-decoration: none; }
+.toc-row a:hover { text-decoration: underline; }
+
+.toc-row .tn { color: #0a6b1e; font-weight: bold; min-width: 70px; }
+
+.toc-row .tdesc { color: #666; font-size: 9pt; }
+
+.toc a { color: #222; text-decoration: none; }
+
+.toc, .ticket, .build, tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.toc-title {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+/* ===== 示范块完整性（2026-09-25）：demo 整块不拆 + 标题组粘连 ===== */
+.demo { break-inside: avoid; page-break-inside: avoid; }
+h2 + p, h3 + p { break-after: avoid; page-break-after: avoid; }
+.em{display:inline-block;vertical-align:-0.16em;margin:0 1px;}
+.param { color: #6b21a8; font-family: Consolas,"Courier New",monospace; font-size: 10pt; }
+.param { color: #6b21a8; }
+
+.command-chip {
+  display: inline-block;
+  border: 1px solid #c8ddd2;
+  border-radius: 3px;
+  background: #f3fbf7;
+  color: #0b6040;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9pt;
+  padding: 1px 5px;
+  margin: 1px 2px;
+  white-space: nowrap;
+}
+.command-table td:last-child { line-height: 1.7; }
+</style>
+
+
+
+<meta name="description" content="Linux 文件、查看、管道、权限、进程、查找与归档基础练习；">
+<meta name="keywords" content="Linux,命令行,练习册,基础操作,权限,管道,中文教材">
+
+<!-- ELEVENTH-FRONTMATTER-CSS:START -->
+<style id="eleventh-frontmatter-style">
+/* 统一书型前置页；封面与书名页各占一页，正文从其后开始； */
+.book-front {
+  width: 100%;
+  height: 254mm;
+  overflow: hidden;
+  position: relative;
+  page-break-after: always;
+  break-after: page;
+  background: #fff;
+  color: #222;
+}
+.book-cover {
+  padding: 20mm 16mm 16mm;
+  border-top: 9mm solid #b4161b;
+  background:
+    linear-gradient(135deg, rgba(180,22,27,.07), rgba(180,22,27,0) 45%),
+    linear-gradient(315deg, rgba(24,59,88,.08), rgba(24,59,88,0) 50%),
+    #fff;
+}
+.cover-series {
+  color: #7a0e12;
+  font-size: 11pt;
+  font-weight: bold;
+  letter-spacing: .08em;
+}
+.cover-rule {
+  width: 34mm;
+  height: 2.2mm;
+  margin: 9mm 0 15mm;
+  background: #b4161b;
+}
+.cover-number {
+  color: rgba(180,22,27,.17);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 92pt;
+  font-weight: bold;
+  line-height: .9;
+  text-align: right;
+  margin: -8mm 0 6mm;
+}
+.cover-title {
+  color: #1c2733;
+  font-size: 34pt;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: .01em;
+}
+.cover-subtitle {
+  margin-top: 8mm;
+  color: #4f5d6b;
+  font-size: 15pt;
+  line-height: 1.6;
+}
+.cover-bottom {
+  position: absolute;
+  left: 16mm;
+  right: 16mm;
+  bottom: 15mm;
+  padding-top: 4mm;
+  border-top: 1px solid #d7dbe0;
+  color: #4a5663;
+  font-size: 10pt;
+  display: flex;
+  justify-content: space-between;
+  gap: 8mm;
+}
+.book-title-page {
+  padding: 24mm 18mm 18mm;
+}
+.front-kicker {
+  color: #7a0e12;
+  font-size: 10.5pt;
+  font-weight: bold;
+  letter-spacing: .08em;
+}
+.front-volume {
+  margin-top: 9mm;
+  color: #b4161b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22pt;
+  font-weight: bold;
+}
+.front-title {
+  margin-top: 6mm;
+  color: #1c2733;
+  font-size: 28pt;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.front-subtitle {
+  margin-top: 5mm;
+  color: #4f5d6b;
+  font-size: 14pt;
+  line-height: 1.55;
+}
+.front-meta {
+  width: 100%;
+  margin-top: 18mm;
+  border-collapse: collapse;
+}
+.front-meta th,
+.front-meta td {
+  padding: 3.2mm 0;
+  border: 0;
+  border-bottom: 1px solid #e1e4e8;
+  vertical-align: top;
+  font-size: 10.5pt;
+}
+.front-meta th {
+  width: 29mm;
+  color: #7a0e12;
+  background: transparent;
+  font-weight: bold;
+}
+.front-meta td {
+  color: #263342;
+}
+.edition-badge {
+  display: inline-block;
+  margin-top: 8mm;
+  padding: 2.2mm 4.5mm;
+  border: 1.5px solid #b4161b;
+  border-radius: 2mm;
+  color: #8f1116;
+  font-size: 12pt;
+  font-weight: bold;
+}
+.edition-block {
+  margin-top: 13mm;
+  padding: 8mm 9mm;
+  border-left: 4px solid #b4161b;
+  background: #fbf7f7;
+}
+.edition-block p {
+  margin: 2.5mm 0;
+  font-size: 10.8pt;
+  line-height: 1.65;
+}
+.license-note {
+  margin-top: 11mm;
+  padding-top: 7mm;
+  border-top: 1px solid #d8dce1;
+  color: #263342;
+  font-size: 11.5pt;
+  font-weight: bold;
+}
+.front-small {
+  margin-top: 7mm;
+  color: #66717d;
+  font-size: 9.5pt;
+  line-height: 1.65;
+}
+.front-foot {
+  position: absolute;
+  left: 18mm;
+  right: 18mm;
+  bottom: 11mm;
+  color: #777;
+  font-size: 8.8pt;
+  text-align: right;
+}
+@media screen {
+  html, body { max-width: 100%; }
+  a, p, li, td, th, .code { overflow-wrap: anywhere; word-break: break-word; }
+  table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+  .book-front {
+    max-width: 210mm;
+    margin: 0 auto 10mm;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  }
+}
+@media print {
+  .book-front {
+    box-shadow: none;
+    margin: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+</style>
+<!-- ELEVENTH-FRONTMATTER-CSS:END -->
+
+
+
+
+
+
+
+
+<style id="sixteenth-compact-style">
+@page { size: A4; margin: 7mm; }
+@media print {
+  body { font-size: 9.4pt; line-height: 1.23; }
+  p { margin: 1.2px 0; break-inside: avoid; page-break-inside: avoid; }
+  h1, h2, h3, h4, .section-head {
+    break-after: avoid-page !important;
+    page-break-after: avoid !important;
+    break-inside: avoid;
+  }
+  h2 { margin: 7px 0 3px; }
+  h3 { margin: 5px 0 2px; }
+  h2.chapter-start {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  .box, .box2, .warn, .rule, .ticket,
+  .ans:not(.ans-split):not(.split-ok),
+  .errblock, .quickview, .build, .stage {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  div.hw:not(.split-ok), div.quiz:not(.split-ok), div.demo:not(.split-ok) {
+    display: inline-block;
+    width: 100%;
+    vertical-align: top;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  pre:not(.pre-split) {
+    display: inline-block;
+    width: 100%;
+    vertical-align: top;
+    font-size: 8.8pt;
+    line-height: 1.16;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table:not(.long-table) {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  pre.pre-split, table.long-table, .split-ok, .ans-split {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  pre.keep-whole, pre.no-split,
+  .keep-whole, .no-split {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  tr, li { break-inside: avoid; page-break-inside: avoid; }
+  thead { display: table-header-group; break-after: avoid; page-break-after: avoid; }
+  h2 + p, h2 + table, h3 + p, h3 + table,
+  h2 + pre:not(.pre-split), h3 + pre:not(.pre-split), h4 + pre:not(.pre-split),
+  p + pre:not(.pre-split), p + .demo:not(.split-ok) {
+    break-before: avoid-page !important;
+    page-break-before: avoid !important;
+  }
+  td p, .note { break-inside: auto; }
+  .glossary-table th, .glossary-table td, .tail-table th, .tail-table td {
+    font-size: 8.3pt;
+    line-height: 1.1;
+    padding: 0.5px 3px;
+  }
+  .resource-table th, .resource-table td {
+    font-size: 8.2pt;
+    line-height: 1.08;
+    padding: 0.4px 2.5px;
+  }
+  .tail-note { font-size: 8pt; line-height: 1.1; margin-top: 1px; }
+  .force-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  ul.st { break-inside: auto !important; page-break-inside: auto !important; }
+  ul.st li { font-size: 9pt; line-height: 1.2; margin: 0; }
+  .pb { break-before: auto !important; page-break-before: auto !important; }
+}
+</style>
+</head>
+<body>
+<!-- ELEVENTH-FRONTMATTER:START -->
+<section class="book-front book-cover" data-frontmatter="cover" aria-label="封面">
+  <div class="cover-series">九阶 · Linux 与 Python 自学资料</div>
+  <div class="cover-rule" style="break-inside: avoid; page-break-inside: avoid;"></div>
+  <div class="cover-number">02</div>
+  <div class="cover-title">Linux 指令练习册 · 基础篇</div>
+  <div class="cover-subtitle">5 个阶段 · 40 道练习（★27 / ☆13）</div>
+  <div class="cover-bottom">
+    <span>练习册 · 基础篇</span>
+  </div>
+</section>
+<section class="book-front book-title-page" data-frontmatter="title" aria-label="书名页">
+  <div class="front-kicker">九阶 · Linux 与 Python 自学资料</div>
+  <div class="front-volume">第 02 册</div>
+  <div class="front-title">Linux 指令练习册 · 基础篇</div>
+  <div class="front-subtitle">5 个阶段 · 40 道练习（★27 / ☆13）</div>
+  <table class="front-meta" style="break-inside: avoid; page-break-inside: avoid;">
+    <tr><th>资料类型</th><td>练习册</td></tr>
+  </table>
+  <div class="front-foot">第 02 册</div>
+</section>
+<!-- ELEVENTH-FRONTMATTER:END -->
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="ic-wn" viewBox="0 0 72 72"><g id="wn_color">
+    <path fill="#fcea2b" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M32.5222,13.005c0.6977-1.2046,1.9862-2.0244,3.4778-2.0244c1.4916,0,2.7801,0.8198,3.4778,2.0244l20.9678,41.9351 C60.7889,55.5339,61,56.2136,61,56.9483c0,2.2272-1.8051,4.0323-4.0323,4.0323l-41.9354,0.0173 C12.8051,60.9979,11,59.192,11,56.9657c0-0.7356,0.211-1.4145,0.5544-2.0083L32.5222,13.005"/>
+    <path fill="#FFFFFF" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.6129,47.2709c0,0.8907-0.7222,1.6129-1.6129,1.6129c-0.8907,0-1.6129-0.7222-1.6129-1.6129V23.8925 c0-0.8907,0.7222-1.6129,1.6129-1.6129c0.8907,0,1.6129,0.7222,1.6129,1.6129V47.2709z"/>
+    <circle cx="36" cy="54.529" r="1.6129" fill="#FFFFFF" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+  </g>
+  <g id="wn_hair"/>
+  <g id="wn_skin"/>
+  <g id="wn_skin-shadow"/>
+  <g id="wn_line">
+    <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M32.5222,13.005c0.6977-1.2046,1.9862-2.0244,3.4778-2.0244c1.4916,0,2.7801,0.8198,3.4778,2.0244l20.9678,41.9351 C60.7889,55.5339,61,56.2136,61,56.9483c0,2.2272-1.8051,4.0323-4.0323,4.0323l-41.9354,0.0173 C12.8051,60.9979,11,59.192,11,56.9657c0-0.7356,0.211-1.4145,0.5544-2.0083L32.5222,13.005"/>
+    <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.6129,47.2709c0,0.8907-0.7222,1.6129-1.6129,1.6129c-0.8907,0-1.6129-0.7222-1.6129-1.6129V23.8925 c0-0.8907,0.7222-1.6129,1.6129-1.6129c0.8907,0,1.6129,0.7222,1.6129,1.6129V47.2709z"/>
+    <circle cx="36" cy="54.529" r="1.6129" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+  </g></symbol><symbol id="ic-gl" viewBox="0 0 72 72"><g id="gl_color">
+    <circle cx="36" cy="36" r="28" fill="#92D3F5" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+  </g>
+  <g id="gl_hair"/>
+  <g id="gl_skin"/>
+  <g id="gl_skin-shadow"/>
+  <g id="gl_line">
+    <circle cx="36" cy="36" r="28" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M36,8v56c-8.5604,0-15.5-12.536-15.5-28S27.4396,8,36,8c8.5604,0,15.5,12.536,15.5,28S44.5604,64,36,64"/>
+    <line x1="64" x2="8" y1="36" y2="36" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="60" x2="12" y1="22" y2="22" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="60" x2="12" y1="50" y2="50" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+  </g></symbol><symbol id="ic-nb" viewBox="0 0 72 72"><g id="nb_color">
+    <rect x="17.5625" y="12" width="42.4375" height="47.5" fill="#fcea2b"/>
+    <rect x="12" y="12" width="5.9479" height="47.5" fill="#f1b31c"/>
+    <rect x="17.5729" y="23.8761" width="42.4167" height="13.8125" fill="#fff"/>
+  </g>
+  <g id="nb_line">
+    <line x1="17" x2="17" y1="13" y2="59" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M62.9087,54.8149A1.986,1.986,0,0,0,64,53.0467V9.0833A2.0833,2.0833,0,0,0,61.9167,7H16.4591a4.7714,4.7714,0,0,0-3.9733,2.13h0a1.889,1.889,0,0,0,1.573,2.9349h3.8086l2.1331-.0177H59.9167v48H14.0583a1.8905,1.8905,0,0,1-1.8916-1.85V10.575"/>
+    <g>
+      <g>
+        <polyline fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="47.734 27.438 43.908 27.438 43.908 34.133 47.734 34.133"/>
+        <line x1="43.9084" x2="46.7775" y1="30.7855" y2="30.7855" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+      <polyline fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="22.57 34.133 22.57 27.438 27.352 34.133 27.352 27.438"/>
+      <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M32.6123,34.1328h0a2.391,2.391,0,0,1-2.3909-2.391V29.8291a2.391,2.391,0,0,1,2.3909-2.391h0a2.391,2.391,0,0,1,2.391,2.391v1.9127A2.391,2.391,0,0,1,32.6123,34.1328Z"/>
+      <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M54.4694,28.7683A2.0432,2.0432,0,0,0,52.41,27.4319h0a1.9249,1.9249,0,0,0-2.102,1.6737,1.9249,1.9249,0,0,0,2.102,1.6736l-.0427.0063a1.9249,1.9249,0,0,1,2.102,1.6736,1.9249,1.9249,0,0,1-2.102,1.6737h0a2.0431,2.0431,0,0,1-2.0593-1.3364"/>
+      <g>
+        <line x1="37.2348" x2="41.0603" y1="27.4381" y2="27.4381" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        <line x1="39.1475" x2="39.1475" y1="27.4381" y2="34.1328" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+    </g>
+  </g></symbol><symbol id="ic-lb" viewBox="0 0 72 72"><g id="lb_color">
+    <path fill="#d0cfce" d="m35.71,64.65c4.779,0,7.509-2.244,8.156-5.151h-16.31c.647,2.907,3.376,5.151,8.155,5.151h-.001Z"/>
+    <path fill="#fcea2b" d="m45.2028,10.655s-12.23-3.457-18.2,1.269c-5.969,4.726-6.401,15.6-6.401,15.6.5848,2.213,4.226,8.493,4.226,8.493.54.9111,2.253,7.481,3.249,11.36h15.92c.8662-2.845,4.35-13.15,4.805-14.21.584-1.363,1.58-4.016,2.083-5.017,1.21-2.409,1.1663-4.533.5378-7.027-1.3571-5.385-2.4738-6.7228-6.221-10.47l.0012.002Z"/>
+    <path fill="#fff" d="m35.71,7.202c-8.532,0-16.5,6.752-16.5,15.28,0,1.079-.2641,4.491,1.217,4.491,0,0,2.393-7.825,8.362-12.55,5.969-4.725,15.52-3.725,15.52-3.725-.6645-2.045-5.55-3.499-8.596-3.499l-.003.003Z"/>
+  </g>
+  <g id="lb_line">
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m52.55,23.75c0,3.985-1.785,5.908-3.754,10.5-.5028,1.172-4.211,13.38-4.211,13.38h-17.17s-2.981-11.67-3.546-12.62c-2.37-3.998-4.419-6.91-4.419-11.26,0-9.141,7.41-16.55,16.55-16.55s16.55,7.41,16.55,16.55Z"/>
+    <line x1="36" x2="36" y1="47.22" y2="35.28" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <line x1="41.97" x2="30.03" y1="35.28" y2="35.28" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.696" d="m44.16,58.79c0,3.24-3.651,5.867-8.155,5.867s-8.155-2.627-8.155-5.867h16.31Z"/>
+    <line x1="27.99" x2="44.01" y1="54.98" y2="51.51" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.965"/>
+    <line x1="38.2" x2="43.98" y1="56.07" y2="54.89" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <line x1="28.02" x2="33.8" y1="51.6" y2="50.42" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  </g></symbol><symbol id="ic-pn" viewBox="0 0 72 72"><g id="pn_color">
+    <path fill="#ea5a47" d="m46.288,34.3932c-.8205-1.4005-3.5756-2.5592-3.5756-2.5592l-1.0343-4.1975-2.2282-13.0482-9.1051-.6051-2.184,16.6293c-.0635.3545-1.4459,1.7772-1.7857,1.8963-2.8213.9893-3.0856,3.5212-3.57,4.5505l24.1657.0322c-.0304-.143.0226-1.494-.6828-2.6983Z"/>
+    <polygon fill="#ea5a47" points="31.0083 8.5994 29.5845 14.5883 40.2816 14.1282 39.8274 8.7892 31.0083 8.5994"/>
+    <polygon fill="#d22f27" points="39.8274 8.7892 36.848 8.7892 37.1401 14.5883 40.8274 14.5883 39.8274 8.7892"/>
+    <path fill="#d0cfce" d="m33.051,40.2346s-.0242,2.6808-.0242,3.2335l.3163,12.4946,2.5241,5.8434,1.67-4.2589.7783-17.2953-5.2645-.0173Z"/>
+    <polygon fill="#9b9b9a" points="35.8645 61.5263 37.9727 55.7491 38.3093 41.6967 38.32 40.2367 35.6609 40.2456 35.8645 61.5263"/>
+    <path fill="#d22f27" d="m38.0116,31.834s1.4394,1.1587,2.2599,2.5592c.7054,1.2043,1.238,2.5553,1.2684,2.6983l5.2498-.6511c-.4834-1.0264-.2141-2.6709-3.0383-3.6611-.3398-.1191-.6609-.5908-.7244-.9453,0,0-2.712-14.0382-2.5498-13.5879l-.6956-4.1179-2.6415.4601.8499,15.3903.0216,1.8554Z"/>
+  </g>
+  <g id="pn_line">
+    <polyline fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="33.069 41.2315 33.0753 56.0146 35.9361 63.8727 38.2539 55.9913 38.2479 41.2352"/>
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m30.3187,18.576l-2.3773,13.26c-5.2242,1.8318-5.4803,5.4953-5.4803,5.4953h25.4502s-.2561-3.6635-5.4803-5.4953l-2.3773-13.26"/>
+    <polygon fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="40.8274 14.5883 29.5845 14.5883 30.5845 8.7892 39.8274 8.7892 40.8274 14.5883"/>
+  </g></symbol></defs></svg>
+
+<h1><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADGAMEDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAcIBgkBBAUDAv/EAEsQAAEDAwIDBAUIBgcFCQAAAAECAwQABQYHEQgSIRMxQVEUIjJhcQkVFiNCcoGRUmKCoaKxGCQzQ4TB4hdUkrK0NDhjc4OTwsPh/8QAHAEBAAEFAQEAAAAAAAAAAAAAAAQCAwUGBwEI/8QAMxEAAgEDAQUGBAcAAwAAAAAAAAECAwQRBQYSITFBE1FhcZGhMoGx0QcUIjPB4fAjQpL/2gAMAwEAAhEDEQA/ALl0pSgFKUoBSlKAUpSgFKUNAKj7UHWnTHBH3IuR5dBZmtnZURjmkPpPkpDYJT+1tVWuK7iaudzu03CtObmuHaY6lMzbrGVs7LWOiktLHVLYPTmT1Vt0PL7VTlEqJKiST1JPjQF/LpxqaZx1rRBsOUzSk7BZjstoV7xu6VfmBXXhcbOnq3NpmLZQyj9JpDDh/IuJqhVKA2i6d8QWlOcSGodqyhmJPdICIdwQYzpUe5IKvVUfclRqU60z1anhG4j7jYLpCwbPLi7MsUhaWIM+QsqcgrJ2ShSj1LROw6+x0+yNgBe+lAd6UApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQCoX4zc7fwbRC4KgPFm5XlxNsirSdlI7RKi4seI2bSsA+BUmpoqkPylV4U7k+H2AEhMaFImKG/Ql1aUDf4difzNAVFNKUoBSld6BaLtPjPSYFsmy2GOrzjLClpb+8QNh+NAdGlKUBsw4NtQXs+0WgKuDxdutmX82zFqO6nORILbh8TugpBJ71JVU0VRn5Nq+rYzjKMbUs9nNtzcxKSenMy5yHb8Hv3VeagFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAVQL5Q5uRM16ssNhCnXV2GO202kblSlSJGwHvJNX9qmHF2I0XjA0ynTAkReS3dqVd2yZ7hO/4GgJY0q4YdN8cwmPb8nx+Hf7080DPlyCpWzhHVDWxHIlJ6AjYnvJ8qjcWujzOk2dMJs63nMeu7an4HanmUypJAcZKvtcvMkgnryqAO5BJkLjvznLbTrraolqvM+3M2iAzKhBh0oAeWpZU7sO89Anrv0SR4msj4sb/ABNWdJsIaxlHzxk27E+ZFgNl0REPRipaVrA5UHmKByk79O6qKlSFOO9N4XiVRhKbxFZZCHCfpbH1T1Rbt91Ss2O2smZcQlRSXUggJaBHUcyiN9uvKFbEHatiEa/4Ditxt2Cx7xYLPMKEog2hL7bK+U+yEt7g9Tvt06nfvqq3A9IjaXzMpY1Baexx26GGmHImsqQwsI7bmBd25EdVo9ojfequagZDcMkz+9ZNLlLXLmz3ZAcC9yn1jyhJ8kgADbuAFeUq1OrHepyTXenk9nTnTeJrD8S4PHXovaJGLSdTscgtQ7nBcSbs2ygJTKaUoJ7Ugf3iVEbnxSST3CqOVs7yq7O3rg+m3u+rSqTcMH9JkqUAOZ5yGFE7eBKz0rWJVwoJ44Dp6ofEbao6TsJ0KXHV7wGi5/NsVsgrWbwTHbidxH/G/wDRP1syoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFUf+UmZDeZ4dMQopdXAfRzDoRyuJI6/FRq8FUw4xb1aDxQ4HAvRaXbYMJtx8ObciFOPObFXuHI2Tv4Var1OypyqYzhN478dCunDfmo5xlnSutvc13gYbk2aY6/aJlsg9hPkl3lXdwDunZAA7NvfmXzdD9YoAbbKqSrfDiW+E1CgRWIkVlPK2yygIQge4Cuu7PcjXFUe4IS0245yx5A9he/chR+yry36K8OvQd+uFa5rN3qdVTrPEf+qXJfd97+nI6bpunULOG7T4vq+pwRzJKVAFJGxB7jUYZzojh+RSjcITRs01SgpYjp/q7p8eZsbbb/qFPn31KFea7dO1dWxa2TNdQeVbgOzLZ8lL67n9VO5HjtULTry8tKnaWs3F9e759PUkXVvb147taOf90MR4odQs6k6Krxb6JwYcF11pubcLXIKmExkEFLYaKQtrdQR4lIA23PN0pmRtV5M5uDVl0/vUu/yY76FRXW+VLXKlaloKUtpSSSSSfE+Z6CqNnwrsGy2r3Gp285V0sxeN5cE/7X8mg63YUrOrFUnwazjuJl4Jf+87iP8Ajf8Aon62ZVqu4Y8gbxjX3Drs8Upa+cUxXFKOwQl9KmConyAcJ/CtqNbOYUUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBWq/iXzBrONb8lvsR4PQfSfRYa0q3SpllIbSpPuVylX7VXe4zNU29PNL37bb5PJkF+QuJDCFbLZaI2de8xsDsD+koHwNa6sZtMq/5HbbFBTzSrjLaisjb7biwkfvNAXdwzBMps2i2L5BEckZTa5tljyZ9reTzyo6XEBfMwQPrUBKh9Socw29VR6Ir9WlmHcbczPsN9lphOglssOodb94+sSopIPTl6bbbbVZ+1QYtrtcS2Qmw1FiMIYZQPsoQkJSPwAFYVkukmG3q6yLs1Hm2a5Slc8mTapaoxfV+k4geotX6ykk++tP1rZOnet1bVqE3zWMxfjjo/FL7mwadrs7dblZb0enev6IfVaGloUq4T5k1tAKlCQ4lDYG3XmDaUpI+9vX0xlu95a2W8BszEyE36gukpwx7ckjpshSUlT23/hjl8CoVJ0LRHCUuJXeBdsjSlQUGbtPW8xuO7dkcravgpJqSY7LUdhDDDaGmm0hCG0JCUoSBsAAO4AeFQtO2IhGW9fT38corhH+H6YJN3tJKSxbR3fF8X/vUjLCdIYEB9V1y+eMlvK2XGUqLPYxIiHElK0sM7q2JSSkrUVKI36gEitaWe49KxLNbzjE0kv2ua7FUojbnCFEBY9yhsR7iK2+1QT5Q7DTaNUbfl8doiNf4gS8of7wwAg/m2WvyNbxRoU6EFTpRUYrkkazUqTqyc5vLZWNClIUFJUUqB3BB2INbTuG3UaPqbpTbL6XkqubCBEujY70SUAcx28lDZY9ytu8GtWFSxwwatyNJtQUTZBcdsFx5WLswjqeQH1XUjxWgkkeYKh47i6UG0CldW03CFdbZGudtlNS4UtpL0d9pXMhxChulQPkQa7VAKUpQClKUApSlAKUpQClKUApSlAKxjVHOLHp3hM/Kr+8URYiPUbT7ch0+w0geKlHp5Abk7AE1kri0NoUtxSUISCVKUdgAO8mta/FzrE7qlnhhWp9X0Ys61M29KT0kr32XII/W22T5JA7iVUBHequdXzUbNp2VX94qkSVcrTIPqR2h7DSPJIB/Ekk9SaljgMwteTa2NXx5gqgY5HVMWsjdPbq3Qyk+R3Klj/yzUF321yrLcnLdOSlEppKS6gHctqUkK5D5KG+xHgQR4VsV4IcD+huicO4SmOzuWQqFxfJGyg0Rsyn4cnr+4uGgJ1pSlAKUpQCof4v8E+nmiF3Yjsly5WkfOcHbvKmgedPv5my4AP0uXyqYKEAggjcHvFAaZ6VKHE5p8vTXWG7Wdpjltcpfp1sO2yTHcJISPuKCkfs7+NeNl1gtFxxwZtiDambcHEsXW2KWVrtb6h6uxO5Ww5seRZ6ggoV1AKgJw4JNdV4zdI2nGVSh8xTXSm2SnFdIT6j/Zkn+7WT+yo+RJF8a0z1sM4I9Y155h6sRv8AM7XI7GykJccXuuZFGyUuHfqVI3CVHx3STuSaAsZSlKAUpSgFKUoBSlKAUpSgFKV1rrPiWu1yrnPeSxEiMrffdV3IQhJUpR+ABoCt/HlqsvE8KbwWyyezvF/aPpS0n1mIW5CvgXCCj7oX47Gqd6TQoUE3LPbzGak27HEIcYjup3RLnubiMyofaSFJU4seKGlDxrp6x5xO1F1IvGWzitImvn0ZpR/sGE+q035dEgb7d53PjWQ6vMJxTC8P09aKUykQxfb0ATv6ZLSC22oHuLccNDy3cX50B8NBMLl6sa0W60XBTsliRIVOu7xJ5iylXM6SrwKyQnfzWK2mtNoaaS00hLbaAEpSkbBIHcAPAVWT5PrT5Fi05lZzNZ2uGQOFEckdURG1EDbxHMsKJ8wlBqztAKUpQClKUApSlAV8459NDmmlisitsftLxjfPKTyj1nYpH1yPwACx9wgdTVEdM8oaxbJ0SbhD+cLLLbVDu8AnYSoi9g4gdRsodFIVv6q0pPhW29xCHG1NuJStCgQpKhuCD3gitVPENg5081ev2NNtKRCbf7eAT3GO567ex8dgeUnzSaA8jVPEl4VmkuyolCbBKUSbbNA2TLiOpC2Xh95BG48DuPCvjpnmF0wLOrVlloWRJt74WUb7B1B6LbV7lJJSfjUiZXC+lvC1jOYcpXccTujuPS196nIjg7dgqPglCllA+/7qhigNweH5Bbcqxa2ZJZ3g9AuUZEhhW/UBQ35T5KB3BHgQRXq1Uf5ObOlzsevWn01/mXbV+nwEk9Qy4rZ1I9wWUq+Lhq3FAKUpQClKUApSlAKUpQCq+8eeaKxjRNyyxXgibkUlMIAK2UGE+u8oeYICUH3OVYKqHfKQXtcrU3HrAFbtW61GRt5LecUFfwtIoCvemFkbyXUjGsfdH1VxusaK59xbqUq/cTWYcQPzhl3E1lECKguzZV+NsjIHiUKEdtP5JSK8zhxlMw9ecIefA5DeozfXuBWsJB/AkVOMTBi18okIE1hZjLujl9aWobBX1KpCVDzAdHL8UnyoC6mKWWHjmM2uwQE8sW2xGorPTb1UJCQfj0r06UoBSlKAUpSgFKUoBVOvlJMTQuFi+cstAONrXa5TniUkF1kfAEPf8VXFqLOJ2x4hlemj2L5ZmVpxRMp9t6NMnPNp5VtqBPKla083QkdD05qAqBoTAcuPCprOw8kmM2mFIa37g42pTh29+yUVXmr445pvEsnCpmuE6b5Nac+vF0dU+XLdIZHMlRaQU7doQNm0E7FXUkgd9UavNrudluT1svFvl26cwrldjSmVNOIPkUqAIoCTeETJ14txBYvI7RSY9wkfNshIOwWl8ciQfcHC2r9mtn9afsJluW/MrJPaJDka4x3kkeaXEkfyrcDQClKUApSlAKUpQClKUArXTx+hz+kJIK9+U2uKUb+Wyv8APer46m5rZdPsKuGVX57kiQ290oSRzvuH2GkDxUo9Pd3noCaqrheHy9Scgf1W1VhNzJ1yANstLifqIkYblvmT9roegPmVHcq6YrWNYttJt+3rvwSXNvuRKtLSpdT3IFPYMp+DOYmxHFNSI7iXWlp70qSdwR8CK2W6SzMX1elYprJb3UNXy2QHrbcWEAEoWsAqbV4gJUVKQfFLh8+kd5fpJgGS2xcN7HoNueKSGpVvZSw60duh9UbK+CgRVbbVetQeHHU15Fvkp2WAVtuJJi3KPueUlO/x6g7pO43798foW1FprLcKeYzXHD6rvXeX77TKtphy4rvNnVKiLQnX7CtVmkQojptOQhBU5aZTgK1bDclpfQOgDc9NlAAkpAqXa2UxwpSlAKUpQClKUB4+YZPYMQsT99yW7RrXbmPbffVsN/BKQOqlHbokAk+ArV1r3m7uoOq9+yX0t6TCelLbt3aAjkioJDQCT7PqgEjzJPeTVpsmea1j19vjl4QZeIYQ783woK/7GTN3IdcWO5WykkbdxAR7wazcRuMO4zqtdUiMlmFcF+mwyhISgoX3gAdByq5k7e731iKetW9TUZadH44xy+7pw88PJLlZ1I26rvk3gwG1XG4Wqe1Ptc6TBltHmbfjOqbcQfMKSQRU4Y1q5adRoUXCtcIzU9pezFvypptKJ9sUeiS4obB1rf2geveTzHbaBayvTrAMmz24rh4/CC0NDd+S8Shhny5lbd58ANz7u+slXr07em6tWSjFc2+RGhCVSW7FZZ6rOBXXHtfoGnt0QFTmb9GhKUgHlcSt1HI4B38qkKSob+BraxVCpFi1NxvWuPrXl2NW3KfRFh6XEs8nk5AiP2KFpSpJV6gSlXQHcp6kd9XS03zSwZ/iELKMblGRAlA9FjZxpYOym1p+yoHvHwI3BBNm0v7a9hv29RSXg8ldWjUovFRYMjpSlSy0KUpQClKUAJ2G9V3zjiQkS8hlYvpBijmYXGMotyLi6vs4DCh09rcc433G/MgHb1Sqs24sL7cMc4esvulrdU1K9FbjJcSdilL7zbKiD4EJcVsfA9ajfSCy2+waY4/BtzCG0OQWpTygOrrriApa1HxO529wAHcK1jajaB6LbxnCO9KTws8vN/YyOmWH5yo4t4SPDGHZjnF8hZBrFkEe7ehOdrCsMFHLAjq8FL/TPx38iojpUkEkqJJ3NKVxLVNYu9Uq9pcyzjkuSXkv8zdLWzpWsd2mhUb8QuBpznA3xEZC7zbQqTBIHrL2HrtftAdP1gmpIoCQrcVGsL2rY3ELik/1Ref68nyZcr0Y16bpy5M1uQ5MqDMamQ5D0aSwsONPNLKFtqB3CkqHUEHxFXv4ROI/6Zqj4NnUlCMiCeWBPVslNwAHsL8A6B+C/cfarFxOYKvEc+duENgps95KpMdSR6rbm/1jfu2J5h7lDyNRZDkyIctmXEfcYkMOJcadbUUqQtJ3CgR3EEA719JWF7SvraFxSf6ZLP8AXyfBnO69GVGo6cuaNyVKj7h3zl/UbSCxZTMCUz3mlMzQkAAvtqKFqAHQBRTzAeAVtUg1LLQpSlAK69ylNwbfJmunZDDS3VfBIJP8q7FYxq1IMPSvLpaTspixzXAfIpYWf8qArLwuRl/7J0Xh4lUm83KVOeWT1Urn7P8A+s/nWW6i4Pj+eWVNrv8AHWoNKKo77Kgl1hR7ylRB79huCCDsPIV5ugUE27RjFoyhsVQi/wD+64twfuXWcV86atfVYavWuKUmpKcsNc+DaXsdAtKEHaQpyWVhEL2nhswCHKS/Ll3u5ISf7B59CEH48iQr8iKluy2q22S2tWyzwI8CE17DDDYSkeZ6d5956mu7Sol9rF9qCSuarkl0fL05F2hZ0aH7ccBJ2UCPCsR4XnPolrrqDp63u3bZzbV9tzR6JTzbB3lHxWlP/pisuqONSLhIwLUbE9XGIr8mDbOe2X1tkbqMJ0nZe3jyKUo7eKuUdB1rZNg9RVrqfZTeI1Fj5819l5mO1y37W33kuMeP3La0rpWO62692iJd7TMamQJjSXo77St0uIUNwRXdruRpYpSlAKUpQEe8SdrZvGgmcRHxulFlkSgNvtMpLyf4mxUT6OTDO0oxWQrff5rZQT5lCeT/AONZ9xgZQcW4fslea5DIubAtTKVD2vSDyL/ENlwj3isRwCynHcGsdkUd3IUFppw/r8u6v4ia5t+JM4K0owfxOTfyS4/VGw7OqXazfTB7lKUrkBtopSlAY1qXhttzrEpNguJ7Mr+sjSAndUd0A8qx59+xHiCRVT9PNDcmy/Ua5YIbrZrNd7eOdxqc64C+3v1WzyoIWANlbEjooHwO11TUda0YlPnx4ea4mtUTMcdPpMF9r2n0J6qZUPtdN9ge/cp7lGt72L2ken1vytd/8U3/AOX3+T6+veYPWNO7eHawX6l7osFoxgUHTTTi14hAkrlpiJUp6StPKXnVqKlq28BudgOuwAG576zGog0M4gMH1NgRIqbixaskW2kPWqUsIUpzb1uxJ6Op332A9bbvAqX67aaaKUpQCoh4w8iGO8P2R8iwJV0bRa4yPFxT6glaR7+z7Q/hXu6qay6eabMrTkl/ZE8J3TbYpD0tXl9WD6oPgV8o99VJvGr154g9YsYx/wCbUWvFrbP+cUxN+0cWWUFXO6ru3IBSABsOcj1u+o91cRtqE60uUU36LJcpU3UmoLq8E9Y3bk2fHLXaU+zChMxx+wgJ/wAq79CdyT5mlfMVSbqTc5c3xOkxioxSQpSlUHor5ymI8qK7FlsNyI7zam3WnE7pWhQ2KSPEEV9KxTUPULFsFjg3yfvNcTuzb4+zkl3fu2R9kHzVsKkWtvXuKqp0IuUnyS5lurUp04uVR4RxwsXCZhGqGR6MyHnX7MGPnqwKcO5aaUoBxrc9dt1d3mhZ71VZqq9cOGE5Vcs/uWsWbW5yyPTYIt9mtDhPax43MFFbm43Cjt0B2PrKJA6VYWvpPTlcK0pq5/cwt7zxxOdV3B1Zdn8OeApSlTS0KUJArjcUBAnHdYrleNDfTbaw5I+ZboxcpLaASSylLiFHYeCe0Cj5AE+FdbEMnsmY2lu72GexMacQlbjbawXGFEdUrT3pIO46+VWEUlLiFIUkKSobEEbgjyqDcx4WNK77c13O2xbljE1Subns0nskA+5CgpKfgkCtZ2l2ahrkIZnuyhnDxlccZyuHcZLTtRlZN4WUz6kEd4IpWPr4b8xgEfR7XfKIzafZanx/SwB5dXAP3V5tw064kbDzvW7I8QzBhHssyo/or7nuGyUpH4rrn1f8OdQhxpVIy9U/o17mdhtDQfxRaMypUYN6sOY/ckWbVPErphFwWdm33UF6G8R3lLiR/LmA8TUi2m42+7whNtM+LcIp7nYzyXE/mD0rUdR0e906W7c03Hx6eq4e5lre8o3CzTlk7VASk7jvFK8PN8ssWF2J285BLQw0hJLTPMO1kKHchCe8k/kO87VCoUKleoqdKLcnySL1ScYRcpPCKUa62iLYdXcjt0EBEdEwutpSNggOJDnKNu4Dn2Hwr0cQ101axVluPaM4uno7Y5UMylJlNpHkA6FbD3Dap1094YrnqvAXqNnd/mWKVfZLkxFuZiBS0sKO7Z5lK9Xcdw5T6vL57CVce4PtIbakfODd7vSvH0qcW0/k0EH99fTNnTqUrenCo8yUUm/FLic4qyUpyceWSsX9LLWzsuT5/gb/AKfzYxv/AMu37qxTKtd9XcmbWzdM7uyWXBspqItMVBHkQ0E7j41f+3cPujMBHIxp9aFjbbd8LeP5rUTXRvPDVopdNy7g8aOs/aiSXmNvwQsD91SS2axlqUtalrUVKUd1Enck+dT9wTwkOZjf7iobrj21LKfd2jiST/BVi7jwbaSyVc0eTksL9VqahQ/jbUf31Hv0KtfD5rhFtTUmavFMrt4YizpikktTELB5FqSEjbu8P7weRNYHaelVq6TXhSWZY+jTftkm6dKMLqDlyyTCKUIKTsQdxXG9fOx0E5rz8ivVqx6zSLxepzMKCwN3HXD038Egd5UfADqa+OWZHZMVsjt5v85EOG2O8ndbiv0EJ71KPkP5Vjmj2AXbWDIGdR9Rra5GxWKrmxzH3/Ze8pDyftA+APtfdA5to2a2ZrazV3nmNJc5fwvH6exi9R1OFpHC4yfT7nSsELVjWMpfxZC8Cwtzqi7zG+adMbP2mUDuB6bHcDY7hZ7qmbS3QzT/AE/fTcoFucul9J5l3e6K7eUVeKkk9EH7oB8yakxPKhIHRI8B4CueZPmK7fp2l2mnU+ztoKK935vmzTK9zVuJb1SWTmlccyfMU5k+YrIFg5pSlAdSXDU+7zhwAd221fMW88pBe6kEb7f/ALSlAfpEN5DYQ3KU357JB/nX6VFklJT6arr48nX+dKUBwmLKAP8AXldfNO+3wrstJUlsJWvnI71bbb0pQHTv1mtN/tjtsvdsh3KC6NnI8thLravilQIqDcg4UMCcuKrnh14yLDJh3INtmqLYJ8dlbqHwCgKUryUVJYayj1Np5R5auG/ULl7BHEFkIje+Couf8fb71keAcM2FWC/NZHktyu2a3tlQW3IvD3aNoUO5Qb67n75UB0I2PWlKsUrShRbdOCi/BJfQrnVnPhJtk5AUpSpBbFKUoBWL6o4Fjmo+IScYyaJ20R7ZbTiNg7GdG/K62r7KhufcQSCCCQVKAqrqdL1H4eoMCPeLpZ8zx+Q4pi3Ov9ozObSkA8rhAKSADsCSo/AdKxzDNbs31FyqJiWI2LH7VcZxKWpFwfddbQfP1U/5GlKwNXZfSatV1Z0FvPzx6Zx7E2OpXUY7qm8E6YTw4p+eDk2puRN5jfVKSttt2JtEikeDaNwCN/cAdh6tS8rGVKVuZjRHl6P0/wCalKzdOnClFQgsJckuRDlJye9Liz8/RXp/2xvu/wB3/wBVcnFum3pbPx9H/wBVKVWeA4t5S2h/h/8AVX7j4z2Uph4TEfVOJXslnbm2O+2/NSlAZDSlKA//2Q==" alt="Linux" style="height:20pt; vertical-align:-5pt; margin-right:5px;">Linux 指令练习册 · 基础篇</h1>
+<p class="note">系列顺序：第 01 册《Linux 入门》→ 第 02 册《Linux 指令练习册 · 基础篇》→ 第 03 册《Linux 进阶篇》；本册共 40 题：★ 27 道可做、☆ 13 道可选</p>
+
+<p>本册是第 01 册《Linux 入门》的配套练习册；目标是亲手完成操作并理解命令边界；先独立尝试，卡住时回查对应章节或命令手册，仍无法推进再看书末答案</p>
+
+<h2 class="toc-title" id="sec-h2-001">目录</h2>
+<div class="toc">
+<div class="toc-row"><a href="#toc-1"><span class="tn">前言</span><span class="tdesc">这本练习册怎么用</span></a></div>
+<div class="toc-row"><a href="#toc-2"><span class="tn">阶段 1</span><span class="tdesc">文件系统操作：导航、创建、复制、移动、删除</span></a></div>
+<div class="toc-row"><a href="#toc-3"><span class="tn">阶段 2</span><span class="tdesc">查看与管道：cat/less/head/tail/grep/重定向</span></a></div>
+<div class="toc-row"><a href="#toc-4"><span class="tn">阶段 3</span><span class="tdesc">权限与用户：chmod/chown/sudo/用户管理</span></a></div>
+<div class="toc-row"><a href="#toc-5"><span class="tn">阶段 4</span><span class="tdesc">进程与系统：ps/top/kill/服务/磁盘/包管理</span></a></div>
+<div class="toc-row"><a href="#toc-6"><span class="tn">阶段 5</span><span class="tdesc">查找与归档：find/grep -r/sort/uniq/tar</span></a></div>
+<div class="toc-row"><a href="#toc-prep"><span class="tn">准备材料</span><span class="tdesc">11 项样例数据 · 脚本与配置模板 · 不解题</span></a></div>
+<div class="toc-row"><a href="#toc-7"><span class="tn">参考答案</span><span class="tdesc">核心理解 · 输入/输出 · 一行判据</span></a></div>
+<div class="toc-row"><a href="#toc-8"><span class="tn">附录 A</span><span class="tdesc">阶段分组 · 命令与常用选项</span></a></div>
+<div class="toc-row"><a href="#toc-9"><span class="tn">附录 B</span><span class="tdesc">主题分组 · 一术语一行</span></a></div>
+</div>
+<h2 id="toc-1">前言：这本练习册怎么用</h2>
+
+<p><b>定位</b>：真正<b>学懂</b> Linux 指令，而不是背指令；每道题背后都有一个"要弄懂的原理"；答案不直接给命令，而是先给思路——可以先想一想，再对照书末答案</p>
+<div class="box2" style="break-inside: avoid; page-break-inside: avoid;"><b>答题方式（可按自己的节奏）：</b>① <b>懂</b>——先用一两句话说出命令在做什么；② <b>做</b>——输入完成当前小题所需的命令；③ <b>看</b>——把输入与预期输出分开核对；④ <b>对</b>——用一个结果或一句解释确认自己会了</div>
+
+<p><b>使用方式</b>：学完第 01 册《Linux 入门》后，按阶段集中练习</p>
+<p><b>★/☆ 标记</b>：★ = 可做（每个概念的基础变式），☆ = 可选（加难版或补充练习）</p>
+<p><b>自检方式</b>：做完 ★ 后，如果已经独立做对，☆ 可以先跳过；想再巩固，或遇到卡点、做错、超时，也可以再从 ☆ 中挑一道</p>
+<div class="box2" style="break-inside: avoid; page-break-inside: avoid;"><b>安全收尾：</b>普通查看题只清理自己创建的临时目录；账号、权限、服务、删除和归档题保留必要恢复命令；同名对象来源不明或状态不符时停止，异常时保留现场</div>
+<p class="note"><b>终端状态约定</b>：一组连续步骤默认在同一终端完成；临时目录变量、PID 和阶段 3 的账号记录都保存在该会话中；若新开终端，先按答案打印的实际路径恢复变量，无法确认时从该组创建步骤重做，不猜固定名字</p>
+<p><b>适用环境</b>：全部练习在 Ubuntu 虚拟机或 Linux 系统中完成；使用 <span class="code cmd">apt</span> 的题需要网络和 <span class="code cmd">sudo</span>；使用 <span class="code cmd">systemctl</span> 的题需要可用的 systemd</p>
+<p class="note"><svg class="em" width="15" height="15"><use href="#ic-lb"/></svg> 题面括号里有时会给出"脚手架提示"（如 bash 的 {1..5} 花括号展开）——卡住时再看；可以先想一想，提示只是安全绳</p>
+<p class="note">前置列直接标注《Linux 入门》教科书章号（如"第 3、4 章"）</p>
+
+<div class="box2" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>示范题</b>：两道示范题用于说明短答案格式，不计入 40 道正题；每题按“核心理解 → 输入 → 预期输出 → 完成判据”展开；其余题目答案全部在书末</p>
+</div>
+
+<h3 id="sec-h3-001">示范题 1（观察题）</h3>
+<p><b>题目</b>：创建本次唯一目录 <span class="code">$demo_dir</span>，在其中建立 <span class="code">notes</span>，再用 <span class="code">ls -ld</span> 查看它的权限串、链接数、属主、属组、字节大小、修改时间和路径；最后清理本次目录；应提交实际 <span class="code">ls -ld</span> 输出和逐字段解释</p>
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>示范 1 · 读懂 ls -ld</b></p>
+<p><span class="step">核心理解</span>：先用 <span class="code cmd">ls -ld</span> 看目录自身，再按“类型权限、链接数、属主、属组、大小、时间、路径”读这一行</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> mkdir -p "$HOME/lab"
+<span class="prompt">$</span> demo_dir="$(mktemp -d "$HOME/lab/ls-demo.XXXXXX")"
+<span class="prompt">$</span> mkdir "$demo_dir/notes"
+<span class="prompt">$</span> ls -ld "$demo_dir/notes"
+<span class="prompt">$</span> rm -r -- "$demo_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">drwxr-xr-x 2 student student 4096 日期 时间 /home/.../notes
+权限串：drwxr-xr-x
+链接数：2  属主：student  属组：student
+大小：4096  修改时间：本机日期和时间</span></pre>
+
+<p><span class="step">完成判据</span>：首字符 d 表示目录，后 9 位按属主/属组/其他人各三位读，并能说出每一列含义</p>
+</div>
+
+<h3 id="sec-h3-002">示范题 2（组合题）</h3>
+<p><b>题目</b>：先创建本次唯一日志文件，写入若干含 <span class="code">warn</span> 的行（大小写混着来），再从这个文件里找出所有含 "warn" 的行（不区分大小写），统计一共有多少条，并单独显示<b>前 2 条</b>内容</p>
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>示范 2 · 过滤、计数、看前两条</b></p>
+<p><span class="step">核心理解</span>：<span class="code">-i</span> 忽略大小写，<span class="code">-c</span> 只计数，<span class="code">head -2</span> 只看前两条</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> mkdir -p "$HOME/lab"
+<span class="prompt">$</span> demo_dir="$(mktemp -d "$HOME/lab/warn-demo.XXXXXX")"
+<span class="prompt">$</span> warn_log="$demo_dir/warn.log"
+<span class="prompt">$</span> printf '%s\n' 'WARN disk slow' 'warn retry' 'info ok' &gt; "$warn_log"
+<span class="prompt">$</span> grep -ic warn "$warn_log"
+<span class="prompt">$</span> grep -i warn "$warn_log" | head -2
+<span class="prompt">$</span> rm -r -- "$demo_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">2
+WARN disk slow
+warn retry
+第 1 条示例：WARN disk slow
+第 2 条示例：warn retry
+计数 2 与前两条样例一致</span></pre>
+
+<p><span class="step">完成判据</span>：计数是 2，显示的两行都含 warn 且大小写不限</p>
+</div>
+<h2 id="sec-h2-003" >基础篇 · 题目</h2>
+
+<h3 id="toc-2">阶段 1｜文件系统操作：导航、创建、复制、移动、删除</h3>
+<p><b>阶段目标</b>：理解目录树，完成文件系统增删改查，掌握复制、移动与安全删除</p>
+<div class="box2" data-course-stage1-safety="1" style="break-inside: avoid; page-break-inside: avoid;"><b>阶段 1 安全准备</b>：1-01 用 <span class="code">mktemp -d "$HOME/lab/02-stage1.XXXXXX"</span> 创建本次练习根 <span class="code">$L2_ROOT</span>；后续题在同一终端沿用实际打印的路径，不猜随机名；2-04 完成后只删除这个 <span class="code">$L2_ROOT</span></div>
+<table style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:8%">编号</th><th style="width:8%">题型</th><th style="width:16%">考点</th><th>题目目标</th><th style="width:14%">前置知识</th></tr></thead>
+<tr data-original-id="1-1"><td>1-01 ★</td><td class="type-d">动手</td><td>多级目录</td><td>创建本次唯一练习根 <span class="code">$L2_ROOT</span>，在其中建 <span class="code">lab1</span> 并一次性创建 a/b/c 三级目录，弄懂 <span class="code cmd">mkdir -p</span> 的作用，最后打印实际根路径</td><td>第 2 章（mkdir -p）</td></tr>
+<tr data-original-id="1-3"><td>1-02 ★</td><td class="type-d">动手</td><td>批量创建</td><td>在 1-01 的 <span class="code">$L2_ROOT/lab1</span> 中，用一条命令创建 file1.txt～file5.txt 五个文件，并确认不会覆盖已有文件（提示：bash 的 {1..5} 花括号展开）</td><td>第 2 章</td></tr>
+<tr data-original-id="1-4"><td>1-03 ★</td><td class="type-o">观察</td><td>cp 递归</td><td>在阶段 1 唯一练习根中，试一下不用 <span class="code cmd">-r</span>（递归）复制目录会发生什么，把报错记下来并解释它</td><td>第 2 章</td></tr>
+<tr data-original-id="1-6"><td>1-04 ★</td><td class="type-d">动手</td><td>mv 双功能</td><td>在阶段 1 唯一练习根中，用 <span class="code cmd">mv</span>（移动）完成一次“搬家 + 改名”二合一操作，说明它和“cp + 删原文件”有什么不同</td><td>第 2 章</td></tr>
+<tr data-original-id="1-7"><td>1-05 ★</td><td class="type-b">辨析</td><td>删除权限原理</td><td>造一个只读文件，验证能否删除，并解释为什么删除文件取决于<b>所在目录</b>的写权限</td><td>第 2、5 章</td></tr>
+<tr data-original-id="1-2"><td>1-06 ☆</td><td class="type-d">动手</td><td>绝对/相对路径</td><td>从 /tmp 出发，用绝对路径和相对路径分别在两个位置建目录<br><span class="note">应提交：<span class="code">pwd -P</span> 和两条 <span class="code">realpath -e</span> 输出；两条均从 <span class="code">/</span> 开头，落点分别命中本次家目录路径与 /tmp 路径</span></td><td>第 1、2 章</td></tr>
+<tr data-original-id="1-5"><td>1-07 ☆</td><td class="type-d">动手</td><td>cp 目标路径解析</td><td>在 <span class="code">$L2_ROOT/lab1</span> 中新建 <span class="code">backup</span> 和一个新文件名，分别复制；执行前拒绝覆盖已有对象<br><span class="note">应提交：<span class="code">ls backup/</span> 与 <span class="code">ls</span> 输出；前者显示原名，后者显示新名字</span></td><td>第 2 章</td></tr>
+<tr data-original-id="1-8"><td>1-08 ☆</td><td class="type-d">动手</td><td>安全删除</td><td>建一棵 3 层目录树，用 <span class="code cmd">rm -r</span>（递归删除）一次删掉；再用 <span class="code cmd">rm -i</span>（删除前确认）体验交互模式，养成危险操作确认习惯</td><td>第 2 章</td></tr>
+</table>
+
+<h3 id="toc-3">阶段 2｜查看与管道：cat/less/head/tail/grep/重定向</h3>
+<p class="note"><b>对应知识：1-08～1-13</b></p>
+<p><b>阶段目标</b>：掌握查看文件、管道和重定向</p>
+<p class="note"><b><svg class="em" width="15" height="15"><use href="#ic-pn"/></svg> 本阶段统一实验约定</b>：每题用自己的 <span class="code">mktemp</span> 目录创建材料；2-04 沿用阶段 1 的 <span class="code">$L2_ROOT</span>；小题结束后只删除答案中打印的本次目录，不猜固定文件名</p>
+<table style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:8%">编号</th><th style="width:8%">题型</th><th style="width:16%">考点</th><th>题目目标</th><th style="width:14%">前置知识</th></tr></thead>
+<tr data-original-id="2-1"><td>2-01 ★</td><td class="type-d">动手</td><td>创建与重定向</td><td>用 <span class="code cmd">cat</span>（打印文件）配合 <span class="code">&gt;</span> 自己创建一个小文件；再分别用 <span class="code">&gt;</span> 和 <span class="code">&gt;&gt;</span> 往里写内容两次，对比文件内容变化</td><td>第 3、4 章</td></tr>
+<tr data-original-id="2-3"><td>2-02 ★</td><td class="type-d">动手</td><td>头尾查看</td><td>先用 <span class="code">mktemp</span> 创建本次日志并把绝对路径存入 <span class="code">$headtail_log</span>，再用 <span class="code cmd">head</span>/<span class="code cmd">tail</span> 看头尾各 10 行；再用 <span class="code cmd">tail -f</span> 跟踪一个持续写入的文件，观察动态刷新</td><td>第 3 章</td></tr>
+<tr data-original-id="2-5"><td>2-03 ★</td><td class="type-d">动手</td><td>grep 过滤</td><td>用 <span class="code cmd">grep</span>（按内容搜索）从日志中找出含 error 的行；再用 <span class="code cmd">-i</span>/<span class="code cmd">-v</span>/<span class="code cmd">-c</span> 各做一遍，说明每个选项的意义</td><td>第 3 章</td></tr>
+<tr data-original-id="2-6"><td>2-04 ★</td><td class="type-z">组合</td><td>递归搜索</td><td>在阶段 1 的 <span class="code">$L2_ROOT/lab1</span> 下用 <span class="code cmd">grep -r</span> 搜索关键词并显示行号；验证完成后清理本次唯一练习根</td><td>第 3 章</td></tr>
+<tr data-original-id="2-7"><td>2-05 ★</td><td class="type-z">组合</td><td>管道实战</td><td>把"查看 → 过滤 → 统计"串成一条管道：从日志里捞出含 error 的行，数出一共有多少条</td><td>第 3、4 章</td></tr>
+<tr data-original-id="2-4"><td>2-06 ☆</td><td class="type-d">动手</td><td>指定行数</td><td>从同一份日志中取出第 100 行到第 120 行的内容（head 与 tail 组合）；<b>变式（拉开梯度）：做完再用 <span class="code">tail -n +50 | head -n 21</span> 取第 50~70 行（另一种组合顺序，体会 +50 的"从第 50 行起"）</b></td><td>第 3、4 章</td></tr>
+<tr data-original-id="2-8"><td>2-07 ☆</td><td class="type-b">辨析</td><td>管道 vs 重定向</td><td>解释 <span class="code">|</span> 和 <span class="code">&gt;</span> 的本质区别，并各运行一次<br><span class="note">应提交：管道命令的标准输出，以及重定向命令生成文件的内容</span></td><td>第 4 章</td></tr>
+<tr><td>2-08 ☆</td><td class="type-d">动手</td><td>标准输出与错误分流</td><td>在本次临时目录中运行一条读取不存在文件的命令，把正常输出和错误信息分别写入 <span class="code">out.txt</span>、<span class="code">err.txt</span>；查看两个文件的行数，并说明错误信息为什么进入 <span class="code">err.txt</span></td><td>第 4 章；本册 2-01 的重定向</td></tr>
+</table>
+
+<h3 id="toc-4">阶段 3｜权限与用户：chmod/chown/sudo/用户管理</h3>
+<p class="note"><b>对应知识：1-14～1-16</b></p>
+<p><b>阶段目标</b>：掌握 Linux 权限模型，会建用户、建组，并配置互不越权</p>
+<p class="note"><svg class="em" width="15" height="15"><use href="#ic-wn"/></svg> <b>安全要求</b>：本阶段实验账户和共享组只允许在专用 Ubuntu 虚拟机或 Linux 实验系统中创建；创建前先检查同名用户或组；做题结束按答案后的“阶段 3 收尾”恢复权限并清理；同名对象来源不明或身份不符时停止</p>
+<p class="note"><b>第一次使用 sudo</b>：首次执行 <span class="code cmd">sudo</span> 时，系统通常要求输入<b>当前登录用户</b>的密码，不是 alice 或 bob 的密码；输入时不显示字符属于正常，输完按回车即可</p>
+<table style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:8%">编号</th><th style="width:8%">题型</th><th style="width:16%">考点</th><th>题目目标</th><th style="width:14%">前置知识</th></tr></thead>
+<tr data-original-id="3-1"><td>3-01 ★</td><td class="type-d">动手</td><td>权限位解读</td><td>用 <span class="code cmd">ls -l</span> 解读一个文件的权限串（如 -rw-r--r--），说出每位含义；用数字法算出 755、644 各代表什么权限</td><td>第 5 章</td></tr>
+<tr data-original-id="3-3"><td>3-02 ★</td><td class="type-d">动手</td><td>建用户</td><td>用 <span class="code cmd">sudo</span> 创建两个新用户 alice 和 bob，并设置密码；每个账号创建后立即写入本次运行标记，密码成功后才转为正式记录</td><td>第 5 章</td></tr>
+<tr data-original-id="3-4"><td>3-03 ★</td><td class="type-z">组合</td><td>越权验证</td><td>分别以 alice、bob 身份访问对方家目录，记录被拒绝的现象，并解释是哪一位权限拦住了（提示：切身份用 <span class="code cmd">sudo -u alice 命令</span>；看权限数字用 <span class="code cmd">stat -c %a 文件</span>）</td><td>第 5 章</td></tr>
+<tr data-original-id="3-5"><td>3-04 ★</td><td class="type-b">辨析</td><td>chown 影响</td><td>把 alice 的一个文件 <span class="code cmd">chown</span> 给 bob 后，alice 还能不能读或改它？动手验证并解释（提示：切身份验证用 <span class="code cmd">sudo -u alice cat 文件</span>；被家目录权限挡路时先临时 <span class="code code">chmod 711</span>、做完改回；当前目录用 <span class="code cmd">echo $PWD</span> 确认）</td><td>第 5 章</td></tr>
+<tr data-original-id="3-6"><td>3-05 ★</td><td class="type-d">动手</td><td>组共享</td><td>在阶段 3 同一终端、完成 3-02 后，沿用 3-02 与准备材料 3-02-A 已保存的 <span class="code">ACCOUNT_RUN_ID</span>，以运行期唯一组名 <span class="code">l2group-$ACCOUNT_RUN_ID</span> 建组；先确认该组名不存在，把 alice、bob 加入并做 2770 共享目录；提交 <span class="code">id</span>、<span class="code">ls -ld</span> 和双方文件记录。不得创建、修改或删除既有 <span class="code">shared</span> 组</td><td>第 5 章；依赖 3-02</td></tr>
+<tr data-original-id="3-7"><td>3-06 ★</td><td class="type-o">观察</td><td>账号文件</td><td>查看 /etc/passwd 和 /etc/group，找到自己的账号行，解释每个冒号分隔字段的含义（提示：passwd 每行 7 段——用户名:密码占位(x):UID:GID:备注:家目录:登录 shell；group 每行 4 段——组名:密码占位(x):GID:成员列表；第 01 册《Linux 入门》5.6“其他用户管理命令”有对照表）</td><td>第 5 章</td></tr>
+<tr data-original-id="3-8"><td>3-07 ★</td><td class="type-b">辨析</td><td>权限判断流程图</td><td>画出进入目录、读文件、写文件、删除目录项四项判断，并用 1-05 和 3-03～3-05 的实际结果标注分支<br><span class="note">应提交：四条判断路径，以及两个真实的 Permission denied 或删除结果</span></td><td>第 5 章</td></tr>
+<tr data-original-id="3-2"><td>3-08 ☆</td><td class="type-d">动手</td><td>两种改法</td><td>对一个 644 的文件，先用符号法（<span class="code cmd">chmod u+x</span>）再用数字法（<span class="code cmd">chmod 744</span>）改成同一目标权限，验证两种方法结果一致，并说清"只动一位"和"整体覆盖"的区别</td><td>第 5 章</td></tr>
+</table>
+
+<h3 id="toc-5">阶段 4｜进程与系统：ps/top/kill/服务/磁盘/包管理</h3>
+<p class="note"><b>对应知识：1-17～1-22、1-27～1-30</b></p>
+<p class="note"><b>能力前提</b>：4-04 使用答案中的专用测试 unit，不操作真实 SSH；4-05 需要网络、sudo 与 apt；缺少对应能力时记录环境限制，不影响其余题目</p>
+<p><b>阶段目标</b>：理解进程和前后台机制，会定位并终止进程、管理服务、检查磁盘、安装软件</p>
+<table style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:8%">编号</th><th style="width:8%">题型</th><th style="width:16%">考点</th><th>题目目标</th><th style="width:14%">前置知识</th></tr></thead>
+<tr data-original-id="4-1"><td>4-01 ★</td><td class="type-d">动手</td><td>进程定位</td><td>启动一个后台进程（如 <span class="code cmd">sleep 300 &amp;</span>），用 <span class="code cmd">ps</span>（查看进程）找到它的 PID（进程号），说明 PID 是什么</td><td>第 6 章</td></tr>
+<tr data-original-id="4-3"><td>4-02 ★</td><td class="type-d">动手</td><td>优雅 vs 强杀</td><td>对"一个会写日志的进程"分别用 <span class="code cmd">kill</span> 和 <span class="code cmd">kill -9</span> 终止，对比日志里的差异，解释为什么优先用 kill</td><td>第 6 章</td></tr>
+<tr data-original-id="4-5"><td>4-03 ★</td><td class="type-d">动手</td><td>磁盘视角</td><td>用 <span class="code cmd">df -h</span>（整体磁盘占用）看各分区占用、<span class="code cmd">du -sh</span>（目录占用）看某目录大小，说清两者视角的区别</td><td>第 7 章</td></tr>
+<tr data-original-id="4-6"><td>4-04 ★</td><td class="type-d">动手</td><td>服务管理</td><td>用 <span class="code cmd">systemctl</span> 对一个服务完成 status/start/stop/restart 全流程</td><td>第 10 章</td></tr>
+<tr data-original-id="4-7"><td>4-05 ★</td><td class="type-d">动手</td><td>包管理</td><td>用 <span class="code cmd">apt</span> 搜索并安装一个工具，再用 <span class="code cmd">apt list</span> 确认装上了</td><td>第 9 章</td></tr>
+<tr data-original-id="4-2"><td>4-06 ☆</td><td class="type-z">组合</td><td>快速定位</td><td>启动一个可用 <span class="code">$!</span> 唯一标记目标 PID 的后台进程，用 <span class="code">ps aux | grep '[s]leep'</span> 和 <span class="code cmd">pgrep -x sleep</span> 两种方式查找，并用明确筛选证明目标 PID 出现在结果中；对比两者差别</td><td>第 6 章</td></tr>
+<tr data-original-id="4-4"><td>4-07 ☆</td><td class="type-d">动手</td><td>资源观察</td><td>用 <span class="code cmd">top</span> 或已安装的 <span class="code cmd">htop</span> 找出高 CPU 和高内存进程，说出各列含义<br><span class="note">应提交：一条含 PID、%CPU、%MEM、RES 的进程行，并指出它为何是本题压测进程</span></td><td>第 6 章</td></tr>
+<tr data-original-id="4-8"><td>4-08 ☆</td><td class="type-b">辨析</td><td>前后台机制</td><td>体验 Ctrl+Z 挂起、Ctrl+C 中断、<span class="code cmd">jobs</span>/<span class="code cmd">fg</span>/<span class="code cmd">bg</span>，说清三种停止方式的区别<br><span class="note">应提交：Ctrl+Z 后 <span class="code">Stopped</span>、bg 后继续运行、fg 后 Ctrl+C、最后 <span class="code">jobs</span> 无任务的四项记录</span></td><td>第 6 章</td></tr>
+</table>
+
+<h3 id="toc-6">阶段 5｜查找与归档：find/grep -r/sort/uniq/tar</h3>
+<p class="note"><b>对应知识：1-09、1-12、1-13、1-32</b></p>
+<p><b>阶段目标</b>：掌握 <span class="code cmd">find</span> 的查找语法、日志分析的提取与统计套路、<span class="code cmd">tar</span> 打包还原</p>
+<table style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:8%">编号</th><th style="width:8%">题型</th><th style="width:16%">考点</th><th>题目目标</th><th style="width:14%">前置知识</th></tr></thead>
+<tr data-original-id="5-1"><td>5-01 ★</td><td class="type-d">动手</td><td>按名查找</td><td>用 <span class="code cmd">find</span>（按条件查找文件）在整个家目录里找出所有 .log 结尾的文件</td><td>第 3 章</td></tr>
+<tr data-original-id="5-3"><td>5-02 ★</td><td class="type-z">组合</td><td>查找+执行</td><td>本题先新建唯一临时目录并在其中放 2 个 <span class="code">.tmp</span> 与 1 个 <span class="code">keep.txt</span>；先用 <span class="code cmd">find</span> 不加动作列出匹配项，确认名单后再用 <span class="code">-delete</span> 删除同一目录中的目标。只允许对本题唯一目录操作，禁止从 <span class="code">$HOME</span> 或 <span class="code">/tmp</span> 根直接执行 <span class="code">-delete</span></td><td>第 3 章</td></tr>
+<tr data-original-id="5-4"><td>5-03 ★</td><td class="type-d">动手</td><td>排序去重</td><td>对一份有重复行的名单文件做 <span class="code cmd">sort</span>（排序）+ <span class="code cmd">uniq</span>（去重）+ <span class="code cmd">uniq -c</span>（计数）三步操作</td><td>第 4 章</td></tr>
+<tr data-original-id="5-6"><td>5-04 ★</td><td class="type-d">动手</td><td>打包压缩</td><td>用 <span class="code cmd">tar</span>（打包归档）把整个练习目录打包，再分别用普通打包和 gzip 压缩，对比两种产物大小</td><td>第 12 章</td></tr>
+<tr data-original-id="5-8"><td>5-05 ★</td><td class="type-b">辨析</td><td>引号原理</td><td>解释 <span class="code">find -name "*.log"</span> 为什么通常要加引号<br><span class="note">应提交：用 <span class="code">set -x</span> 各跑一次带引号和不带引号命令，记录实际传给 find 的参数</span></td><td>第 3 章</td></tr>
+<tr data-original-id="5-2"><td>5-06 ☆</td><td class="type-d">动手</td><td>按属性查找</td><td>用 <span class="code cmd">find</span> 找出大于 100MB 的文件；再找出最近 1 天内修改过的文件；<b>变式（学完 5-02 的 -exec 后回头做）：<span class="code">find . -type f -size +100M -exec file {} \;</span> 对找到的文件批量判断类型</b></td><td>第 3 章</td></tr>
+<tr data-original-id="5-5"><td>5-07 ☆</td><td class="type-z">组合</td><td>日志统计套路</td><td>用一条管道完成"从日志提取关键词 → 排序 → 去重计数 → 按次数倒序取前 5"，这是日志分析的标准套路（本册新命令：awk——按列处理文本）</td><td>第 3、4 章</td></tr>
+<tr data-original-id="5-7"><td>5-08 ☆</td><td class="type-d">动手</td><td>解包验证</td><td>使用 5-04「打包压缩」“打包压缩”生成的 <span class="code">lab.tar.gz</span>，解到另一个目录，再用 <span class="code cmd">diff</span>（对比文件）验证“解出来的和原来完全一致”</td><td>第 12 章（diff 在第 3 章）</td></tr>
+</table>
+<h2 id="toc-prep">练习准备材料（只准备，不解题）</h2>
+<p class="note">以下材料只创建样例日志、脚本骨架、配置模板或本次进程，不展示完整解法；使用打印题册时，只从对应编号处复制准备材料，不要先回看答案</p>
+
+<div class="box2" id="prep-2-02-a" data-prep-material="2-02-A">
+<p><b>准备材料 2-02-A · 20 行日志（分两个终端）</b></p>
+<p class="note">2-02-A1 只在第一终端执行，2-02-A2 只在第二终端执行；完成任务并停止 tail -f 后，回第一终端执行 2-02-A3 清理准备目录</p>
+<p><b>2-02-A1 · 第一终端：创建并打印完整路径</b></p>
+<pre><span class="prompt">$</span> headtail_dir="$(mktemp -d "$HOME/lab/headtail-demo.XXXXXX")"
+<span class="prompt">$</span> headtail_log="$headtail_dir/app.log"
+<span class="prompt">$</span> seq -w 1 20 &gt; "$headtail_log"
+<span class="prompt">$</span> printf 'headtail_log=%s\n' "$headtail_log"</pre>
+<p><b>2-02-A2 · 第二终端：粘贴路径并追加</b></p>
+<pre><span class="prompt">$</span> read -r -p '粘贴 headtail_log：' HEADTAIL_PATH
+<span class="prompt">$</span> printf 'new-line\n' &gt;&gt; "$HEADTAIL_PATH"</pre>
+<p><b>2-02-A3 · 回第一终端：最终清理</b></p>
+<pre><span class="prompt">$</span> rm -r -- "$headtail_dir"</pre>
+</div>
+
+<div class="box2" id="prep-2-03-a" data-prep-material="2-03-A">
+<p><b>准备材料 2-03-A · 4 行大小写混合日志</b></p>
+<pre><span class="prompt">$</span> grep_dir="$(mktemp -d "$HOME/lab/prep-2-03.XXXXXX")"
+<span class="prompt">$</span> grep_log="$grep_dir/app.log"
+<span class="prompt">$</span> printf '%s\n' 'ok line' 'error in app' 'warn only' 'ERROR big' &gt; "$grep_log"
+<span class="prompt">$</span> printf 'grep_log=%s\n' "$grep_log"</pre>
+</div>
+
+<div class="box2" id="prep-2-04-a" data-prep-material="2-04-A">
+<p><b>准备材料 2-04-A · 本次 L2_ROOT 内的 search.txt</b></p>
+<p class="note">必须先在 1-01 的同一终端创建本次 L2_ROOT；材料只写受控文件，不展示递归搜索解法</p>
+<pre><span class="prompt">$</span> : "${L2_ROOT:?先回到 1-01 的同一终端}"
+<span class="prompt">$</span> grep -qx '02-stage1-owner' "$L2_ROOT/.owner" || { echo "L2_ROOT 归属不符：停止"; exit 1; }
+<span class="prompt">$</span> printf '第一行\n关键词在这里\n' &gt; "$L2_ROOT/lab1/a/search.txt"</pre>
+</div>
+
+<div class="box2" id="prep-2-05-a" data-prep-material="2-05-A">
+<p><b>准备材料 2-05-A · 3 行 error 日志</b></p>
+<pre><span class="prompt">$</span> pipe_dir="$(mktemp -d "$HOME/lab/prep-2-05.XXXXXX")"
+<span class="prompt">$</span> pipe_log="$pipe_dir/app.log"
+<span class="prompt">$</span> printf '%s\n' 'error one' 'ok' 'error two' &gt; "$pipe_log"
+<span class="prompt">$</span> printf 'pipe_log=%s\n' "$pipe_log"</pre>
+</div>
+
+<div class="box2" id="prep-2-06-a" data-prep-material="2-06-A">
+<p><b>准备材料 2-06-A · 120 行编号日志</b></p>
+<pre><span class="prompt">$</span> lines_dir="$(mktemp -d "$HOME/lab/prep-2-06.XXXXXX")"
+<span class="prompt">$</span> lines_log="$lines_dir/number.log"
+<span class="prompt">$</span> seq 1 120 &gt; "$lines_log"
+<span class="prompt">$</span> printf 'lines_log=%s\n' "$lines_log"</pre>
+</div>
+
+<div class="box2" id="prep-2-07-a" data-prep-material="2-07-A">
+<p><b>准备材料 2-07-A · 3 行受控日志与目标文件</b></p>
+<pre><span class="prompt">$</span> direction_dir="$(mktemp -d "$HOME/lab/prep-2-07.XXXXXX")"
+<span class="prompt">$</span> direction_log="$direction_dir/app.log"
+<span class="prompt">$</span> printf 'error one\nok\nerror two\n' &gt; "$direction_log"
+<span class="prompt">$</span> printf 'direction_log=%s\ndirection_target=%s\n' "$direction_log" "$direction_dir/found.txt"</pre>
+</div>
+
+<div class="box2" id="prep-3-02-a" data-prep-material="3-02-A">
+<p><b>准备材料 3-02-A · 建用户记录格式模板</b></p>
+<p class="note">只定义单次运行变量并展示记录格式，不创建账号、不设置密码；下面的第一行记录使用实际 ACCOUNT_RUN_ID，UID 与家目录是示例值，实际操作时用 id 和 getent 的结果替换；每个账号的正式记录必须保持四行，每项各占一行</p>
+<pre><span class="prompt">$</span> ACCOUNT_RUN_ID="$(date +%s)-$$"
+<span class="prompt">$</span> printf 'ACCOUNT_RUN_ID=%s\n' "$ACCOUNT_RUN_ID"
+<span class="prompt">$</span> printf '记录内容（四行，每项各占一行）：\n02-account-owner:%s\nalice\n1001\n/home/alice\n' "$ACCOUNT_RUN_ID"</pre>
+<p class="note">1001 与 /home/alice 只说明第 3、4 行的位置和形状；3-02 的实际 UID、家目录以及 3-05 的唯一组名都沿用同一个 ACCOUNT_RUN_ID</p>
+</div>
+
+<div class="box2" id="prep-4-02-a" data-prep-material="4-02-A">
+<p><b>准备材料 4-02-A · 可捕获 TERM 的 worker 脚本</b></p>
+<p class="note">材料只准备受控 worker，不展示 TERM／KILL 对照解法；准备目录统一命名为 kill_dir，完成本题并确认两个测试进程都已结束后执行下面的最终清理</p>
+<pre><span class="prompt">$</span> kill_dir="$(mktemp -d /tmp/kill-demo.XXXXXX)"
+<span class="prompt">$</span> worker="$kill_dir/worker.sh"
+<span class="prompt">$</span> cat &gt; "$worker" &lt;&lt;'EOF'
+&gt; #!/bin/bash
+&gt; trap 'echo TERM &gt;&gt; "$LOG"; exit' TERM
+&gt; while :; do sleep 1; done
+&gt; EOF
+<span class="prompt">$</span> chmod +x "$worker"
+<span class="prompt">$</span> printf 'worker=%s\n' "$worker"</pre>
+<p><b>4-02 最终清理</b>：TERM／KILL 测试完成，且两个测试进程都已结束后，在同一终端执行</p>
+<pre><span class="prompt">$</span> rm -r -- "$kill_dir"</pre>
+</div>
+
+<div class="box2" id="prep-4-04-a" data-prep-material="4-04-A">
+<p><b>准备材料 4-04-A · 专用 systemd unit 模板</b></p>
+<p class="note">只给配置模板，不展示安装、启动和清理命令；只在专用 Ubuntu 虚拟机或 Linux 实验系统使用</p>
+<pre>[Unit]
+Description=Linux basic practice service
+
+[Service]
+Type=simple
+ExecStart=/bin/sleep 300
+
+[Install]
+WantedBy=multi-user.target</pre>
+</div>
+
+<div class="box2" id="prep-4-07-a" data-prep-material="4-07-A">
+<p><b>准备材料 4-07-A · 本次 yes 压测对象</b></p>
+<p class="note">只启动本题所需进程并把它的 PID 保存为 pid；完成 top／htop 观察后，用同一个 $pid 精确终止，不要按进程名批量结束</p>
+<pre><span class="prompt">$</span> yes &gt; /dev/null &amp;
+<span class="prompt">$</span> pid=$!
+<span class="prompt">$</span> printf 'pid=%s\n' "$pid"</pre>
+</div>
+
+<div class="box2" id="prep-5-07-a" data-prep-material="5-07-A">
+<p><b>准备材料 5-07-A · 4 行 access.log 样例</b></p>
+<pre><span class="prompt">$</span> stats_dir="$(mktemp -d "$HOME/lab/prep-5-07.XXXXXX")"
+<span class="prompt">$</span> stats_log="$stats_dir/access.log"
+<span class="prompt">$</span> printf 'A URL1\nA URL2\nB URL1\nA URL3\n' &gt; "$stats_log"
+<span class="prompt">$</span> printf 'stats_log=%s\n' "$stats_log"</pre>
+</div>
+
+<h2 id="toc-7"  >参考答案（先想思路，再核对结果）</h2>
+<p class="note">答案重在看懂和会做：先给一两句核心理解，再展示输入与预期输出，最后用一句完成判据核对；系统对象的安全恢复命令不会因简化答案而删除</p>
+<div class="box2" style="break-inside: avoid; page-break-inside: avoid;"><b>答案中的终端记录约定</b>：以 <span class="code">$</span> 开头的行是要输入的命令；以 <span class="code">&gt;</span> <b>开头</b>的行是上一条命令的续行，要和前一行一起执行；紫色 <span class="param">变量=值</span> 行表示要在当前终端执行并保留该变量；heredoc 起始行与结束标记之间的内容是脚本输入；灰色 <span class="out"># 说明文字</span>只解释，不输入；命令记录中没有提示符的行表示示例输出；命令里作为重定向符号使用的 <span class="code">&gt;</span> 仍按命令语法输入</div>
+<p class="note"><b>连续步骤与恢复</b>：同一题的步骤默认在同一终端执行，变量、文件和 PID 直接沿用；若变量已丢失，回到答案中打印实际路径或记录的位置恢复；无法确认对象身份时，从该组创建步骤重做；只有答案明确写“另开终端”的操作才换终端</p>
+<p class="note"><b>关于示例输出</b>：示例中的路径、日期、PID、大小和空格会随系统变化，重点是字段形状、结果关系和数值范围，不要求逐字相同</p>
+
+<h3 id="sec-h3-008">阶段 1 答案</h3>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>1-01 · 多级目录</b></p>
+<p><span class="step">核心理解</span>：<span class="code">mkdir -p</span> 会连同尚不存在的父目录一起创建；本题根目录用 <span class="code">mktemp</span> 生成</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> mkdir -p "$HOME/lab"
+<span class="prompt">$</span> L2_ROOT="$(mktemp -d "$HOME/lab/02-stage1.XXXXXX")"
+<span class="prompt">$</span> printf '%s\n' '02-stage1-owner' &gt; "$L2_ROOT/.owner"
+<span class="prompt">$</span> mkdir -p "$L2_ROOT/lab1/a/b/c"
+<span class="prompt">$</span> printf 'L2_ROOT=%s\n' "$L2_ROOT"
+<span class="prompt">$</span> ls -R "$L2_ROOT/lab1"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">L2_ROOT=/home/用户名/lab/02-stage1.随机串
+lab1:
+a
+lab1/a:
+b
+lab1/a/b:
+c
+lab1/a/b:
+c
+三层目录按父子顺序出现，随机路径前后保持同一个值</span></pre>
+
+<p><span class="step">完成判据</span>：a、a/b、a/b/c 三层都出现，并记下本题实际打印的 L2_ROOT</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>1-02 · 批量创建</b></p>
+<p><span class="step">核心理解</span>：花括号先由 shell 展开成五个名字，再由一条 <span class="code cmd">touch</span> 一次处理</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> : "${L2_ROOT:?先回到 1-01 的同一终端}"
+<span class="prompt">$</span> grep -qx '02-stage1-owner' "$L2_ROOT/.owner" || { echo "L2_ROOT 归属不符：停止"; exit 1; }
+<span class="prompt">$</span> cd "$L2_ROOT/lab1"
+<span class="prompt">$</span> test ! -e file1.txt &amp;&amp; test ! -e file2.txt &amp;&amp; test ! -e file3.txt &amp;&amp; test ! -e file4.txt &amp;&amp; test ! -e file5.txt || { echo "已有同名文件：停止"; exit 1; }
+<span class="prompt">$</span> touch file{1..5}.txt
+<span class="prompt">$</span> ls</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">file1.txt file2.txt file3.txt file4.txt file5.txt
+a
+file1.txt  file2.txt  file3.txt  file4.txt  file5.txt
+a 是 1-01 留下的目录，后面五个才是本题新文件</span></pre>
+
+<p><span class="step">完成判据</span>：恰好看到 file1.txt～file5.txt 五个文件，运行前没有同名旧文件</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>1-03 · cp 递归</b></p>
+<p><span class="step">核心理解</span>：复制目录要递归处理里面的内容，因此普通 <span class="code cmd">cp</span> 会拒绝，加 <span class="code">-r</span> 才能复制整棵树</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> : "${L2_ROOT:?先回到 1-01 的同一终端}"
+<span class="prompt">$</span> grep -qx '02-stage1-owner' "$L2_ROOT/.owner" || { echo "L2_ROOT 归属不符：停止"; exit 1; }
+<span class="prompt">$</span> cp "$L2_ROOT/lab1" "$L2_ROOT/lab1_copy"
+<span class="prompt">$</span> cp -r "$L2_ROOT/lab1" "$L2_ROOT/lab1_copy"
+<span class="prompt">$</span> ls -d "$L2_ROOT/lab1_copy"
+<span class="prompt">$</span> rm -r -- "$L2_ROOT/lab1_copy"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">cp: -r not specified; omitting directory ...
+.../lab1_copy
+第一条 cp 的 stderr：omitting directory
+第二条 cp 没有错误，lab1_copy 是目录
+清理副本后 lab1 仍保留</span></pre>
+
+<p><span class="step">完成判据</span>：无 -r 时看到拒绝目录的报错，加 -r 后副本出现，最后只删除本次副本</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>1-04 · mv 双功能</b></p>
+<p><span class="step">核心理解</span>：<span class="code cmd">mv</span> 同时改变目录部分和文件名，所以一次能完成“搬家 + 改名”；原来的路径不再存在</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> : "${L2_ROOT:?先回到 1-01 的同一终端}"
+<span class="prompt">$</span> grep -qx '02-stage1-owner' "$L2_ROOT/.owner" || { echo "L2_ROOT 归属不符：停止"; exit 1; }
+<span class="prompt">$</span> cp "$L2_ROOT/lab1/file1.txt" "$L2_ROOT/lab1/source.txt"
+<span class="prompt">$</span> mv "$L2_ROOT/lab1/source.txt" "$L2_ROOT/lab1/a/renamed.txt"
+<span class="prompt">$</span> ls "$L2_ROOT/lab1/source.txt" "$L2_ROOT/lab1/a/renamed.txt"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">ls: cannot access .../source.txt: No such file or directory
+.../lab1/a/renamed.txt
+source.txt：No such file or directory
+renamed.txt：正常存在
+新路径位于 lab1/a，内容仍可 cat</span></pre>
+
+<p><span class="step">完成判据</span>：source.txt 的旧路径消失，renamed.txt 出现在新目录</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>1-05 · 删除权限原理</b></p>
+<p><span class="step">核心理解</span>：删除文件改的是它所在的目录项，所以看父目录有没有写和执行权限，不看文件自己的只读位</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> readonly_dir="$(mktemp -d "$L2_ROOT/readonly-check.XXXXXX")"
+<span class="prompt">$</span> printf 'read only\n' &gt; "$readonly_dir/readonly.txt"
+<span class="prompt">$</span> chmod 444 "$readonly_dir/readonly.txt"
+<span class="prompt">$</span> ls -l "$readonly_dir/readonly.txt"
+<span class="prompt">$</span> rm -i "$readonly_dir/readonly.txt"
+<span class="prompt">$</span> ls "$readonly_dir"
+<span class="prompt">$</span> rmdir "$readonly_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">-r--r--r-- ... readonly.txt
+rm: remove regular file ...?
+输入 y 后，ls 不再显示 readonly.txt
+只读文件权限例如：-r--r--r--
+rm -i 显示 remove regular file 并等待回答
+回答 y 后目录为空，rmdir 成功</span></pre>
+
+<p><span class="step">完成判据</span>：只读文件能删掉，并能说出决定权在父目录</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>1-06 · 绝对与相对路径</b></p>
+<p><span class="step">核心理解</span>：绝对路径从 <span class="code">/</span> 写起，相对路径从当前目录算起，两种写法最终都能落到明确位置</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> cd /tmp
+<span class="prompt">$</span> home_dir="$(mktemp -d "$HOME/lab2.XXXXXX")"
+<span class="prompt">$</span> tmp_dir="$(mktemp -d /tmp/lab2.XXXXXX)"
+<span class="prompt">$</span> mkdir -p "$home_dir/abs"
+<span class="prompt">$</span> mkdir -p "$tmp_dir/rel"
+<span class="prompt">$</span> realpath -e "$home_dir/abs" "$tmp_dir/rel"
+<span class="prompt">$</span> rm -r -- "$home_dir" "$tmp_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">/home/用户名/lab2.随机串/abs
+/tmp/lab2.随机串/rel
+第一条解析结果以实际家目录开头
+第二条解析结果以 /tmp/lab2. 开头
+两条都是绝对路径，目录分支都存在</span></pre>
+
+<p><span class="step">完成判据</span>：两条结果都从 / 开头，分别落在本次家目录路径和 /tmp 路径</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>1-07 · cp 的目标路径</b></p>
+<p><span class="step">核心理解</span>：目标是已存在目录时保留原名，写成新文件名时使用新名，执行前先确认两个目标都不存在</p>
+<p><span class="step">输入</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> : "${L2_ROOT:?先回到 1-01 的同一终端}"
+<span class="prompt">$</span> grep -qx '02-stage1-owner' "$L2_ROOT/.owner" || { echo "L2_ROOT 归属不符：停止"; exit 1; }
+<span class="prompt">$</span> cd "$L2_ROOT/lab1"
+<span class="prompt">$</span> test ! -e backup/file1.txt &amp;&amp; test ! -e copied.txt || { echo "目标已存在：停止且不覆盖"; exit 1; }
+<span class="prompt">$</span> mkdir -p backup
+<span class="prompt">$</span> cp file1.txt backup/
+<span class="prompt">$</span> cp file2.txt copied.txt
+<span class="prompt">$</span> ls backup
+<span class="prompt">$</span> ls copied.txt</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">backup/file1.txt
+copied.txt</span></pre>
+<p><span class="step">完成判据</span>：backup 中保留原名，当前目录出现 copied.txt，预检发现任一同名目标时不会覆盖</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>1-08 · 安全删除</b></p>
+<p><span class="step">核心理解</span>：<span class="code">rm -r</span> 删除整棵树；<span class="code">rm -i</span> 会逐项确认，危险操作前先用它看清对象</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> safe_root="$(mktemp -d "$HOME/lab/safe-delete.XXXXXX")"
+<span class="prompt">$</span> mkdir -p "$safe_root/tree/x/y"
+<span class="prompt">$</span> touch "$safe_root/tree/x/y/f1" "$safe_root/tree/x/f2"
+<span class="prompt">$</span> ls -R "$safe_root/tree"
+<span class="prompt">$</span> rm -ri "$safe_root/tree"
+<span class="prompt">$</span> rm -r -- "$safe_root"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">tree:
+x
+tree/x:
+f2  y
+rm: remove ...?
+先出现 tree、x、y 的层级和 f1、f2
+交互提示逐项出现
+结束后 tree 和 safe_root 都不存在</span></pre>
+
+<p><span class="step">完成判据</span>：交互确认只删除本次树，最后本次 safe_root 也被清理</p>
+</div>
+
+<h3 id="sec-h3-009">阶段 2 答案</h3>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>2-01 · 创建与重定向</b></p>
+<p><span class="step">核心理解</span>：<span class="code">&gt;</span> 覆盖写，<span class="code">&gt;&gt;</span> 追加写；<span class="code">cat &gt; 文件</span> 可以从键盘接收内容</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> note_dir="$(mktemp -d "$HOME/lab/note-demo.XXXXXX")"
+<span class="prompt">$</span> note_file="$note_dir/note.txt"
+<span class="prompt">$</span> cat &gt; "$note_file"
+<span class="prompt">$</span> printf '覆盖\n' &gt; "$note_file"
+<span class="prompt">$</span> printf '追加\n' &gt;&gt; "$note_file"
+<span class="prompt">$</span> cat "$note_file"
+<span class="prompt">$</span> rm -r -- "$note_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">覆盖
+追加
+cat 的输入区等待键盘内容
+第二次 cat 输出两行
+覆盖先清空，追加保留前一行</span></pre>
+
+<p><span class="step">完成判据</span>：文件只剩“覆盖”和“追加”两行，能指出 > 清空、>> 续写</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>2-02 · 头尾查看</b></p>
+<p><span class="step">核心理解</span>：<span class="code cmd">head</span> 看开头，<span class="code cmd">tail</span> 看结尾，<span class="code cmd">tail -f</span> 会持续显示文件新增内容</p>
+<p><span class="step">输入</span>：先在第一个终端运行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> headtail_dir="$(mktemp -d "$HOME/lab/headtail-demo.XXXXXX")"
+<span class="prompt">$</span> headtail_log="$headtail_dir/app.log"
+<span class="prompt">$</span> seq -w 1 20 &gt; "$headtail_log"
+<span class="prompt">$</span> printf 'headtail_log=%s\n' "$headtail_log"
+<span class="prompt">$</span> head "$headtail_log"
+<span class="prompt">$</span> tail "$headtail_log"
+<span class="prompt">$</span> tail -f "$headtail_log"</pre>
+<p><span class="step">第二终端输入</span>：复制第一终端打印的 <span class="code">headtail_log=</span> 后面的完整路径，粘贴到下面提示后回车</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> read -r -p '粘贴 headtail_log：' HEADTAIL_PATH
+<span class="prompt">$</span> printf 'new-line\n' &gt;&gt; "$HEADTAIL_PATH"</pre>
+<p><span class="step">手动按键</span>：第二终端输入后，回到第一终端按 <span class="command-chip">Ctrl+C</span> 结束跟踪</p>
+<p><span class="step">返回第一终端输入</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> rm -r -- "$headtail_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">headtail_log=/home/.../headtail-demo.随机串/app.log
+head：01～10
+tail：11～20
+第二终端输入后，tail -f 立刻显示：new-line</span></pre>
+<p><span class="step">完成判据</span>：第一终端打印了实际日志路径，第二终端向该路径追加后，tail -f 立即显示 new-line</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>2-03 · grep 过滤</b></p>
+<p><span class="step">核心理解</span>：<span class="code cmd">grep</span> 按行筛选；<span class="code">-i</span> 忽略大小写，<span class="code">-v</span> 反选，<span class="code">-c</span> 只计数</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> grep_dir="$(mktemp -d "$HOME/lab/grep-demo.XXXXXX")"
+<span class="prompt">$</span> grep_log="$grep_dir/app.log"
+<span class="prompt">$</span> printf '%s\n' 'ok line' 'error in app' 'warn only' 'ERROR big' &gt; "$grep_log"
+<span class="prompt">$</span> grep error "$grep_log"
+<span class="prompt">$</span> grep -i error "$grep_log"
+<span class="prompt">$</span> grep -v error "$grep_log"
+<span class="prompt">$</span> grep -c error "$grep_log"
+<span class="prompt">$</span> rm -r -- "$grep_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">error in app
+error in app
+ERROR big
+ok line
+warn only
+1
+原样 grep：error in app
+grep -i：error in app 和 ERROR big
+grep -v：ok line 和 warn only
+grep -c：1</span></pre>
+
+<p><span class="step">完成判据</span>：能分别指出原样匹配、忽略大小写、反选和计数四条结果</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>2-04 · 递归搜索</b></p>
+<p><span class="step">核心理解</span>：<span class="code">grep -r</span> 递归进入目录，<span class="code">-n</span> 在命中前加上文件路径和行号</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> : "${L2_ROOT:?先回到 1-01 的同一终端}"
+<span class="prompt">$</span> grep -qx '02-stage1-owner' "$L2_ROOT/.owner" || { echo "L2_ROOT 归属不符：停止"; exit 1; }
+<span class="prompt">$</span> printf '第一行\n关键词在这里\n' &gt; "$L2_ROOT/lab1/a/search.txt"
+<span class="prompt">$</span> grep -rn 关键词 "$L2_ROOT/lab1"
+<span class="prompt">$</span> cd "$HOME"
+<span class="prompt">$</span> rm -r -- "$L2_ROOT"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">/home/.../lab1/a/search.txt:2:关键词在这里
+输出路径位于本题 L2_ROOT/lab1/a
+行号 2 对应“关键词在这里”
+删除 L2_ROOT 后路径不再存在</span></pre>
+
+<p><span class="step">完成判据</span>：命中行包含完整文件路径、行号 2 和关键词，随后本次 L2_ROOT 被删除</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>2-05 · 管道实战</b></p>
+<p><span class="step">核心理解</span>：管道把左侧命令的标准输出直接交给右侧命令，不必先写文件</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> pipe_dir="$(mktemp -d "$HOME/lab/pipe-demo.XXXXXX")"
+<span class="prompt">$</span> pipe_log="$pipe_dir/app.log"
+<span class="prompt">$</span> printf '%s\n' 'error one' 'ok' 'error two' &gt; "$pipe_log"
+<span class="prompt">$</span> grep error "$pipe_log" | wc -l
+<span class="prompt">$</span> grep -c error "$pipe_log"
+<span class="prompt">$</span> rm -r -- "$pipe_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">2
+2
+grep 通过管道把两条 error 行交给 wc
+wc -l 显示 2
+grep -c 也显示 2</span></pre>
+
+<p><span class="step">完成判据</span>：管道计数和 grep -c 都得到 2</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>2-06 · 指定行数</b></p>
+<p><span class="step">核心理解</span>：先从开头截到第 120 行，再从结果末尾取 21 行；也可以从第 100 行开始截，再取前 21 行</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> lines_dir="$(mktemp -d "$HOME/lab/lines-demo.XXXXXX")"
+<span class="prompt">$</span> lines_log="$lines_dir/number.log"
+<span class="prompt">$</span> seq 1 120 &gt; "$lines_log"
+<span class="prompt">$</span> head -n 120 "$lines_log" | tail -n 21
+<span class="prompt">$</span> tail -n +100 "$lines_log" | head -n 21
+<span class="prompt">$</span> tail -n +100 "$lines_log" | head -n 21 | wc -l
+<span class="prompt">$</span> rm -r -- "$lines_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">100
+...
+120
+21
+第一行：100
+最后一行：120
+行数：21</span></pre>
+
+<p><span class="step">完成判据</span>：两次输出都从 100 到 120，行数为 21</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>2-07 · 管道与重定向</b></p>
+<p><span class="step">核心理解</span>：管道后的数据交给另一个命令继续处理；重定向把数据写入文件保存</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> direction_dir="$(mktemp -d "$HOME/lab/direction-demo.XXXXXX")"
+<span class="prompt">$</span> direction_log="$direction_dir/app.log"
+<span class="prompt">$</span> printf 'error one\nok\nerror two\n' &gt; "$direction_log"
+<span class="prompt">$</span> grep error "$direction_log" | wc -l
+<span class="prompt">$</span> grep error "$direction_log" &gt; "$direction_dir/found.txt"
+<span class="prompt">$</span> cat "$direction_dir/found.txt"
+<span class="prompt">$</span> rm -r -- "$direction_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">2
+error one
+error two
+屏幕输出：2
+found.txt 内容：error one 与 error two
+原日志保持不变</span></pre>
+
+<p><span class="step">完成判据</span>：能说出管道交给命令、重定向交给文件，并看到两条结果</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>2-08 · 标准输出与错误分流</b></p>
+<p><span class="step">核心理解</span>：<span class="code">1&gt;</span> 接标准输出，<span class="code">2&gt;</span> 接标准错误；命令失败时没有 stdout，错误提示会进入 stderr</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> flow_dir="$(mktemp -d)"
+<span class="prompt">$</span> cat "$flow_dir/missing.txt" 1&gt;"$flow_dir/out.txt" 2&gt;"$flow_dir/err.txt"
+<span class="prompt">$</span> wc -l "$flow_dir/out.txt" "$flow_dir/err.txt"
+<span class="prompt">$</span> cat "$flow_dir/err.txt"
+<span class="prompt">$</span> rm -r -- "$flow_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">0 /tmp/tmp.随机串/out.txt
+1 /tmp/tmp.随机串/err.txt
+1 total
+cat: /tmp/tmp.随机串/missing.txt: No such file or directory
+具体错误文字会随系统语言略有变化，路径也会随本次 mktemp 改变</span></pre>
+<p><span class="step">完成判据</span>：out.txt 为 0 行、err.txt 为 1 行，并能说明 1&gt; 与 2&gt; 分别接 stdout 和 stderr</p>
+</div>
+
+<h3 id="sec-h3-010">阶段 3 答案</h3>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>3-01 · 权限位解读</b></p>
+<p><span class="step">核心理解</span>：权限串首字符表示类型，后九位按属主、属组、其他人分成三组，每组依次是 r、w、x</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> ls -l /etc/hostname</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">-rw-r--r-- 1 root root ... /etc/hostname
+644 = rw-r--r--    755 = rwxr-xr-x
+权限串示例：-rw-r--r--
+644：属主读写，属组和其他人只读
+755：属主读写执行，属组和其他人读执行</span></pre>
+
+<p><span class="step">完成判据</span>：能把 644 和 755 拆成三组权限</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>3-02 · 建用户</b></p>
+<p><span class="step">核心理解</span>：<span class="code cmd">useradd -m</span> 创建账号和家目录，<span class="code cmd">passwd</span> 设置密码；账号创建后先写暂存记录，密码成功后再转成正式记录</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> accounts_dir="$HOME/lab/textbook-accounts"
+<span class="prompt">$</span> test ! -e "$accounts_dir" || { echo "旧记录目录已存在：停止"; exit 1; }
+<span class="prompt">$</span> mkdir -p "$accounts_dir"
+<span class="prompt">$</span> ACCOUNT_RUN_ID="$(date +%s)-$$"; ACCOUNT_MARKER="02-account-owner:$ACCOUNT_RUN_ID"
+<span class="prompt">$</span> if getent passwd alice &gt;/dev/null || getent passwd bob &gt;/dev/null; then echo "同名账号已存在：停止"; exit 1; fi
+<span class="prompt">$</span> for name in alice bob; do
+&gt;   sudo useradd -m -s /bin/bash "$name" || break
+&gt;   uid="$(id -u "$name")"; home="$(getent passwd "$name" | cut -d: -f6)"
+&gt;   pending="$accounts_dir/$name.pending.$ACCOUNT_RUN_ID.record"
+&gt;   printf '%s\n%s\n%s\n%s\n' "$ACCOUNT_MARKER" "$name" "$uid" "$home" &gt; "$pending"
+&gt;   sudo passwd "$name" || break
+&gt;   mv "$pending" "$accounts_dir/$name.record"
+&gt; done
+<span class="prompt">$</span> id alice; id bob
+<span class="prompt">$</span> cat "$accounts_dir/alice.record" "$accounts_dir/bob.record"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">uid=... (alice) gid=...
+uid=... (bob) gid=...
+02-account-owner:本次批次
+alice / UID / 家目录
+02-account-owner:本次批次
+bob / UID / 家目录
+alice.record 四行：批次、alice、UID、家目录
+bob.record 四行：同一批次、bob、UID、家目录
+id 与 cat 输出逐项对应，没有 pending 记录残留</span></pre>
+
+<p><span class="step">完成判据</span>：两个账号都能查到，两份四行记录使用同一批次，UID 和家目录与记录一致</p>
+
+<div class="warn" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>失败时看这里</b>：若密码输入中按了 Ctrl+C 或 passwd 报错，先不要关终端、不要重复 useradd，也不要盲目删除已有账号；运行下面检查，确认对象只属于本次练习后，只对实际存在的账号逐条执行精确删除</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> getent passwd alice bob
+<span class="prompt">$</span> ls "$HOME/lab/textbook-accounts"
+<span class="prompt">$</span> cat "$HOME/lab/textbook-accounts/"*.record 2&gt;/dev/null
+<span class="prompt">$</span> sudo userdel -r alice
+<span class="prompt">$</span> sudo userdel -r bob</pre>
+<p>只执行与检查结果相符的那一条删除命令；账号若在本次之前已存在，停止并保留现场</p>
+</div>
+
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>3-03 · 越权验证</b></p>
+<p><span class="step">核心理解</span>：进入一个目录要经过它父级路径上的执行权限；把两个家目录设成 700 后，其他普通用户就不能进入</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> alice_mode="$(stat -c %a /home/alice)"; bob_mode="$(stat -c %a /home/bob)"
+<span class="prompt">$</span> sudo chmod 700 /home/alice /home/bob
+<span class="prompt">$</span> sudo -u alice ls /home/bob
+<span class="prompt">$</span> sudo -u bob ls /home/alice
+<span class="prompt">$</span> sudo chmod "$alice_mode" /home/alice; sudo chmod "$bob_mode" /home/bob
+<span class="prompt">$</span> stat -c "%a %n" /home/alice /home/bob</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">ls: cannot open directory '/home/bob': Permission denied
+ls: cannot open directory '/home/alice': Permission denied
+原权限数字 + /home/alice
+原权限数字 + /home/bob
+alice 尝试 ls /home/bob：Permission denied
+bob 尝试 ls /home/alice：Permission denied
+恢复后两条 stat 都显示开始记录的原权限</span></pre>
+
+<p><span class="step">完成判据</span>：两个方向都被拒绝，最后两个家目录权限恢复到开始时记录的值</p>
+</div>
+
+<div class="ans keep-whole no-split" data-course-keep="02-answer-3-5-outer" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>3-04 · chown 影响</b></p>
+<p><span class="step">核心理解</span>：<span class="code cmd">chown</span> 只改属主，不会自动改属组；文件属组仍是 nogroup 时，alice 换主后按“其他人”权限判断</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> chown_dir="$(mktemp -d /tmp/chown-demo.XXXXXX)"
+<span class="prompt">$</span> sudo chown alice:nogroup "$chown_dir"; sudo chmod 755 "$chown_dir"
+<span class="prompt">$</span> sudo -u alice sh -c 'printf "hello\n" &gt; "$1"' _ "$chown_dir/file.txt"
+<span class="prompt">$</span> sudo chmod 644 "$chown_dir/file.txt"
+<span class="prompt">$</span> sudo chown bob:nogroup "$chown_dir/file.txt"
+<span class="prompt">$</span> stat -c "%U %G %a" "$chown_dir/file.txt"
+<span class="prompt">$</span> sudo -u alice cat "$chown_dir/file.txt"
+<span class="prompt">$</span> sudo -u alice sh -c 'printf x &gt;&gt; "$1"' _ "$chown_dir/file.txt"; echo "append_rc=$?"
+<span class="prompt">$</span> sudo rm -r -- "$chown_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">bob nogroup 644
+hello
+Permission denied
+append_rc=2
+append_rc 非 0 即可（本机实测 2，其他环境可能为 1）
+stat：bob nogroup 644
+alice 的 cat 输出 hello
+alice 的追加写输出 Permission denied
+append_rc 为非 0</span></pre>
+
+<p><span class="step">完成判据</span>：属主变 bob、属组仍 nogroup，alice 能读但追加写被拒绝</p>
+</div>
+
+<div class="ans split-ok" data-course-page-object="02-3-6-permissions" style="break-inside: auto; page-break-inside: auto;">
+<p><b>3-05 · 组共享</b></p>
+<p><span class="step">核心理解</span>：把 alice、bob 加入本次运行期唯一组，把目录属组设为该组并给 2770；组内可写，setgid 让新文件继承该唯一组</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> : "${ACCOUNT_RUN_ID:?先完成 3-02 的同一终端}"
+<span class="prompt">$</span> accounts_dir="$HOME/lab/textbook-accounts"
+<span class="prompt">$</span> test -d "$accounts_dir" || { echo "缺少本次账号记录目录：停止"; exit 1; }
+<span class="prompt">$</span> share_group="l2group-$ACCOUNT_RUN_ID"
+<span class="prompt">$</span> case "$share_group" in l2group-[0-9]*-[0-9]*) ;; *) echo "唯一组名格式不符：停止"; exit 1 ;; esac
+<span class="prompt">$</span> getent group "$share_group" &gt;/dev/null &amp;&amp; { echo "本次唯一组名已存在：停止"; exit 1; }
+<span class="prompt">$</span> share_group_record="$accounts_dir/share-group.record"
+<span class="prompt">$</span> test ! -e "$share_group_record" || { echo "旧组记录已存在：停止"; exit 1; }
+<span class="prompt">$</span> sudo groupadd "$share_group" || { echo "唯一组创建失败：保留现场"; exit 1; }
+<span class="prompt">$</span> share_gid="$(getent group "$share_group" | cut -d: -f3)"
+<span class="prompt">$</span> printf '02-stage3-group-owner\n%s\n%s\n' "$share_group" "$share_gid" &gt; "$share_group_record" || { echo "组记录写入失败；精确恢复：sudo groupdel $share_group"; exit 1; }
+<span class="prompt">$</span> sudo usermod -aG "$share_group" alice; sudo usermod -aG "$share_group" bob
+<span class="prompt">$</span> shared_dir="$(mktemp -d "$HOME/lab/group-share.XXXXXX")"
+<span class="prompt">$</span> sudo chgrp "$share_group" "$shared_dir"; sudo chmod 2770 "$shared_dir"
+<span class="prompt">$</span> sudo -u alice touch "$shared_dir/alice.txt"
+<span class="prompt">$</span> sudo -u bob touch "$shared_dir/bob.txt"
+<span class="prompt">$</span> ls -ld "$shared_dir"; ls -l "$shared_dir"
+<span class="prompt">$</span> id alice; id bob
+<span class="prompt">$</span> sudo rm -r -- "$shared_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">drwxrws--- ... l2group-本次运行ID ... /home/.../lab/group-share.随机串
+alice.txt  bob.txt
+id 输出中都有 l2group-本次运行ID
+目录属性：drwxrws---
+属组：本次运行期唯一组
+目录中：alice.txt  bob.txt
+id alice 与 id bob 都列出同一个唯一组</span></pre>
+
+<p><span class="step">完成判据</span>：目录权限为 2770，alice 和 bob 都能创建文件，且两人的 id 输出都包含同一个运行期唯一组名</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>3-06 · 查看自己的账号字段</b></p>
+<p><span class="step">核心理解</span>：/etc/passwd 用 7 个字段描述账号，/etc/group 用 4 个字段描述组；其中的 x 只是密码占位</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> getent passwd "$(id -un)"
+<span class="prompt">$</span> getent group "$(id -gn)"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">用户名:x:UID:GID:备注:家目录:登录 shell
+组名:x:GID:成员列表
+passwd 行以冒号分成 7 段
+group 行以冒号分成 4 段
+UID 与 GID 分别对应 passwd 的第 3、4 段</span></pre>
+
+<p><span class="step">完成判据</span>：能对着自己的两行输出逐段说出 7 个和 4 个字段</p>
+</div>
+
+<div class="ans split-ok" style="break-inside: auto; page-break-inside: auto;">
+<p><b>3-07 · 权限判断流程</b></p>
+<p><span class="step">核心理解</span>：进入路径上的目录看 x，读写文件看对应权限，删除看父目录的 w+x，粘滞位再比较属主</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> box="$(mktemp -d /tmp/permission-box.XXXXXX)"
+<span class="prompt">$</span> mkdir "$box/open" "$box/sticky"; chmod 777 "$box/open"; chmod 1777 "$box/sticky"
+<span class="prompt">$</span> sudo touch "$box/open/rootfile" "$box/sticky/rootfile"
+<span class="prompt">$</span> sudo -u alice rm "$box/open/rootfile"
+<span class="prompt">$</span> sudo -u alice rm "$box/sticky/rootfile"
+<span class="prompt">$</span> sudo rm -r -- "$box"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">第一条 rm 成功，rootfile 消失
+第二条 rm: Operation not permitted
+普通 777：alice 删除 rootfile 成功
+sticky 1777：Operation not permitted
+流程图四条分支与这两个删除结果能够对应</span></pre>
+
+<p><span class="step">完成判据</span>：普通 777 目录可删除他人文件，1777 粘滞目录拒绝；并能说清进入、读、写、删四条判断</p>
+
+<table style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:24%">动作</th><th>先看什么</th></tr></thead>
+<tr><td>进入目录</td><td>路径上每个目录都要有 x</td></tr>
+<tr><td>读 / 写文件</td><td>文件对应身份要有 r / w，且沿途目录可进入</td></tr>
+<tr><td>删除目录项</td><td>文件所在目录要有 w+x</td></tr>
+<tr><td>删除 sticky 目录项</td><td>在前一条基础上，还要是文件属主、目录属主或 root</td></tr>
+</table>
+
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>3-08 · 两种改法</b></p>
+<p><span class="step">核心理解</span>：符号法只改指定身份的一位；数字法用三位八进制数整体覆盖全部权限</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> perm_dir="$(mktemp -d "$HOME/lab/perm-demo.XXXXXX")"
+<span class="prompt">$</span> touch "$perm_dir/f"; chmod 644 "$perm_dir/f"
+<span class="prompt">$</span> chmod u+x "$perm_dir/f"; stat -c "%a" "$perm_dir/f"
+<span class="prompt">$</span> chmod 644 "$perm_dir/f"; chmod 744 "$perm_dir/f"; stat -c "%a" "$perm_dir/f"
+<span class="prompt">$</span> rm -r -- "$perm_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">744
+744
+u+x 后 stat：744
+整体赋值后 stat：744
+两次权限串都显示 rwxr--r--</span></pre>
+
+<p><span class="step">完成判据</span>：两次都得到 744，并能说出 u+x 只加一位、744 整体覆盖</p>
+</div>
+
+
+<h3 id="sec-h3-010-cleanup">阶段 3 收尾</h3>
+<div class="box2" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>只在专用 Ubuntu 虚拟机里执行</b>；先读取本次账号与唯一组记录，确认 alice、bob、本次唯一组都属于本阶段练习；记录缺失、身份不符、存在 pending 记录或任何外来对象时停止并保留现场</p>
+<p><span class="step">输入</span>（核对后再逐条执行）</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> accounts_dir="$HOME/lab/textbook-accounts"
+<span class="prompt">$</span> group_record="$accounts_dir/share-group.record"
+<span class="prompt">$</span> test -f "$group_record" || { echo "缺少本次唯一组记录：停止"; exit 1; }
+<span class="prompt">$</span> [ "$(wc -l &lt; "$group_record")" -eq 3 ] || { echo "唯一组记录格式不符：停止"; exit 1; }
+<span class="prompt">$</span> group_marker="$(sed -n '1p' "$group_record")"; share_group="$(sed -n '2p' "$group_record")"; saved_gid="$(sed -n '3p' "$group_record")"
+<span class="prompt">$</span> [ "$group_marker" = '02-stage3-group-owner' ] || { echo "组记录归属不符：停止"; exit 1; }
+<span class="prompt">$</span> case "$share_group" in l2group-[0-9]*-[0-9]*) ;; *) echo "唯一组名格式不符：停止"; exit 1 ;; esac
+<span class="prompt">$</span> current_gid="$(getent group "$share_group" | cut -d: -f3)" || { echo "本次唯一组不存在：停止"; exit 1; }
+<span class="prompt">$</span> [ "$current_gid" = "$saved_gid" ] || { echo "唯一组 GID 与记录不符：停止"; exit 1; }
+<span class="prompt">$</span> for name in alice bob; do test -f "$accounts_dir/$name.record" &amp;&amp; getent passwd "$name" &gt;/dev/null || { echo "$name 记录或账号缺失：停止"; exit 1; }; done
+<span class="prompt">$</span> pending="$(find "$accounts_dir" -maxdepth 1 -name '*.pending.*' -print -quit)"; test -z "$pending" || { echo "存在未完成账号记录：停止"; exit 1; }
+<span class="prompt">$</span> getent passwd alice bob; getent group "$share_group"
+<span class="prompt">$</span> cat "$accounts_dir/alice.record" "$accounts_dir/bob.record" "$group_record"
+<span class="prompt">$</span> sudo userdel -r alice; sudo userdel -r bob
+<span class="prompt">$</span> sudo groupdel "$share_group"
+<span class="prompt">$</span> rm -r -- "$accounts_dir"
+<span class="prompt">$</span> getent passwd alice bob; getent group "$share_group"; test ! -e "$accounts_dir"</pre>
+<p><span class="step">预期输出</span>：删除前能看到 alice、bob、本次运行期唯一组和两份四行账号记录＋三行组记录；所有命令完成后 alice、bob、本次唯一组与记录目录均查不到</p>
+<p><span class="step">完成判据</span>：共享目录已在 3-05 收尾；这里只按本次记录删除 alice、bob、运行期唯一组和账号记录，既有 shared 组与其他对象不动</p>
+</div>
+
+<h3 id="sec-h3-011">阶段 4 答案</h3>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>4-01 · 进程定位</b></p>
+<p><span class="step">核心理解</span>：PID 是进程运行时编号；<span class="code">$!</span> 是 shell 给刚启动的后台任务保存的 PID</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> sleep 300 &amp;
+<span class="prompt">$</span> pid=$!
+<span class="prompt">$</span> ps -p "$pid" -o pid,cmd
+<span class="prompt">$</span> kill "$pid"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">PID     CMD
+...     sleep 300
+ps 的 PID 列等于 $pid
+COMMAND 列是 sleep 300
+kill 后 ps -p 不再显示该进程</span></pre>
+
+<p><span class="step">完成判据</span>：ps 中的 PID 和命令对应当前 sleep，并能用同一个 PID 精确结束它</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>4-02 · 优雅退出与强杀</b></p>
+<p><span class="step">核心理解</span>：默认 <span class="code cmd">kill</span> 发 TERM，进程可执行 trap 做收尾；<span class="code">kill -9</span> 发 KILL，进程没有收尾机会</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> kill_dir="$(mktemp -d /tmp/kill-demo.XXXXXX)"
+<span class="prompt">$</span> worker="$kill_dir/worker.sh"
+<span class="prompt">$</span> cat &gt; "$worker" &lt;&lt;'EOF'
+&gt; #!/bin/bash
+&gt; trap 'echo TERM &gt;&gt; "$LOG"; exit' TERM
+&gt; while :; do sleep 1; done
+&gt; EOF
+<span class="prompt">$</span> chmod +x "$worker"
+<span class="prompt">$</span> LOG="$kill_dir/term.log" "$worker" &amp; pid1=$!; sleep 1; kill "$pid1"; wait "$pid1" 2&gt;/dev/null
+<span class="prompt">$</span> LOG="$kill_dir/kill.log" "$worker" &amp; pid2=$!; sleep 1; kill -9 "$pid2"; wait "$pid2" 2&gt;/dev/null
+<span class="prompt">$</span> cat "$kill_dir/term.log"; [ ! -e "$kill_dir/kill.log" ] &amp;&amp; echo "kill_log_missing=yes"
+<span class="prompt">$</span> rm -r -- "$kill_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">TERM
+kill_log_missing=yes
+TERM 场景：term.log 新增一行 TERM
+KILL 场景：kill.log 不存在或为空
+两个测试 PID 都已结束，临时目录随后删除</span></pre>
+
+<p><span class="step">完成判据</span>：TERM 后日志有 TERM，KILL 后日志没有收尾记录，能解释优先用 kill 的原因</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>4-03 · 磁盘视角</b></p>
+<p><span class="step">核心理解</span>：<span class="code cmd">df</span> 看整个文件系统或分区，<span class="code cmd">du</span> 看指定目录累计占用了多少空间</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> df -h
+<span class="prompt">$</span> du -sh "$HOME"/* 2&gt;/dev/null | head</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">Filesystem Size Used Avail Use% Mounted on
+4.2G /home/用户名/lab
+df 输出通常包含 Size、Used、Avail、Use%、Mounted on
+du 输出是一条“目录大小 + 路径”
+两种命令读取的统计范围不同</span></pre>
+
+<p><span class="step">完成判据</span>：能说出 df 是分区视角、du 是目录视角</p>
+</div>
+
+<div class="ans" style="break-inside: auto; page-break-inside: auto;">
+<p><b>4-04 · 服务管理</b></p>
+<p><span class="step">核心理解</span>：systemctl 管理服务状态，restart 等价于先 stop 再 start，本题只操作专用临时 unit</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> unit="l2-basic-$$.service"
+<span class="prompt">$</span> sudo tee "/etc/systemd/system/$unit" &gt;/dev/null &lt;&lt;'EOF'
+&gt; [Unit]
+&gt; Description=Linux basic practice service
+&gt;
+&gt; [Service]
+&gt; Type=simple
+&gt; ExecStart=/bin/sleep 300
+&gt;
+&gt; [Install]
+&gt; WantedBy=multi-user.target
+&gt; EOF
+<span class="prompt">$</span> sudo systemctl daemon-reload
+<span class="prompt">$</span> sudo systemctl start "$unit"; systemctl is-active "$unit"
+<span class="prompt">$</span> systemctl status --no-pager "$unit"
+<span class="prompt">$</span> sudo systemctl stop "$unit"; systemctl is-active "$unit"
+<span class="prompt">$</span> sudo systemctl restart "$unit"; systemctl is-active "$unit"
+<span class="prompt">$</span> sudo systemctl disable --now "$unit"
+<span class="prompt">$</span> sudo rm "/etc/systemd/system/$unit"; sudo systemctl daemon-reload</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">active
+inactive
+active
+第一次 is-active：active
+停止后：inactive
+重启后：active
+禁用并删除 unit 后 daemon-reload 成功</span></pre>
+
+<p><span class="step">完成判据</span>：start 后 active、stop 后 inactive、restart 后 active，最后只删除本次 unit</p>
+
+<p class="note"><b>可选观察</b>：<span class="code">systemctl show "$unit" -p MainPID</span> 看 PID 变化；本服务不监听端口，因此不做 curl 或端口检查</p>
+
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>4-05 · 包管理</b></p>
+<p><span class="step">核心理解</span>：apt 先搜索包名、刷新索引，再安装；安装后用系统命令确认程序真实存在</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> sudo apt update
+<span class="prompt">$</span> apt search htop
+<span class="prompt">$</span> sudo apt install -y htop
+<span class="prompt">$</span> apt list --installed 2&gt;/dev/null | grep "^htop/"
+<span class="prompt">$</span> command -v htop</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">htop/... [installed]
+/usr/bin/htop
+apt list 中出现 htop 与 installed 标记
+command -v 返回 /usr/bin/htop
+直接运行 htop 可进入界面，按 q 退出</span></pre>
+
+<p><span class="step">完成判据</span>：输出中有 htop 安装记录，并且 command -v 给出实际路径</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>4-06 · 快速定位</b></p>
+<p><span class="step">核心理解</span>：<span class="code">ps | grep</span> 先列进程再过滤，能看到命令行；<span class="code cmd">pgrep</span> 直接返回 PID</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> sleep 300 &amp;
+<span class="prompt">$</span> pid=$!
+<span class="prompt">$</span> ps aux | grep "[s]leep"
+<span class="prompt">$</span> pgrep -x sleep
+<span class="prompt">$</span> kill "$pid"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">student ... sleep 300
+目标 PID（也可能同时列出别的 sleep）
+ps 结果包含目标 sleep 的完整命令行
+pgrep 结果包含 $pid
+结束目标 PID 后，不要求其他同名进程消失</span></pre>
+
+<p><span class="step">完成判据</span>：$pid 出现在两种查询结果中，并且最后只结束这个 PID</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>4-07 · 资源观察</b></p>
+<p><span class="step">核心理解</span>：top 中 PID 是进程号，%CPU 和 %MEM 是占用比例，RES 是进程实际占用的物理内存</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> yes &gt; /dev/null &amp;
+<span class="prompt">$</span> pid=$!
+<span class="prompt">$</span> top -b -n 1 -p "$pid" | tail -n 2
+<span class="prompt">$</span> kill "$pid"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">PID ... USER ... %CPU ... %MEM ... COMMAND
+... yes
+目标行包含 PID、%CPU、%MEM、RES、COMMAND
+COMMAND 为 yes
+结束 $pid 后 top -p 不再找到该进程</span></pre>
+
+<p><span class="step">完成判据</span>：目标行里的 PID 是 $pid，并能指出 %CPU、%MEM、RES 和 COMMAND</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>4-08 · 前后台机制</b></p>
+<p><span class="step">核心理解</span>：Ctrl+Z 暂停任务，bg 让暂停任务在后台继续，fg 把它拉回前台；Ctrl+C 中断并结束前台任务</p>
+<p><span class="step">输入</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> sleep 300</pre>
+<p><span class="step">手动按键</span>：终端停住后，在键盘按 <span class="command-chip">Ctrl+Z</span></p>
+<p><span class="step">继续输入</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> jobs
+<span class="prompt">$</span> bg
+<span class="prompt">$</span> jobs
+<span class="prompt">$</span> fg</pre>
+<p><span class="step">手动按键</span>：返回前台后，在键盘按 <span class="command-chip">Ctrl+C</span></p>
+<p><span class="step">最后输入</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> jobs</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">Stopped
+Running
+最后 jobs 不再显示 sleep 任务</span></pre>
+<p><span class="step">完成判据</span>：Stopped、Running、任务消失三种状态依次出现</p>
+</div>
+
+<h3 id="sec-h3-012">阶段 5 答案</h3>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>5-01 · 按名查找</b></p>
+<p><span class="step">核心理解</span>：<span class="code cmd">find</span> 按名字递归查找；<span class="code">-iname</span> 与 <span class="code">-name</span> 相同但忽略大小写</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> find_dir="$(mktemp -d "$HOME/lab/find-demo.XXXXXX")"
+<span class="prompt">$</span> touch "$find_dir/a.log" "$find_dir/A.LOG" "$find_dir/b.txt"
+<span class="prompt">$</span> find "$find_dir" -name "*.log"
+<span class="prompt">$</span> find "$find_dir" -iname "*.log"
+<span class="prompt">$</span> rm -r -- "$find_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">.../a.log
+.../a.log
+.../A.LOG
+-name 输出 a.log
+-iname 输出 a.log 与 A.LOG
+b.txt 不出现在任何一次结果中</span></pre>
+
+<p><span class="step">完成判据</span>：-name 只命中 a.log，-iname 同时命中 a.log 和 A.LOG</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>5-02 · 查找后执行</b></p>
+<p><span class="step">核心理解</span>：<span class="code">find -delete</span> 会删除所有匹配项，所以在动作前先用不加删除的 find 预览名单</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> delete_dir="$(mktemp -d "$HOME/lab/delete-demo.XXXXXX")"
+<span class="prompt">$</span> touch "$delete_dir/remove1.tmp" "$delete_dir/remove2.tmp" "$delete_dir/keep.txt"
+<span class="prompt">$</span> find "$delete_dir" -name "*.tmp" -print
+<span class="prompt">$</span> find "$delete_dir" -name "*.tmp" -delete
+<span class="prompt">$</span> ls "$delete_dir"
+<span class="prompt">$</span> rm -r -- "$delete_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">预览：remove1.tmp / remove2.tmp
+删除后：keep.txt
+预览：remove1.tmp 和 remove2.tmp
+执行后：目录中保留 keep.txt
+删除后的普通文件清单不再包含 tmp</span></pre>
+
+<p><span class="step">完成判据</span>：预览名单只有两个 tmp，执行后 keep.txt 仍在，最后本次目录清理</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>5-03 · 排序去重</b></p>
+<p><span class="step">核心理解</span>：<span class="code cmd">uniq</span> 只合并相邻重复行，所以先 <span class="code cmd">sort</span> 把相同值放到一起，再用 <span class="code">uniq -c</span> 计数</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> uniq_dir="$(mktemp -d "$HOME/lab/uniq-demo.XXXXXX")"
+<span class="prompt">$</span> uniq_file="$uniq_dir/names.txt"
+<span class="prompt">$</span> printf 'b\na\nb\na\nc\n' &gt; "$uniq_file"
+<span class="prompt">$</span> sort "$uniq_file" | uniq -c
+<span class="prompt">$</span> rm -r -- "$uniq_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">2 a
+2 b
+1 c
+2 a
+2 b
+1 c
+计数列可能有前导空格，数值与值的关系不变</span></pre>
+
+<p><span class="step">完成判据</span>：a 和 b 各出现 2 次、c 出现 1 次，能解释为什么先 sort 再 uniq -c</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>5-04 · 打包压缩</b></p>
+<p><span class="step">核心理解</span>：<span class="code">tar -cf</span> 把目录合成一个包；加 <span class="code">z</span> 的同时用 gzip 压缩</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> archive_source="$(mktemp -d "$HOME/lab/archive-src.XXXXXX")"
+<span class="prompt">$</span> mkdir "$archive_source/lab"; printf 'hello\n' &gt; "$archive_source/lab/note.txt"
+<span class="prompt">$</span> archive_dir="$(mktemp -d "$HOME/lab/archive-out.XXXXXX")"
+<span class="prompt">$</span> ARCHIVE_TARGZ="$archive_dir/lab.tar.gz"
+<span class="prompt">$</span> tar -cf "$archive_dir/lab.tar" -C "$archive_source" lab
+<span class="prompt">$</span> tar -czf "$ARCHIVE_TARGZ" -C "$archive_source" lab
+<span class="prompt">$</span> ls -lh "$archive_dir/lab.tar" "$ARCHIVE_TARGZ"
+<span class="prompt">$</span> printf 'ARCHIVE_TARGZ=%s\narchive_source=%s\narchive_dir=%s\n' "$ARCHIVE_TARGZ" "$archive_source" "$archive_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">lab.tar
+lab.tar.gz
+ARCHIVE_TARGZ=/home/.../lab.tar.gz
+archive_source=/home/.../archive-src.随机串
+archive_dir=/home/.../archive-out.随机串
+lab.tar：普通归档包
+lab.tar.gz：gzip 压缩包
+ls -lh 显示两者大小
+三个变量均为本次随机路径</span></pre>
+
+<p><span class="step">完成判据</span>：两个包都存在，并保留打印出的三个实际路径供 5-08 使用</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>5-05 · 引号原理</b></p>
+<p><span class="step">核心理解</span>：不加引号时 shell 会先展开通配符；加引号后 <span class="code">*.log</span> 原样交给 find，由 find 自己匹配</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> quote_dir="$(mktemp -d "$HOME/lab/quote-demo.XXXXXX")"
+<span class="prompt">$</span> touch "$quote_dir/a.log" "$quote_dir/b.log"
+<span class="prompt">$</span> cd "$quote_dir"
+<span class="prompt">$</span> set -x
+<span class="prompt">$</span> find . -name "*.log"
+<span class="prompt">$</span> find . -name *.log
+<span class="prompt">$</span> set +x
+<span class="prompt">$</span> cd "$HOME/lab"
+<span class="prompt">$</span> rm -r -- "$quote_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">+ find . -name '*.log'
++ find . -name a.log b.log
+find: paths must precede expression: b.log
+带引号：find 收到一个参数 *.log
+不带引号：find 收到 a.log 与 b.log 两个参数
+两次最终命中的文件可能相近，但参数来源不同</span></pre>
+
+<p><span class="step">完成判据</span>：set -x 显示带引号时传给 find 的是 *.log，不带引号时已被 shell 展开</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>5-06 · 按属性查找</b></p>
+<p><span class="step">核心理解</span>：<span class="code">-size</span> 按大小筛选，<span class="code">-mtime</span> 按修改时间筛选；本题先限定在家目录的 lab 范围</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> find "$HOME/lab" -type f -size +100M -print
+<span class="prompt">$</span> find "$HOME/lab" -type f -mtime -1 -print</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">(第一条只列大于 100MB 的普通文件)
+(第二条只列最近 1 天修改的普通文件)
+第一条输出所有大于 100MB 的普通文件路径
+第二条输出最近一天修改的普通文件路径
+若没有命中，输出为空但命令返回码为 0</span></pre>
+
+<p><span class="step">完成判据</span>：两条命令的搜索起点都限定在 $HOME/lab，并能说出 +100M 和 -1 的范围</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>5-07 · 日志统计套路</b></p>
+<p><span class="step">核心理解</span>：先用 awk 取一列，再 sort、uniq -c 计数，最后 sort -rn 和 head 取次数最多的前几名</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> stats_dir="$(mktemp -d "$HOME/lab/stats-demo.XXXXXX")"
+<span class="prompt">$</span> stats_log="$stats_dir/access.log"
+<span class="prompt">$</span> printf 'A URL1\nA URL2\nB URL1\nA URL3\n' &gt; "$stats_log"
+<span class="prompt">$</span> awk '{print $1}' "$stats_log" | sort | uniq -c | sort -rn | head -5
+<span class="prompt">$</span> rm -r -- "$stats_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">3 A
+1 B
+第一行：3 A
+第二行：1 B
+顺序按计数从大到小，计数在最左列</span></pre>
+
+<p><span class="step">完成判据</span>：A 的次数排在 B 前，能说出一条管道每一步在做什么</p>
+</div>
+
+<div class="ans" style="break-inside: avoid; page-break-inside: avoid;">
+<p><b>5-08 · 解包验证</b></p>
+<p><span class="step">核心理解</span>：<span class="code">tar -xzf</span> 解包到新目录；<span class="code">diff -r</span> 递归比较，没有输出表示内容一致</p>
+<p><span class="step">输入</span>：在终端逐行执行</p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="prompt">$</span> : "${ARCHIVE_TARGZ:?先回到 5-04 的同一终端；变量丢失时从 5-04 重做}"
+<span class="prompt">$</span> restore_dir="$(mktemp -d "$HOME/lab/restore-demo.XXXXXX")"
+<span class="prompt">$</span> tar -xzf "$ARCHIVE_TARGZ" -C "$restore_dir"
+<span class="prompt">$</span> diff -r "$archive_source/lab" "$restore_dir/lab" &amp;&amp; rm -r -- "$restore_dir" "$archive_source" "$archive_dir"</pre>
+<p><span class="step">预期输出</span></p>
+<pre style="break-inside: avoid; page-break-inside: avoid;"><span class="out">(diff 没有输出)
+restore_dir 中出现 lab 目录和 note.txt
+diff -r 没有任何输出
+恢复目录、归档源目录、归档输出目录随后都被删除</span></pre>
+
+<p><span class="step">完成判据</span>：diff 无输出；最后只删除本次恢复目录、归档源目录和归档输出目录</p>
+</div>
+
+<h2 id="toc-8" class="chapter-start">附录 A · 本册命令速查（按五个阶段）</h2>
+<p class="note">阶段分组 · 命令与常用选项</p>
+<table class="command-table" style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:18%">阶段</th><th>命令与常用选项</th></tr></thead>
+<tr><td><b>阶段 1</b><br>文件与目录</td><td>
+<p><b>导航</b>：<span class="command-chip">pwd</span> <span class="command-chip">ls -l -d -R</span> <span class="command-chip">cd</span> <span class="command-chip">realpath</span></p>
+<p><b>创建</b>：<span class="command-chip">mkdir -p</span> <span class="command-chip">touch</span> <span class="command-chip">{1..5}</span></p>
+<p><b>复制、移动、删除</b>：<span class="command-chip">cp</span> <span class="command-chip">cp -r</span> <span class="command-chip">mv</span> <span class="command-chip">rm -i</span> <span class="command-chip">rm -r</span> <span class="command-chip">rmdir</span></p>
+</td></tr>
+<tr><td><b>阶段 2</b><br>查看与输入输出</td><td>
+<p><b>查看</b>：<span class="command-chip">cat</span> <span class="command-chip">less</span> <span class="command-chip">head</span> <span class="command-chip">tail</span> <span class="command-chip">tail -f</span> <span class="command-chip">wc -l</span></p>
+<p><b>过滤</b>：<span class="command-chip">grep</span> <span class="command-chip">grep -i</span> <span class="command-chip">grep -v</span> <span class="command-chip">grep -c</span> <span class="command-chip">grep -r</span> <span class="command-chip">grep -n</span></p>
+<p><b>管道与重定向</b>：<span class="command-chip">|</span> <span class="command-chip">&gt;</span> <span class="command-chip">&gt;&gt;</span> <span class="command-chip">1&gt;</span> <span class="command-chip">2&gt;</span> <span class="command-chip">2&gt;/dev/null</span></p>
+<p><b>造材料</b>：<span class="command-chip">seq</span> <span class="command-chip">printf</span></p>
+</td></tr>
+<tr><td><b>阶段 3</b><br>权限与用户</td><td>
+<p><b>权限位</b>：<span class="command-chip">ls -l</span> <span class="command-chip">stat -c %a</span> <span class="command-chip">chmod 644</span> <span class="command-chip">chmod 700</span> <span class="command-chip">chmod u+x</span> <span class="command-chip">chmod 2770</span></p>
+<p><b>属主与属组</b>：<span class="command-chip">chown</span> <span class="command-chip">chgrp</span> <span class="command-chip">sudo -u</span></p>
+<p><b>用户</b>：<span class="command-chip">useradd -m</span> <span class="command-chip">passwd</span> <span class="command-chip">id</span> <span class="command-chip">getent passwd</span> <span class="command-chip">userdel -r</span></p>
+<p><b>组</b>：<span class="command-chip">groupadd</span> <span class="command-chip">usermod -aG</span> <span class="command-chip">getent group</span> <span class="command-chip">groupdel</span></p>
+</td></tr>
+<tr><td><b>阶段 4</b><br>进程与系统</td><td>
+<p><b>进程与信号</b>：<span class="command-chip">ps</span> <span class="command-chip">pgrep</span> <span class="command-chip">kill</span> <span class="command-chip">kill -9</span> <span class="command-chip">$!</span></p>
+<p><b>资源</b>：<span class="command-chip">top</span> <span class="command-chip">df -h</span> <span class="command-chip">du -sh</span></p>
+<p><b>前后台</b>：<span class="command-chip">jobs</span> <span class="command-chip">bg</span> <span class="command-chip">fg</span> <span class="command-chip">Ctrl+Z</span> <span class="command-chip">Ctrl+C</span></p>
+<p><b>服务与软件</b>：<span class="command-chip">systemctl</span> <span class="command-chip">apt search</span> <span class="command-chip">apt update</span> <span class="command-chip">apt install</span> <span class="command-chip">apt list</span></p>
+</td></tr>
+<tr><td><b>阶段 5</b><br>查找与归档</td><td>
+<p><b>查找</b>：<span class="command-chip">find -name</span> <span class="command-chip">find -iname</span> <span class="command-chip">find -size</span> <span class="command-chip">find -mtime</span> <span class="command-chip">find -delete</span></p>
+<p><b>排序统计</b>：<span class="command-chip">sort</span> <span class="command-chip">uniq -c</span> <span class="command-chip">sort -rn</span> <span class="command-chip">awk '{print $1}'</span> <span class="command-chip">head -5</span></p>
+<p><b>归档比较</b>：<span class="command-chip">tar -cf</span> <span class="command-chip">tar -czf</span> <span class="command-chip">tar -xzf</span> <span class="command-chip">tar -C</span> <span class="command-chip">diff -r</span></p>
+</td></tr>
+</table>
+
+<h2 id="toc-9">附录 B · 术语表（按主题分组）</h2>
+<p class="note">主题分组 · 一术语一行</p>
+<h3>路径与文件</h3>
+<table class="glossary-table" style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:26%">术语</th><th>解释</th></tr></thead>
+<tr><td>目录树</td><td>所有文件和目录从根目录 / 向下展开的层级结构</td></tr>
+<tr><td>绝对路径</td><td>从 / 开始写，在任何当前位置都能指向同一对象</td></tr>
+<tr><td>相对路径</td><td>从当前目录开始计算位置</td></tr>
+<tr><td>家目录 ~</td><td>当前用户自己的主目录，实际路径可用 <span class="code">cd ~ &amp;&amp; pwd -P</span> 查看</td></tr>
+<tr><td>通配符</td><td>* 匹配任意多个字符，? 匹配一个字符</td></tr>
+</table>
+<h3>输入输出</h3>
+<table class="glossary-table" style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:26%">术语</th><th>解释</th></tr></thead>
+<tr><td>标准输入</td><td>程序默认从键盘或管道接收的数据</td></tr>
+<tr><td>标准输出 stdout</td><td>程序默认写到终端屏幕的正常数据</td></tr>
+<tr><td>标准错误 stderr</td><td>程序把错误诊断写到 stderr，默认仍显示在终端；<span class="code">2&gt;</span> 可把它单独写入文件</td></tr>
+<tr><td>管道 |</td><td>把左边命令的标准输出接到右边命令的标准输入</td></tr>
+<tr><td>重定向 &gt;</td><td>把输出写入文件并覆盖原内容</td></tr>
+<tr><td>重定向 &gt;&gt;</td><td>把输出追加到文件末尾</td></tr>
+</table>
+<h3>权限与用户</h3>
+<table class="glossary-table" style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:26%">术语</th><th>解释</th></tr></thead>
+<tr><td>权限位</td><td>属主、属组、其他人各自的读 r、写 w、执行 x 权限</td></tr>
+<tr><td>属主 / 属组</td><td>文件的所有者 / 文件所属的用户组</td></tr>
+<tr><td>UID / GID</td><td>用户编号 / 用户组编号</td></tr>
+<tr><td>sudo</td><td>临时借管理员权限执行一条命令</td></tr>
+<tr><td>访问控制与 sudo</td><td>先由文件权限决定能不能做，再由 sudo 决定当前身份能不能借用管理员权限</td></tr>
+<tr><td>setgid</td><td>目录上的特殊位，使新文件继承目录的属组；2770 中的 2</td></tr>
+<tr><td>粘滞位</td><td>常见于 /tmp；除文件属主、目录属主或 root 外，别人不能删除其中文件</td></tr>
+</table>
+<h3>进程与服务</h3>
+<table class="glossary-table" style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:26%">术语</th><th>解释</th></tr></thead>
+<tr><td>进程</td><td>正在运行的程序实例</td></tr>
+<tr><td>PID</td><td>进程在本次运行中的编号；<span class="code">$!</span> 保存刚启动后台任务的 PID</td></tr>
+<tr><td>信号</td><td>发给进程的控制消息；TERM 请求退出，KILL 强制结束</td></tr>
+<tr><td>前台 / 后台</td><td>占用当前终端 / 在后台继续运行</td></tr>
+<tr><td>systemd</td><td>Linux 管理服务、开机启动和依赖的系统与服务管理器</td></tr>
+<tr><td>服务 unit</td><td>systemd 描述一个服务如何启动和停止的配置单元</td></tr>
+<tr><td>包管理器 apt</td><td>从软件仓库搜索、安装和卸载软件的工具</td></tr>
+</table>
+<h3>查找与归档</h3>
+<table class="glossary-table" style="break-inside: avoid; page-break-inside: avoid;">
+<thead><tr><th style="width:26%">术语</th><th>解释</th></tr></thead>
+<tr><td>find</td><td>按名称、大小、时间等条件递归查找文件</td></tr>
+<tr><td>sort</td><td>把文本行排序，使相同内容相邻</td></tr>
+<tr><td>uniq -c</td><td>合并相邻重复行并显示次数</td></tr>
+<tr><td>awk</td><td>按列处理和提取文本</td></tr>
+<tr><td>归档 tar</td><td>把多个文件合成一个包</td></tr>
+<tr><td>gzip</td><td>压缩数据；tar 的 -z 会在打包时调用它</td></tr>
+<tr><td>diff -r</td><td>递归比较两个目录；没有输出表示内容一致</td></tr>
+</table>
+
+</body>
+</html>
