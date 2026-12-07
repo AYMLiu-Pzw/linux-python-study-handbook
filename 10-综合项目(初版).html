@@ -1,0 +1,4656 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-document-version="v1.4">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="document-version" content="v1.4">
+<meta name="input-sha256" content="203716D3072F3D64032C7DECBC840312BBA34C596B51FC9FFA4C3E357A965C50">
+<meta name="description" content="综合项目教科书：从唯一项目目录到报告、容器、指标和交付验收.">
+<title>综合项目·教科书版 v1.4</title>
+<style>
+:root {
+  --red: #b4161b;
+  --red-dark: #7a0e12;
+  --ink: #1f2a35;
+  --muted: #5d6b78;
+  --line: #d8dde3;
+  --soft: #f7f8fa;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #edf0f2;
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 11pt;
+  line-height: 1.55;
+}
+h1, h2, h3, p, ol, ul, table, pre { margin-top: 0; }
+p { margin: 5px 0; overflow-wrap: anywhere; }
+h1 { color: var(--red); font-size: 22pt; margin-bottom: 8px; }
+h2 {
+  background: var(--red);
+  color: #fff;
+  font-size: 15pt;
+  padding: 6px 11px;
+  border-radius: 4px;
+  margin: 18px 0 9px;
+}
+h3 {
+  color: var(--red);
+  font-size: 12pt;
+  border-left: 4px solid var(--red);
+  padding-left: 7px;
+  margin: 14px 0 6px;
+}
+.code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9.6pt;
+  background: #edf1f4;
+  padding: 0 3px;
+  border-radius: 2px;
+  overflow-wrap: anywhere;
+}
+.note { color: var(--muted); font-size: 9.5pt; }
+.box, .box2, .rule, .stage-card {
+  border-radius: 5px;
+  padding: 8px 11px;
+  margin: 9px 0;
+}
+.box, .box2, .stage-card { border: 1.5px solid var(--red); background: #fffafa; }
+.rule { border-left: 4px solid #b45309; background: #fffbe6; }
+.stage-card { border-width: 2px; }
+.input-guide {
+  border: 1px solid #9fb0be;
+  background: #f4f8fb;
+  border-radius: 5px;
+  padding: 9px 11px;
+  margin: 10px 0;
+}
+.book-front {
+  max-width: 210mm;
+  min-height: 240mm;
+  margin: 0 auto 10mm;
+  background: #fff;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, .12);
+  padding: 20mm 16mm;
+}
+.book-cover {
+  border-top: 9mm solid var(--red);
+  background: linear-gradient(135deg, rgba(180, 22, 27, .08), transparent 48%), #fff;
+}
+.cover-series, .front-kicker {
+  color: var(--red-dark);
+  font-weight: bold;
+  letter-spacing: .08em;
+}
+.cover-rule { width: 34mm; height: 2.2mm; background: var(--red); margin: 10mm 0 17mm; }
+.cover-number {
+  font-family: Georgia, serif;
+  font-size: 88pt;
+  font-weight: bold;
+  line-height: .9;
+  color: rgba(180, 22, 27, .18);
+}
+.cover-title, .front-title {
+  font-size: 32pt;
+  font-weight: bold;
+  color: #17222d;
+  margin-top: 8mm;
+}
+.cover-subtitle, .front-subtitle {
+  font-size: 15pt;
+  color: var(--muted);
+  margin-top: 5mm;
+}
+.cover-bottom, .front-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 45mm;
+  color: var(--red-dark);
+  font-weight: bold;
+}
+.contents-title { font-size: 24pt; color: var(--red); font-weight: bold; margin-bottom: 8mm; }
+.front-toc-list { list-style: none; padding: 0; }
+.front-toc-list li { border-bottom: 1px dotted #ccd2d8; padding: 4px 0; overflow-wrap: anywhere; }
+.front-toc-list a { color: var(--ink); text-decoration: none; }
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 12mm 15mm 18mm;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, .10);
+}
+.table-scroll { overflow-x: auto; margin: 8px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 9.3pt; }
+th { background: var(--red); color: #fff; text-align: left; padding: 4px 6px; }
+td { border: 1px solid #ccd2d8; padding: 3px 6px; vertical-align: top; }
+.code-card, .browser-card {
+  border: 1px solid #c4cdd5;
+  border-radius: 5px;
+  margin: 9px 0;
+  overflow: hidden;
+  background: #fff;
+}
+.code-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #edf0f3;
+  padding: 5px 7px;
+  overflow-wrap: anywhere;
+}
+.code-label { font-size: 9.3pt; font-weight: bold; }
+.code-path { color: var(--muted); font-size: 8.5pt; font-weight: normal; overflow-wrap: anywhere; }
+.read-only { color: var(--muted); font-size: 8.5pt; }
+.copy-button {
+  border: 1px solid #9da8b3;
+  background: #fff;
+  border-radius: 3px;
+  padding: 2px 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  font: inherit;
+}
+.copy-button:hover, .copy-button:focus-visible {
+  border-color: var(--red);
+  outline: 2px solid rgba(180, 22, 27, .18);
+}
+pre {
+  margin: 0;
+  padding: 9px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #fafbfc;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9.2pt;
+  line-height: 1.4;
+  white-space: pre;
+  tab-size: 2;
+}
+.output-card pre { background: #fffef8; color: #3e4650; }
+.browser-body { padding: 10px; background: #f8fbfd; }
+.browser-body a { color: #0b5d9a; overflow-wrap: anywhere; }
+.mobile-scroll-hint {
+  display: none;
+  color: #8a4b08;
+  font-size: 9pt;
+  margin: -2px 0 8px;
+}
+.mobile-scroll-hint.is-visible { display: block; }
+@media (max-width: 640px) {
+  body { font-size: 10.5pt; }
+  .book-front { min-height: 0; padding: 22mm 12mm 18mm; margin-bottom: 0; }
+  .cover-number { font-size: 68pt; }
+  .cover-title, .front-title { font-size: 25pt; }
+  .cover-bottom, .front-foot { display: none; }
+  main { padding: 8mm 5mm; }
+  h1 { font-size: 19pt; }
+  h2 { font-size: 13.5pt; }
+  table { min-width: 760px; }
+  .front-meta { min-width: 0 !important; width: 100% !important; table-layout: fixed; }
+  pre { font-size: 8.8pt; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 7mm; }
+  body { background: #fff; font-size: 9.3pt; line-height: 1.28; }
+  .book-front {
+    min-height: 0;
+    height: 254mm;
+    box-shadow: none;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  main { max-width: none; padding: 0; margin: 0; box-shadow: none; }
+  h2.chapter-start {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  h2, h3, .code-toolbar { break-after: avoid; page-break-after: avoid; }
+  h3 { break-before: auto !important; page-break-before: auto !important; }
+  .box, .box2, .rule, .stage-card, .input-guide, .browser-card { break-inside: avoid; page-break-inside: avoid; }
+  .code-card { break-inside: auto !important; page-break-inside: auto !important; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .copy-button, .mobile-scroll-hint { display: none !important; }
+  .table-scroll { display: block; overflow: visible; }
+  .table-scroll table { display: table; width: 100%; min-width: 0; }
+  thead { display: table-header-group; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<section class="book-front book-cover" data-frontmatter="cover" aria-label="封面">
+  <div class="cover-series">九阶 · Linux 与 Python 自学资料</div>
+  <div class="cover-rule"></div>
+  <div class="cover-number">10</div>
+  <div class="cover-title">综合项目 · server-health-check</div>
+  <div class="cover-subtitle">把 Linux、Python、容器与监控串成一个项目</div>
+  <div class="cover-bottom"><span>教科书</span><span>v1.4</span></div>
+</section>
+<section class="book-front" data-frontmatter="title" aria-label="书名页">
+  <div class="front-kicker">九阶 · Linux 与 Python 自学资料</div>
+  <div class="front-volume">第 10 册</div>
+  <div class="front-title">综合项目 · server-health-check</div>
+  <div class="front-subtitle">从本机巡检到可交付的头号项目</div>
+  <table class="front-meta"><tbody>
+    <tr><th>资料类型</th><td>8 关综合项目教科书</td></tr>
+    <tr><th>文档版本</th><td>v1.4</td></tr>
+    <tr><th>适用路线</th><td>完成《08-监控入门》5-02 用 compose 起 Prometheus + Grafana + node_exporter 后进入 7-05</td></tr>
+    <tr><th>默认主路径</th><td>本机巡检、报告、Docker、Compose、Prometheus 与 Grafana</td></tr>
+    <tr><th>可选延伸</th><td>本机 kind 或 k3s 的唯一 namespace 部署与精确清理</td></tr>
+  </tbody></table>
+</section>
+<section class="book-front" data-frontmatter="contents" aria-labelledby="book-contents-title">
+  <div class="contents-title" id="book-contents-title">阅读导航</div>
+  <ol class="front-toc-list">
+    <li><a href="#sec-h2-001">7-01 项目立项：巡检到底要检查什么</a></li>
+    <li><a href="#sec-h2-002">7-02 v1：把四个检查写进脚本</a></li>
+    <li><a href="#sec-h2-003">7-03 输出报告与历史对比</a></li>
+    <li><a href="#sec-h2-004">7-04 容器化：把巡检脚本做成镜像</a></li>
+    <li><a href="#sec-h2-005">7-05 接到监控：把指标交给 Prometheus</a></li>
+    <li><a href="#sec-h2-006">7-06 README 与设计决策记录</a></li>
+    <li><a href="#sec-h2-007">7-07 三分钟讲述稿与 10 分钟深挖</a></li>
+    <li><a href="#sec-h2-008">7-08 阶段 7 · 陌生人 clone 下来能跑</a></li>
+  </ol>
+</section>
+<main>
+<h1>10 · 综合项目（server-health-check）</h1>
+<p class="note">本册保持 8 关综合项目书型，不是练习册.完成后的唯一入口是仓库根目录的 <span class="code">server_check.py</span>.</p>
+<div class="box">
+  <b>能力目标</b>：从唯一项目目录构建一份健康巡检工具，完成正常与告警报告、Docker 运行、Prometheus 指标、Grafana 面板、README、设计记录与精确清理.所有阶段共用一份脚本合同和一组证据路径.
+</div>
+<div class="input-guide" id="input-guide" data-input-guide="10-v1.4">
+  <b>唯一输入协议</b><br>
+  1. <b>主机命令</b>：整块复制到同一个 Bash 终端.载荷不含 <span class="code">$</span> 提示符、<span class="code">&gt;</span> 续行或示例输出.<br>
+  2. <b>文件正文</b>：复制后用 Vim 写入标签声明的准确路径.不要在终端逐行手敲 Python、Dockerfile 或文档.<br>
+  3. <b>只读样例</b>：仅用于核对输出形状，复制按钮不存在；PID、时间、主机数值和镜像 ID 会变化.<br>
+  4. <b>浏览器操作</b>：按链接和字段名操作，不把页面文字当终端命令.<br>
+  5. 依赖 <span class="code">PROJECT_DIR</span> 的块默认“同一终端／同一轮”；新终端先从 <span class="code">$HOME/lab/server-health-check-runs/LAST_PROJECT</span> 恢复并复核 <span class="code">.owner</span>.
+</div>
+
+<h2 id="sec-h2-001" class="chapter-start">7-01 项目立项：巡检到底要检查什么</h2>
+<p><b>这一册以 <span class="code">server-health-check</span> 为核心项目</b>.目标不是堆命令，而是把需求、实现、证据、失败恢复和设计取舍串成可复核链路.</p>
+<div class="box2"><b>K8s 是阶段 6 提供的可选能力，不是阶段 7 的唯一入口</b>.7-01～7-08 的硬前置仍是本机／Docker 主线；有本地 kind 或 k3s 时，才按本册唯一 namespace 延伸继续.</div>
+<div class="input-guide"><b>7-01 环境卡</b><br>
+Linux／Bash；Python 3.10＋；<b>Git 与 <span class="code">git --version</span></b>；Vim、crontab、curl、df、free、nproc、realpath、findmnt、ss、systemctl、journalctl、sha256sum；Docker Engine／Compose；9101 空闲；7-05 另需《08-监控入门》5-02 的监控目录.缺 Git 时在项目写入前输出 <span class="code">ENV_BLOCKED=git</span>.</div>
+
+<h3 id="sec-h3-001">步骤 1：先冻结检查项与门槛</h3>
+<p>收到“某台服务器不对劲”时，脚本至少回答磁盘、内存、负载和 SSH 入口四件事.每项必须有数据源、边界、异常话术、退出码和证据位置.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>检查清单文件</b><br><span class="code-path">server-health-check/检查清单.md</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-001">复制正文</button>
+  </div>
+  <pre id="code-10-001" data-code-role="file-content" data-code-language="markdown" data-code-label="server-health-check/检查清单.md" data-code-file="server-health-check/检查清单.md" tabindex="0"># server-health-check 检查清单 v1
+| 检查项 | 数据源 | 门槛 | 异常时输出 | 证据 |
+|---|---|---|---|---|
+| 磁盘 | df -P -B1 -- PATH | 使用率 &gt;= 80% | 路径与百分比 | DF_JSON / 报告 |
+| 内存 | free -m | 可用 &lt;= 10% | MiB 与百分比 | 报告 / 指标 |
+| 负载 | os.getloadavg + nproc | 1 分钟负载 &gt; 核数 x 1.5 | 负载与核数 | 报告 / 指标 |
+| SSH入口 | systemctl is-active + is-enabled | active 且 enabled | 两个状态词 | 报告 / rc |
+
+退出码：0=全部正常，1=脚本/命令/处理失败，2=检查完成且存在告警
+磁盘边界：79% 不告警，80% 与 81% 告警
+内存边界：9.9% 与 10.0% 告警，10.1% 不告警</pre>
+</div>
+
+<h3 id="sec-h3-002">步骤 2：先做只读环境预检</h3>
+<p>本节首先运行不写对象的基线预检.缺 Python、Vim、crontab、端口或权限时输出 <span class="code">ENV_BLOCKED</span> 并非 0，不能把阻断写成 PASS.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>7-01 基线预检脚本</b><br><span class="code-path">preflight_base.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-002">复制命令</button>
+  </div>
+  <pre id="code-10-002" data-code-role="host-command" data-code-language="bash" data-code-label="preflight_base.sh" data-code-file="preflight_base.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'ENV_BLOCKED=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+command -v git &gt;/dev/null 2&gt;&amp;1 || fail "git"
+git --version &gt;/dev/null 2&gt;&amp;1 || fail "git"
+
+for tool in python3 df free nproc realpath findmnt systemctl journalctl \
+  ss curl vim crontab sha256sum; do
+  command -v "$tool" &gt;/dev/null 2&gt;&amp;1 ||
+    fail "missing-tool:$tool"
+done
+python3 -c 'import sys; raise SystemExit(0 if sys.version_info &gt;= (3, 10) else 1)' ||
+  fail "python3-version"
+df -P -B1 -- / &gt;/dev/null || fail "df-check"
+free -m &gt;/dev/null || fail "free-check"
+nproc | grep -Eq '^[1-9][0-9]*$' || fail "nproc-invalid"
+systemctl --version &gt;/dev/null 2&gt;&amp;1 || fail "systemctl"
+ss -ltn &gt;/dev/null || fail "ss"
+curl --version &gt;/dev/null || fail "curl"
+vim --version &gt;/dev/null || fail "vim"
+git --version &gt;/dev/null 2&gt;&amp;1 || fail "git"
+if crontab -l &gt;/dev/null 2&gt;&amp;1; then
+  CRONTAB_QUERY=present
+else
+  rc=$?
+  [ "$rc" -eq 1 ] || fail "crontab-query"
+  CRONTAB_QUERY=absent
+fi
+if ss -ltnH | grep -Eq '(^|[:.])9101[[:space:]]'; then
+  fail "port-9101-occupied"
+fi
+
+OS_ID=""
+OS_VERSION=""
+while IFS='=' read -r key value; do
+  value="${value%\"}"
+  value="${value#\"}"
+  case "$key" in
+    ID) OS_ID="$value" ;;
+    VERSION_ID) OS_VERSION="$value" ;;
+  esac
+done &lt; /etc/os-release
+printf 'OS=%s %s\n' "$OS_ID" "$OS_VERSION"
+printf 'KERNEL=%s\n' "$(uname -r)"
+printf 'ARCH=%s\n' "$(uname -m)"
+printf 'PYTHON=%s\n' "$(python3 --version 2&gt;&amp;1)"
+printf 'GIT=%s\n' "$(git --version 2&gt;&amp;1)"
+printf 'SHELL=bash\n'
+printf 'CRONTAB_QUERY=%s\n' "$CRONTAB_QUERY"
+printf 'PORT_9101=free\n'
+if command -v docker &gt;/dev/null 2&gt;&amp;1; then
+  printf 'DOCKER=%s\n' "$(docker --version)"
+  if docker compose version &gt;/dev/null 2&gt;&amp;1; then
+    printf 'COMPOSE=%s\n' "$(docker compose version)"
+  else
+    printf 'DOCKER_COMPOSE=ENV_BLOCKED\n'
+  fi
+else
+  printf 'DOCKER=ENV_BLOCKED\n'
+fi
+if [ -f "$HOME/lab/monitor/LAST_COMPOSE" ]; then
+  printf 'MONITOR_PREFLIGHT_SOURCE=%s\n' "$(cat "$HOME/lab/monitor/LAST_COMPOSE")"
+else
+  printf 'MONITOR_PREFLIGHT_SOURCE=ENV_BLOCKED_UNTIL_7-05\n'
+fi
+printf 'BASE_PREFLIGHT=PASS\n'</pre>
+</div>
+<div class="rule"><b>执行方式</b>：复制上块到 Bash.看到 <span class="code">BASE_PREFLIGHT=PASS</span> 才进入项目目录创建.Docker 或监控前置暂时不可用时，原始环境卡会明确列出阻断项，不用猜测版本.</div>
+
+<h3 id="sec-h3-003">步骤 3：建立唯一项目目录与 manifest</h3>
+<p>固定复用单个非空项目目录会覆盖用户已有同名文件.本册改为 <span class="code">$HOME/lab/server-health-check-runs/&lt;日期-纳秒-PID&gt;</span>，同名目录已存在时立即停止.父目录、owner、inode 与空基线全部写入 manifest.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>唯一项目目录创建脚本</b><br><span class="code-path">project_setup.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-003">复制命令</button>
+  </div>
+  <pre id="code-10-003" data-code-role="host-command" data-code-language="bash" data-code-label="project_setup.sh" data-code-file="project_setup.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'ENV_BLOCKED=project-setup：%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+OWNER_VALUE="10-server-health-check-v1.4"
+LAB_ROOT="$HOME/lab"
+PROJECT_BASE="$LAB_ROOT/server-health-check-runs"
+
+if [ ! -e "$LAB_ROOT" ]; then
+  (umask 077 &amp;&amp; mkdir -m 700 -- "$LAB_ROOT") || fail "无法创建 $LAB_ROOT"
+fi
+[ -d "$LAB_ROOT" ] &amp;&amp; [ ! -L "$LAB_ROOT" ] ||
+  fail "$LAB_ROOT 必须是普通非链接目录"
+[ "$(stat -c '%u' -- "$LAB_ROOT")" = "$(id -u)" ] ||
+  fail "$LAB_ROOT 不属于当前用户"
+
+if [ ! -e "$PROJECT_BASE" ]; then
+  (umask 077 &amp;&amp; mkdir -m 700 -- "$PROJECT_BASE") ||
+    fail "无法创建项目父目录"
+fi
+[ -d "$PROJECT_BASE" ] &amp;&amp; [ ! -L "$PROJECT_BASE" ] ||
+  fail "项目父目录必须是普通非链接目录"
+[ "$(stat -c '%u' -- "$PROJECT_BASE")" = "$(id -u)" ] ||
+  fail "项目父目录不属于当前用户"
+
+PROJECT_RUN_ID="${PROJECT_RUN_ID:-$(date +%Y%m%d-%H%M%S-%N)-$$}"
+case "$PROJECT_RUN_ID" in
+  *[!A-Za-z0-9._-]*|'') fail "PROJECT_RUN_ID 只允许字母、数字、点、下划线和短横线" ;;
+esac
+PROJECT_DIR="$PROJECT_BASE/$PROJECT_RUN_ID"
+if [ -e "$PROJECT_DIR" ] || [ -L "$PROJECT_DIR" ]; then
+  fail "本轮目录已存在，拒绝接管或覆盖：$PROJECT_DIR；去掉 PROJECT_RUN_ID 后重跑以新建唯一目录"
+fi
+(umask 077 &amp;&amp; mkdir -m 700 -- "$PROJECT_DIR") || fail "唯一项目目录创建失败"
+
+PROJECT_DIR_CANON="$(realpath -e -- "$PROJECT_DIR")" || fail "项目目录解析失败"
+PROJECT_BASE_CANON="$(realpath -e -- "$PROJECT_BASE")" || fail "父目录解析失败"
+[ "$(dirname -- "$PROJECT_DIR_CANON")" = "$PROJECT_BASE_CANON" ] ||
+  fail "项目目录必须直接位于本次受管父目录"
+[ "$PROJECT_DIR_CANON" = "$PROJECT_DIR" ] ||
+  fail "项目目录路径被符号链接替换"
+
+PROJECT_UID="$(id -u)"
+PROJECT_INODE="$(stat -c '%d:%i' -- "$PROJECT_DIR")"
+printf '%s\n' \
+  "$OWNER_VALUE" \
+  "PROJECT_DIR=$PROJECT_DIR_CANON" \
+  "UID=$PROJECT_UID" \
+  "INODE=$PROJECT_INODE" &gt; "$PROJECT_DIR/.owner"
+chmod 600 -- "$PROJECT_DIR/.owner"
+
+mkdir -m 700 -- \
+  "$PROJECT_DIR/health-reports" \
+  "$PROJECT_DIR/health-runs" \
+  "$PROJECT_DIR/cron-state" \
+  "$PROJECT_DIR/tests" \
+  "$PROJECT_DIR/dashboards" \
+  "$PROJECT_DIR/docs" \
+  "$PROJECT_DIR/monitoring" \
+  "$PROJECT_DIR/k8s"
+mkdir -m 700 -- "$PROJECT_DIR/docs/evidence"
+mkdir -m 700 -- "$PROJECT_DIR/docs/evidence/learning-journey"
+printf '# Course evidence directory\n' &gt; "$PROJECT_DIR/docs/evidence/.gitkeep"
+chmod 600 -- "$PROJECT_DIR/docs/evidence/.gitkeep"
+
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+if [ -e "$VERIFY_PROJECT" ] || [ -L "$VERIFY_PROJECT" ]; then
+  [ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] ||
+    fail "共享校验器路径不是普通文件"
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+    fail "共享校验器不属于当前用户"
+  [ "$(stat -c '%h' -- "$VERIFY_PROJECT")" = "1" ] ||
+    fail "共享校验器存在硬链接歧义"
+  python3 - "$VERIFY_PROJECT" &lt;&lt;'PY' ||
+import os
+import stat
+import sys
+
+mode = os.lstat(sys.argv[1]).st_mode
+raise SystemExit(0 if stat.S_ISREG(mode) and mode &amp; stat.S_IWUSR else 1)
+PY
+    fail "共享校验器不可写或类型异常"
+  grep -Fq 'course10-project-verifier' "$VERIFY_PROJECT" ||
+    grep -Fq 'Resolve and verify the one durable course project' \
+      "$VERIFY_PROJECT" ||
+    fail "共享校验器内容未知，拒绝覆盖"
+fi
+VERIFY_TMP="$(mktemp "$PROJECT_BASE/.verify_project.py.XXXXXX")" ||
+  fail "校验器临时文件创建失败"
+cleanup_verify_tmp() {
+  if [ -n "${VERIFY_TMP:-}" ] &amp;&amp; [ -e "$VERIFY_TMP" ] &amp;&amp;
+    [ ! -L "$VERIFY_TMP" ]; then
+    rm -- "$VERIFY_TMP"
+  fi
+}
+trap cleanup_verify_tmp EXIT
+cat &gt; "$VERIFY_TMP" &lt;&lt;'PY'
+#!/usr/bin/env python3
+# course10-project-verifier
+"""Resolve and verify the one durable course project without following links."""
+
+import os
+import stat
+from pathlib import Path
+
+
+def fail(message):
+    print(f"PROJECT_IDENTITY=FAIL reason={message}", file=os.sys.stderr)
+    raise SystemExit(1)
+
+
+def require_regular(path, label):
+    if path.is_symlink():
+        fail(f"{label}-symlink")
+    try:
+        mode = path.lstat().st_mode
+    except OSError as exc:
+        fail(f"{label}-missing:{exc}")
+    if not stat.S_ISREG(mode):
+        fail(f"{label}-not-regular")
+    if path.lstat().st_uid != os.getuid():
+        fail(f"{label}-owner")
+
+
+def read_values(path):
+    values = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if "=" in line:
+            key, value = line.split("=", 1)
+            values[key] = value
+    return values
+
+
+uid = os.getuid()
+home = Path.home()
+lab_root = home / "lab"
+base = lab_root / "server-health-check-runs"
+if lab_root.is_symlink() or not lab_root.is_dir():
+    fail("lab-root")
+if base.is_symlink() or not base.is_dir():
+    fail("project-base")
+if lab_root.lstat().st_uid != uid or base.lstat().st_uid != uid:
+    fail("parent-owner")
+
+pointer = base / "LAST_PROJECT"
+require_regular(pointer, "LAST_PROJECT")
+raw_path = pointer.read_text(encoding="utf-8").strip()
+if not raw_path or "\n" in raw_path:
+    fail("LAST_PROJECT-content")
+project_dir = Path(raw_path)
+if not project_dir.is_absolute():
+    fail("PROJECT_DIR-relative")
+if project_dir.is_symlink() or not project_dir.is_dir():
+    fail("PROJECT_DIR")
+
+base_real = base.resolve(strict=True)
+project_real = project_dir.resolve(strict=True)
+if project_real.parent != base_real:
+    fail("PROJECT_DIR-parent")
+if project_real != project_dir:
+    fail("PROJECT_DIR-path-replaced")
+
+directory_stat = project_real.stat()
+actual_inode = f"{directory_stat.st_dev}:{directory_stat.st_ino}"
+if directory_stat.st_uid != uid:
+    fail("PROJECT_DIR-owner")
+
+owner_file = project_real / ".owner"
+manifest_file = project_real / "project.manifest"
+require_regular(owner_file, ".owner")
+require_regular(manifest_file, "project.manifest")
+
+owner_lines = owner_file.read_text(encoding="utf-8").splitlines()
+if not owner_lines or owner_lines[0] != "10-server-health-check-v1.4":
+    fail("owner-line")
+owner_values = {}
+for line in owner_lines[1:]:
+    if "=" in line:
+        key, value = line.split("=", 1)
+        owner_values[key] = value
+manifest = read_values(manifest_file)
+
+expected = {
+    "PROJECT_DIR": str(project_real),
+    "PROJECT_UID": str(uid),
+    "PROJECT_INODE": actual_inode,
+    "OWNER": "10-server-health-check-v1.4",
+}
+for key, value in expected.items():
+    if manifest.get(key) != value:
+        fail(f"manifest-{key}")
+if owner_values.get("PROJECT_DIR") != str(project_real):
+    fail("owner-project-dir")
+if owner_values.get("UID") != str(uid):
+    fail("owner-uid")
+if owner_values.get("INODE") != actual_inode:
+    fail("owner-inode")
+
+print(project_real)
+PY
+[ -f "$VERIFY_TMP" ] &amp;&amp; [ ! -L "$VERIFY_TMP" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_TMP")" = "$PROJECT_UID" ] &amp;&amp;
+  [ "$(stat -c '%h' -- "$VERIFY_TMP")" = "1" ] ||
+  fail "临时校验器身份异常"
+chmod 700 -- "$VERIFY_TMP"
+mv -f -- "$VERIFY_TMP" "$VERIFY_PROJECT"
+VERIFY_TMP=""
+trap - EXIT
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$PROJECT_UID" ] &amp;&amp;
+  grep -Fq 'course10-project-verifier' "$VERIFY_PROJECT" ||
+  fail "共享校验器原子写入后核验失败"
+
+cat &gt; "$PROJECT_DIR/project.manifest" &lt;&lt;EOF
+OWNER=$OWNER_VALUE
+PROJECT_DIR=$PROJECT_DIR_CANON
+PROJECT_BASE=$PROJECT_BASE_CANON
+PROJECT_RUN_ID=$PROJECT_RUN_ID
+CREATED_AT=$(date -Iseconds)
+PROJECT_UID=$PROJECT_UID
+PROJECT_INODE=$PROJECT_INODE
+TESTS_DIR=$PROJECT_DIR_CANON/tests
+DASHBOARDS_DIR=$PROJECT_DIR_CANON/dashboards
+SCRIPT=$PROJECT_DIR_CANON/server_check.py
+REPORT_DIR=$PROJECT_DIR_CANON/health-reports
+RUN_DIR=$PROJECT_DIR_CANON/health-runs
+CRON_STATE=$PROJECT_DIR_CANON/cron-state
+EVIDENCE_DIR=$PROJECT_DIR_CANON/docs/evidence
+MONITOR_DIR=$PROJECT_DIR_CANON/monitoring
+K8S_DIR=$PROJECT_DIR_CANON/k8s
+EOF
+chmod 600 -- "$PROJECT_DIR/project.manifest"
+
+POINTER="$PROJECT_BASE/LAST_PROJECT"
+if [ -e "$POINTER" ] || [ -L "$POINTER" ]; then
+  [ -f "$POINTER" ] &amp;&amp; [ ! -L "$POINTER" ] &amp;&amp;
+    [ "$(stat -c '%u' -- "$POINTER")" = "$PROJECT_UID" ] ||
+    fail "LAST_PROJECT 不是当前用户所有的普通文件"
+fi
+POINTER_TMP="$(mktemp "$PROJECT_BASE/.LAST_PROJECT.tmp.XXXXXX")" ||
+  fail "LAST_PROJECT 临时文件创建失败"
+printf '%s\n' "$PROJECT_DIR_CANON" &gt; "$POINTER_TMP"
+chmod 600 -- "$POINTER_TMP"
+mv -f -- "$POINTER_TMP" "$POINTER"
+[ "$(cat -- "$POINTER")" = "$PROJECT_DIR_CANON" ] ||
+  fail "LAST_PROJECT 回读失败"
+
+printf 'PROJECT_CREATE=PASS\n'
+printf 'PROJECT_DIR=%s\n' "$PROJECT_DIR_CANON"
+printf 'PROJECT_OWNER=%s\n' "$OWNER_VALUE"
+printf 'PROJECT_INODE=%s\n' "$PROJECT_INODE"
+printf 'PROJECT_MANIFEST=%s\n' "$PROJECT_DIR/project.manifest"
+printf 'PROJECT_BASELINE_EMPTY=1\n'</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>项目创建成功样例</b><br><span class="code-path">project-setup.out</span></span>
+    <span class="read-only">只读样例，数值和路径随环境变化</span>
+  </div>
+  <pre id="code-10-004" data-code-role="output" data-code-language="text" data-code-label="project-setup.out" data-code-file="project-setup.out" tabindex="0">PROJECT_CREATE=PASS
+PROJECT_DIR=/home/user/lab/server-health-check-runs/20261102-101500-123456789-2345
+PROJECT_OWNER=10-server-health-check-v1.4
+PROJECT_MANIFEST=/home/user/lab/server-health-check-runs/20261102-101500-123456789-2345/project.manifest
+PROJECT_BASELINE_EMPTY=1</pre>
+</div>
+<p>新终端恢复路径时只读取普通文件 <span class="code">LAST_PROJECT</span>，然后检查 <span class="code">.owner</span>、realpath、owner UID 和项目 inode.已有空目录和已有非空目录都不接管，重新运行时去掉 <span class="code">PROJECT_RUN_ID</span> 以生成新轮目录.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>7-01 完整预检</b><br><span class="code-path">preflight_main.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-005">复制命令</button>
+  </div>
+  <pre id="code-10-005" data-code-role="host-command" data-code-language="bash" data-code-label="preflight_main.sh" data-code-file="preflight_main.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'ENV_BLOCKED=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  fail "project-verifier"
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" ||
+  fail "project-identity"
+
+command -v git &gt;/dev/null 2&gt;&amp;1 || fail "git"
+git --version &gt;/dev/null 2&gt;&amp;1 || fail "git"
+
+for tool in python3 df free nproc realpath findmnt systemctl journalctl ss curl vim crontab sha256sum; do
+  command -v "$tool" &gt;/dev/null 2&gt;&amp;1 ||
+    fail "missing-tool:$tool"
+done
+
+python3 -c 'import sys; raise SystemExit(0 if sys.version_info &gt;= (3, 10) else 1)' ||
+  fail "python3-version"
+df -P -B1 -- "$PROJECT_DIR" &gt;/dev/null || fail "df-check"
+free -m &gt;/dev/null || fail "free-check"
+nproc | grep -Eq '^[1-9][0-9]*$' || fail "nproc-invalid"
+systemctl --version &gt;/dev/null 2&gt;&amp;1 || fail "systemctl-unavailable"
+ss -ltn &gt;/dev/null || fail "ss-check"
+curl --version &gt;/dev/null || fail "curl-check"
+vim --version &gt;/dev/null || fail "vim-check"
+git --version &gt;/dev/null 2&gt;&amp;1 || fail "git-check"
+if crontab -l &gt;/dev/null 2&gt;&amp;1; then
+  CRONTAB_QUERY=present
+else
+  rc=$?
+  [ "$rc" -eq 1 ] || fail "crontab-query"
+  CRONTAB_QUERY=absent
+fi
+
+port_rows="$(ss -ltnH 2&gt;/dev/null || true)"
+if printf '%s\n' "$port_rows" | grep -Eq '(^|[:.])9101[[:space:]]'; then
+  fail "port-9101-occupied"
+fi
+
+OS_ID=""
+OS_VERSION=""
+while IFS='=' read -r key value; do
+  value="${value%\"}"
+  value="${value#\"}"
+  case "$key" in
+    ID) OS_ID="$value" ;;
+    VERSION_ID) OS_VERSION="$value" ;;
+  esac
+done &lt; /etc/os-release
+printf 'OS=%s %s\n' "$OS_ID" "$OS_VERSION"
+printf 'ARCH=%s\n' "$(uname -m)"
+printf 'PYTHON=%s\n' "$(python3 --version 2&gt;&amp;1)"
+printf 'GIT=%s\n' "$(git --version 2&gt;&amp;1)"
+printf 'BASH=%s\n' "$(bash --version | sed -n '1s/.*version \([^ ]*\).*/\1/p')"
+printf 'KERNEL=%s\n' "$(uname -r)"
+printf 'CRONTAB_QUERY=%s\n' "$CRONTAB_QUERY"
+printf 'PROJECT_DIR=%s\n' "$PROJECT_DIR"
+printf 'PORT_9101=free\n'
+printf 'MAIN_PREFLIGHT=PASS\n'</pre>
+</div>
+
+<h3 id="sec-h3-004">步骤 4：锁住 8 关交付矩阵</h3>
+<div class="table-scroll"><table class="long-table"><thead><tr><th>关卡</th><th>目标与唯一产物</th><th>运行入口</th><th>完成证据</th><th>恢复／清理</th></tr></thead><tbody><tr><td>7-01</td><td>检查清单＋唯一项目 manifest</td><td>preflight + project_setup</td><td>8 行门槛、目录 inode/owner</td><td>拒绝既有目录</td></tr><tr><td>7-02</td><td>唯一 server_check.py</td><td>py_compile + 本机运行</td><td>正常 0、告警 2、错误 1</td><td>保留 partial 并修正</td></tr><tr><td>7-03</td><td>报告历史＋唯一 cron 行</td><td>两次巡检 + cron 脚本</td><td>完整基线、并发原表、回滚</td><td>只删课程行</td></tr><tr><td>7-04</td><td>Dockerfile、镜像、宿主报告</td><td>docker build/run</td><td>镜像 ID、报告 owner、上下文大小</td><td>按 ID 精确删镜像</td></tr><tr><td>7-05</td><td>metrics＋Targets＋Grafana 面板</td><td>serve + Compose overlay</td><td>/metrics 200、UP、截图路径</td><td>停 PID、恢复基础 Prometheus</td></tr><tr><td>7-06</td><td>README＋设计决策记录</td><td>clean-copy 复跑</td><td>四件套＋两份忽略文件</td><td>保留项目源文件</td></tr><tr><td>7-07</td><td>3 分钟讲述＋技术问答</td><td>录音或当面讲述</td><td>固定录音路径与项目证据引用</td><td>只调整讲述稿</td></tr><tr><td>7-08</td><td>可交接仓库与证据目录</td><td>verify_delivery.sh</td><td>三路 rc、截图、清单、无敏感／大文件</td><td>保留交付物，删除运行对象</td></tr></tbody></table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<p class="note">配套定位：《17-关卡总表》阶段 7 · 综合项目（8 关）｜server-health-check（王牌项目 v1）；上一阶段 v0 见《06-Python练习册进阶篇》3-17 · 阶段 3 学习总结练习：本机巡检 v0（磁盘／内存／负载）.</p>
+<div class="stage-card"><b>7-01 完成判据</b>：能用自己的话说明四项检查为什么需要门槛；项目目录是唯一新建目录；manifest 记录绝对路径、owner、inode 和后续文件位置；已知缺项均保留 rc／stdout／stderr，没有伪造 PASS.</div>
+<div class="table-scroll"><table class=""><thead><tr><th>运行期目录</th><th>内容</th><th>身份门禁</th><th>清理口径</th></tr></thead><tbody><tr><td><span class="code">health-reports/</span></td><td>每次运行的完整或 partial 报告</td><td>纳秒时间＋PID 唯一命名，owner 为当前用户</td><td>默认保留；不得用旧 partial 作趋势基线</td></tr><tr><td><span class="code">health-runs/</span></td><td>指标服务日志、PID 与 <span class='code'>LAST_RUN</span></td><td>每个成功启动目录有 <span class='code'>.owner</span></td><td>停止后只删本目录 PID 文件，日志保留</td></tr><tr><td><span class="code">cron-state/</span></td><td>原始表、两份复核表、唯一课程行与 manifest</td><td>脚本只准备与只读核对，不自动写整表</td><td>用户手工增删完整行，外来行全保留</td></tr><tr><td><span class="code">docs/evidence/</span></td><td>指标、Targets、告警、Grafana 图、交付清单</td><td>固定文件名，可用哈希复核</td><td>真实密钥、密码和私钥不得进入</td></tr></tbody></table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+
+<h2 id="sec-h2-002" class="chapter-start">7-02 v1：把四个检查写进脚本</h2>
+<p><b>先掌握输入协议，再复制唯一脚本</b>.本册不再让读者手工拼接多段 Python；文件正文块是可复制的完整最终文件，保存后编译、回读、运行和后续章节都使用同一路径.</p>
+<h3 id="sec-h3-005">步骤 1：写完整 server_check.py</h3>
+<p>脚本同时包含磁盘路径参数、内存与负载边界、服务／端口互斥分支、完整／partial 报告、历史选择、<span class="code">--serve</span> 和 Prometheus 三个自定义指标.一次写入后不再存在“替换 main 丢参数”的分叉.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>完整最终脚本 server_check.py</b><br><span class="code-path">server-health-check/server_check.py</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-006">复制正文</button>
+  </div>
+  <pre id="code-10-006" data-code-role="file-content" data-code-language="python" data-code-label="server-health-check/server_check.py" data-code-file="server-health-check/server_check.py" tabindex="0">#!/usr/bin/env python3
+"""server-health-check v1：磁盘、内存、负载、服务与指标报告."""
+
+from __future__ import annotations
+
+import argparse
+import math
+import os
+import re
+import socket
+import subprocess
+import sys
+import threading
+import time
+from datetime import datetime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+
+REPORT_PREFIX = "server-check-"
+REPORT_NAME_RE = re.compile(r"^server-check-(\d{20}-\d{10})\.txt$")
+REPORT_FIELDS = (
+    "DISK_USAGE_PCT",
+    "MEM_AVAILABLE_PCT",
+    "LOAD1",
+)
+
+
+class CliParser(argparse.ArgumentParser):
+    """参数错误 rc=1，把 rc=2 只留给真实巡检告警."""
+
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(1, f"{self.prog}: 参数错误：{message}\n")
+
+
+def run(cmd, timeout=10):
+    """运行一条只读检查命令；命令失败或超时都交给上层."""
+    try:
+        result = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError(f"{cmd[0]} 无法执行：{exc}") from exc
+    if result.returncode != 0:
+        detail = result.stderr.strip() or result.stdout.strip() or "(无输出)"
+        raise RuntimeError(
+            f"{' '.join(cmd)} 失败：rc={result.returncode}；{detail}"
+        )
+    return result.stdout
+
+
+def disk_alert(usage_pct, threshold=80):
+    return usage_pct &gt;= threshold
+
+
+def memory_alert(available_pct, min_free_pct=10):
+    return available_pct &lt;= min_free_pct
+
+
+def load_alert(load1, cores, factor=1.5):
+    return load1 &gt; cores * factor
+
+
+def check_disk(threshold=80, path="/"):
+    """检查明确路径的用量；报告值和阈值都来自同一次检查."""
+    target = str(Path(path).expanduser())
+    out = run(["df", "-P", "-B1", "--", target])
+    lines = [line for line in out.splitlines() if line.strip()]
+    if len(lines) &lt; 2:
+        raise RuntimeError(f"df 输出缺少数据行：{out!r}")
+    fields = lines[-1].split(None, 5)
+    if len(fields) &lt; 5:
+        raise RuntimeError(f"df 数据行字段不足：{lines[-1]!r}")
+    try:
+        used = int(fields[2])
+        available = int(fields[3])
+    except ValueError as exc:
+        raise RuntimeError(f"df 字节数不是整数：{lines[-1]!r}") from exc
+    total = used + available
+    if total &lt;= 0:
+        raise RuntimeError(f"df 容量不是正数：{lines[-1]!r}")
+    usage = used * 100.0 / total
+    return (
+        disk_alert(usage, threshold),
+        f"路径 {target} 使用率 {usage:.1f}%（门槛 {threshold}%）",
+        {"DISK_PATH": target, "DISK_USAGE_PCT": usage},
+    )
+
+
+def check_memory(min_free_pct=10):
+    out = run(["free", "-m"])
+    lines = out.splitlines()
+    if len(lines) &lt; 2:
+        raise RuntimeError(f"free 输出缺少 Mem 行：{out!r}")
+    fields = lines[1].split()
+    if len(fields) &lt; 7:
+        raise RuntimeError(f"free Mem 行字段不足：{lines[1]!r}")
+    total, available = int(fields[1]), int(fields[6])
+    if total &lt;= 0:
+        raise RuntimeError(f"内存 total 不是正数：{total}")
+    pct = available * 100.0 / total
+    return (
+        memory_alert(pct, min_free_pct),
+        f"可用内存 {available}MB（{pct:.1f}%，门槛 ≤{min_free_pct}%）",
+        {
+            "MEM_TOTAL_MIB": float(total),
+            "MEM_AVAILABLE_MIB": float(available),
+            "MEM_AVAILABLE_PCT": pct,
+        },
+    )
+
+
+def check_load(factor=1.5):
+    cores = int(run(["nproc"]).strip())
+    if cores &lt;= 0:
+        raise RuntimeError(f"CPU 核数不是正数：{cores}")
+    load1 = os.getloadavg()[0]
+    threshold = cores * factor
+    return (
+        load_alert(load1, cores, factor),
+        f"1 分钟负载 {load1:.2f}（{cores} 核，门槛 &gt;{threshold:.1f}）",
+        {
+            "LOAD1": load1,
+            "LOAD_CORES": float(cores),
+            "LOAD_THRESHOLD": threshold,
+        },
+    )
+
+
+def systemctl_state(mode, name):
+    allowed = {
+        "is-active": {0: {"active"}, 3: {"inactive", "failed"}},
+        "is-enabled": {0: {"enabled"}, 1: {"disabled", "masked"}},
+    }
+    if mode not in allowed:
+        raise RuntimeError(f"不支持的 systemctl 查询模式：{mode!r}")
+    try:
+        result = subprocess.run(
+            ["systemctl", mode, name],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError(f"systemctl {mode} 无法执行：{exc}") from exc
+    value = result.stdout.strip()
+    error = result.stderr.strip()
+    accepted = allowed[mode].get(result.returncode, set())
+    if value not in accepted or error:
+        raise RuntimeError(
+            f"systemctl {mode} 状态未知：rc={result.returncode}，"
+            f"stdout={value!r}，stderr={error!r}"
+        )
+    return value
+
+
+def check_service(name="ssh.socket"):
+    active = systemctl_state("is-active", name)
+    enabled = systemctl_state("is-enabled", name)
+    bad = active != "active" or enabled != "enabled"
+    return (
+        bad,
+        f"服务 {name}：active={active}, enabled={enabled}",
+        {
+            "SERVICE_ACTIVE": active,
+            "SERVICE_ENABLED": enabled,
+        },
+    )
+
+
+def check_port(host="127.0.0.1", port=22):
+    try:
+        with socket.create_connection((host, port), timeout=2):
+            return (
+                False,
+                f"端口 {host}:{port} 可连接",
+                {"PROBE_TARGET": f"{host}:{port}", "PROBE_OK": 1.0},
+            )
+    except OSError as exc:
+        return (
+            True,
+            f"端口 {host}:{port} 不可连接：{exc}",
+            {"PROBE_TARGET": f"{host}:{port}", "PROBE_OK": 0.0},
+        )
+
+
+def collect_checks(args):
+    checks = [
+        ("磁盘", lambda: check_disk(args.disk_threshold, args.disk_path)),
+        ("内存", lambda: check_memory(args.memory_threshold)),
+        ("负载", lambda: check_load(args.load_factor)),
+    ]
+    if args.probe_port is not None:
+        checks.append(
+            ("端口", lambda: check_port(args.probe_host, args.probe_port))
+        )
+    elif not args.skip_service:
+        checks.append(("SSH入口", lambda: check_service(args.service)))
+
+    messages = []
+    alerts = []
+    fields = {}
+    for name, check in checks:
+        bad, message, values = check()
+        line = f"[{'告警' if bad else '正常'}] {name}：{message}"
+        messages.append(line)
+        fields.update(values)
+        if bad:
+            alerts.append(line)
+    return messages, alerts, fields
+
+
+def report_dir_for(args):
+    configured = args.report_dir or os.environ.get("REPORT_DIR")
+    if configured:
+        report_dir = Path(configured).expanduser()
+    else:
+        report_dir = Path(__file__).resolve().parent / "health-reports"
+    if report_dir.is_symlink():
+        raise RuntimeError(f"REPORT_DIR 不能是符号链接：{report_dir}")
+    if report_dir.exists() and not report_dir.is_dir():
+        raise RuntimeError(f"REPORT_DIR 不是普通目录：{report_dir}")
+    report_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if report_dir.is_symlink() or not report_dir.is_dir():
+        raise RuntimeError(f"REPORT_DIR 创建后身份异常：{report_dir}")
+    if report_dir.stat().st_uid != os.getuid():
+        raise RuntimeError(f"REPORT_DIR 不属于当前用户：{report_dir}")
+    return report_dir
+
+
+def write_report(status, exit_code, messages, fields, report_dir):
+    if status not in {"complete", "partial"}:
+        raise RuntimeError(f"报告 STATUS 非法：{status}")
+    stamp = f"{time.time_ns():020d}-{os.getpid():010d}"
+    current_path = report_dir / f"{REPORT_PREFIX}{stamp}.txt"
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    fd = os.open(current_path, flags, 0o600)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as report:
+            report.write(
+                f"GENERATED_AT={datetime.now().astimezone().isoformat(timespec='seconds')}\n"
+            )
+            report.write(f"STATUS={status}\n")
+            report.write(f"EXIT_CODE={exit_code}\n")
+            for key in sorted(fields):
+                value = fields[key]
+                if isinstance(value, float):
+                    if not math.isfinite(value):
+                        raise RuntimeError(f"{key} 不是有限数值：{value}")
+                    value = f"{value:.6f}".rstrip("0").rstrip(".")
+                report.write(f"{key}={value}\n")
+            report.write("CHECKS_BEGIN\n")
+            for line in messages:
+                report.write(line + "\n")
+            report.write("CHECKS_END\n")
+    except Exception:
+        try:
+            current_path.unlink()
+        except OSError:
+            pass
+        raise
+    return current_path
+
+
+def parse_complete_report(path):
+    path = Path(path)
+    if path.is_symlink() or not path.is_file():
+        return None
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeError):
+        return None
+    values = {}
+    for line in lines:
+        if "=" not in line:
+            continue
+        key, raw = line.split("=", 1)
+        if key in {"STATUS", "EXIT_CODE", "DISK_PATH", *REPORT_FIELDS}:
+            values[key] = raw
+    if values.get("STATUS") != "complete":
+        return None
+    if values.get("EXIT_CODE") not in {"0", "2"}:
+        return None
+    numeric = {}
+    for key in REPORT_FIELDS:
+        try:
+            number = float(values[key])
+        except (KeyError, ValueError):
+            return None
+        if not math.isfinite(number):
+            return None
+        numeric[key] = number
+    if not 0 &lt;= numeric["DISK_USAGE_PCT"] &lt;= 100:
+        return None
+    if not 0 &lt;= numeric["MEM_AVAILABLE_PCT"] &lt;= 100:
+        return None
+    if numeric["LOAD1"] &lt; 0:
+        return None
+    return {
+        "path": path,
+        "values": numeric,
+        "disk_path": values.get("DISK_PATH", "/"),
+    }
+
+
+def select_previous_report(current_path, disk_path):
+    current_path = Path(current_path)
+    match = REPORT_NAME_RE.fullmatch(current_path.name)
+    if not match:
+        raise RuntimeError(f"当前报告命名不合法：{current_path.name}")
+    current_key = match.group(1)
+    candidates = []
+    try:
+        entries = list(current_path.parent.iterdir())
+    except OSError as exc:
+        print(f"[历史] 目录读取失败，本次报告仍作为基线：{exc}", file=sys.stderr)
+        return None
+    for path in entries:
+        name_match = REPORT_NAME_RE.fullmatch(path.name)
+        if not name_match or name_match.group(1) &gt;= current_key:
+            continue
+        candidates.append((name_match.group(1), path))
+    for key, path in sorted(candidates, reverse=True):
+        parsed = parse_complete_report(path)
+        if parsed is None:
+            print(f"[历史] 跳过不可比较报告：{path.name}")
+            continue
+        if parsed["disk_path"] != disk_path:
+            print(
+                f"[历史] 跳过不同路径报告：{path.name} "
+                f"{parsed['disk_path']} != {disk_path}"
+            )
+            continue
+        return parsed
+    return None
+
+
+def comparison_lines(previous, fields, current_path, status, disk_path):
+    if status == "partial":
+        return [
+            "BASELINE_RESULT=current-partial-not-a-baseline",
+            "BASELINE_FILE=none",
+            "本次报告为 partial，不作为完整基线；partial 证据已保留.",
+        ]
+    if previous is None:
+        return [
+            "BASELINE_RESULT=new-complete-baseline",
+            "BASELINE_FILE=none",
+            f"CURRENT_DISK_PATH={disk_path}",
+            "无同路径历史完整报告，本次完整报告建立基线.",
+        ]
+    lines = [
+        "BASELINE_RESULT=compared",
+        f"BASELINE_FILE={previous['path']}",
+        f"CURRENT_FILE={current_path}",
+        f"BASELINE_DISK_PATH={previous['disk_path']}",
+        f"CURRENT_DISK_PATH={disk_path}",
+    ]
+    for key in REPORT_FIELDS:
+        old = previous["values"][key]
+        new = float(fields[key])
+        lines.append(f"COMPARE_{key}={old:g}-&gt;{new:g}")
+    return lines
+
+
+def make_metrics_handler(args):
+    class MetricsHandler(BaseHTTPRequestHandler):
+        server_version = "ServerHealthCheck/1.1"
+
+        def do_GET(self):
+            if self.path != "/metrics":
+                self.send_error(404, "Only /metrics is available")
+                return
+            try:
+                _, _, fields = collect_checks(args)
+                disk = float(fields["DISK_USAGE_PCT"])
+                memory = float(fields["MEM_AVAILABLE_PCT"])
+                load1 = float(fields["LOAD1"])
+            except Exception as exc:
+                body = f"# health-check failed\nhealth_check_up 0\n# error: {exc}\n"
+                self.send_response(503)
+                self.send_header("Content-Type", "text/plain; version=0.0.4")
+                self.send_header("Content-Length", str(len(body.encode("utf-8"))))
+                self.end_headers()
+                self.wfile.write(body.encode("utf-8"))
+                return
+            body = (
+                "# HELP health_disk_percent Disk usage percentage for the inspected path.\n"
+                "# TYPE health_disk_percent gauge\n"
+                f'health_disk_percent{{path="{args.disk_path}"}} {disk}\n'
+                "# HELP health_mem_available_percent Available memory percentage.\n"
+                "# TYPE health_mem_available_percent gauge\n"
+                f"health_mem_available_percent {memory}\n"
+                "# HELP health_load1 One-minute load average.\n"
+                "# TYPE health_load1 gauge\n"
+                f"health_load1 {load1}\n"
+                "# HELP health_check_up Last metric collection succeeded.\n"
+                "# TYPE health_check_up gauge\n"
+                "health_check_up 1\n"
+            )
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; version=0.0.4")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body.encode("utf-8"))))
+            self.end_headers()
+            self.wfile.write(body.encode("utf-8"))
+
+        def log_message(self, fmt, *args_):
+            print(
+                f"{self.address_string()} - [{self.log_date_time_string()}] "
+                f"{fmt % args_}",
+                file=sys.stderr,
+            )
+
+    return MetricsHandler
+
+
+def serve_metrics(args):
+    handler = make_metrics_handler(args)
+    try:
+        server = ThreadingHTTPServer(
+            (args.serve_host, args.serve_port),
+            handler,
+        )
+    except OSError as exc:
+        raise RuntimeError(
+            f"指标服务无法监听 {args.serve_host}:{args.serve_port}：{exc}"
+        ) from exc
+    server.daemon_threads = True
+    print(
+        f"METRICS_READY=http://{args.serve_host}:{args.serve_port}/metrics",
+        flush=True,
+    )
+    try:
+        server.serve_forever(poll_interval=0.5)
+    except KeyboardInterrupt:
+        print("METRICS_STOP=keyboard-interrupt", flush=True)
+    finally:
+        server.server_close()
+    return 0
+
+
+def parse_args(argv=None):
+    parser = CliParser(description="本机健康巡检")
+    parser.add_argument("--disk-threshold", type=int, default=80)
+    parser.add_argument("--disk-path", default="/")
+    parser.add_argument("--memory-threshold", type=float, default=10)
+    parser.add_argument("--load-factor", type=float, default=1.5)
+    parser.add_argument("--service", default="ssh.socket")
+    parser.add_argument("--skip-service", action="store_true")
+    parser.add_argument("--probe-port", type=int)
+    parser.add_argument("--probe-host", default="127.0.0.1")
+    parser.add_argument("--report-dir")
+    parser.add_argument("--serve", action="store_true")
+    parser.add_argument("--serve-host", default="127.0.0.1")
+    parser.add_argument("--serve-port", type=int, default=9101)
+    args = parser.parse_args(argv)
+    if not 0 &lt;= args.disk_threshold &lt;= 100:
+        parser.error("--disk-threshold 必须在 0..100")
+    if not 0 &lt;= args.memory_threshold &lt;= 100:
+        parser.error("--memory-threshold 必须在 0..100")
+    if args.load_factor &lt;= 0:
+        parser.error("--load-factor 必须大于 0")
+    if args.probe_port is not None and not 1 &lt;= args.probe_port &lt;= 65535:
+        parser.error("--probe-port 必须在 1..65535")
+    if not 1 &lt;= args.serve_port &lt;= 65535:
+        parser.error("--serve-port 必须在 1..65535")
+    if args.skip_service and args.probe_port is not None:
+        parser.error("--skip-service 与 --probe-port 不能同时使用")
+    if not Path(args.disk_path).exists():
+        parser.error(f"--disk-path 不存在：{args.disk_path}")
+    return args
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    if args.serve:
+        return serve_metrics(args)
+    try:
+        messages, alerts, fields = collect_checks(args)
+        status = "complete"
+        exit_code = 2 if alerts else 0
+    except Exception as exc:
+        messages = [f"[错误] 巡检失败：{exc}"]
+        fields = {}
+        alerts = []
+        status = "partial"
+        exit_code = 1
+    for line in messages:
+        print(line)
+    if alerts:
+        print(f"\n共 {len(alerts)} 项异常")
+    elif status == "complete":
+        print("\n全部正常")
+    try:
+        report_dir = report_dir_for(args)
+        current_path = write_report(
+            status,
+            exit_code,
+            messages,
+            fields,
+            report_dir,
+        )
+        print(f"报告已写入：{current_path}")
+        disk_path = fields.get("DISK_PATH", args.disk_path)
+        previous = (
+            select_previous_report(current_path, disk_path)
+            if status == "complete"
+            else None
+        )
+        for line in comparison_lines(
+            previous,
+            fields,
+            current_path,
+            status,
+            disk_path,
+        ):
+            print(line)
+    except Exception as exc:
+        print(f"[错误] 报告写入失败：{exc}", file=sys.stderr)
+        return 1
+    return exit_code
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        print("INTERRUPTED", file=sys.stderr)
+        sys.exit(130)</pre>
+</div>
+<div class="box2"><b>路径合同</b>：脚本入口固定为项目根 <span class="code">server_check.py</span>.参数错误只返回 1；成功检查没有告警返回 0；完整检查出现告警返回 2.命令行参数错误不生成报告，检查过程中的命令或数据处理失败会生成 <span class="code">STATUS=partial</span>.</div>
+
+<h3 id="sec-h3-006">步骤 2：用 Vim 保存并回读</h3>
+<p>复制完整文件正文后运行下块.进入 Vim 后按 <span class="code">i</span> 进入插入模式，粘贴正文，按 <span class="code">Esc</span>，输入 <span class="code">:wq</span> 保存退出.不要粘贴复制按钮文本.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>打开唯一脚本路径</b><br><span class="code-path">vim server_check.py</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-007">复制命令</button>
+  </div>
+  <pre id="code-10-007" data-code-role="host-command" data-code-language="bash" data-code-label="vim server_check.py" data-code-file="vim server_check.py" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+test -f "$PROJECT_DIR/.owner" &amp;&amp; test -f "$PROJECT_DIR/project.manifest" || exit 1
+test "$(sed -n '1p' "$PROJECT_DIR/.owner")" = "10-server-health-check-v1.4" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+vim server_check.py</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>编译、权限、哈希与关键行回读</b><br><span class="code-path">verify-server-check.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-008">复制命令</button>
+  </div>
+  <pre id="code-10-008" data-code-role="host-command" data-code-language="bash" data-code-label="verify-server-check.sh" data-code-file="verify-server-check.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+SCRIPT="$PROJECT_DIR/server_check.py"
+test -f "$SCRIPT" &amp;&amp; test ! -L "$SCRIPT" || exit 1
+chmod 0555 "$SCRIPT"
+python3 -m py_compile "$SCRIPT" || exit 1
+sha256sum -- "$SCRIPT" | tee "$PROJECT_DIR/docs/evidence/server-check.sha256"
+grep -nE '^def main\(|add_argument\("--serve"|serve_metrics' "$SCRIPT"
+test "$(grep -Ec '^def main\(' "$SCRIPT")" -eq 1 || exit 1
+test "$(grep -Fc 'add_argument("--serve"' "$SCRIPT")" -eq 1 || exit 1
+printf 'FILE_READBACK=PASS path=%s\n' "$SCRIPT"</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>保存回读样例</b><br><span class="code-path">file-readback.out</span></span>
+    <span class="read-only">只读样例，数值和路径随环境变化</span>
+  </div>
+  <pre id="code-10-009" data-code-role="output" data-code-language="text" data-code-label="file-readback.out" data-code-file="file-readback.out" tabindex="0">&lt;hash&gt;  /home/user/lab/server-health-check-runs/&lt;本轮&gt;/server_check.py
+112:def main(argv=None):
+145:    parser.add_argument("--serve", action="store_true")
+177:def serve_metrics(args):
+FILE_READBACK=PASS path=/home/user/lab/server-health-check-runs/&lt;本轮&gt;/server_check.py</pre>
+</div>
+
+<h3 id="sec-h3-007">步骤 3：验证运行、边界和故障闭环</h3>
+<p>先用较高磁盘门槛和跳过 systemd 的环境路线核对正常与告警输出，再验证参数错误.数值来自当次机器，不应照抄样例.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>本机三路 rc 回归</b><br><span class="code-path">run-local-matrix.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-010">复制命令</button>
+  </div>
+  <pre id="code-10-010" data-code-role="host-command" data-code-language="bash" data-code-label="run-local-matrix.sh" data-code-file="run-local-matrix.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+SCRIPT="$PROJECT_DIR/server_check.py"
+LOCAL_LOG="$PROJECT_DIR/docs/evidence/local-matrix.out"
+: &gt; "$LOCAL_LOG"
+set +e
+"$SCRIPT" --skip-service --disk-threshold 100 --memory-threshold 0 \
+  --load-factor 999 | tee -a "$LOCAL_LOG"
+normal_rc=${PIPESTATUS[0]}
+"$SCRIPT" --skip-service --disk-threshold 0 --memory-threshold 0 \
+  --load-factor 999 | tee -a "$LOCAL_LOG"
+alert_rc=${PIPESTATUS[0]}
+"$SCRIPT" --skip-service --probe-port 22 2&gt;&amp;1 | tee -a "$LOCAL_LOG"
+arg_rc=${PIPESTATUS[0]}
+set -e
+printf 'LOCAL_NORMAL_RC=%s LOCAL_ALERT_RC=%s LOCAL_ARG_RC=%s\n' \
+  "$normal_rc" "$alert_rc" "$arg_rc" | tee -a "$LOCAL_LOG"
+test "$normal_rc" -eq 0
+test "$alert_rc" -eq 2
+test "$arg_rc" -eq 1
+test "$(find "$PROJECT_DIR/health-reports" -maxdepth 1 -type f | wc -l)" -ge 2
+
+PROBE_TMP="$(mktemp -d "$PROJECT_DIR/health-runs/.probe-four.XXXXXX")"
+PROBE_PID=""
+cleanup_probe() {
+  probe_rc=$?
+  if [ -n "$PROBE_PID" ] &amp;&amp; kill -0 "$PROBE_PID" 2&gt;/dev/null; then
+    kill "$PROBE_PID" 2&gt;/dev/null || true
+    wait "$PROBE_PID" 2&gt;/dev/null || true
+  fi
+  if [ "$probe_rc" -eq 0 ]; then
+    rm -- "$PROBE_TMP/port" "$PROBE_TMP/server.log" 2&gt;/dev/null || true
+    rmdir -- "$PROBE_TMP"
+  else
+    printf 'PROBE_CHECK_CLEANUP=PRESERVED path=%s rc=%s\n' "$PROBE_TMP" "$probe_rc" &gt;&amp;2
+  fi
+  exit "$probe_rc"
+}
+trap cleanup_probe EXIT INT TERM HUP
+python3 - "$PROBE_TMP/port" &gt; "$PROBE_TMP/server.log" 2&gt;&amp;1 &lt;&lt;'PY' &amp;
+import socket
+import sys
+import time
+from pathlib import Path
+
+with socket.socket() as server:
+    server.bind(("127.0.0.1", 0))
+    server.listen(1)
+    Path(sys.argv[1]).write_text(str(server.getsockname()[1]), encoding="utf-8")
+    connection, _ = server.accept()
+    with connection:
+        time.sleep(0.2)
+PY
+PROBE_PID=$!
+for _ in $(seq 1 40); do
+  [ -s "$PROBE_TMP/port" ] &amp;&amp; break
+  kill -0 "$PROBE_PID" 2&gt;/dev/null || exit 1
+  sleep 0.1
+done
+PROBE_PORT="$(cat -- "$PROBE_TMP/port")"
+case "$PROBE_PORT" in ''|*[!0-9]*) exit 1 ;; esac
+"$SCRIPT" --disk-threshold 100 --memory-threshold 0 --load-factor 999 \
+  --probe-port "$PROBE_PORT" | tee "$PROJECT_DIR/docs/evidence/four-checks.out"
+probe_check_rc=${PIPESTATUS[0]}
+test "$probe_check_rc" -eq 0
+wait "$PROBE_PID" 2&gt;/dev/null || true
+PROBE_PID=""
+for name in 磁盘 内存 负载 端口; do
+  grep -Fq "[正常] $name" "$PROJECT_DIR/docs/evidence/four-checks.out"
+done
+printf 'PORT_PROBE=PASS checks=4 rc=%s\n' "$probe_check_rc" \
+  | tee -a "$PROJECT_DIR/docs/evidence/four-checks.out"
+trap - EXIT INT TERM HUP
+cleanup_probe</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>四项成功检查与端口探活样例</b><br><span class="code-path">four-checks.out</span></span>
+    <span class="read-only">只读样例，数值和路径随环境变化</span>
+  </div>
+  <pre id="code-10-011" data-code-role="output" data-code-language="text" data-code-label="four-checks.out" data-code-file="four-checks.out" tabindex="0">[正常] 磁盘：路径 / 使用率 42.0%（门槛 100%）
+[正常] 内存：可用内存 3120MB（78.0%，门槛 ≤0%）
+[正常] 负载：1 分钟负载 0.31（4 核，门槛 &gt;5994.0）
+[正常] 端口：端口 127.0.0.1:&lt;临时端口&gt; 可连接
+全部正常
+报告已写入：/home/user/lab/server-health-check-runs/&lt;本轮&gt;/health-reports/server-check-&lt;纳秒&gt;-&lt;PID&gt;.txt
+BASELINE_RESULT=new-complete-baseline
+BASELINE_FILE=none
+CURRENT_DISK_PATH=/
+PORT_PROBE=PASS checks=4 rc=0</pre>
+</div>
+<p>磁盘检查使用明确路径并输出路径、百分比和门槛.79／80／81 与内存 9.9／10.0／10.1 边界可先通过纯函数测试，不要求把真实根分区填满.</p>
+<p>在项目根执行 <span class="code cmd">vim tests/test_boundaries.py</span>，按 <span class="code">i</span>、粘贴下一块正文、<span class="code">Esc</span>、<span class="code">:wq</span> 保存.工具栏会在正文上方显示相同目标路径.填盘脚本按 <span class="code cmd">vim disk_fill_test.sh</span> 保存到项目根.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>磁盘与内存边界测试正文</b><br><span class="code-path">server-health-check/tests/test_boundaries.py</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-012">复制正文</button>
+  </div>
+  <pre id="code-10-012" data-code-role="file-content" data-code-language="python" data-code-label="server-health-check/tests/test_boundaries.py" data-code-file="server-health-check/tests/test_boundaries.py" tabindex="0">#!/usr/bin/env python3
+"""无需填满真实根分区就能复核 79、80、81 与内存边界."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from server_check import disk_alert, memory_alert
+
+
+cases = [
+    ("disk-79", disk_alert(79.0, 80), False),
+    ("disk-80", disk_alert(80.0, 80), True),
+    ("disk-81", disk_alert(81.0, 80), True),
+    ("memory-9.9", memory_alert(9.9, 10), True),
+    ("memory-10.0", memory_alert(10.0, 10), True),
+    ("memory-10.1", memory_alert(10.1, 10), False),
+]
+for name, actual, expected in cases:
+    if actual is not expected:
+        raise AssertionError(f"{name}: expected {expected}, got {actual}")
+    print(f"BOUNDARY_{name}=PASS")
+print("DISK_MEMORY_BOUNDARIES=PASS")</pre>
+</div>
+<p class="note">复制测试正文到 Vim，按 <span class="code">i</span>、粘贴、<span class="code">Esc</span>、<span class="code">:wq</span> 保存.工具栏同时显示目标路径.脚本会把项目根加入 <span class="code">sys.path</span>，所以从任意当前目录都能执行.</p>
+<div class="rule"><b>真实填盘只做隔离卷</b>：先在项目根保存下方脚本.若一次性 VM 或 loop 隔离卷可达 81%，在当前终端设置 <span class="code">DISK_TEST_ROOT</span> 和 <span class="code">DISK_TEST_CONFIRM=DISPOSABLE_VM_OR_ISOLATED_VOLUME</span>，再运行下一块；若要继续验证 7-05 的 FIRING，再设置 <span class="code">DISK_TEST_KEEP=1</span>.脚本按同一路径、默认 80 门槛执行、观察 rc，并在成功后保留可核对 manifest，失败保留现场，普通模式成功精确删除本次大文件.未设置环境时只记录 <span class="code">ENV_BLOCKED</span>，不伪造满盘.</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>隔离卷填盘与恢复脚本</b><br><span class="code-path">disk_fill_test.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-013">复制正文</button>
+  </div>
+  <pre id="code-10-013" data-code-role="file-content" data-code-language="bash" data-code-label="disk_fill_test.sh" data-code-file="disk_fill_test.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'DISK_FILL_TEST=FAIL reason=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  fail "project-verifier"
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" ||
+  fail "project-identity"
+SCRIPT="$PROJECT_DIR/server_check.py"
+[ -f "$SCRIPT" ] &amp;&amp; [ ! -L "$SCRIPT" ] || fail "server-check"
+
+if [ "${DISK_TEST_CLEANUP_MANIFEST:-}" = "1" ]; then
+  manifest="$PROJECT_DIR/docs/evidence/disk-alert-retained.manifest"
+  [ -f "$manifest" ] &amp;&amp; [ ! -L "$manifest" ] || fail "cleanup-manifest"
+  retained_path="$(sed -n 's/^BIGFILE=//p' "$manifest")"
+  retained_inode="$(sed -n 's/^BIGFILE_INODE=//p' "$manifest")"
+  [ -n "$retained_path" ] &amp;&amp; [ -n "$retained_inode" ] || fail "cleanup-manifest-values"
+  case "$retained_path" in "$HOME"/lab/*) ;; *) fail "cleanup-outside-home-lab" ;; esac
+  [ -f "$retained_path" ] &amp;&amp; [ ! -L "$retained_path" ] || fail "cleanup-file"
+  [ "$(stat -c '%d:%i' -- "$retained_path")" = "$retained_inode" ] ||
+    fail "cleanup-inode"
+  [ "$(stat -c '%u' -- "$retained_path")" = "$(id -u)" ] ||
+    fail "cleanup-owner"
+  rm -- "$retained_path"
+  [ ! -e "$retained_path" ] &amp;&amp; [ ! -L "$retained_path" ] ||
+    fail "cleanup-unverified"
+  rm -- "$manifest"
+  printf 'DISK_TEST_CLEANUP=PASS path=%s inode=%s\n' "$retained_path" "$retained_inode"
+  exit 0
+fi
+
+DISK_TEST_ROOT="${DISK_TEST_ROOT:-}"
+DISK_TEST_CONFIRM="${DISK_TEST_CONFIRM:-}"
+DISK_TEST_KEEP="${DISK_TEST_KEEP:-0}"
+[ -n "$DISK_TEST_ROOT" ] &amp;&amp; [ -d "$DISK_TEST_ROOT" ] &amp;&amp;
+  [ ! -L "$DISK_TEST_ROOT" ] || fail "ENV_BLOCKED=isolated-volume"
+[ "$DISK_TEST_CONFIRM" = "DISPOSABLE_VM_OR_ISOLATED_VOLUME" ] ||
+  fail "UNSAFE_NOT_RUN=confirmation-required"
+
+disk_real="$(realpath -e -- "$DISK_TEST_ROOT")"
+case "$disk_real" in
+  "$HOME"/lab/*) ;;
+  *) fail "isolated-path-outside-home-lab" ;;
+esac
+mount_info="$(findmnt -n -o TARGET,SOURCE,FSTYPE --target "$disk_real")" ||
+  fail "mount-query"
+mount_target="$(printf '%s\n' "$mount_info" | awk '{print $1}')"
+mount_source="$(printf '%s\n' "$mount_info" | awk '{print $2}')"
+[ "$mount_target" != "/" ] || fail "root-filesystem-is-forbidden"
+case "$mount_source" in
+  /dev/loop*) ;;
+  *)
+    [ "${TEXTBOOK_DISPOSABLE_VM:-0}" = "1" ] ||
+      fail "ENV_BLOCKED=non-loop-volume"
+    ;;
+esac
+
+avail="$(df -B1 --output=avail -- "$disk_real" | tail -n 1 | tr -d ' ')"
+required=$((2 * 1024 * 1024 * 1024))
+[ "${avail:-0}" -ge "$required" ] || fail "insufficient-space"
+BIGFILE="$(mktemp "$disk_real/disk-alert-test.XXXXXX")" ||
+  fail "bigfile-create"
+BIGFILE_INODE="$(stat -c '%d:%i' -- "$BIGFILE")"
+cleanup() {
+  rc=$?
+  trap - EXIT INT TERM HUP
+  if [ -f "$BIGFILE" ] &amp;&amp; [ ! -L "$BIGFILE" ] &amp;&amp;
+    [ "$(stat -c '%d:%i' -- "$BIGFILE" 2&gt;/dev/null)" = "$BIGFILE_INODE" ] &amp;&amp;
+    [ "$rc" -eq 0 ] &amp;&amp; [ "$DISK_TEST_KEEP" = "1" ]
+  then
+    cat &gt; "$PROJECT_DIR/docs/evidence/disk-alert-retained.manifest" &lt;&lt;EOF
+PROJECT_DIR=$PROJECT_DIR
+DISK_TEST_ROOT=$disk_real
+BIGFILE=$BIGFILE
+BIGFILE_INODE=$BIGFILE_INODE
+USAGE_PCT=$used
+EOF
+    chmod 600 -- "$PROJECT_DIR/docs/evidence/disk-alert-retained.manifest"
+    printf 'DISK_CLEANUP=PRESERVED_FOR_ALERT manifest=%s\n' \
+      "$PROJECT_DIR/docs/evidence/disk-alert-retained.manifest"
+  elif [ "$rc" -eq 0 ] &amp;&amp; [ -f "$BIGFILE" ] &amp;&amp; [ ! -L "$BIGFILE" ] &amp;&amp;
+    [ "$(stat -c '%d:%i' -- "$BIGFILE" 2&gt;/dev/null)" = "$BIGFILE_INODE" ]
+  then
+    rm -- "$BIGFILE"
+    printf 'DISK_CLEANUP=PASS\n'
+  else
+    printf 'DISK_CLEANUP=PRESERVED path=%s inode=%s\n' "$BIGFILE" "$BIGFILE_INODE"
+    [ "$rc" -ne 0 ] || rc=1
+  fi
+  exit "$rc"
+}
+trap cleanup EXIT INT TERM HUP
+
+reached=0
+for i in $(seq 1 96); do
+  dd if=/dev/zero of="$BIGFILE" bs=32M count=1 oflag=append conv=notrunc status=none ||
+    fail "write-step"
+  used="$(df --output=pcent -- "$disk_real" | tail -n 1 | tr -dc '0-9')"
+  [ -n "$used" ] || fail "usage-query"
+  [ "$used" -lt 81 ] || {
+    reached=1
+    break
+  }
+done
+[ "$reached" -eq 1 ] ||
+  fail "target-not-reached=$used"
+
+set +e
+REPORT_DIR="$PROJECT_DIR/health-reports" python3 "$SCRIPT" \
+  --disk-path "$disk_real" \
+  --disk-threshold 80 \
+  --skip-service \
+  --memory-threshold 0 \
+  --load-factor 999 &gt; "$PROJECT_DIR/docs/evidence/disk-fill-check.out" \
+  2&gt; "$PROJECT_DIR/docs/evidence/disk-fill-check.err"
+check_rc=$?
+set -e
+[ "$check_rc" -eq 2 ] ||
+  fail "server-check-rc=$check_rc"
+grep -Fq "路径 $disk_real 使用率" "$PROJECT_DIR/docs/evidence/disk-fill-check.out" ||
+  fail "checked-path-not-in-output"
+grep -Fq "（门槛 80%）" "$PROJECT_DIR/docs/evidence/disk-fill-check.out" ||
+  fail "threshold-not-in-output"
+df -B1 --output=target,used,avail,pcent -- "$disk_real" |
+  tee "$PROJECT_DIR/docs/evidence/disk-fill-df.txt"
+printf 'DISK_FILL_TEST=PASS path=%s usage_ge=81 threshold=80 server_rc=2\n' "$disk_real"</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>运行边界测试与可选隔离填盘</b><br><span class="code-path">run-boundaries-and-isolated-disk.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-014">复制命令</button>
+  </div>
+  <pre id="code-10-014" data-code-role="host-command" data-code-language="bash" data-code-label="run-boundaries-and-isolated-disk.sh" data-code-file="run-boundaries-and-isolated-disk.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+test -f tests/test_boundaries.py &amp;&amp; test ! -L tests/test_boundaries.py || exit 1
+python3 tests/test_boundaries.py | tee docs/evidence/disk-memory-boundaries.txt
+if [ -n "${DISK_TEST_ROOT:-}" ]; then
+  test -f disk_fill_test.sh &amp;&amp; test ! -L disk_fill_test.sh || exit 1
+  DISK_TEST_ROOT="$DISK_TEST_ROOT" \
+  DISK_TEST_CONFIRM="${DISK_TEST_CONFIRM:-}" \
+  DISK_TEST_KEEP="${DISK_TEST_KEEP:-0}" \
+    bash disk_fill_test.sh | tee docs/evidence/disk-fill.out
+else
+  printf 'DISK_FILL_TEST=ENV_BLOCKED source-variable-not-set\n' \
+    | tee docs/evidence/disk-fill.out
+fi</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>81% 隔离卷样例</b><br><span class="code-path">disk-fill.out</span></span>
+    <span class="read-only">只读样例，数值和路径随环境变化</span>
+  </div>
+  <pre id="code-10-015" data-code-role="output" data-code-language="text" data-code-label="disk-fill.out" data-code-file="disk-fill.out" tabindex="0">Mounted on                                            Used       Avail Use%
+/home/user/lab/disk-isolated                         1980403712 474845184 81%
+DISK_FILL_TEST=PASS path=/home/user/lab/disk-isolated usage_ge=81 threshold=80 server_rc=2
+DISK_CLEANUP=PASS</pre>
+</div>
+
+<h3 id="sec-h3-008">步骤 4：故障与恢复判定</h3>
+<p>命令缺失、空输出、未知 systemd 状态、不可解析数值都属于脚本自身失败.完整检查失败写成 partial，并保留路径；已经得到的部分值不能冒充完整报告.服务实验中若停止 SSH socket，必须使用本地控制台并在同一 unit 上恢复 active 与 enabled 两项.</p>
+<div class="stage-card"><b>7-02 完成判据</b>：唯一脚本通过编译与两处关键行回读；正常 0、告警 2、参数错误 1；79／80／81 和内存 9.9／10.0／10.1 边界符合合同；隔离卷输出与 <span class="code">df</span> 指向同一路径；失败报告保留且不写 PASS.</div>
+
+<h2 id="sec-h2-003" class="chapter-start">7-03 输出报告与历史对比</h2>
+<p><b>留档解决“今天不对还是一直不对”</b>.报告唯一命名，完整与 partial 分开标注；历史选择只接受最近的完整、有效、范围合理报告.</p>
+<h3 id="sec-h3-009">步骤 1：理解并验证报告选择</h3>
+<p>唯一脚本已经包含 <span class="code">write_report()</span>、<span class="code">parse_complete_report()</span> 与 <span class="code">select_previous_report()</span>.不要再次追加同名函数，只做静态回读和运行验证.</p>
+
+<div class="code-card output-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>历史选择样例</b><br><span class="code-path">report-history.out</span></span>
+    <span class="read-only">只读样例，数值和路径随环境变化</span>
+  </div>
+  <pre id="code-10-016" data-code-role="output" data-code-language="text" data-code-label="report-history.out" data-code-file="report-history.out" tabindex="0">[正常] 磁盘：路径 / 使用率 42.0%（门槛 100%）
+报告已写入：/home/user/lab/server-health-check-runs/&lt;本轮&gt;/health-reports/server-check-01700000000000123456-0000003456.txt
+[历史] 跳过不可比较报告：server-check-01700000000000099999-0000003450.txt
+BASELINE_FILE=/home/user/lab/server-health-check-runs/&lt;本轮&gt;/health-reports/server-check-01700000000000054321-0000003440.txt
+COMPARE_DISK_USAGE_PCT=41.5-&gt;42.0
+BASELINE_RESULT=compared
+BASELINE_DISK_PATH=/
+CURRENT_DISK_PATH=/</pre>
+</div>
+<p>在项目根执行 <span class="code cmd">vim tests/test_history_assets.sh</span>，复制下一块并保存.测试使用本次目录的 EXIT trap：成功只删本轮临时目录，失败保留路径.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>partial、损坏报告与正常重试测试</b><br><span class="code-path">tests/test_history_assets.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-017">复制正文</button>
+  </div>
+  <pre id="code-10-017" data-code-role="file-content" data-code-language="bash" data-code-label="tests/test_history_assets.sh" data-code-file="tests/test_history_assets.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" &amp;&amp; pwd -P)"
+ASSET_DIR="${ASSET_DIR:-$SCRIPT_DIR}"
+T="$(mktemp -d /tmp/history-10.XXXXXX)"
+cp -- "$ASSET_DIR/server_check.py" "$T/server_check.py"
+mkdir "$T/reports"
+
+cleanup() {
+  rc=$?
+  trap - EXIT INT TERM HUP
+  if [ "$rc" -eq 0 ]; then
+    rm -r -- "$T"
+    printf 'HISTORY_TEST_CLEANUP=PASS\n'
+  else
+    printf 'HISTORY_TEST_CLEANUP=PRESERVED path=%s rc=%s\n' "$T" "$rc" &gt;&amp;2
+  fi
+  exit "$rc"
+}
+trap cleanup EXIT INT TERM HUP
+
+run_check() {
+  local name="$1"
+  shift
+  set +e
+  python3 "$T/server_check.py" --report-dir "$T/reports" \
+    --skip-service --disk-threshold 100 --memory-threshold 0 \
+    --load-factor 999 "$@" &gt; "$T/$name.out" 2&gt; "$T/$name.err"
+  local rc=$?
+  set -e
+  printf '%s=%s\n' "$name" "$rc" &gt; "$T/$name.rc"
+  return 0
+}
+
+run_check complete-one
+test "$(cut -d= -f2 "$T/complete-one.rc")" -eq 0
+VALID_BASELINE="$(sed -n 's/^报告已写入：//p' "$T/complete-one.out")"
+test -f "$VALID_BASELINE"
+grep -Fq 'BASELINE_RESULT=new-complete-baseline' "$T/complete-one.out"
+if grep -Fq 'partial 或损坏' "$T/complete-one.out"; then
+  echo "complete 无历史时错误提到 partial 或损坏" &gt;&amp;2
+  exit 1
+fi
+
+set +e
+python3 "$T/server_check.py" --report-dir "$T/reports" \
+  --service definitely-not-a-unit --disk-threshold 100 \
+  --memory-threshold 0 --load-factor 999 &gt; "$T/partial.out" 2&gt; "$T/partial.err"
+PARTIAL_RC=$?
+set -e
+test "$PARTIAL_RC" -eq 1
+PARTIAL_PATH="$(sed -n 's/^报告已写入：//p' "$T/partial.out")"
+grep -Fqx 'STATUS=partial' "$PARTIAL_PATH"
+grep -Fq 'BASELINE_RESULT=current-partial-not-a-baseline' "$T/partial.out"
+if grep -Fq '本次报告成为新的完整基线' "$T/partial.out"; then
+  echo "partial 被错误称为完整基线" &gt;&amp;2
+  exit 1
+fi
+
+python3 "$T/server_check.py" --report-dir "$T/reports" \
+  --skip-service --disk-threshold 100 --memory-threshold 0 \
+  --load-factor 999 &gt; "$T/after-partial.out" 2&gt; "$T/after-partial.err"
+grep -Fq "BASELINE_FILE=$VALID_BASELINE" "$T/after-partial.out"
+AFTER_PARTIAL_PATH="$(sed -n 's/^报告已写入：//p' "$T/after-partial.out")"
+
+future_stamp="$(python3 -c 'import time; print(f"{time.time_ns():020d}-0000000001")')"
+cat &gt; "$T/reports/server-check-$future_stamp.txt" &lt;&lt;'EOF'
+STATUS=complete
+EXIT_CODE=0
+DISK_USAGE_PCT=NaN
+MEM_AVAILABLE_PCT=50
+LOAD1=0.1
+EOF
+future_stamp2="$(python3 -c 'import time; print(f"{time.time_ns() + 1_000_000:020d}-0000000002")')"
+cat &gt; "$T/reports/server-check-$future_stamp2.txt" &lt;&lt;'EOF'
+STATUS=complete
+EXIT_CODE=0
+DISK_USAGE_PCT=101
+MEM_AVAILABLE_PCT=50
+LOAD1=0.1
+EOF
+
+python3 "$T/server_check.py" --report-dir "$T/reports" \
+  --skip-service --disk-threshold 100 --memory-threshold 0 \
+  --load-factor 999 &gt; "$T/after-corrupt.out" 2&gt; "$T/after-corrupt.err"
+grep -Fq '跳过不可比较报告' "$T/after-corrupt.out"
+grep -Fq "BASELINE_FILE=$AFTER_PARTIAL_PATH" "$T/after-corrupt.out"
+AFTER_CORRUPT_PATH="$(sed -n 's/^报告已写入：//p' "$T/after-corrupt.out")"
+test -f "$PARTIAL_PATH"
+
+run_check complete-other-path --disk-path "$T"
+test "$(cut -d= -f2 "$T/complete-other-path.rc")" -eq 0
+grep -Fq 'BASELINE_RESULT=new-complete-baseline' "$T/complete-other-path.out"
+grep -Fq "CURRENT_DISK_PATH=$T" "$T/complete-other-path.out"
+
+python3 "$T/server_check.py" --report-dir "$T/reports" \
+  --skip-service --disk-threshold 100 --memory-threshold 0 \
+  --load-factor 999 &gt; "$T/after-other-path.out" 2&gt; "$T/after-other-path.err"
+grep -Fq '跳过不同路径报告' "$T/after-other-path.out"
+grep -Fq "BASELINE_FILE=$AFTER_CORRUPT_PATH" "$T/after-other-path.out"
+
+mkdir "$T/partial-only"
+set +e
+python3 "$T/server_check.py" --report-dir "$T/partial-only" \
+  --service definitely-not-a-unit &gt; "$T/partial-only.out" 2&gt; "$T/partial-only.err"
+PARTIAL_ONLY_RC=$?
+set -e
+test "$PARTIAL_ONLY_RC" -eq 1
+grep -Fq 'BASELINE_RESULT=current-partial-not-a-baseline' "$T/partial-only.out"
+
+set +e
+python3 "$T/server_check.py" --report-dir "$T/reports" \
+  --skip-service --disk-threshold 0 &gt; "$T/alert.out" 2&gt; "$T/alert.err"
+ALERT_RC=$?
+python3 "$T/server_check.py" --report-dir "$T/reports" \
+  --skip-service --probe-port 22 &gt; "$T/arg.out" 2&gt; "$T/arg.err"
+ARG_RC=$?
+set -e
+test "$ALERT_RC" -eq 2
+test "$ARG_RC" -eq 1
+grep -Fq '参数错误' "$T/arg.err"
+
+printf 'HISTORY_PARTIAL_TEST=PASS partial_rc=%s preserved=%s\n' "$PARTIAL_RC" "$PARTIAL_PATH"
+printf 'HISTORY_COMPLETE_RETRY=PASS baseline=%s\n' "$VALID_BASELINE"
+printf 'HISTORY_CORRUPT_SKIP=PASS\n'
+printf 'HISTORY_DIFFERENT_PATH_SKIP=PASS\n'
+printf 'HISTORY_PARTIAL_ONLY_NOT_BASELINE=PASS\n'
+printf 'HISTORY_ALERT_RC=%s HISTORY_PARAM_RC=%s\n' "$ALERT_RC" "$ARG_RC"</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>执行历史故障回归</b><br><span class="code-path">bash tests/test_history_assets.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-018">复制命令</button>
+  </div>
+  <pre id="code-10-018" data-code-role="host-command" data-code-language="bash" data-code-label="bash tests/test_history_assets.sh" data-code-file="bash tests/test_history_assets.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+ASSET_DIR="$PROJECT_DIR" bash tests/test_history_assets.sh | tee docs/evidence/history-test.out</pre>
+</div>
+<div class="box2"><b>状态规则</b>：<span class="code">STATUS!=complete</span>、字段缺失、NaN／Inf、越界值都跳过并保留.历史还必须与当前 <span class="code">DISK_PATH</span> 相同.<span class="code">partial</span> 输出“不作为完整基线”；只有 <span class="code">complete</span> 且没有同路径历史时才输出“本次建立完整基线”.跨路径报告不参与趋势比较.</div>
+
+<h3 id="sec-h3-010">步骤 2：准备唯一课程行并手工精确追加</h3>
+<p><b>普通用户无法用 crontab 命令原子完成“比较后写入”</b>.因此脚本不覆盖整张用户表，只保存基线和唯一课程行.用户运行 <span class="code">crontab -e</span>，手工追加完整一行并保存，再运行只读核对.任何并发新增都不由本脚本重写.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>cron 安装准备正文</b><br><span class="code-path">cron_install.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-019">复制正文</button>
+  </div>
+  <pre id="code-10-019" data-code-role="file-content" data-code-language="bash" data-code-label="cron_install.sh" data-code-file="cron_install.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'CRON_INSTALL=FAIL reason=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  fail "project-verifier"
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || fail "project-identity"
+SCRIPT="$PROJECT_DIR/server_check.py"
+CRON_STATE="$PROJECT_DIR/cron-state"
+CRON_LOG="$PROJECT_DIR/health.log"
+OWNER_VALUE="10-7-03-cron-owner"
+
+[ -f "$SCRIPT" ] &amp;&amp; [ ! -L "$SCRIPT" ] &amp;&amp; [ -x "$SCRIPT" ] ||
+  fail "server-check-not-executable"
+
+read_crontab() {
+  local out_file="$1" err_file="$2" rc
+  if crontab -l &gt; "$out_file" 2&gt; "$err_file"; then
+    rc=0
+  else
+    rc=$?
+  fi
+  case "$rc" in
+    0) printf 'present\n' ;;
+    1)
+      [ "$(tr -d '\r\n' &lt; "$err_file")" = "no crontab for $(id -un)" ] ||
+        return 1
+      : &gt; "$out_file"
+      printf 'absent\n'
+      ;;
+    *) return 1 ;;
+  esac
+}
+
+if [ -f "$CRON_STATE/.owner" ] &amp;&amp; [ ! -L "$CRON_STATE/.owner" ]; then
+  [ "$(tr -d '\r\n' &lt; "$CRON_STATE/.owner")" = "$OWNER_VALUE" ] ||
+    fail "cron-owner-value"
+  manifest_value() {
+    awk -F= -v key="$1" '$1 == key {sub(/^[^=]*=/, ""); print; found=1; exit}
+      END {if (!found) exit 2}' "$CRON_STATE/state.manifest"
+  }
+  [ "$(manifest_value PROJECT_DIR)" = "$PROJECT_DIR" ] || fail "manifest-path"
+  CRON_MARK="$(manifest_value CRON_MARK)" || fail "manifest-mark"
+  BASE="$CRON_STATE/crontab.base"
+  COURSE_LINE="$CRON_STATE/course.line"
+  [ -f "$BASE" ] &amp;&amp; [ ! -L "$BASE" ] || fail "baseline"
+  [ -f "$COURSE_LINE" ] &amp;&amp; [ ! -L "$COURSE_LINE" ] &amp;&amp;
+    [ "$(wc -l &lt; "$COURSE_LINE")" -eq 1 ] || fail "course-line"
+  grep -Fq -- "$CRON_MARK" "$COURSE_LINE" || fail "course-marker"
+  CURRENT="$CRON_STATE/verify.current"
+  CURRENT_STATE="$(read_crontab "$CURRENT" "$CRON_STATE/verify.err")" ||
+    fail "read-error"
+  [ "$CURRENT_STATE" = present ] || fail "crontab-absent"
+  [ "$(grep -Fxc -- "$(cat -- "$COURSE_LINE")" "$CURRENT" || true)" -eq 1 ] ||
+    fail "exact-course-line-count"
+  while IFS= read -r baseline_line; do
+    [ -z "$baseline_line" ] &amp;&amp; continue
+    grep -Fqx -- "$baseline_line" "$CURRENT" ||
+      fail "baseline-line-missing:$baseline_line"
+  done &lt; "$BASE"
+  comm -13 &lt;(LC_ALL=C sort -u "$BASE") \
+    &lt;(LC_ALL=C sort -u "$CURRENT") &gt; "$CRON_STATE/install.additions" || true
+  printf 'CRON_INSTALL=MANUAL_VERIFIED\n'
+  printf 'CRON_MARK_COUNT=1\n'
+  printf 'BASELINE_EXTERNAL_LINES_PRESERVED=1\n'
+  printf 'CURRENT=%s\n' "$CURRENT"
+  cat -- "$CRON_STATE/install.additions"
+  exit 0
+fi
+
+[ ! -e "$CRON_STATE/.owner" ] &amp;&amp; [ ! -L "$CRON_STATE/.owner" ] ||
+  fail "cron-state-owner-invalid"
+
+BASE="$CRON_STATE/crontab.base"
+ORIGINAL_STATE="$(read_crontab "$BASE" "$CRON_STATE/read.err")" ||
+  fail "initial-read"
+if grep -Fq -- '# textbook-10-7-03:' "$BASE"; then
+  fail "existing-course-marker"
+fi
+
+TOKEN="$(date +%Y%m%d%H%M%S%N)-$$"
+CRON_MARK="# textbook-10-7-03:$TOKEN"
+COURSE_LINE="$CRON_STATE/course.line"
+{
+  printf '*/2 * * * * if /usr/bin/python3 '
+  printf '%q ' "$SCRIPT"
+  printf '&gt;&gt; '
+  printf '%q ' "$CRON_LOG"
+  printf '2&gt;&gt; '
+  printf '%q ' "$CRON_LOG"
+  printf '; then cron_rc=0; else cron_rc=$?; fi; '
+  printf 'if [ "$cron_rc" -eq 0 ] || [ "$cron_rc" -eq 2 ]; then echo '
+  printf '%q ' "CRON_CHECK_DONE=$TOKEN"
+  printf '&gt;&gt; '
+  printf '%q ' "$CRON_LOG"
+  printf '; else echo '
+  printf '%q ' "CRON_CHECK_FAILED=$TOKEN"
+  printf '&gt;&gt; '
+  printf '%q ' "$CRON_LOG"
+  printf '; fi; exit "$cron_rc" '
+  printf '%s\n' "$CRON_MARK"
+} &gt; "$COURSE_LINE"
+[ "$(wc -l &lt; "$COURSE_LINE")" -eq 1 ] || fail "course-line-count"
+
+printf '%s\n' "$OWNER_VALUE" &gt; "$CRON_STATE/.owner"
+cat &gt; "$CRON_STATE/state.manifest" &lt;&lt;EOF
+OWNER=$OWNER_VALUE
+ORIGINAL_STATE=$ORIGINAL_STATE
+CRON_MARK=$CRON_MARK
+TOKEN=$TOKEN
+PROJECT_DIR=$PROJECT_DIR
+SCRIPT=$SCRIPT
+CRON_LOG=$CRON_LOG
+INSTALL_PROTOCOL=manual-exact-append
+EOF
+chmod 600 -- "$CRON_STATE/.owner" "$CRON_STATE/state.manifest" "$COURSE_LINE"
+
+printf 'CRON_PREPARE=PASS install=manual-exact-append\n'
+printf 'NEXT_COMMAND=crontab -e\n'
+printf 'APPEND_EXACT_LINE=%s\n' "$(cat -- "$COURSE_LINE")"
+printf 'AFTER_SAVE=rerun:bash cron_install.sh\n'
+printf 'CRON_STATE=%s\n' "$CRON_STATE"</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>生成基线、手工追加并核对本次课程行</b><br><span class="code-path">bash cron_install.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-020">复制命令</button>
+  </div>
+  <pre id="code-10-020" data-code-role="host-command" data-code-language="bash" data-code-label="bash cron_install.sh" data-code-file="bash cron_install.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+bash cron_install.sh | tee docs/evidence/cron-install.out</pre>
+</div>
+<div class="rule"><b>手工操作边界</b>：第一次运行只生成基线、课程行和指令；按输出执行 <span class="code">crontab -e</span>，只在原表基础上追加 <span class="code">APPEND_EXACT_LINE</span> 显示的完整一行，保存退出.随后<b>再次运行同一块</b>，脚本切换为只读核对并输出 <span class="code">MANUAL_VERIFIED</span>；脚本从不覆盖整张用户表.</div>
+<div class="rule"><b>零整表删除</b>：任何路径都不调用删除当前用户整张 cron 表的命令.手工编辑期间若有外来变化，保留当前表；核对只要求原基线行和唯一课程完整行同时存在.</div>
+
+<h3 id="sec-h3-011">步骤 3：手工只删完整课程行</h3>
+<p>恢复脚本只读当前表并给出完整课程行，不自动改写 crontab.用户执行 <span class="code">crontab -e</span>，只删除这一完整行，保存后再次运行同一脚本；最终应输出 <span class="code">already-clean</span>.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>cron 恢复检查正文</b><br><span class="code-path">cron_restore.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-021">复制正文</button>
+  </div>
+  <pre id="code-10-021" data-code-role="file-content" data-code-language="bash" data-code-label="cron_restore.sh" data-code-file="cron_restore.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'CRON_RESTORE=FAIL reason=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  fail "project-verifier"
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || fail "project-identity"
+CRON_STATE="$PROJECT_DIR/cron-state"
+[ -f "$CRON_STATE/.owner" ] &amp;&amp; [ ! -L "$CRON_STATE/.owner" ] ||
+  fail "cron-owner"
+manifest_value() {
+  awk -F= -v key="$1" '$1 == key {sub(/^[^=]*=/, ""); print; found=1; exit}
+    END {if (!found) exit 2}' "$CRON_STATE/state.manifest"
+}
+[ "$(manifest_value PROJECT_DIR)" = "$PROJECT_DIR" ] || fail "manifest-path"
+CRON_MARK="$(manifest_value CRON_MARK)" || fail "manifest-mark"
+COURSE_LINE="$CRON_STATE/course.line"
+[ -f "$COURSE_LINE" ] &amp;&amp; [ ! -L "$COURSE_LINE" ] &amp;&amp;
+  [ "$(wc -l &lt; "$COURSE_LINE")" -eq 1 ] &amp;&amp;
+  grep -Fq -- "$CRON_MARK" "$COURSE_LINE" || fail "course-line"
+
+CURRENT="$CRON_STATE/restore.current"
+if crontab -l &gt; "$CURRENT" 2&gt; "$CRON_STATE/restore.err"; then
+  rc=0
+else
+  rc=$?
+fi
+case "$rc" in
+  0) ;;
+  1)
+    [ "$(tr -d '\r\n' &lt; "$CRON_STATE/restore.err")" = "no crontab for $(id -un)" ] ||
+      fail "read-error"
+    : &gt; "$CURRENT"
+    ;;
+  *) fail "read-error" ;;
+esac
+count="$(grep -Fxc -- "$(cat -- "$COURSE_LINE")" "$CURRENT" || true)"
+case "$count" in
+  0)
+    printf 'CRON_RESTORE=already-clean\n'
+    printf 'MANUAL_EDIT_REQUIRED=0\n'
+    printf 'USER_LINES_PRESERVED=1\n'
+    ;;
+  1)
+    printf 'CRON_RESTORE=MANUAL_EDIT_REQUIRED\n'
+    printf 'NEXT_COMMAND=crontab -e\n'
+    printf 'REMOVE_EXACT_LINE=%s\n' "$(cat -- "$COURSE_LINE")"
+    printf 'REMINDER=Manually remove only this complete line, save, then rerun this script.\n'
+    printf 'AUTOMATIC_CRONTAB_WRITE=0\n'
+    ;;
+  *)
+    fail "course-line-count:$count"
+    ;;
+esac</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>检查课程行并给出手工删除指令</b><br><span class="code-path">bash cron_restore.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-022">复制命令</button>
+  </div>
+  <pre id="code-10-022" data-code-role="host-command" data-code-language="bash" data-code-label="bash cron_restore.sh" data-code-file="bash cron_restore.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+bash cron_restore.sh | tee docs/evidence/cron-restore.out</pre>
+</div>
+<div class="table-scroll"><table class="long-table"><thead><tr><th>cron 场景</th><th>要求结果</th><th>证据</th></tr></thead><tbody><tr><td>无原表／有原表</td><td>准备行后由用户手工追加；恢复后再手工删除</td><td>prepare、verify、restore 三份输出</td></tr><tr><td>手工追加前并发新增</td><td>new line 保留；追加后核对仍通过</td><td>crontab.base 与 verify.current</td></tr><tr><td>手工追加后并发新增</td><td>只手工移除课程行；new line 保留</td><td>restore.current</td></tr><tr><td>同名但无课程标记</td><td>不按名字改写或删除</td><td>完整课程行逐字匹配</td></tr><tr><td>manifest／课程行错误</td><td>只读核对 non-0，保留现场</td><td>owner、manifest、课程行</td></tr><tr><td>空表恢复</td><td>课程行删除后无表回读 already-clean</td><td>恢复复核</td></tr></tbody></table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<p>在项目根依次执行 <span class="code">vim tests/fake_crontab.sh</span> 和 <span class="code">vim tests/test_cron_assets.sh</span>，分别粘贴下面两块正文并保存.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>cron 并发测试替身正文</b><br><span class="code-path">tests/fake_crontab.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-023">复制正文</button>
+  </div>
+  <pre id="code-10-023" data-code-role="file-content" data-code-language="bash" data-code-label="tests/fake_crontab.sh" data-code-file="tests/fake_crontab.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+STATE="${FAKE_CRON_STATE:?missing FAKE_CRON_STATE}"
+TABLE="$STATE/table"
+HOOK="$STATE/pre-race-hook"
+mkdir -p -- "$STATE"
+
+case "${1:-}" in
+  -l)
+    if [ -f "$TABLE" ]; then
+      cat -- "$TABLE"
+      rc=0
+    else
+      printf 'no crontab for %s\n' "$(id -un)" &gt;&amp;2
+      rc=1
+    fi
+    if [ "${FAKE_CRON_MODE:-normal}" = "pre-race" ] &amp;&amp;
+      [ ! -e "$HOOK" ]; then
+      : &gt; "$HOOK"
+      printf '30 4 * * * echo concurrent-pre-race\n' &gt;&gt; "$TABLE"
+    fi
+    exit "$rc"
+    ;;
+  -r)
+    printf 'cr -r must never be called\n' &gt;&amp;2
+    exit 99
+    ;;
+  '')
+    printf 'missing install file\n' &gt;&amp;2
+    exit 2
+    ;;
+esac
+
+source_file="$1"
+[ -f "$source_file" ] || {
+  printf 'install source missing\n' &gt;&amp;2
+  exit 2
+}
+if [ -s "$source_file" ]; then
+  cp -- "$source_file" "$TABLE"
+else
+  rm -f -- "$TABLE"
+fi
+if [ "${FAKE_CRON_MODE:-normal}" = "post-race" ] &amp;&amp;
+  [ ! -e "$STATE/post-race-hook" ]; then
+  : &gt; "$STATE/post-race-hook"
+  printf '45 5 * * * echo concurrent-post-write\n' &gt;&gt; "$TABLE"
+fi</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>cron 七路并发回归正文</b><br><span class="code-path">tests/test_cron_assets.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-024">复制正文</button>
+  </div>
+  <pre id="code-10-024" data-code-role="file-content" data-code-language="bash" data-code-label="tests/test_cron_assets.sh" data-code-file="tests/test_cron_assets.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" &amp;&amp; pwd -P)"
+ASSET_DIR="${ASSET_DIR:-$SCRIPT_DIR}"
+FAKE_SOURCE="${FAKE_CRONTAB_SOURCE:-$ASSET_DIR/fake_crontab.sh}"
+SOURCE_HOME="$HOME"
+VERIFY_SOURCE="$HOME/lab/server-health-check-runs/verify_project.py"
+[ -f "$VERIFY_SOURCE" ] &amp;&amp; [ ! -L "$VERIFY_SOURCE" ] ||
+  { echo "缺少本次项目身份校验器" &gt;&amp;2; exit 1; }
+
+SUITE_ROOT="$(mktemp -d /tmp/cron-10.XXXXXX)"
+PASS_COUNT=0
+cleanup() {
+  rc=$?
+  trap - EXIT INT TERM HUP
+  if [ "$rc" -eq 0 ]; then
+    rm -r -- "$SUITE_ROOT"
+    printf 'CRON_TEST_CLEANUP=PASS\n'
+  else
+    printf 'CRON_TEST_CLEANUP=PRESERVED path=%s rc=%s\n' "$SUITE_ROOT" "$rc" &gt;&amp;2
+  fi
+  exit "$rc"
+}
+trap cleanup EXIT INT TERM HUP
+
+prepare_case() {
+  local label="$1"
+  CASE_ROOT="$SUITE_ROOT/$label"
+  export HOME="$CASE_ROOT/home"
+  mkdir -m 700 -p "$HOME"
+  PROJECT_BASE="$HOME/lab/server-health-check-runs"
+  mkdir -m 700 -p "$PROJECT_BASE"
+  PROJECT_DIR="$PROJECT_BASE/case-$label"
+  mkdir -m 700 -- "$PROJECT_DIR"
+  mkdir -m 700 -- "$PROJECT_DIR/cron-state"
+  uid="$(id -u)"
+  inode="$(stat -c '%d:%i' -- "$PROJECT_DIR")"
+  printf '%s\n' \
+    '10-server-health-check-v1.4' \
+    "PROJECT_DIR=$PROJECT_DIR" \
+    "UID=$uid" \
+    "INODE=$inode" &gt; "$PROJECT_DIR/.owner"
+  printf 'OWNER=10-server-health-check-v1.4\nPROJECT_DIR=%s\nPROJECT_UID=%s\nPROJECT_INODE=%s\n' \
+    "$PROJECT_DIR" "$uid" "$inode" &gt; "$PROJECT_DIR/project.manifest"
+  printf '%s\n' "$PROJECT_DIR" &gt; "$PROJECT_BASE/LAST_PROJECT"
+  cp -- "$VERIFY_SOURCE" "$PROJECT_BASE/verify_project.py"
+  cp -- "$ASSET_DIR/server_check.py" "$PROJECT_DIR/server_check.py"
+  cp -- "$ASSET_DIR/cron_install.sh" "$PROJECT_DIR/cron_install.sh"
+  cp -- "$ASSET_DIR/cron_restore.sh" "$PROJECT_DIR/cron_restore.sh"
+  chmod 755 -- "$PROJECT_DIR/server_check.py"
+  mkdir -m 700 -p "$CASE_ROOT/bin" "$CASE_ROOT/fake-state"
+  cp -- "$FAKE_SOURCE" "$CASE_ROOT/bin/crontab"
+  chmod +x "$CASE_ROOT/bin/crontab"
+  export PATH="$CASE_ROOT/bin:$PATH"
+  export FAKE_CRON_STATE="$CASE_ROOT/fake-state"
+  export FAKE_CRON_MODE=normal
+}
+
+run_prepare() {
+  set +e
+  bash "$PROJECT_DIR/cron_install.sh" &gt; "$CASE_ROOT/prepare.out" 2&gt; "$CASE_ROOT/prepare.err"
+  PREPARE_RC=$?
+  set -e
+}
+
+run_verify_install() {
+  set +e
+  bash "$PROJECT_DIR/cron_install.sh" &gt; "$CASE_ROOT/verify.out" 2&gt; "$CASE_ROOT/verify.err"
+  VERIFY_RC=$?
+  set -e
+}
+
+run_restore() {
+  set +e
+  bash "$PROJECT_DIR/cron_restore.sh" &gt; "$CASE_ROOT/restore.out" 2&gt; "$CASE_ROOT/restore.err"
+  RESTORE_RC=$?
+  set -e
+}
+
+manual_remove_course() {
+  course="$(cat -- "$PROJECT_DIR/cron-state/course.line")"
+  grep -FvxF -- "$course" "$FAKE_CRON_STATE/table" &gt; "$CASE_ROOT/table.cleaned" ||
+    [ "$?" -eq 1 ]
+  mv -- "$CASE_ROOT/table.cleaned" "$FAKE_CRON_STATE/table"
+  if [ ! -s "$FAKE_CRON_STATE/table" ]; then
+    rm -- "$FAKE_CRON_STATE/table"
+  fi
+}
+
+echo "CASE prepare-and-manual-append"
+prepare_case prepare-and-manual-append
+run_prepare
+test "$PREPARE_RC" -eq 0
+grep -Fq 'CRON_PREPARE=PASS' "$CASE_ROOT/prepare.out"
+test ! -e "$FAKE_CRON_STATE/table"
+cat -- "$PROJECT_DIR/cron-state/course.line" &gt;&gt; "$FAKE_CRON_STATE/table"
+run_verify_install
+test "$VERIFY_RC" -eq 0
+grep -Fq 'CRON_INSTALL=MANUAL_VERIFIED' "$CASE_ROOT/verify.out"
+run_restore
+test "$RESTORE_RC" -eq 0
+grep -Fq 'MANUAL_EDIT_REQUIRED' "$CASE_ROOT/restore.out"
+manual_remove_course
+run_restore
+test "$RESTORE_RC" -eq 0
+grep -Fq 'already-clean' "$CASE_ROOT/restore.out"
+PASS_COUNT=$((PASS_COUNT + 1))
+
+echo "CASE original-lines-preserved"
+prepare_case original-lines-preserved
+printf '15 2 * * * echo preexisting-user-line\n' &gt; "$FAKE_CRON_STATE/table"
+run_prepare
+test "$PREPARE_RC" -eq 0
+printf '55 3 * * * echo concurrent-before-append\n' &gt;&gt; "$FAKE_CRON_STATE/table"
+cat -- "$PROJECT_DIR/cron-state/course.line" &gt;&gt; "$FAKE_CRON_STATE/table"
+run_verify_install
+test "$VERIFY_RC" -eq 0
+grep -Fqx '15 2 * * * echo preexisting-user-line' "$FAKE_CRON_STATE/table"
+grep -Fqx '55 3 * * * echo concurrent-before-append' "$FAKE_CRON_STATE/table"
+run_restore
+manual_remove_course
+grep -Fqx '15 2 * * * echo preexisting-user-line' "$FAKE_CRON_STATE/table"
+grep -Fqx '55 3 * * * echo concurrent-before-append' "$FAKE_CRON_STATE/table"
+PASS_COUNT=$((PASS_COUNT + 1))
+
+echo "CASE concurrent-after-verify"
+prepare_case concurrent-after-verify
+printf '15 2 * * * echo base-line\n' &gt; "$FAKE_CRON_STATE/table"
+run_prepare
+cat -- "$PROJECT_DIR/cron-state/course.line" &gt;&gt; "$FAKE_CRON_STATE/table"
+run_verify_install
+test "$VERIFY_RC" -eq 0
+printf '23 6 * * * echo added-after-verify\n' &gt;&gt; "$FAKE_CRON_STATE/table"
+run_restore
+test "$RESTORE_RC" -eq 0
+manual_remove_course
+grep -Fqx '15 2 * * * echo base-line' "$FAKE_CRON_STATE/table"
+grep -Fqx '23 6 * * * echo added-after-verify' "$FAKE_CRON_STATE/table"
+PASS_COUNT=$((PASS_COUNT + 1))
+
+echo "CASE duplicate-course-line"
+prepare_case duplicate-course-line
+printf '15 2 * * * echo base-line\n' &gt; "$FAKE_CRON_STATE/table"
+run_prepare
+cat -- "$PROJECT_DIR/cron-state/course.line" &gt;&gt; "$FAKE_CRON_STATE/table"
+cat -- "$PROJECT_DIR/cron-state/course.line" &gt;&gt; "$FAKE_CRON_STATE/table"
+cp -- "$FAKE_CRON_STATE/table" "$CASE_ROOT/table.before"
+run_verify_install
+test "$VERIFY_RC" -ne 0
+cmp -s -- "$FAKE_CRON_STATE/table" "$CASE_ROOT/table.before"
+PASS_COUNT=$((PASS_COUNT + 1))
+
+echo "CASE wrong-manifest"
+prepare_case wrong-manifest
+printf '15 2 * * * echo base-line\n' &gt; "$FAKE_CRON_STATE/table"
+run_prepare
+cat -- "$PROJECT_DIR/cron-state/course.line" &gt;&gt; "$FAKE_CRON_STATE/table"
+sed -i 's/^PROJECT_DIR=.*/PROJECT_DIR=\/tmp\/wrong/' "$PROJECT_DIR/cron-state/state.manifest"
+cp -- "$FAKE_CRON_STATE/table" "$CASE_ROOT/table.before"
+run_restore
+test "$RESTORE_RC" -ne 0
+cmp -s -- "$FAKE_CRON_STATE/table" "$CASE_ROOT/table.before"
+PASS_COUNT=$((PASS_COUNT + 1))
+
+echo "CASE missing-course-line"
+prepare_case missing-course-line
+printf '15 2 * * * echo base-line\n' &gt; "$FAKE_CRON_STATE/table"
+run_prepare
+run_verify_install
+test "$VERIFY_RC" -ne 0
+grep -Fqx '15 2 * * * echo base-line' "$FAKE_CRON_STATE/table"
+PASS_COUNT=$((PASS_COUNT + 1))
+
+echo "CASE already-clean"
+prepare_case already-clean
+printf '15 2 * * * echo base-line\n' &gt; "$FAKE_CRON_STATE/table"
+run_prepare
+run_restore
+test "$RESTORE_RC" -eq 0
+grep -Fq 'already-clean' "$CASE_ROOT/restore.out"
+grep -Fqx '15 2 * * * echo base-line' "$FAKE_CRON_STATE/table"
+PASS_COUNT=$((PASS_COUNT + 1))
+
+echo "CRON_ASSET_TESTS=PASS count=$PASS_COUNT protocol=manual-exact-append automatic_write=0"</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>执行 cron 七路回归</b><br><span class="code-path">run-cron-concurrency-tests.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-025">复制命令</button>
+  </div>
+  <pre id="code-10-025" data-code-role="host-command" data-code-language="bash" data-code-label="run-cron-concurrency-tests.sh" data-code-file="run-cron-concurrency-tests.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+ASSET_DIR="$PROJECT_DIR" \
+FAKE_CRONTAB_SOURCE="$PROJECT_DIR/tests/fake_crontab.sh" \
+  bash tests/test_cron_assets.sh | tee docs/evidence/cron-tests.out</pre>
+</div>
+
+<h3 id="sec-h3-012">完成判定</h3>
+<p>至少连续完成两次完整巡检并得到历史比较；早期 partial、多个 partial、损坏数值与越界报告都不阻断下一次成功运行；cron 只准备与核对，手工编辑前后的外来行都被测试保留；最终载荷没有自动整表写入或整表删除命令.</p>
+<div class="stage-card"><b>7-03 完成判据</b>：完整报告可比较、partial 证据可保留、历史选择可解释；cron 原表和新增行在成功与失败路径都不丢失；恢复后课程标记计数为 0.</div>
+
+<h2 id="sec-h2-004" class="chapter-start">7-04 容器化：把巡检脚本做成镜像</h2>
+<p><b>容器只承载无状态脚本，有状态报告挂回宿主</b>.构建上下文固定为项目根，镜像只复制 <span class="code">server_check.py</span>；报告目录、运行日志、cron 状态和虚拟环境都在上下文之外.</p>
+<h3 id="sec-h3-013">步骤 1：写 Dockerfile 与两个忽略文件</h3>
+<p>先在项目根用 Vim 分别创建三份文件正文.不要复制隐藏文件时丢失点号.环境版本、端口与权限由 7-01 环境卡和 7-04 Docker 预检共同约束.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>Dockerfile 正文</b><br><span class="code-path">server-health-check/Dockerfile</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-026">复制正文</button>
+  </div>
+  <pre id="code-10-026" data-code-role="file-content" data-code-language="dockerfile" data-code-label="server-health-check/Dockerfile" data-code-file="server-health-check/Dockerfile" tabindex="0">FROM python:3.14
+ENV TZ=Asia/Shanghai \
+    PYTHONDONTWRITEBYTECODE=1
+WORKDIR /opt/check
+COPY server_check.py ./
+RUN chmod 0555 server_check.py
+ENTRYPOINT ["python3", "server_check.py"]</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>.dockerignore 正文</b><br><span class="code-path">server-health-check/.dockerignore</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-027">复制正文</button>
+  </div>
+  <pre id="code-10-027" data-code-role="file-content" data-code-language="text" data-code-label="server-health-check/.dockerignore" data-code-file="server-health-check/.dockerignore" tabindex="0">.git
+.gitignore
+.owner
+project.manifest
+.venv
+venv
+__pycache__
+*.py[cod]
+*.log
+*.pid
+health-reports
+health-runs
+cron-state
+monitoring
+k8s
+docs/evidence
+.env
+.env.*
+*.key
+*.pem
+server-check-*.txt</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>.gitignore 正文</b><br><span class="code-path">server-health-check/.gitignore</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-028">复制正文</button>
+  </div>
+  <pre id="code-10-028" data-code-role="file-content" data-code-language="text" data-code-label="server-health-check/.gitignore" data-code-file="server-health-check/.gitignore" tabindex="0">.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+*.pid
+.owner
+project.manifest
+health-reports/
+health-runs/
+cron-state/
+monitoring/
+k8s/
+docs/evidence/*
+!docs/evidence/.gitkeep
+!docs/evidence/grafana-health-panel.png
+!docs/evidence/prometheus-health-query.png
+!docs/evidence/prometheus-targets.json
+!docs/evidence/prometheus-health-query.json
+!docs/evidence/alerts-health.json
+.env
+.env.*
+*.key
+*.pem
+server-check-*.txt</pre>
+</div>
+<div class="rule"><b>上下文门禁</b>：历史报告、运行日志、cron state、PID、虚拟环境、密钥和证据图片不得发送给 Docker daemon.只读获准样例另放显式证据目录并逐文件说明.</div>
+<p class="note">拉取基础镜像失败时按《07-Docker入门》开始之前 · 先把镜像加速器配好（只做一次）处理；版本或网络仍不可得时记录 <span class="code">ENV_BLOCKED</span>.Dockerfile 与两忽略文件写入方式参考《07-Docker入门》4-05 把自己的脚本打包成镜像跑起来，挂载边界参考《07-Docker入门》4-03 数据卷与端口映射.</p>
+
+<h3 id="sec-h3-014">步骤 2：预检、构建与运行</h3>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>Docker／Compose／registry 预检</b><br><span class="code-path">preflight_docker.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-029">复制正文</button>
+  </div>
+  <pre id="code-10-029" data-code-role="file-content" data-code-language="bash" data-code-label="preflight_docker.sh" data-code-file="preflight_docker.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'ENV_BLOCKED=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+for tool in docker curl getent; do
+  command -v "$tool" &gt;/dev/null 2&gt;&amp;1 || fail "missing-tool:$tool"
+done
+docker --version &gt;/dev/null 2&gt;&amp;1 || fail "docker-version"
+docker info &gt;/dev/null 2&gt;&amp;1 || fail "docker-daemon"
+docker compose version &gt;/dev/null 2&gt;&amp;1 || fail "docker-compose"
+
+if ! getent hosts registry-1.docker.io &gt;/dev/null 2&gt;&amp;1; then
+  printf 'ENV_BLOCKED=registry-dns-unavailable：保留已有镜像；不伪造拉取成功\n'
+  exit 2
+fi
+
+printf 'DOCKER=%s\n' "$(docker --version)"
+printf 'COMPOSE=%s\n' "$(docker compose version)"
+printf 'REGISTRY_DNS=reachable\n'
+printf 'DOCKER_PREFLIGHT=PASS\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>运行 Docker 预检</b><br><span class="code-path">bash preflight_docker.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-030">复制命令</button>
+  </div>
+  <pre id="code-10-030" data-code-role="host-command" data-code-language="bash" data-code-label="bash preflight_docker.sh" data-code-file="bash preflight_docker.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+bash preflight_docker.sh | tee docs/evidence/docker-preflight.out</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>构建并运行唯一镜像</b><br><span class="code-path">build-and-run-image.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-031">复制命令</button>
+  </div>
+  <pre id="code-10-031" data-code-role="host-command" data-code-language="bash" data-code-label="build-and-run-image.sh" data-code-file="build-and-run-image.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+for f in server_check.py Dockerfile .dockerignore .gitignore; do
+  test -f "$f" &amp;&amp; test ! -L "$f" || { echo "缺少 $f：停止" &gt;&amp;2; exit 1; }
+done
+python3 -m py_compile server_check.py
+IMAGE_RUN_ID="$(date +%Y%m%d-%H%M%S-%N)-$$"
+HEALTH_IMAGE="server-health-check:course-$IMAGE_RUN_ID"
+docker image inspect "$HEALTH_IMAGE" &gt;/dev/null 2&gt;&amp;1 &amp;&amp; {
+  echo "唯一标签已存在：不覆盖" &gt;&amp;2
+  exit 1
+}
+docker build --label "com.example.textbook=10-course" \
+  --label "com.example.lesson=7-04" -t "$HEALTH_IMAGE" . \
+  2&gt;&amp;1 | tee docs/evidence/docker-build.log
+HEALTH_IMAGE_ID="$(docker image inspect "$HEALTH_IMAGE" --format '{{.Id}}')"
+test -n "$HEALTH_IMAGE_ID" || exit 1
+test "$(docker image inspect "$HEALTH_IMAGE" \
+  --format '{{index .Config.Labels "com.example.textbook"}}')" = 10-course
+reports_before="$(find health-reports -maxdepth 1 -type f | wc -l)"
+docker run --rm --user "$(id -u):$(id -g)" \
+  -v "$PROJECT_DIR/health-reports:/reports" \
+  -e REPORT_DIR=/reports "$HEALTH_IMAGE" \
+  --skip-service --disk-threshold 100 --memory-threshold 0 \
+  --load-factor 999 | tee docs/evidence/docker-run.out
+reports_after="$(find health-reports -maxdepth 1 -type f | wc -l)"
+test "$reports_after" -gt "$reports_before"
+latest_report="$(find health-reports -maxdepth 1 -type f -name 'server-check-*.txt' \
+  -printf '%T@ %p\n' | sort -n | tail -n 1 | cut -d' ' -f2-)"
+test "$(stat -c '%u' "$latest_report")" = "$(id -u)"
+test "$(grep -c '^STATUS=complete' "$latest_report")" -eq 1
+cat &gt;&gt; project.manifest &lt;&lt;EOF
+HEALTH_IMAGE=$HEALTH_IMAGE
+HEALTH_IMAGE_ID=$HEALTH_IMAGE_ID
+DOCKERFILE_SHA256=$(sha256sum Dockerfile | cut -d' ' -f1)
+DOCKERIGNORE_SHA256=$(sha256sum .dockerignore | cut -d' ' -f1)
+EOF
+printf 'DOCKER_BUILD=PASS image=%s id=%s host_report_owner=%s\n' \
+  "$HEALTH_IMAGE" "$HEALTH_IMAGE_ID" "$(id -u)" \
+  | tee -a docs/evidence/docker-run.out</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>构建与运行样例</b><br><span class="code-path">docker-run.out</span></span>
+    <span class="read-only">只读样例，数值和路径随环境变化</span>
+  </div>
+  <pre id="code-10-032" data-code-role="output" data-code-language="text" data-code-label="docker-run.out" data-code-file="docker-run.out" tabindex="0">Successfully tagged server-health-check:course-20261102-110045-123456789-4321
+DOCKER_BUILD=PASS image=server-health-check:course-20261102-110045-123456789-4321 id=sha256:&lt;64-hex&gt; host_report_owner=1000
+[正常] 磁盘：路径 / 使用率 12.0%（门槛 100%）
+[正常] 内存：可用内存 6200MB（76.0%，门槛 ≤0%）
+报告已写入：/reports/server-check-&lt;纳秒&gt;-&lt;PID&gt;.txt</pre>
+</div>
+<div class="box2"><b>资源口径</b>：容器里的 <span class="code">/</span> 是镜像／overlay 视图；<span class="code">free</span> 与负载通常来自宿主内核视图.报告必须通过挂载落回宿主的 <span class="code">health-reports/</span>，owner 为启动容器的当前 UID／GID.</div>
+
+<h3 id="sec-h3-015">步骤 3：核对挂载与构建上下文</h3>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>核对宿主报告与忽略项</b><br><span class="code-path">verify-docker-context.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-033">复制命令</button>
+  </div>
+  <pre id="code-10-033" data-code-role="host-command" data-code-language="bash" data-code-label="verify-docker-context.sh" data-code-file="verify-docker-context.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+CONTEXT_LOG="$PROJECT_DIR/docs/evidence/docker-context.out"
+exec &gt; &gt;(tee "$CONTEXT_LOG") 2&gt;&amp;1
+for pattern in .owner project.manifest health-reports health-runs cron-state   '.venv' '*.log' '*.pid'; do
+  grep -Fq -- "$pattern" .dockerignore || { echo "缺少忽略项：$pattern" &gt;&amp;2; exit 1; }
+  grep -Fq -- "$pattern" .gitignore || { echo "缺少忽略项：$pattern" &gt;&amp;2; exit 1; }
+done
+latest_report="$(find health-reports -maxdepth 1 -type f -name 'server-check-*.txt' \
+  -printf '%T@ %p\n' | sort -n | tail -n 1 | cut -d' ' -f2-)"
+test -f "$latest_report" &amp;&amp; test ! -L "$latest_report"
+test "$(stat -c '%u' "$latest_report")" = "$(id -u)"
+printf 'DOCKER_CONTEXT_EXCLUDES=PASS report=%s owner=%s\n' \
+  "$latest_report" "$(id -u)"</pre>
+</div>
+
+<h3 id="sec-h3-016">步骤 4：只清理本轮镜像</h3>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>按标签、课程标记与完整 ID 清理镜像</b><br><span class="code-path">remove-course-image.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-034">复制命令</button>
+  </div>
+  <pre id="code-10-034" data-code-role="host-command" data-code-language="bash" data-code-label="remove-course-image.sh" data-code-file="remove-course-image.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+manifest_image() {
+  awk -F= -v key="$1" '$1 == key {sub(/^[^=]*=/, ""); print; found=1; exit}
+    END {if (!found) exit 2}' "$PROJECT_DIR/project.manifest"
+}
+HEALTH_IMAGE="$(manifest_image HEALTH_IMAGE)" || exit 1
+EXPECTED_ID="$(manifest_image HEALTH_IMAGE_ID)" || exit 1
+current="$(docker image inspect "$HEALTH_IMAGE" \
+  --format '{{.Id}}|{{index .Config.Labels "com.example.textbook"}}' 2&gt;/dev/null)" || exit 1
+test "$current" = "$EXPECTED_ID|10-course" || {
+  echo "标签、ID 或课程标记不符：不删除" &gt;&amp;2
+  exit 1
+}
+docker image rm "$EXPECTED_ID" | tee docs/evidence/docker-rmi.out
+! docker image inspect "$EXPECTED_ID" &gt;/dev/null 2&gt;&amp;1
+printf 'DOCKER_CLEANUP=PASS image_id=%s\n' "$EXPECTED_ID"</pre>
+</div>
+
+<h3 id="sec-h3-017">完成判定</h3>
+<p>构建上下文不随历史报告增长；镜像只复制源码；报告通过挂载落到宿主且 owner 正确；容器没有 systemd 时显式使用 <span class="code">--skip-service</span>；清理前后只操作 manifest 记录的唯一镜像 ID.</p>
+<div class="stage-card"><b>7-04 完成判据</b>：Docker 预检 PASS，镜像构建和容器巡检 rc=0，宿主报告 owner 正确，镜像有课程标签与完整 ID，清理后镜像残留为 0.</div>
+
+<h2 id="sec-h2-005" class="chapter-start">7-05 接到监控：把指标交给 Prometheus</h2>
+<p><b>唯一脚本已经把指标合同写进 <span class="code">--serve</span></b>.本关检查参数定义、启动真实服务、验证 HTTP、接入 08 监控栈，并保存 Targets、查询、规则与 Grafana 面板路径.</p>
+<h3 id="sec-h3-018">步骤 1：回读指标服务合同</h3>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>核对 serve 参数、端口与指标名</b><br><span class="code-path">inspect-metrics-contract.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-035">复制命令</button>
+  </div>
+  <pre id="code-10-035" data-code-role="host-command" data-code-language="bash" data-code-label="inspect-metrics-contract.sh" data-code-file="inspect-metrics-contract.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+SCRIPT="$PROJECT_DIR/server_check.py"
+grep -nE 'add_argument\("--serve"|health_disk_percent|health_mem_available_percent|health_load1|send_error\(404' "$SCRIPT"
+test "$(grep -Fc 'add_argument("--serve"' "$SCRIPT")" -eq 1
+test "$(grep -Fc 'health_disk_percent' "$SCRIPT")" -ge 1
+printf 'METRICS_CONTRACT_READBACK=PASS\n'</pre>
+</div>
+<p>监听地址是显式参数.本机自测用 <span class="code">127.0.0.1</span>；Docker 中的 Prometheus 或 K8s Service 必须显式使用 <span class="code">0.0.0.0</span> 并限制网络边界.非 <span class="code">/metrics</span> 路径必须返回 404.</p>
+
+<h3 id="sec-h3-019">步骤 2：启动并验证 /metrics</h3>
+<p>先完成《08-监控入门》5-02 用 compose 起 Prometheus + Grafana + node_exporter.7-05 前置卡要求 <span class="code">$HOME/lab/monitor/LAST_COMPOSE</span> 指向含 Compose、Prometheus、告警和项目环境文件的唯一目录.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>监控前置只读检查</b><br><span class="code-path">preflight_monitor.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-036">复制正文</button>
+  </div>
+  <pre id="code-10-036" data-code-role="file-content" data-code-language="bash" data-code-label="preflight_monitor.sh" data-code-file="preflight_monitor.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'ENV_BLOCKED=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  fail "project-verifier"
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" ||
+  fail "project-identity"
+MONITOR_ROOT="$HOME/lab/monitor"
+[ -f "$MONITOR_ROOT/LAST_COMPOSE" ] &amp;&amp; [ ! -L "$MONITOR_ROOT/LAST_COMPOSE" ] ||
+  fail "08-monitor-front-missing"
+MONITOR_RUN_DIR="$(cat -- "$MONITOR_ROOT/LAST_COMPOSE")"
+[ -n "$MONITOR_RUN_DIR" ] &amp;&amp; [ -d "$MONITOR_RUN_DIR" ] &amp;&amp;
+  [ ! -L "$MONITOR_RUN_DIR" ] || fail "08-monitor-run-directory"
+for f in docker-compose.yml prometheus.yml alerts.yml project.env; do
+  [ -f "$MONITOR_RUN_DIR/$f" ] &amp;&amp; [ ! -L "$MONITOR_RUN_DIR/$f" ] ||
+    fail "08-monitor-file:$f"
+done
+command -v docker &gt;/dev/null 2&gt;&amp;1 || fail "missing-tool:docker"
+command -v curl &gt;/dev/null 2&gt;&amp;1 || fail "missing-tool:curl"
+command -v ss &gt;/dev/null 2&gt;&amp;1 || fail "missing-tool:ss"
+docker info &gt;/dev/null 2&gt;&amp;1 || fail "docker-daemon"
+
+COMPOSE_PROJECT_NAME=""
+PROM_HOST_PORT=""
+while IFS='=' read -r key value; do
+  case "$key" in
+    COMPOSE_PROJECT_NAME) COMPOSE_PROJECT_NAME="$value" ;;
+    PROM_HOST_PORT) PROM_HOST_PORT="$value" ;;
+  esac
+done &lt; "$MONITOR_RUN_DIR/project.env"
+case "$COMPOSE_PROJECT_NAME" in
+  textbook-monitor-*) ;;
+  *) fail "08-monitor-project-name" ;;
+esac
+case "$PROM_HOST_PORT" in
+  ''|*[!0-9]*) fail "08-monitor-prometheus-port" ;;
+esac
+if ! ss -ltnH | grep -Eq "(^|[:.])${PROM_HOST_PORT}[[:space:]]"; then
+  fail "08-monitor-prometheus-not-running"
+fi
+
+printf 'MONITOR_RUN_DIR=%s\n' "$MONITOR_RUN_DIR"
+printf 'PROJECT_DIR=%s\n' "$PROJECT_DIR"
+printf 'MONITOR_PREFLIGHT=PASS\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>启动指标服务正文</b><br><span class="code-path">metrics_start.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-037">复制正文</button>
+  </div>
+  <pre id="code-10-037" data-code-role="file-content" data-code-language="bash" data-code-label="metrics_start.sh" data-code-file="metrics_start.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'METRICS_START=FAIL reason=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  fail "project-verifier"
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" ||
+  fail "project-identity"
+SCRIPT="$PROJECT_DIR/server_check.py"
+RETAINED_MANIFEST="$PROJECT_DIR/docs/evidence/disk-alert-retained.manifest"
+if [ -z "${HEALTH_DISK_PATH:-}" ] &amp;&amp; [ -f "$RETAINED_MANIFEST" ] &amp;&amp;
+  [ ! -L "$RETAINED_MANIFEST" ]; then
+  retained_file="$(sed -n 's/^BIGFILE=//p' "$RETAINED_MANIFEST")"
+  retained_inode="$(sed -n 's/^BIGFILE_INODE=//p' "$RETAINED_MANIFEST")"
+  [ -f "$retained_file" ] &amp;&amp; [ ! -L "$retained_file" ] ||
+    fail "retained-disk-file"
+  [ "$(stat -c '%d:%i' -- "$retained_file")" = "$retained_inode" ] ||
+    fail "retained-disk-inode"
+  HEALTH_DISK_PATH="$(dirname -- "$retained_file")"
+else
+  HEALTH_DISK_PATH="${HEALTH_DISK_PATH:-/}"
+fi
+[ -f "$PROJECT_DIR/.owner" ] &amp;&amp; [ ! -L "$PROJECT_DIR/.owner" ] &amp;&amp;
+  grep -Fqx '10-server-health-check-v1.4' "$PROJECT_DIR/.owner" ||
+  fail "project-owner"
+[ -f "$SCRIPT" ] &amp;&amp; [ ! -L "$SCRIPT" ] &amp;&amp;
+  python3 -m py_compile "$SCRIPT" || fail "script-compile"
+[ -d "$HEALTH_DISK_PATH" ] || fail "ENV_BLOCKED=disk-path:$HEALTH_DISK_PATH"
+
+PORT_QUERY="$(mktemp -d "$PROJECT_DIR/health-runs/.port-check.XXXXXX")" ||
+  fail "port-check-dir"
+ss -ltnH &gt; "$PORT_QUERY/stdout" 2&gt; "$PORT_QUERY/stderr" ||
+  fail "ss-query"
+[ ! -s "$PORT_QUERY/stderr" ] || fail "ss-stderr"
+if grep -Eq '(^|[:.])9101[[:space:]]' "$PORT_QUERY/stdout"; then
+  fail "ENV_BLOCKED=port-9101-occupied"
+fi
+rm -- "$PORT_QUERY/stdout" "$PORT_QUERY/stderr"
+rmdir -- "$PORT_QUERY"
+
+RUN_ID="$(date +%Y%m%d-%H%M%S-%N)-$$"
+HEALTH_RUN_DIR="$PROJECT_DIR/health-runs/$RUN_ID"
+[ ! -e "$HEALTH_RUN_DIR" ] || fail "run-directory-exists"
+(umask 077 &amp;&amp; mkdir -m 700 -- "$HEALTH_RUN_DIR") || fail "run-directory-create"
+printf '%s\n' "10-7-05-owner" &gt; "$HEALTH_RUN_DIR/.owner"
+chmod 600 -- "$HEALTH_RUN_DIR/.owner"
+LOG="$HEALTH_RUN_DIR/health.log"
+PID_FILE="$HEALTH_RUN_DIR/health.pid"
+
+python3 "$SCRIPT" --serve --serve-host 0.0.0.0 --serve-port 9101 \
+  --skip-service --disk-path "$HEALTH_DISK_PATH" &gt; "$LOG" 2&gt;&amp;1 &amp;
+pid=$!
+printf '%s\n' "$pid" &gt; "$PID_FILE"
+chmod 600 -- "$PID_FILE"
+
+cleanup_failed_start() {
+  if kill -0 "$pid" 2&gt;/dev/null; then
+    kill "$pid" 2&gt;/dev/null || true
+  fi
+  wait "$pid" 2&gt;/dev/null || true
+}
+
+ready=0
+for _ in $(seq 1 30); do
+  if curl -fsS --max-time 2 http://127.0.0.1:9101/metrics &gt; "$HEALTH_RUN_DIR/metrics.txt"; then
+    ready=1
+    break
+  fi
+  kill -0 "$pid" 2&gt;/dev/null || break
+  sleep 0.3
+done
+if [ "$ready" -ne 1 ]; then
+  tail -30 "$LOG" &gt;&amp;2 || true
+  cleanup_failed_start
+  fail "HTTP_READY"
+fi
+grep -Fq 'health_disk_percent{' "$HEALTH_RUN_DIR/metrics.txt" ||
+  fail "disk-metric"
+grep -Fq 'health_mem_available_percent' "$HEALTH_RUN_DIR/metrics.txt" ||
+  fail "memory-metric"
+grep -Fq 'health_load1' "$HEALTH_RUN_DIR/metrics.txt" ||
+  fail "load-metric"
+not_metrics_code="$(curl -sS -o /dev/null -w '%{http_code}' \
+  http://127.0.0.1:9101/not-metrics)"
+[ "$not_metrics_code" = "404" ] || fail "non-metrics-status=$not_metrics_code"
+
+LAST_RUN_TMP="$(mktemp "$PROJECT_DIR/health-runs/.LAST_RUN.XXXXXX")"
+printf '%s\n' "$HEALTH_RUN_DIR" &gt; "$LAST_RUN_TMP"
+chmod 600 -- "$LAST_RUN_TMP"
+mv -f -- "$LAST_RUN_TMP" "$PROJECT_DIR/health-runs/LAST_RUN"
+[ "$(cat -- "$PROJECT_DIR/health-runs/LAST_RUN")" = "$HEALTH_RUN_DIR" ] ||
+  fail "LAST_RUN"
+
+cp -- "$HEALTH_RUN_DIR/metrics.txt" \
+  "$PROJECT_DIR/docs/evidence/metrics.txt"
+printf 'METRICS_START=PASS\n'
+printf 'HEALTH_RUN_DIR=%s\n' "$HEALTH_RUN_DIR"
+printf 'HEALTH_PID=%s\n' "$pid"
+printf 'METRICS_URL=http://127.0.0.1:9101/metrics\n'
+printf 'HEALTH_DISK_PATH=%s\n' "$HEALTH_DISK_PATH"
+printf 'NON_METRICS_HTTP=%s\n' "$not_metrics_code"</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>运行指标服务与就绪检查</b><br><span class="code-path">bash metrics_start.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-038">复制命令</button>
+  </div>
+  <pre id="code-10-038" data-code-role="host-command" data-code-language="bash" data-code-label="bash metrics_start.sh" data-code-file="bash metrics_start.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+bash preflight_monitor.sh | tee docs/evidence/monitor-preflight.out
+bash metrics_start.sh | tee docs/evidence/metrics-start.out</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>/metrics HTTP 200 样例</b><br><span class="code-path">metrics.txt</span></span>
+    <span class="read-only">只读样例，数值和路径随环境变化</span>
+  </div>
+  <pre id="code-10-039" data-code-role="output" data-code-language="text" data-code-label="metrics.txt" data-code-file="metrics.txt" tabindex="0"># HELP health_disk_percent Disk usage percentage for the inspected path.
+# TYPE health_disk_percent gauge
+health_disk_percent{path="/"} 42.0
+# HELP health_mem_available_percent Available memory percentage.
+# TYPE health_mem_available_percent gauge
+health_mem_available_percent 78.0
+# HELP health_load1 One-minute load average.
+# TYPE health_load1 gauge
+health_load1 0.31
+# HELP health_check_up Last metric collection succeeded.
+# TYPE health_check_up gauge
+health_check_up 1</pre>
+</div>
+<div class="rule"><b>就绪不是“进程还没退”</b>：必须获得 HTTP 200、三个指标字段和非指标路径 404，再原子更新 <span class="code">health-runs/LAST_RUN</span>.启动失败保留日志和 PID；旧成功指针不被覆盖.</div>
+<p class="note">若 7-02 用 <span class="code">DISK_TEST_KEEP=1</span> 保留了 81% 隔离卷，<span class="code">metrics_start.sh</span> 会核对保留文件 inode 并自动使用同一路径；否则它使用根分区 <span class="code">/</span>.最终 FIRING 门禁必须来自真实达到 80% 以上的同一路径，不能改小门槛冒充.</p>
+
+<h3 id="sec-h3-020">步骤 3：接入 Prometheus 与 Grafana</h3>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>监控接入正文</b><br><span class="code-path">monitor_overlay.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-040">复制正文</button>
+  </div>
+  <pre id="code-10-040" data-code-role="file-content" data-code-language="bash" data-code-label="monitor_overlay.sh" data-code-file="monitor_overlay.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'MONITOR_OVERLAY=FAIL reason=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  fail "project-verifier"
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" ||
+  fail "project-identity"
+MONITOR_ROOT="$HOME/lab/monitor"
+[ -f "$MONITOR_ROOT/LAST_COMPOSE" ] &amp;&amp; [ ! -L "$MONITOR_ROOT/LAST_COMPOSE" ] ||
+  fail "ENV_BLOCKED=08-monitor-front"
+MONITOR_RUN_DIR="$(cat -- "$MONITOR_ROOT/LAST_COMPOSE")"
+[ -d "$MONITOR_RUN_DIR" ] &amp;&amp; [ ! -L "$MONITOR_RUN_DIR" ] ||
+  fail "08-monitor-directory"
+cd -- "$MONITOR_RUN_DIR" || fail "monitor-cd"
+for f in docker-compose.yml prometheus.yml alerts.yml project.env; do
+  [ -f "$f" ] &amp;&amp; [ ! -L "$f" ] || fail "08-monitor-file:$f"
+done
+for f in prometheus.health.yml alerts.health.yml docker-compose.health.yml; do
+  [ ! -e "$f" ] &amp;&amp; [ ! -L "$f" ] || fail "overlay-exists:$f"
+done
+
+COMPOSE_PROJECT_NAME=""
+PROM_HOST_PORT=""
+while IFS='=' read -r key value; do
+  value="${value%\"}"
+  value="${value#\"}"
+  case "$key" in
+    COMPOSE_PROJECT_NAME) COMPOSE_PROJECT_NAME="$value" ;;
+    PROM_HOST_PORT) PROM_HOST_PORT="$value" ;;
+  esac
+done &lt; project.env
+case "$COMPOSE_PROJECT_NAME" in textbook-monitor-*) ;; *) fail "project-name" ;; esac
+case "$PROM_HOST_PORT" in ''|*[!0-9]*) fail "prom-port" ;; esac
+
+cp -p -- prometheus.yml prometheus.health.yml
+cp -p -- alerts.yml alerts.health.yml
+cat &gt;&gt; prometheus.health.yml &lt;&lt;'EOF'
+  - job_name: "health-check"
+    static_configs:
+      - targets: ["host.docker.internal:9101"]
+EOF
+if ! grep -Eq '^rule_files:' prometheus.health.yml; then
+  cat &gt;&gt; prometheus.health.yml &lt;&lt;'EOF'
+rule_files:
+  - /etc/prometheus/alerts.yml
+EOF
+fi
+cat &gt;&gt; alerts.health.yml &lt;&lt;'EOF'
+  - name: health-check
+    rules:
+      - alert: HealthDiskHigh
+        expr: health_disk_percent &gt;= 80
+        for: 1m
+        labels:
+          course: "10-health-check"
+        annotations:
+          summary: "巡检脚本报告：磁盘使用率 {{ $value }}%"
+EOF
+cat &gt; docker-compose.health.yml &lt;&lt;'EOF'
+# textbook-course-file: 7-05-health-override
+services:
+  prometheus:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./prometheus.health.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.health.yml:/etc/prometheus/alerts.yml:ro
+EOF
+sha256sum prometheus.health.yml alerts.health.yml \
+  docker-compose.health.yml &gt; "$PROJECT_DIR/monitoring/overlay.sha256"
+cat &gt; "$PROJECT_DIR/monitoring/overlay.manifest" &lt;&lt;EOF
+PROJECT_DIR=$PROJECT_DIR
+MONITOR_RUN_DIR=$MONITOR_RUN_DIR
+PROMETHEUS_URL=http://127.0.0.1:$PROM_HOST_PORT
+PROMETHEUS_FILES=prometheus.health.yml,alerts.health.yml,docker-compose.health.yml
+GRAFANA_PANEL=docs/evidence/grafana-health-panel.png
+GRAFANA_FALLBACK=docs/evidence/prometheus-health-query.png
+GRAFANA_DASHBOARD=dashboards/grafana-health-dashboard.json
+ALERT_RULE=HealthDiskHigh
+EOF
+chmod 600 -- "$PROJECT_DIR/monitoring/overlay.manifest"
+
+compose=(docker compose --env-file project.env \
+  -f docker-compose.yml -f docker-compose.health.yml)
+"${compose[@]}" config --quiet || fail "compose-config"
+"${compose[@]}" run --rm --no-deps --entrypoint /bin/promtool \
+  prometheus check config /etc/prometheus/prometheus.yml ||
+  fail "promtool-config"
+"${compose[@]}" run --rm --no-deps --entrypoint /bin/promtool \
+  prometheus check rules /etc/prometheus/alerts.yml ||
+  fail "promtool-rules"
+"${compose[@]}" up -d --force-recreate prometheus ||
+  fail "prometheus-up"
+
+PROMETHEUS_URL="http://127.0.0.1:$PROM_HOST_PORT"
+ready=0
+for _ in $(seq 1 60); do
+  if curl -fsS "$PROMETHEUS_URL/-/ready" &gt;/dev/null; then
+    ready=1
+    break
+  fi
+  sleep 1
+done
+[ "$ready" -eq 1 ] || fail "prometheus-ready"
+
+target_up=0
+for _ in $(seq 1 90); do
+  if curl -fsS "$PROMETHEUS_URL/api/v1/targets?state=active" &gt; "$PROJECT_DIR/docs/evidence/prometheus-targets.json" &amp;&amp;
+    python3 - "$PROJECT_DIR/docs/evidence/prometheus-targets.json" 2&gt;/dev/null &lt;&lt;'PY'
+import json
+import sys
+
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+active = data["data"]["activeTargets"]
+rows = [
+    item for item in active
+    if item["labels"].get("job") == "health-check"
+]
+if len(rows) != 1 or rows[0].get("health") != "up":
+    raise SystemExit(f"health-check target not UP: {rows!r}")
+print("PROMETHEUS_TARGET=health-check/up")
+PY
+  then
+    target_up=1
+    break
+  fi
+  sleep 1
+done
+[ "$target_up" -eq 1 ] || fail "health-check-target-not-up"
+
+curl -fsSG --data-urlencode 'query=health_disk_percent' "$PROMETHEUS_URL/api/v1/query" &gt; "$PROJECT_DIR/docs/evidence/prometheus-health-query.json"
+python3 - "$PROJECT_DIR/docs/evidence/prometheus-health-query.json" &lt;&lt;'PY'
+import json
+import sys
+
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+result = data["data"]["result"]
+if not result:
+    raise SystemExit("health_disk_percent query returned no sample")
+print("PROMETHEUS_QUERY=health_disk_percent")
+PY
+curl -fsS "$PROMETHEUS_URL/api/v1/rules?type=alert" &gt; "$PROJECT_DIR/docs/evidence/alerts-health.json"
+grep -Fq 'HealthDiskHigh' "$PROJECT_DIR/docs/evidence/alerts-health.json" ||
+  fail "alert-rule-not-loaded"
+if [ "${REQUIRE_ALERT_FIRING:-0}" = "1" ]; then
+  firing=0
+  for _ in $(seq 1 45); do
+    if curl -fsS "$PROMETHEUS_URL/api/v1/rules?type=alert" &gt; "$PROJECT_DIR/docs/evidence/alerts-health.json" &amp;&amp;
+      python3 - "$PROJECT_DIR/docs/evidence/alerts-health.json" &lt;&lt;'PY'
+import json
+import sys
+
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+for group in data.get("data", {}).get("groups", []):
+    for rule in group.get("rules", []):
+        if rule.get("name") == "HealthDiskHigh" and rule.get("state") == "firing":
+            raise SystemExit(0)
+raise SystemExit(1)
+PY
+    then
+      firing=1
+      break
+    fi
+    sleep 3
+  done
+  [ "$firing" -eq 1 ] ||
+    fail "HealthDiskHigh-not-firing；使用同一隔离卷的 80% 以上真实指标后重试"
+  printf 'ALERT_FIRING=PASS rule=HealthDiskHigh\n'
+else
+  printf 'ALERT_FIRING=NOT_REQUESTED\n'
+fi
+
+printf 'MONITOR_OVERLAY=PASS\n'
+printf 'MONITOR_RUN_DIR=%s\n' "$MONITOR_RUN_DIR"
+printf 'PROMETHEUS_URL=%s\n' "$PROMETHEUS_URL"
+printf 'GRAFANA_PANEL=%s\n' "$PROJECT_DIR/docs/evidence/grafana-health-panel.png"
+printf 'GRAFANA_FALLBACK=%s\n' "$PROJECT_DIR/docs/evidence/prometheus-health-query.png"</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>运行监控接入并等待 FIRING</b><br><span class="code-path">REQUIRE_ALERT_FIRING=1 bash monitor_overlay.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-041">复制命令</button>
+  </div>
+  <pre id="code-10-041" data-code-role="host-command" data-code-language="bash" data-code-label="REQUIRE_ALERT_FIRING=1 bash monitor_overlay.sh" data-code-file="REQUIRE_ALERT_FIRING=1 bash monitor_overlay.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+REQUIRE_ALERT_FIRING=1 bash monitor_overlay.sh | tee docs/evidence/monitor-overlay.out</pre>
+</div>
+
+<div class="browser-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>Grafana 面板与证据路径</b><br><span class="code-path">grafana-health-panel</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-042">复制操作</button>
+  </div>
+  <div id="code-10-042" data-code-role="browser" data-code-language="browser" data-code-label="grafana-health-panel" data-code-file="grafana-health-panel" class="browser-body"><ol>
+<li>打开 <a href="http://127.0.0.1:3000" target="_blank" rel="noopener">Grafana</a> 或《08-监控入门》记录的 Grafana URL</li>
+<li>选择 08 建立的 Prometheus 数据源</li>
+<li>新建 <b>server-health-check</b> 面板，查询 <span class="code">health_disk_percent</span></li>
+<li>时间范围设为最近 15 分钟，确认曲线有采样点</li>
+<li>把截图保存为 <span class="code">docs/evidence/grafana-health-panel.png</span></li>
+</ol>
+<p class="note">Grafana 截图与替代证据二选一.正常路径只保存 <span class="code">docs/evidence/grafana-health-panel.png</span>.Grafana 不可用时删除正常图，保存 <span class="code">docs/evidence/prometheus-health-query.png</span> 与 <span class="code">alerts-health.json</span>，并在 <span class="code">讲述稿.md</span> 单独写一行 <span class="code">GRAFANA_UI=ENV_BLOCKED</span>.替代证据与阻断标记必须同时存在，Prometheus 查询成功不能冒充 Grafana 截图.</p></div>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>可导入的 Grafana 面板正文</b><br><span class="code-path">server-health-check/dashboards/grafana-health-dashboard.json</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-043">复制正文</button>
+  </div>
+  <pre id="code-10-043" data-code-role="file-content" data-code-language="json" data-code-label="server-health-check/dashboards/grafana-health-dashboard.json" data-code-file="server-health-check/dashboards/grafana-health-dashboard.json" tabindex="0">{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "expr": "health_disk_percent",
+          "legendFormat": "{{path}}",
+          "refId": "A"
+        }
+      ],
+      "title": "server-health-check · 磁盘使用率",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "expr": "health_mem_available_percent",
+          "legendFormat": "可用内存",
+          "refId": "A"
+        }
+      ],
+      "title": "server-health-check · 可用内存",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "expr": "health_load1",
+          "legendFormat": "1 分钟负载",
+          "refId": "A"
+        }
+      ],
+      "title": "server-health-check · 系统负载",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "15s",
+  "schemaVersion": 39,
+  "tags": [
+    "server-health-check",
+    "course-10"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {},
+        "includeAll": false,
+        "label": "Prometheus",
+        "multi": false,
+        "name": "DS_PROMETHEUS",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "type": "datasource"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "server-health-check",
+  "uid": "server-health-check",
+  "version": 1
+}</pre>
+</div>
+<div class="table-scroll"><table class=""><thead><tr><th>监控产物</th><th>固定路径</th><th>成功判据</th></tr></thead><tbody><tr><td>Targets</td><td>docs/evidence/prometheus-targets.json</td><td>health-check 恰好一条且 UP</td></tr><tr><td>指标查询</td><td>docs/evidence/prometheus-health-query.json</td><td>至少一个 health_disk_percent 样本</td></tr><tr><td>告警规则</td><td>docs/evidence/alerts-health.json</td><td>存在 HealthDiskHigh</td></tr><tr><td>面板定义</td><td>dashboards/grafana-health-dashboard.json</td><td>含磁盘、内存、负载三条查询</td></tr><tr><td>Grafana 面板</td><td>docs/evidence/grafana-health-panel.png</td><td>标题、曲线与时间轴可见</td></tr><tr><td>Grafana 替代证据</td><td>docs/evidence/prometheus-health-query.png</td><td>仅在 UI 不可用时使用并标记 ENV_BLOCKED</td></tr></tbody></table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<div class="box2"><b>告警合同</b>：<span class="code">health_disk_percent &gt;= 80</span>；79% 不告警，80% 与 81% 告警.规则进入 PENDING／FIRING 只证明 Prometheus 判定成立，<b>不证明通知已送达</b>；本实验未配置 Alertmanager 出口.</div>
+
+<h3 id="sec-h3-021">步骤 4：停服务并恢复基础监控</h3>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>监控恢复正文</b><br><span class="code-path">monitor_restore.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-044">复制正文</button>
+  </div>
+  <pre id="code-10-044" data-code-role="file-content" data-code-language="bash" data-code-label="monitor_restore.sh" data-code-file="monitor_restore.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'MONITOR_RESTORE=FAIL reason=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  fail "project-verifier"
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" ||
+  fail "project-identity"
+MANIFEST="$PROJECT_DIR/monitoring/overlay.manifest"
+[ -f "$MANIFEST" ] &amp;&amp; [ ! -L "$MANIFEST" ] || fail "overlay-manifest"
+manifest_value() {
+  awk -F= -v key="$1" '$1 == key {sub(/^[^=]*=/, ""); print; found=1; exit}
+    END {if (!found) exit 2}' "$MANIFEST"
+}
+MONITOR_RUN_DIR="$(manifest_value MONITOR_RUN_DIR)" || fail "manifest-dir"
+cd -- "$MONITOR_RUN_DIR" || fail "monitor-cd"
+for f in docker-compose.yml prometheus.yml alerts.yml project.env \
+  prometheus.health.yml alerts.health.yml docker-compose.health.yml; do
+  [ -f "$f" ] &amp;&amp; [ ! -L "$f" ] || fail "missing:$f"
+done
+grep -Fqx '# textbook-course-file: 7-05-health-override' \
+  docker-compose.health.yml || fail "overlay-owner"
+
+docker compose --env-file project.env -f docker-compose.yml \
+  up -d --force-recreate prometheus || fail "restore-base-prometheus"
+sha256sum -c "$PROJECT_DIR/monitoring/overlay.sha256" ||
+  fail "overlay-hash-changed；保留文件"
+rm -- prometheus.health.yml alerts.health.yml docker-compose.health.yml
+printf 'MONITOR_RESTORE=PASS base_prometheus=restored overlays=removed\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>停指标服务正文</b><br><span class="code-path">metrics_stop.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-045">复制正文</button>
+  </div>
+  <pre id="code-10-045" data-code-role="file-content" data-code-language="bash" data-code-label="metrics_stop.sh" data-code-file="metrics_stop.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'METRICS_STOP=FAIL reason=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  fail "project-verifier"
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" ||
+  fail "project-identity"
+LAST_RUN="$PROJECT_DIR/health-runs/LAST_RUN"
+[ -f "$LAST_RUN" ] &amp;&amp; [ ! -L "$LAST_RUN" ] || fail "LAST_RUN-missing"
+HEALTH_RUN_DIR="$(cat -- "$LAST_RUN")"
+case "$HEALTH_RUN_DIR" in
+  "$PROJECT_DIR"/health-runs/*) ;;
+  *) fail "run-directory-outside-project" ;;
+esac
+[ -d "$HEALTH_RUN_DIR" ] &amp;&amp; [ ! -L "$HEALTH_RUN_DIR" ] ||
+  fail "run-directory"
+[ "$(stat -c '%u' -- "$HEALTH_RUN_DIR")" = "$(id -u)" ] ||
+  fail "run-directory-owner"
+PID_FILE="$HEALTH_RUN_DIR/health.pid"
+[ -f "$PID_FILE" ] &amp;&amp; [ ! -L "$PID_FILE" ] || fail "pid-file"
+pid="$(tr -dc '0-9' &lt; "$PID_FILE")"
+[ -n "$pid" ] || fail "pid-empty"
+args="$(ps -p "$pid" -o args= 2&gt;/dev/null)" ||
+  fail "process-not-found；保留日志与 PID 证据"
+printf '%s\n' "$args" | grep -Fq "$PROJECT_DIR/server_check.py" ||
+  fail "process-command-mismatch"
+printf '%s\n' "$args" | grep -Fq -- '--serve' ||
+  fail "process-not-metrics-server"
+kill "$pid"
+for _ in $(seq 1 30); do
+  kill -0 "$pid" 2&gt;/dev/null || break
+  sleep 0.2
+done
+if kill -0 "$pid" 2&gt;/dev/null; then
+  fail "process-did-not-stop"
+fi
+if ss -ltnH | grep -Eq '(^|[:.])9101[[:space:]]'; then
+  fail "port-9101-still-listening"
+fi
+rm -- "$PID_FILE"
+printf 'METRICS_STOP=PASS\n'
+printf 'PORT_9101=released\n'
+printf 'LOG_PRESERVED=%s\n' "$HEALTH_RUN_DIR/health.log"</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>恢复监控栈并停止本轮进程</b><br><span class="code-path">cleanup-monitor-and-metrics.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-046">复制命令</button>
+  </div>
+  <pre id="code-10-046" data-code-role="host-command" data-code-language="bash" data-code-label="cleanup-monitor-and-metrics.sh" data-code-file="cleanup-monitor-and-metrics.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+bash monitor_restore.sh | tee docs/evidence/monitor-restore.out
+bash metrics_stop.sh | tee docs/evidence/metrics-stop.out
+test -z "$(ss -ltnH | grep -F ':9101 ' || true)"
+if [ -f docs/evidence/disk-alert-retained.manifest ]; then
+  DISK_TEST_CLEANUP_MANIFEST=1 bash disk_fill_test.sh \
+    | tee docs/evidence/disk-test-cleanup.out
+fi
+printf 'MONITOR_AND_METRICS_CLEANUP=PASS\n'</pre>
+</div>
+
+<h3 id="sec-h3-022">完成判定</h3>
+<p>/metrics 返回 HTTP 200 与三项自定义指标；其他路径为 404；Prometheus Targets 中 health-check UP；规则已加载；Grafana 面板或明确替代证据路径可复核；停止后 9101 无监听，基础 Prometheus 恢复.</p>
+<div class="stage-card"><b>7-05 完成判据</b>：指标服务、Prometheus、Grafana／替代证据和告警规则形成一条可复核链；监控前置缺失时在写覆盖文件前 <span class="code">ENV_BLOCKED</span>；成功与失败都能只停本轮进程并恢复基础配置.</div>
+
+<h2 id="sec-h2-006" class="chapter-start">7-06 README 与设计决策记录</h2>
+<p><b>交接材料必须与唯一代码路径一致</b>.最终仓库只保留一份 <span class="code">server_check.py</span>，README 不再同时声明根脚本和 <span class="code">scripts/server_check.py</span> 两个可编辑入口.</p>
+<h3 id="sec-h3-023">步骤 1：写 README.md</h3>
+<p>README 覆盖用途、文件边界、本机运行、退出码、报告历史、指标服务、Docker、监控、交接检查与证据路径.参考《16-Git与GitHub速查》附录 · 一个合格的 README 长什么样（4-10 要用）的五段骨架，但内容以本项目实际命令为准.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>README.md 正文</b><br><span class="code-path">server-health-check/README.md</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-047">复制正文</button>
+  </div>
+  <pre id="code-10-047" data-code-role="file-content" data-code-language="markdown" data-code-label="server-health-check/README.md" data-code-file="server-health-check/README.md" tabindex="0"># server-health-check
+
+`server-health-check` 检查磁盘、内存、负载和 SSH 入口。完整报告写入
+`health-reports/`，脚本可常驻 `/metrics` 供 Prometheus 抓取。
+
+## 文件与边界
+
+- `server_check.py`：唯一可编辑脚本，入口固定为仓库根
+- `Dockerfile`：只复制 `server_check.py`，容器入口固定
+- `设计决策记录.md`：记录关键取舍
+- `dashboards/`：可提交、可导入的 Grafana 面板模板
+- `docs/evidence/`：获准入库的最终截图、Targets、查询和告警摘要
+- `health-reports/`、`health-runs/`、`cron-state/`：运行时证据，不提交
+- `.owner`、`project.manifest`：本机身份状态，不提交且不进入构建上下文
+- `.dockerignore` 与 `.gitignore`：过滤报告、日志、状态、虚拟环境、密钥和本机身份
+
+## 本机运行
+
+要求 Linux、Bash、Git、Python 3.10 或更新版本，以及 `df`、`free`、`nproc`。
+检查 systemd 服务时还需要 `systemctl`；容器里通常没有 systemd。
+
+```bash
+PROJECT_DIR="$(pwd -P)" || exit 1
+mkdir -p -- "$PROJECT_DIR/health-reports"
+chmod +x server_check.py
+python3 -m py_compile server_check.py
+./server_check.py --skip-service
+```
+
+退出码合同：
+
+- `0`：检查完成，全部正常
+- `1`：参数、命令、报告或脚本自身失败，并生成 `STATUS=partial`
+- `2`：检查完成，至少一项达到告警门槛，并生成 `STATUS=complete`
+
+磁盘默认检查 `/`、门槛 80%。可换路径，路径和百分比会同时写入输出、
+报告和指标：
+
+```bash
+./server_check.py --disk-path /data --disk-threshold 80 --skip-service
+```
+
+每份报告使用纳秒时间与 PID 唯一命名。历史比较从新到旧跳过
+`partial`、缺字段、损坏、非有限、越界和不同 `DISK_PATH` 的报告；
+`complete` 没有同路径历史时才建立新基线，`partial` 永远不作为基线。
+
+## 指标服务
+
+本机只给自己抓取时监听回环地址。Docker 中的 Prometheus 或 Kubernetes
+Service 要访问指标时，显式监听实验机的可达地址：
+
+```bash
+./server_check.py --serve --serve-host 0.0.0.0 --skip-service
+```
+
+`GET /metrics` 返回 HTTP 200；其他路径返回 404。至少包含
+`health_disk_percent`、`health_mem_available_percent`、`health_load1`。
+停止进程后应确认端口已释放。只在本机或受控内网使用，不把 9101 暴露公网。
+
+## Docker
+
+先确认 Docker daemon 和 Compose 可用，并限制构建上下文：
+
+```bash
+HEALTH_IMAGE="server-health-check:$(date +%Y%m%d-%H%M%S)-$$"
+docker build -t "$HEALTH_IMAGE" .
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  -v "$PROJECT_DIR/health-reports:/reports" \
+  -e REPORT_DIR=/reports \
+  "$HEALTH_IMAGE" --skip-service
+```
+
+报告落在宿主 `health-reports/`，owner 为当前用户。构建上下文不包含
+历史报告、运行日志、cron 状态、虚拟环境、密钥或证据截图。
+
+## Prometheus 与 Grafana
+
+先完成《08-监控入门》5-02 用 compose 起 Prometheus + Grafana + node_exporter，并确认
+`$HOME/lab/monitor/LAST_COMPOSE` 指向含以下文件的唯一目录：
+
+```text
+docker-compose.yml
+prometheus.yml
+alerts.yml
+project.env
+```
+
+课程只新增 `prometheus.health.yml`、`alerts.health.yml` 和
+`docker-compose.health.yml` 三个覆盖文件。Prometheus Targets 中
+`health-check` 应为 UP。Prometheus 告警表达式为：
+
+```promql
+health_disk_percent &gt;= 80
+```
+
+Grafana 取证步骤：
+
+1. 打开 `$PROMETHEUS_URL/graph`，查询 `health_disk_percent`
+2. 打开 Grafana，选择 08 建立的 Prometheus 数据源
+3. 新建 `server-health-check` 面板，添加上述查询并显示最近 15 分钟
+4. 保存面板，截取含标题、数值和时间轴的图
+5. 正常路径只保存 `docs/evidence/grafana-health-panel.png`
+
+如果使用本册提供的面板定义，导入
+`dashboards/grafana-health-dashboard.json` 后选择 Prometheus 数据源。
+
+若 Grafana 不可用，删除正常图，只保留
+`docs/evidence/prometheus-health-query.png` 和
+`docs/evidence/alerts-health.json`，并在 `讲述稿.md` 单独写一行
+`GRAFANA_UI=ENV_BLOCKED`。替代证据缺少该标记时最终门禁必须失败。
+Prometheus 查询和告警请求数据不替代未经说明的面板截图。
+
+可入库的图表证据按二选一处理：正常路径为
+`grafana-health-panel.png`，UI 不可用路径为
+`prometheus-health-query.png`；两种分支都同时保留 Targets、查询和
+告警摘要。交付脚本会把实际选中的图片动态加入 30 文件计划。
+`.owner`、manifest、报告、日志、PID、cron state、虚拟环境
+和临时运行目录不入库。单独交付录音时使用仓库外安全路径，或经用户
+确认后放入 `docs/evidence/learning-journey/` 并明确审查。
+
+## 交接检查
+
+```bash
+python3 -m py_compile server_check.py
+test -f README.md
+test -f 设计决策记录.md
+test -f Dockerfile
+test -f .dockerignore
+test -f .gitignore
+grep -RInE '(BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|api[_-]?key|password[[:space:]]*=)' \
+  --exclude-dir=.git --exclude-dir=.venv --exclude-dir=health-reports .
+find . -path ./.git -prune -o -type f -size +5M -print
+```
+
+最终门禁在工作树外的临时目录采集 `git status --short` 与
+`git ls-files`，先扫描再按固定白名单暂存，全部通过后才创建唯一提交.
+门禁要求提交后状态为空、dashboard 与讲述稿已跟踪，身份状态、运行时
+报告、日志、PID、虚拟环境和真实密钥未跟踪.</pre>
+</div>
+
+<h3 id="sec-h3-024">步骤 2：写设计决策记录</h3>
+<p>至少覆盖唯一目录、完整脚本、磁盘路径、partial 历史、cron 写前竞态与 K8s 隔离六项.每项写“选择／其它方案／原因”，让三个月后的自己能复核取舍.</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>设计决策记录正文</b><br><span class="code-path">server-health-check/设计决策记录.md</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-048">复制正文</button>
+  </div>
+  <pre id="code-10-048" data-code-role="file-content" data-code-language="markdown" data-code-label="server-health-check/设计决策记录.md" data-code-file="server-health-check/设计决策记录.md" tabindex="0"># 设计决策记录
+
+## 1. 为什么使用唯一项目目录
+
+选择：`$HOME/lab/server-health-check-runs/&lt;日期-纳秒-PID&gt;`。
+
+其它方案：固定复用同一个非空项目目录。
+
+原因：固定目录容易和用户已有项目撞名，也无法证明文件属于本轮。
+本方案在任何写入前拒绝同名目录，写入 `.owner`、`project.manifest`
+和空文件基线；新终端只从 `LAST_PROJECT` 恢复绝对路径并复核身份。
+
+## 2. 为什么提供完整最终脚本
+
+选择：一份完整的 `server_check.py`，入口固定在仓库根。
+
+其它方案：在书中分段追加函数并手工替换 `main()`。
+
+原因：分段复制容易漏掉 `--serve` 参数定义，也会产生多个 `main()`。
+完整载荷能先做编译和哈希回读，7-03、7-04、7-05 与 README 都复用
+同一份文件。
+
+## 3. 为什么把磁盘路径做成参数
+
+选择：`--disk-path` 默认 `/`，输出路径、百分比和门槛。
+
+其它方案：固定检查 `/`，在隔离卷演练时降低门槛制造告警。
+
+原因：降低门槛不能证明脚本读到了被填满的卷。显式路径让 `df` 证据、
+巡检输出、报告和 Prometheus 值指向同一对象；79、80、81 边界另用纯函数测试。
+
+## 4. 为什么保留 partial 报告
+
+选择：失败报告保留为 `STATUS=partial`，历史选择只接受最近的同路径完整有效报告。
+
+其它方案：删除失败报告，或接受任一时间上更早的文件。
+
+原因：partial 是排查证据，不能删；它也没有全部指标，不能作为趋势基线。
+partial 永远不作为完整基线；历史选择从新到旧验证 STATUS、字段、有限性、
+范围和 `DISK_PATH`，失败不会阻断下一次同路径完整运行。
+
+## 5. 为什么 cron 改为手工精确编辑
+
+选择：脚本保存基线和唯一课程行，用户通过 `crontab -e` 手工追加或删除，
+随后脚本只读核对.
+
+其它方案：比较后整表安装，或用整表删除命令清空用户任务.
+
+原因：普通用户 crontab 没有原子 compare-and-swap，检查与整表安装之间仍有
+丢行窗口；clear 整表会直接伤到用户任务。手工精确编辑保持用户控制，核对只
+接受 manifest 登记的完整课程行，并保留所有外来变化。
+
+## 6. 为什么 Kubernetes 只作为隔离延伸
+
+选择：唯一 context、唯一 namespace、UID 与课程标签门禁。
+
+其它方案：使用当前默认 namespace，或只删除工作负载。
+
+原因：默认 namespace 可能有同名对象；只删 Pod、Deployment、Service
+会留下镜像和导入实例。成功、失败都按 manifest 精确清理本轮对象，
+并比较 namespace 与集群级对象基线。</pre>
+</div>
+<p class="note">若项目使用独立 venv，按《04-Python入门》附录 E · venv 与 pip：给项目一个独立工具箱记录版本，不把系统 Python 包作为隐含前置.</p>
+
+<h3 id="sec-h3-025">步骤 3：从干净副本按 README 运行</h3>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>clean-copy 正文</b><br><span class="code-path">clean-copy-readme-test.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-049">复制正文</button>
+  </div>
+  <pre id="code-10-049" data-code-role="file-content" data-code-language="bash" data-code-label="clean-copy-readme-test.sh" data-code-file="clean-copy-readme-test.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  { echo "ENV_BLOCKED=project-verifier" &gt;&amp;2; exit 1; }
+SOURCE_DIR="$(python3 "$VERIFY_PROJECT")" ||
+  { echo "ENV_BLOCKED=project-identity" &gt;&amp;2; exit 1; }
+
+CLEAN_DIR="$(mktemp -d "$PROJECT_BASE/clean-copy.XXXXXX")"
+serve_pid=""
+HEALTH_IMAGE=""
+HTTP_404=""
+cleanup() {
+  rc=$?
+  trap - EXIT INT TERM HUP
+  if [ -n "$serve_pid" ] &amp;&amp; kill -0 "$serve_pid" 2&gt;/dev/null; then
+    kill "$serve_pid" 2&gt;/dev/null || true
+    wait "$serve_pid" 2&gt;/dev/null || true
+  fi
+  if [ -n "$HEALTH_IMAGE" ] &amp;&amp;
+    docker image inspect "$HEALTH_IMAGE" &gt;/dev/null 2&gt;&amp;1; then
+    docker image rm "$HEALTH_IMAGE" &gt;/dev/null 2&gt;&amp;1 || rc=1
+  fi
+  case "$CLEAN_DIR" in
+    "$PROJECT_BASE"/clean-copy.*)
+      if [ "$rc" -eq 0 ]; then
+        if [ -d "$CLEAN_DIR" ] &amp;&amp; [ ! -L "$CLEAN_DIR" ] &amp;&amp;
+          rm -r -- "$CLEAN_DIR"; then
+          printf 'CLEAN_COPY_README=PASS local=1 boundaries=1 docker=1 serve=1 http404=%s\n' "$HTTP_404"
+          printf 'CLEAN_COPY_CLEANUP=PASS temp=removed image=removed\n'
+        else
+          rc=1
+        fi
+      else
+        printf 'CLEAN_COPY_CLEANUP=PRESERVED path=%s rc=%s\n' "$CLEAN_DIR" "$rc" &gt;&amp;2
+      fi
+      ;;
+    *) printf 'CLEAN_COPY_CLEANUP=FAIL unsafe-path=%s\n' "$CLEAN_DIR" &gt;&amp;2; rc=1 ;;
+  esac
+  exit "$rc"
+}
+trap cleanup EXIT INT TERM HUP
+
+mkdir -p -- "$CLEAN_DIR/tests" "$CLEAN_DIR/dashboards" \
+  "$CLEAN_DIR/docs/evidence" "$CLEAN_DIR/health-reports"
+for f in server_check.py Dockerfile README.md 设计决策记录.md \
+  .dockerignore .gitignore 讲述稿.md dashboards/grafana-health-dashboard.json \
+  tests/test_boundaries.py; do
+  mkdir -p -- "$CLEAN_DIR/$(dirname "$f")"
+  cp -- "$SOURCE_DIR/$f" "$CLEAN_DIR/$f"
+done
+cd -- "$CLEAN_DIR" || exit 1
+python3 -m py_compile server_check.py
+python3 server_check.py --skip-service --disk-threshold 100 \
+  --memory-threshold 0 --load-factor 999
+PYTHONPATH="$CLEAN_DIR" python3 tests/test_boundaries.py
+
+HEALTH_IMAGE="server-health-check:clean-$(date +%Y%m%d-%H%M%S-%N)-$$"
+test -z "$(docker image ls --format '{{.Repository}}:{{.Tag}}' | grep -Fx "$HEALTH_IMAGE" || true)"
+docker build --label "com.example.textbook=10-clean-copy" -t "$HEALTH_IMAGE" .
+docker run --rm --user "$(id -u):$(id -g)" \
+  -v "$CLEAN_DIR/health-reports:/reports" -e REPORT_DIR=/reports \
+  "$HEALTH_IMAGE" --skip-service --disk-threshold 100 \
+  --memory-threshold 0 --load-factor 999
+latest="$(find "$CLEAN_DIR/health-reports" -maxdepth 1 -type f \
+  -name 'server-check-*.txt' -printf '%T@ %p\n' | sort -n | tail -n 1 |
+  cut -d' ' -f2-)"
+test -f "$latest" &amp;&amp; [ ! -L "$latest" ]
+grep -Fqx 'STATUS=complete' "$latest"
+
+PORT="$(python3 - &lt;&lt;'PY'
+import socket
+with socket.socket() as sock:
+    sock.bind(("127.0.0.1", 0))
+    print(sock.getsockname()[1])
+PY
+)"
+python3 server_check.py --serve --serve-port "$PORT" --skip-service &gt; "$CLEAN_DIR/serve.log" 2&gt;&amp;1 &amp;
+serve_pid=$!
+ready=0
+for _ in $(seq 1 30); do
+  if curl -fsS "http://127.0.0.1:$PORT/metrics" &gt; "$CLEAN_DIR/metrics.txt"; then
+    ready=1
+    break
+  fi
+  kill -0 "$serve_pid" 2&gt;/dev/null || break
+  sleep 0.3
+done
+[ "$ready" -eq 1 ] || { tail -30 "$CLEAN_DIR/serve.log" &gt;&amp;2; exit 1; }
+grep -Fq 'health_disk_percent{' "$CLEAN_DIR/metrics.txt"
+grep -Fq 'health_mem_available_percent' "$CLEAN_DIR/metrics.txt"
+grep -Fq 'health_load1' "$CLEAN_DIR/metrics.txt"
+code="$(curl -sS -o /dev/null -w '%{http_code}' \
+  "http://127.0.0.1:$PORT/not-metrics")"
+[ "$code" = "404" ] || exit 1
+HTTP_404="$code"
+kill "$serve_pid"
+wait "$serve_pid" 2&gt;/dev/null || true
+serve_pid=""
+if ss -ltnH | grep -Eq "[:.]$PORT[[:space:]]"; then
+  echo "clean-copy 指标端口未释放" &gt;&amp;2
+  exit 1
+fi</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>执行本机、边界、Docker 与 --serve 四路 clean-copy</b><br><span class="code-path">bash clean-copy-readme-test.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-050">复制命令</button>
+  </div>
+  <pre id="code-10-050" data-code-role="host-command" data-code-language="bash" data-code-label="bash clean-copy-readme-test.sh" data-code-file="bash clean-copy-readme-test.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+bash clean-copy-readme-test.sh | tee docs/evidence/clean-copy.out</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>clean-copy 样例</b><br><span class="code-path">clean-copy.out</span></span>
+    <span class="read-only">只读样例，数值和路径随环境变化</span>
+  </div>
+  <pre id="code-10-051" data-code-role="output" data-code-language="text" data-code-label="clean-copy.out" data-code-file="clean-copy.out" tabindex="0">全部正常
+DISK_MEMORY_BOUNDARIES=PASS
+CLEAN_COPY_README=PASS local=1 boundaries=1 docker=1 serve=1 http404=404
+CLEAN_COPY_CLEANUP=PASS temp=removed image=removed</pre>
+</div>
+
+<h3 id="sec-h3-026">步骤 4：交付清单门禁</h3>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>四件套、忽略文件、敏感与大文件检查</b><br><span class="code-path">verify_delivery.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-052">复制正文</button>
+  </div>
+  <pre id="code-10-052" data-code-role="file-content" data-code-language="bash" data-code-label="verify_delivery.sh" data-code-file="verify_delivery.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'DELIVERY_CHECK=FAIL reason=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  fail "project-verifier"
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" ||
+  fail "project-identity"
+EVIDENCE="$PROJECT_DIR/docs/evidence"
+AUDIT_PARENT="${DELIVERY_AUDIT_PARENT:-$PROJECT_BASE}"
+mkdir -p -- "$AUDIT_PARENT"
+[ -d "$AUDIT_PARENT" ] &amp;&amp; [ ! -L "$AUDIT_PARENT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$AUDIT_PARENT")" = "$(id -u)" ] ||
+  fail "delivery-audit-parent"
+AUDIT_DIR="$(mktemp -d "$AUDIT_PARENT/.delivery-audit.XXXXXX")"
+
+cleanup() {
+  rc=$?
+  trap - EXIT INT TERM HUP
+  if [ "$rc" -eq 0 ]; then
+    rm -r -- "$AUDIT_DIR"
+    printf 'DELIVERY_AUDIT_CLEANUP=PASS\n'
+  else
+    printf 'DELIVERY_AUDIT_CLEANUP=PRESERVED path=%s rc=%s\n' "$AUDIT_DIR" "$rc" &gt;&amp;2
+  fi
+  exit "$rc"
+}
+trap cleanup EXIT INT TERM HUP
+
+require_file() {
+  [ -f "$1" ] &amp;&amp; [ ! -L "$1" ] || fail "missing-file:${1#"$PROJECT_DIR"/}"
+}
+require_text() {
+  local file="$1" text="$2"
+  require_file "$file"
+  grep -Fq -- "$text" "$file" || fail "missing-text:${file#"$PROJECT_DIR"/}:$text"
+}
+
+echo "CHECK_7-01=identity,tests,manifest"
+[ -d "$PROJECT_DIR/tests" ] &amp;&amp; [ ! -L "$PROJECT_DIR/tests" ] ||
+  fail "tests-directory"
+for path in .owner project.manifest; do
+  require_file "$PROJECT_DIR/$path"
+done
+
+echo "CHECK_7-02=local,boundaries,ssh-probe,report"
+require_text "$EVIDENCE/local-matrix.out" "LOCAL_NORMAL_RC=0"
+require_text "$EVIDENCE/local-matrix.out" "LOCAL_ALERT_RC=2"
+require_text "$EVIDENCE/local-matrix.out" "LOCAL_ARG_RC=1"
+require_text "$EVIDENCE/disk-memory-boundaries.txt" "DISK_MEMORY_BOUNDARIES=PASS"
+require_text "$EVIDENCE/four-checks.out" "PORT_PROBE=PASS checks=4"
+for name in 磁盘 内存 负载 端口; do
+  require_text "$EVIDENCE/four-checks.out" "[正常] $name"
+done
+latest_report="$(find "$PROJECT_DIR/health-reports" -maxdepth 1 -type f \
+  -name 'server-check-*.txt' -printf '%T@ %p\n' | sort -n | tail -n 1 |
+  cut -d' ' -f2-)"
+require_file "$latest_report"
+grep -Fqx 'STATUS=complete' "$latest_report" || fail "latest-report-partial"
+
+echo "CHECK_7-03=history,cron,manual-protocol"
+require_text "$EVIDENCE/history-test.out" "HISTORY_COMPLETE_RETRY=PASS"
+require_text "$EVIDENCE/history-test.out" "HISTORY_DIFFERENT_PATH_SKIP=PASS"
+require_text "$EVIDENCE/history-test.out" "HISTORY_PARTIAL_ONLY_NOT_BASELINE=PASS"
+require_text "$EVIDENCE/cron-tests.out" "CRON_ASSET_TESTS=PASS count=7"
+require_text "$EVIDENCE/cron-tests.out" "protocol=manual-exact-append"
+require_text "$EVIDENCE/cron-tests.out" "automatic_write=0"
+
+REAL_CRON_FILE="$AUDIT_DIR/real-crontab"
+CRON_REAL_VALUE=1
+if crontab -l &gt; "$REAL_CRON_FILE" 2&gt; "$AUDIT_DIR/real-crontab.err"; then
+  [ "$(grep -Fc -- '# textbook-10-7-03:' "$REAL_CRON_FILE" || true)" -eq 0 ] ||
+    fail "real-crontab-course-marker"
+else
+  cron_rc=$?
+  if [ "$cron_rc" -eq 1 ] &amp;&amp;
+    [ "$(tr -d '\r\n' &lt; "$AUDIT_DIR/real-crontab.err")" = "no crontab for $(id -un)" ]; then
+    CRON_REAL_VALUE=1
+  else
+    CRON_REAL_VALUE=ENV_BLOCKED
+    printf 'REAL_CRON=ENV_BLOCKED read_rc=%s\n' "$cron_rc" &gt;&amp;2
+  fi
+fi
+
+echo "CHECK_7-04=docker,context,host-report"
+require_text "$EVIDENCE/docker-preflight.out" "DOCKER_PREFLIGHT=PASS"
+require_text "$EVIDENCE/docker-run.out" "DOCKER_BUILD=PASS"
+require_text "$EVIDENCE/docker-context.out" "DOCKER_CONTEXT_EXCLUDES=PASS"
+require_text "$EVIDENCE/docker-build.log" "Sending build context"
+[ "$(find "$PROJECT_DIR/health-reports" -maxdepth 1 -type f \
+  -name 'server-check-*.txt' | wc -l)" -ge 2 ] ||
+  fail "host-and-container-reports"
+
+echo "CHECK_7-05=metrics,targets,query,alert,grafana,disk"
+require_text "$EVIDENCE/metrics-start.out" "METRICS_START=PASS"
+require_text "$EVIDENCE/metrics.txt" "health_disk_percent{"
+require_text "$EVIDENCE/metrics.txt" "health_mem_available_percent"
+require_text "$EVIDENCE/metrics.txt" "health_load1"
+require_text "$EVIDENCE/monitor-overlay.out" "MONITOR_OVERLAY=PASS"
+require_text "$EVIDENCE/disk-fill.out" "DISK_FILL_TEST=PASS"
+require_file "$EVIDENCE/disk-fill-df.txt"
+require_file "$EVIDENCE/prometheus-targets.json"
+require_file "$EVIDENCE/prometheus-health-query.json"
+require_file "$EVIDENCE/alerts-health.json"
+require_file "$PROJECT_DIR/dashboards/grafana-health-dashboard.json"
+GRAFANA_PANEL_REL="docs/evidence/grafana-health-panel.png"
+GRAFANA_FALLBACK_REL="docs/evidence/prometheus-health-query.png"
+if [ -e "$EVIDENCE/grafana-health-panel.png" ] &amp;&amp;
+  [ ! -e "$EVIDENCE/prometheus-health-query.png" ]; then
+  GRAFANA_EVIDENCE_REL="$GRAFANA_PANEL_REL"
+  GRAFANA_STATUS=1
+elif [ ! -e "$EVIDENCE/grafana-health-panel.png" ] &amp;&amp;
+  [ -e "$EVIDENCE/prometheus-health-query.png" ]; then
+  GRAFANA_EVIDENCE_REL="$GRAFANA_FALLBACK_REL"
+  GRAFANA_STATUS=ENV_BLOCKED
+  require_file "$PROJECT_DIR/讲述稿.md"
+  grep -Fqx 'GRAFANA_UI=ENV_BLOCKED' "$PROJECT_DIR/讲述稿.md" ||
+    fail "grafana-ui-blocked-marker"
+else
+  fail "grafana-evidence-choice"
+fi
+require_file "$PROJECT_DIR/$GRAFANA_EVIDENCE_REL"
+[ -s "$PROJECT_DIR/$GRAFANA_EVIDENCE_REL" ] ||
+  fail "grafana-evidence-empty"
+printf 'GRAFANA_EVIDENCE=%s\n' "$GRAFANA_EVIDENCE_REL"
+python3 - "$PROJECT_DIR" &lt;&lt;'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+evidence = root / "docs" / "evidence"
+targets = json.loads((evidence / "prometheus-targets.json").read_text(encoding="utf-8"))
+rows = [
+    row for row in targets["data"]["activeTargets"]
+    if row.get("labels", {}).get("job") == "health-check"
+]
+if len(rows) != 1 or rows[0].get("health") != "up":
+    raise SystemExit("health-check target is not uniquely UP")
+query = json.loads((evidence / "prometheus-health-query.json").read_text(encoding="utf-8"))
+if not query.get("data", {}).get("result"):
+    raise SystemExit("health_disk_percent query has no sample")
+rules = json.loads((evidence / "alerts-health.json").read_text(encoding="utf-8"))
+matching = [
+    rule
+    for group in rules.get("data", {}).get("groups", [])
+    for rule in group.get("rules", [])
+    if rule.get("name") == "HealthDiskHigh"
+]
+if len(matching) != 1 or matching[0].get("state") != "firing":
+    raise SystemExit("HealthDiskHigh is not FIRING")
+alert_paths = {
+    alert.get("labels", {}).get("path")
+    for alert in matching[0].get("alerts", [])
+}
+fill_text = (evidence / "disk-fill.out").read_text(encoding="utf-8")
+match = re.search(r"DISK_FILL_TEST=PASS path=([^ ]+)", fill_text)
+if not match:
+    raise SystemExit("disk fill PASS path missing")
+disk_path = match.group(1)
+df_text = (evidence / "disk-fill-df.txt").read_text(encoding="utf-8")
+if disk_path not in df_text:
+    raise SystemExit("disk path missing from df evidence")
+metric_text = (evidence / "metrics.txt").read_text(encoding="utf-8")
+metric_paths = re.findall(r'health_disk_percent\{path="([^"]+)"\}', metric_text)
+if metric_paths != [disk_path]:
+    raise SystemExit(f"metric disk path mismatch: {metric_paths!r} != {disk_path!r}")
+if alert_paths != {disk_path}:
+    raise SystemExit(f"alert disk path mismatch: {alert_paths!r} != {disk_path!r}")
+dashboard = json.loads(
+    (root / "dashboards" / "grafana-health-dashboard.json").read_text(encoding="utf-8")
+)
+expressions = {
+    target.get("expr")
+    for panel in dashboard.get("panels", [])
+    for target in panel.get("targets", [])
+}
+required = {
+    "health_disk_percent",
+    "health_mem_available_percent",
+    "health_load1",
+}
+if not required &lt;= expressions:
+    raise SystemExit("dashboard template is missing a health query")
+print(
+    "EVIDENCE_JSON=PASS target=up query=present alert=firing panels=3 "
+    f"disk_path={disk_path}"
+)
+PY
+
+echo "CHECK_7-06=readme,docs,clean-copy"
+for path in server_check.py Dockerfile README.md 设计决策记录.md \
+  .dockerignore .gitignore 讲述稿.md; do
+  require_file "$PROJECT_DIR/$path"
+done
+require_text "$EVIDENCE/clean-copy.out" "CLEAN_COPY_README=PASS"
+require_text "$EVIDENCE/clean-copy.out" "local=1 boundaries=1 docker=1 serve=1"
+
+echo "CHECK_7-07=talk-record"
+talk_record="$(
+  find "$EVIDENCE/learning-journey" -maxdepth 1 -type f ! -type l \
+    -size +0c \( -name '*.m4a' -o -name '讲述记录-*.md' \) \
+    -print -quit
+)"
+[ -n "$talk_record" ] || fail "talk-recording-or-record"
+printf 'TALK_EVIDENCE=%s\n' "${talk_record#"$PROJECT_DIR"/}"
+
+echo "CHECK_7-08=ignore,git,context"
+command -v git &gt;/dev/null 2&gt;&amp;1 || fail "ENV_BLOCKED=git"
+git --version &gt;/dev/null 2&gt;&amp;1 || fail "ENV_BLOCKED=git-version"
+for pattern in '.owner' 'project.manifest' 'health-reports' 'health-runs' \
+  'cron-state' '*.log' '*.pid'; do
+  grep -Fq -- "$pattern" "$PROJECT_DIR/.dockerignore" ||
+    fail "dockerignore:$pattern"
+  grep -Fq -- "$pattern" "$PROJECT_DIR/.gitignore" ||
+    fail "gitignore:$pattern"
+done
+
+cat &gt; "$AUDIT_DIR/planned-files" &lt;&lt;'EOF'
+.dockerignore
+.gitignore
+Dockerfile
+README.md
+clean-copy-readme-test.sh
+cron_install.sh
+cron_restore.sh
+dashboards/grafana-health-dashboard.json
+disk_fill_test.sh
+docs/evidence/.gitkeep
+docs/evidence/alerts-health.json
+docs/evidence/prometheus-health-query.json
+docs/evidence/prometheus-targets.json
+k8s_extension.sh
+metrics_start.sh
+metrics_stop.sh
+monitor_overlay.sh
+monitor_restore.sh
+preflight_docker.sh
+preflight_monitor.sh
+server_check.py
+tests/fake_crontab.sh
+tests/test_boundaries.py
+tests/test_cron_assets.sh
+tests/test_history_assets.sh
+verify_delivery.sh
+检查清单.md
+讲述稿.md
+设计决策记录.md
+EOF
+printf '%s\n' "$GRAFANA_EVIDENCE_REL" &gt;&gt; "$AUDIT_DIR/planned-files"
+LC_ALL=C sort -o "$AUDIT_DIR/planned-files" "$AUDIT_DIR/planned-files"
+
+while IFS= read -r path; do
+  require_file "$PROJECT_DIR/$path"
+  case "$path" in
+    .owner|project.manifest|health-reports/*|health-runs/*|cron-state/*|.venv/*|*.log|*.pid|.env|*.key|*.pem)
+      fail "forbidden-planned-file:$path"
+      ;;
+  esac
+  size="$(stat -c '%s' -- "$PROJECT_DIR/$path")"
+  [ "$size" -le 5242880 ] || fail "large-planned-file:$path:$size"
+done &lt; "$AUDIT_DIR/planned-files"
+
+sensitive_hits="$(
+  cd -- "$PROJECT_DIR"
+  grep -RInIE \
+    '(BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|api[_-]?key[[:space:]]*=|password[[:space:]]*=)' \
+    --exclude-dir=.git --exclude-dir=health-reports --exclude-dir=health-runs \
+    --exclude-dir=cron-state --exclude-dir=.venv . || true
+)"
+[ -z "$sensitive_hits" ] || fail "sensitive-content-before-add"
+large_files="$(
+  cd -- "$PROJECT_DIR"
+  find . -path ./.git -prune -o -path ./health-reports -prune \
+    -o -path ./health-runs -prune -o -path ./cron-state -prune \
+    -o -path ./.venv -prune -o -type f -size +5M -print
+)"
+[ -z "$large_files" ] || fail "large-files-before-add"
+
+if ! git -C "$PROJECT_DIR" rev-parse --git-dir &gt;/dev/null 2&gt;&amp;1; then
+  git -C "$PROJECT_DIR" init -q
+fi
+if git -C "$PROJECT_DIR" rev-parse --verify HEAD &gt;/dev/null 2&gt;&amp;1; then
+  fail "repository-already-has-history；请使用新的唯一项目根"
+fi
+[ -z "$(git -C "$PROJECT_DIR" diff --cached --name-only)" ] ||
+  fail "pre-existing-staged-files"
+
+git -C "$PROJECT_DIR" -c core.quotePath=false ls-files --others --exclude-standard |
+  LC_ALL=C sort &gt; "$AUDIT_DIR/untracked-files"
+comm -23 "$AUDIT_DIR/untracked-files" "$AUDIT_DIR/planned-files" &gt; \
+  "$AUDIT_DIR/unexpected-files"
+[ ! -s "$AUDIT_DIR/unexpected-files" ] ||
+  fail "unexpected-unignored-files:$(tr '\n' ',' &lt; "$AUDIT_DIR/unexpected-files")"
+comm -13 "$AUDIT_DIR/untracked-files" "$AUDIT_DIR/planned-files" &gt; \
+  "$AUDIT_DIR/missing-files"
+[ ! -s "$AUDIT_DIR/missing-files" ] ||
+  fail "planned-files-not-untracked"
+
+mapfile -t planned &lt; "$AUDIT_DIR/planned-files"
+git -C "$PROJECT_DIR" add -- "${planned[@]}"
+git -C "$PROJECT_DIR" -c core.quotePath=false diff --cached --name-only |
+  LC_ALL=C sort &gt; "$AUDIT_DIR/staged-files"
+cmp -s -- "$AUDIT_DIR/staged-files" "$AUDIT_DIR/planned-files" ||
+  fail "staged-file-plan-mismatch"
+git -C "$PROJECT_DIR" diff --cached --check || fail "staged-whitespace"
+git -C "$PROJECT_DIR" -c core.quotePath=false diff --name-only &gt; \
+  "$AUDIT_DIR/unstaged-files"
+[ ! -s "$AUDIT_DIR/unstaged-files" ] || fail "unstaged-files-before-commit"
+git -C "$PROJECT_DIR" -c core.quotePath=false \
+  ls-files --others --exclude-standard &gt; "$AUDIT_DIR/untracked-after-stage"
+[ ! -s "$AUDIT_DIR/untracked-after-stage" ] ||
+  fail "untracked-files-before-commit"
+staged_secrets="$(
+  git -C "$PROJECT_DIR" grep --cached -nIE \
+    '(BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|api[_-]?key[[:space:]]*=|password[[:space:]]*=)' \
+    -- . || true
+)"
+[ -z "$staged_secrets" ] || fail "sensitive-content-in-index"
+
+printf 'GIT_PRECOMMIT_SCAN=PASS planned=%s secrets=0 large=0 unexpected=0\n' \
+  "$(wc -l &lt; "$AUDIT_DIR/planned-files")"
+git -C "$PROJECT_DIR" \
+  -c user.name="course-10" \
+  -c user.email="course-10@example.invalid" \
+  commit -m "server-health-check v1 deliverable" &gt;/dev/null
+[ "$(git -C "$PROJECT_DIR" rev-list --count HEAD)" -eq 1 ] ||
+  fail "delivery-commit-count"
+git -C "$PROJECT_DIR" status --porcelain=v1 -uall &gt; "$AUDIT_DIR/git-status"
+[ ! -s "$AUDIT_DIR/git-status" ] || fail "repository-not-clean-after-commit"
+git -C "$PROJECT_DIR" -c core.quotePath=false ls-files |
+  LC_ALL=C sort &gt; "$AUDIT_DIR/git-files"
+cmp -s -- "$AUDIT_DIR/git-files" "$AUDIT_DIR/planned-files" ||
+  fail "git-ls-files-mismatch"
+git_files_sha="$(sha256sum "$AUDIT_DIR/git-files" | cut -d' ' -f1)"
+docker_context="$(grep -m1 'Sending build context to Docker daemon' \
+  "$EVIDENCE/docker-build.log")"
+printf 'DOCKER_CONTEXT=%s\n' "$docker_context"
+python3 - "$EVIDENCE/docker-build.log" &lt;&lt;'PY'
+import re
+import sys
+
+text = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+match = re.search(r"Sending build context to Docker daemon\s+([0-9.]+)([kKmMgG]?i?B)", text)
+if not match:
+    raise SystemExit("Docker context size missing")
+value = float(match.group(1))
+unit = match.group(2).lower()
+scale = {
+    "b": 1,
+    "kb": 1000,
+    "kib": 1024,
+    "mb": 1000**2,
+    "mib": 1024**2,
+    "gb": 1000**3,
+    "gib": 1024**3,
+}[unit]
+size = value * scale
+if size &gt; 2 * 1024**2:
+    raise SystemExit(f"Docker context unexpectedly large: {match.group(0)}")
+print(f"DOCKER_CONTEXT_BYTES={int(size)} limit=2097152")
+PY
+
+if docker image ls --filter label=com.example.textbook=10-course \
+  --format '{{.ID}}' | grep -q .; then
+  fail "course-image-residual"
+fi
+if docker ps -a --format '{{.Names}}' |
+  grep -Eq '^(course10|textbook-monitor-course10|textbook-monitor-grafana|server-health-check-)'; then
+  fail "course-container-residual"
+fi
+if ss -ltnH | grep -Eq '(^|[:.])9101[[:space:]]'; then
+  fail "port-9101-listening"
+fi
+if command -v kubectl &gt;/dev/null 2&gt;&amp;1 &amp;&amp;
+  kubectl config current-context &gt;/dev/null 2&gt;&amp;1; then
+  if kubectl get namespaces -o name 2&gt;/dev/null | grep -q 'namespace/course10-'; then
+    fail "course-namespace-residual"
+  fi
+fi
+test -z "$(find "$PROJECT_BASE" -maxdepth 1 -type d -name 'clean-copy.*' -print -quit)"
+
+sha256sum server_check.py Dockerfile README.md 设计决策记录.md \
+  讲述稿.md dashboards/grafana-health-dashboard.json &gt; \
+  "$AUDIT_DIR/core-files.sha256"
+printf 'GIT_STATUS=CLEAN lines=0\n'
+printf 'GIT_FILES=VERIFIED count=%s sha256=%s\n' \
+  "$(wc -l &lt; "$AUDIT_DIR/git-files")" "$git_files_sha"
+printf 'DELIVERY_CHECK=PASS stages=8 local=1 docker=1 metrics=1 targets=1 query=1 firing=1 grafana=%s tests=1 history=1 cron=%s talk=1 git=1 context=1 residuals=0\n' \
+  "$GRAFANA_STATUS" "$CRON_REAL_VALUE"</pre>
+</div>
+<div class="box2"><b>固定四件套</b>：<span class="code">server_check.py</span>、<span class="code">Dockerfile</span>、<span class="code">README.md</span>、<span class="code">设计决策记录.md</span>.另保留 <span class="code">.dockerignore</span>、<span class="code">.gitignore</span>、边界测试与获准证据；README 声明的每个路径都应存在.</div>
+
+<h3 id="sec-h3-027">完成判定</h3>
+<p>陌生目录只凭 README 与仓库文件即可编译和运行；唯一脚本路径一致；四件套齐全；设计决策至少六条；敏感内容、大文件、运行日志和虚拟环境不进入发布清单.</p>
+<div class="stage-card"><b>7-06 完成判据</b>：README 命令已原样复跑，报告落在声明目录；Dockerfile 与 README 使用同一根脚本；设计记录能回答关键取舍；clean-copy 测试不依赖作者隐藏变量.</div>
+
+<h2 id="sec-h2-007" class="chapter-start">7-07 三分钟讲述稿与 10 分钟深挖</h2>
+<p><b>讲述必须回到项目证据</b>.不要把“我学了 Docker／K8s”当作项目成果；用报告、指标、Targets、告警、README 与设计记录回答为什么这样做.</p>
+<h3 id="sec-h3-028">步骤 1：写三分钟讲述稿</h3>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>三分钟讲述稿正文</b><br><span class="code-path">server-health-check/讲述稿.md</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-053">复制正文</button>
+  </div>
+  <pre id="code-10-053" data-code-role="file-content" data-code-language="markdown" data-code-label="server-health-check/讲述稿.md" data-code-file="server-health-check/讲述稿.md" tabindex="0"># server-health-check 三分钟讲述稿
+
+## 1 分钟：是什么
+
+这是我写的一台服务器健康巡检工具，检查磁盘、内存、负载和 SSH 入口。
+它能生成本机报告、用容器运行，并通过 `/metrics` 把指标交给 Prometheus。
+
+## 1 分钟：为什么这样做
+
+每次手工敲四五条命令，很难留下趋势和证据。我把检查写成脚本，把报告
+按运行唯一命名，再由 Prometheus 和 Grafana 负责时间序列、查询与告警。
+磁盘检查路径是显式参数，所以隔离卷演练不会被误当成根分区结论。
+
+## 1 分钟：踩坑与边界
+
+容器通常没有 systemd，所以容器路线显式使用 `--skip-service`，也可以
+改成 TCP 端口探活。最早的失败报告会保留成 partial，下一次正常运行会
+跳过它并寻找最近的完整基线。cron 只处理带本轮标记的完整行，Kubernetes
+延伸使用唯一 namespace 和 UID 门禁，结束后同时清理工作负载与镜像。
+
+## 现场讲述完成记录
+
+- 完成日期：YYYYMMDD
+- 三分钟讲述：已完成
+- 十分钟问答：已覆盖至少 3 个问题
+- 引用证据：`docs/evidence/four-checks.out`、`prometheus-targets.json`、`alerts-health.json`
+- 设计取舍：完整脚本／同路径报告／手工精确 cron／K8s 隔离清理
+- 边界说明：规则 FIRING 不等于通知送达；远端集群不得使用本机导入命令</pre>
+</div>
+
+<h3 id="sec-h3-029">步骤 2：准备 10 分钟技术深挖</h3>
+<div class="table-scroll"><table class="long-table"><thead><tr><th>自检问题</th><th>回答时必须引用的证据</th></tr></thead><tbody><tr><td>为什么不用一个通用 exporter 就结束</td><td>业务侧的 active＋enabled 服务合同；subprocess 异常传播；项目报告与指标字段</td></tr><tr><td>为什么磁盘门槛是 80%</td><td>7-01 清单；79／80／81 边界测试；历史报告允许后续按基线调整</td></tr><tr><td>为什么失败报告不删</td><td>partial 是排查证据；历史选择会跳过无完整字段的报告</td></tr><tr><td>为什么 cron 改为手工精确编辑</td><td>普通用户 crontab 无法原子比较后写入；脚本只准备与核对，不覆盖整表</td></tr><tr><td>为什么容器版不用 systemd</td><td>容器无 systemd 的环境事实；--skip-service 与 --probe-port 显式分支</td></tr><tr><td>为什么 K8s 只是选做</td><td>主线本机／Docker 已闭环；唯一 namespace、镜像导入与清理成本更高</td></tr></tbody></table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+
+<h3 id="sec-h3-030">步骤 3：录音或当面讲一遍</h3>
+<p>项目创建时已经建立 <span class="code">docs/evidence/learning-journey/</span>.录音保存为 <span class="code">server-health-check-讲述-YYYYMMDD.m4a</span>；若现场讲述，就把上方正文末尾的完成记录填好并保存为 <span class="code">docs/evidence/learning-journey/讲述记录-YYYYMMDD.md</span>.录音或文字记录至少一个必须非空，否则最终门禁不放行.讲述稿本身固定为仓库根 <span class="code">讲述稿.md</span>.</p>
+
+<h3 id="sec-h3-031">完成判定</h3>
+<p>三分钟讲述不看稿；10 分钟问答至少覆盖三个问题；每个答案指向具体文件、命令或证据；至少清楚说明一个设计取舍和一个未闭环边界.</p>
+<div class="stage-card"><b>7-07 完成判据</b>：讲述稿与真实路径一致；能解释完整脚本、磁盘路径、partial 历史、cron 并发与 K8s 清理；录音或现场记录路径已登记.</div>
+
+<h2 id="sec-h2-008" class="chapter-start">7-08 阶段 7 · 陌生人 clone 下来能跑</h2>
+<h3 id="sec-h3-032">业务场景</h3>
+<p>把项目交给别人、同事或三个月后的自己.一个不熟悉项目的人只看 README 时，应该能在干净目录完成本机、Docker 与指标三种路线，并找到固定证据.</p>
+
+<h3 id="sec-h3-033">综合要求</h3>
+<p class="note">技能链：检查清单（7-01）、唯一脚本与阈值（7-02）、报告与 cron（7-03）、Docker（7-04）、Prometheus／Grafana（7-05）、README／设计记录（7-06）、讲述（7-07）.</p>
+<div class="table-scroll"><table class="long-table"><thead><tr><th>验收项</th><th>固定产物或入口</th><th>不通过时的处理</th></tr></thead><tbody><tr><td>源码</td><td>server_check.py，唯一 main 与 --serve</td><td>停止并回读完整文件，不追加第二份 main</td></tr><tr><td>文档</td><td>README.md、设计决策记录.md、讲述稿.md</td><td>按唯一路径修正，不保留两个可编辑副本</td></tr><tr><td>容器</td><td>Dockerfile、.dockerignore、镜像 ID</td><td>缺 Docker／网络时 ENV_BLOCKED，不伪造运行</td></tr><tr><td>忽略</td><td>.gitignore 与 .dockerignore</td><td>报告、日志、状态、venv、密钥、大文件</td></tr><tr><td>本机</td><td>0／2／1 rc 与前一份完整报告</td><td>保留 partial，修正后重跑</td></tr><tr><td>容器</td><td>--skip-service 报告落宿主</td><td>核对 owner 与 STATUS=complete</td></tr><tr><td>指标</td><td>/metrics 200、Targets UP、Grafana 面板</td><td>Grafana 不可用则保存明确替代证据并标记</td></tr><tr><td>交接</td><td>docs/evidence 下固定文件与哈希</td><td>缺项不得宣称陌生人可运行</td></tr></tbody></table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+
+<h3 id="sec-h3-034">步骤 1：执行最终交付检查</h3>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>运行交付清单</b><br><span class="code-path">bash verify_delivery.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-054">复制命令</button>
+  </div>
+  <pre id="code-10-054" data-code-role="host-command" data-code-language="bash" data-code-label="bash verify_delivery.sh" data-code-file="bash verify_delivery.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+bash verify_delivery.sh | tee docs/evidence/delivery-check.out
+find docs/evidence -maxdepth 2 -type f -printf '%P\n' | sort \
+  | tee docs/evidence/file-list.txt</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>交付检查样例</b><br><span class="code-path">delivery-check.out</span></span>
+    <span class="read-only">只读样例，数值和路径随环境变化</span>
+  </div>
+<pre id="code-10-055" data-code-role="output" data-code-language="text" data-code-label="delivery-check.out" data-code-file="delivery-check.out" tabindex="0">GIT_PRECOMMIT_SCAN=PASS planned=30 secrets=0 large=0 unexpected=0
+GRAFANA_EVIDENCE=docs/evidence/grafana-health-panel.png
+EVIDENCE_JSON=PASS target=up query=present alert=firing panels=3 disk_path=/home/user/lab/disk-isolated
+DOCKER_CONTEXT=Sending build context to Docker daemon  123.9kB
+DOCKER_CONTEXT_BYTES=123900 limit=2097152
+GIT_STATUS=CLEAN lines=0
+GIT_FILES=VERIFIED count=30 sha256=&lt;64-hex&gt;
+DELIVERY_CHECK=PASS stages=8 local=1 docker=1 metrics=1 targets=1 query=1 firing=1 grafana=1 tests=1 history=1 cron=1 talk=1 git=1 context=1 residuals=0
+alerts-health.json
+core-files.sha256
+docker-build.log
+docker-run.out
+grafana-health-panel.png
+metrics.txt
+prometheus-health-query.json
+prometheus-targets.json</pre>
+</div>
+<p><b>八关逐项门禁</b>：唯一项目与 tests；本机四项成功检查与边界；history／cron 证据；Docker 构建、运行、报告和上下文；metrics／Targets／查询／FIRING／Grafana 与同一磁盘路径；README／设计／clean-copy；非空讲述记录；Git 跟踪清单与忽略策略.上块先完成敏感内容、大文件和禁入对象扫描，再按固定清单精确暂存；全部证据通过后才创建唯一提交.状态文件写在仓库外，提交后要求工作树干净.本教材修改任务自身不操作正式 Git 仓库.</p>
+
+<h3 id="sec-h3-035">步骤 2：AI 与 GPU 方向</h3>
+<p>这套结构换成 GPU 机器就是 AI 集群巡检雏形：磁盘／内存／负载／服务可以扩展为显存／GPU 利用率／推理服务存活.指标接入与面板方法见《11-AI与GPU入门》8-08 把 GPU 指标接进监控面板；多机远程雏形见《06-Python练习册进阶篇》场景 5 ☆｜paramiko 远程巡检雏形（选做）.</p>
+
+<h3 id="sec-h3-036">可选延伸：唯一 namespace 部署到本地 K8s</h3>
+<div class="box2"><b>适用条件</b>：本地 kind 或 k3s 可连接，Docker 可运行；远端集群必须使用可访问 registry，不能猜 <span class="code">kind load</span> 或本机 <span class="code">k3s ctr</span>.延伸不改变 7-01～7-08 的主线毕业条件.</div>
+<div class="table-scroll"><table class=""><thead><tr><th>环境项</th><th>门禁</th><th>缺失时</th></tr></thead><tbody><tr><td>context／API Server</td><td>显示并记录当前 context 与 server</td><td>ENV_BLOCKED=kubectl-context／server</td></tr><tr><td>namespace 权限</td><td>auth can-i create namespaces = yes</td><td>不创建对象</td></tr><tr><td>镜像导入</td><td>只接受本地 kind／k3s</td><td>远端转 registry</td></tr><tr><td>对象</td><td>唯一 namespace，UID 与 courseowner／courserun</td><td>同名或标签不符不接管</td></tr><tr><td>清理</td><td>工作负载、namespace、本地与导入镜像</td><td>保留 manifest，rc 非 0</td></tr></tbody></table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>K8s 唯一 namespace 延伸正文</b><br><span class="code-path">k8s_extension.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-056">复制正文</button>
+  </div>
+  <pre id="code-10-056" data-code-role="file-content" data-code-language="bash" data-code-label="k8s_extension.sh" data-code-file="k8s_extension.sh" tabindex="0">#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+fail() {
+  printf 'K8S_EXTENSION=FAIL reason=%s\n' "$*" &gt;&amp;2
+  exit 1
+}
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+[ -f "$VERIFY_PROJECT" ] &amp;&amp; [ ! -L "$VERIFY_PROJECT" ] &amp;&amp;
+  [ "$(stat -c '%u' -- "$VERIFY_PROJECT")" = "$(id -u)" ] ||
+  fail "project-verifier"
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" ||
+  fail "project-identity"
+PROJECT_OWNER="10-server-health-check-v1.4"
+
+RUN_ID="${K8S_RUN_ID:-$(date +%Y%m%d%H%M%S)-$$}"
+case "$RUN_ID" in
+  *[!A-Za-z0-9-]*|'') printf 'ENV_BLOCKED=invalid-k8s-run-id\n' &gt;&amp;2; exit 1 ;;
+esac
+[ "${#RUN_ID}" -le 40 ] ||
+  { printf 'ENV_BLOCKED=k8s-run-id-too-long\n' &gt;&amp;2; exit 1; }
+OWNER="course-10-k8s-extension"
+NAMESPACE="course10-k8s-${RUN_ID//[^a-z0-9-]/-}"
+IMAGE="server-health-check:k8s-$RUN_ID"
+case "$IMAGE" in
+  */*) IMPORT_REF="$IMAGE" ;;
+  *) IMPORT_REF="docker.io/library/$IMAGE" ;;
+esac
+DEPLOY="server-health-check-$RUN_ID"
+SERVICE="$DEPLOY-svc"
+CHECK_POD="$DEPLOY-check"
+WORK_DIR="$PROJECT_DIR/k8s/$RUN_ID"
+MANIFEST="$WORK_DIR/extension.manifest"
+K8S_BASELINE="$WORK_DIR/cluster-baseline.sha256"
+
+for command_name in docker kubectl python3 sha256sum; do
+  command -v "$command_name" &gt;/dev/null 2&gt;&amp;1 ||
+    fail "ENV_BLOCKED=$command_name-unavailable；尚未创建集群对象"
+done
+docker info &gt;/dev/null 2&gt;&amp;1 ||
+  fail "ENV_BLOCKED=docker-daemon；尚未创建集群对象"
+
+CONTEXT="$(kubectl config current-context 2&gt;/dev/null)" ||
+  fail "ENV_BLOCKED=kubectl-context"
+[ -n "$CONTEXT" ] || fail "ENV_BLOCKED=kubectl-context-empty"
+SERVER="$(kubectl --context "$CONTEXT" config view --minify \
+  -o jsonpath='{.clusters[0].cluster.server}' 2&gt;/dev/null)" ||
+  fail "ENV_BLOCKED=kubectl-server"
+[ -n "$SERVER" ] || fail "ENV_BLOCKED=kubectl-server-empty"
+kubectl --context "$CONTEXT" get namespace default &gt;/dev/null ||
+  fail "ENV_BLOCKED=kubectl-permission"
+kubectl --context "$CONTEXT" auth can-i create namespaces &gt;/dev/null 2&gt;&amp;1 &amp;&amp;
+  [ "$(kubectl --context "$CONTEXT" auth can-i create namespaces 2&gt;/dev/null)" = yes ] ||
+  fail "ENV_BLOCKED=namespace-create-forbidden"
+
+IMPORT_MODE=""
+KIND_CLUSTER=""
+if command -v kind &gt;/dev/null 2&gt;&amp;1; then
+  while IFS= read -r cluster; do
+    if [ "kind-$cluster" = "$CONTEXT" ]; then
+      KIND_CLUSTER="$cluster"
+      IMPORT_MODE="kind"
+      break
+    fi
+  done &lt; &lt;(kind get clusters 2&gt;/dev/null || true)
+fi
+if [ -z "$IMPORT_MODE" ] &amp;&amp; command -v k3s &gt;/dev/null 2&gt;&amp;1; then
+  case "$SERVER" in
+    https://127.0.0.1:6443|https://localhost:6443|https://\[::1\]:6443)
+      IMPORT_MODE="k3s"
+      ;;
+  esac
+fi
+[ -n "$IMPORT_MODE" ] ||
+  fail "ENV_BLOCKED=local-image-import-only；远端集群请使用可访问 registry，尚未创建对象"
+
+mkdir -m 700 -- "$WORK_DIR"
+printf '%s\n' "$PROJECT_OWNER" &gt; "$WORK_DIR/.owner"
+cat &gt; "$MANIFEST" &lt;&lt;EOF
+OWNER=$OWNER
+PROJECT_OWNER=$PROJECT_OWNER
+CONTEXT=$CONTEXT
+SERVER=$SERVER
+NAMESPACE=$NAMESPACE
+RUN_ID=$RUN_ID
+IMAGE=$IMAGE
+IMPORT_REF=$IMPORT_REF
+IMPORT_MODE=$IMPORT_MODE
+KIND_CLUSTER=$KIND_CLUSTER
+DEPLOY=$DEPLOY
+SERVICE=$SERVICE
+CHECK_POD=$CHECK_POD
+EOF
+
+snapshot_cluster() {
+  local output_file="$1"
+  {
+    kubectl --context "$CONTEXT" get namespace -o name
+    kubectl --context "$CONTEXT" get node -o name
+    kubectl --context "$CONTEXT" get crd -o name
+    kubectl --context "$CONTEXT" get clusterrole,clusterrolebinding \
+      -o name
+    kubectl --context "$CONTEXT" get storageclass,priorityclass,ingressclass \
+      -o name
+  } | sort &gt; "$output_file" ||
+    fail "cluster-baseline-read"
+}
+snapshot_cluster "$WORK_DIR/cluster-baseline.txt"
+sha256sum "$WORK_DIR/cluster-baseline.txt" &gt; "$K8S_BASELINE"
+
+NAMESPACE_UID=""
+DEPLOY_UID=""
+SERVICE_UID=""
+CHECK_UID=""
+IMAGE_ID=""
+IMPORTED_IMAGE_ID=""
+NAMESPACE_READY=0
+
+remove_owned_object() {
+  local kind="$1" name="$2" expected_uid="$3" actual_uid labels
+  [ -n "$expected_uid" ] || return 0
+  actual_uid="$(kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+    get "$kind" "$name" --ignore-not-found -o jsonpath='{.metadata.uid}' 2&gt;/dev/null)" ||
+    return 1
+  [ -z "$actual_uid" ] &amp;&amp; return 0
+  [ "$actual_uid" = "$expected_uid" ] || return 1
+  labels="$(kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+    get "$kind" "$name" -o jsonpath='{.metadata.labels.courseowner}/{.metadata.labels.courserun}' 2&gt;/dev/null)" ||
+    return 1
+  [ "$labels" = "$OWNER/$RUN_ID" ] || return 1
+  kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+    delete "$kind" "$name" --wait=true &gt;/dev/null || return 1
+  [ -z "$(kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+    get "$kind" "$name" --ignore-not-found -o name 2&gt;/dev/null)" ] || return 1
+}
+
+remove_images() {
+  local ok=0
+  if [ "$IMPORT_MODE" = "k3s" ]; then
+    if sudo k3s ctr -n k8s.io images list -q 2&gt;/dev/null | grep -Fxq "$IMPORT_REF"; then
+      sudo k3s ctr -n k8s.io images rm "$IMPORT_REF" &gt;/dev/null || ok=1
+    fi
+    ! sudo k3s ctr -n k8s.io images list -q 2&gt;/dev/null | grep -Fxq "$IMPORT_REF" ||
+      ok=1
+  elif [ "$IMPORT_MODE" = "kind" ] &amp;&amp; [ -n "$IMPORTED_IMAGE_ID" ]; then
+    if docker exec "$KIND_CLUSTER-control-plane" crictl inspecti \
+      "$IMPORTED_IMAGE_ID" &gt;/dev/null 2&gt;&amp;1; then
+      docker exec "$KIND_CLUSTER-control-plane" crictl rmi \
+        "$IMPORTED_IMAGE_ID" &gt;/dev/null || ok=1
+    fi
+  fi
+  if [ -n "$IMAGE_ID" ]; then
+    if docker image inspect "$IMAGE_ID" &gt;/dev/null 2&gt;&amp;1; then
+      docker image rm "$IMAGE_ID" &gt;/dev/null || ok=1
+    fi
+    ! docker image inspect "$IMAGE_ID" &gt;/dev/null 2&gt;&amp;1 || ok=1
+  fi
+  return "$ok"
+}
+
+cleanup() {
+  local original_rc=$? cleanup_ok=0
+  trap - EXIT INT TERM HUP
+  set +u
+  if [ "$NAMESPACE_READY" -eq 1 ]; then
+    remove_owned_object pod "$CHECK_POD" "$CHECK_UID" || cleanup_ok=1
+    remove_owned_object service "$SERVICE" "$SERVICE_UID" || cleanup_ok=1
+    remove_owned_object deployment "$DEPLOY" "$DEPLOY_UID" || cleanup_ok=1
+    namespace_uid="$(kubectl --context "$CONTEXT" \
+      get namespace "$NAMESPACE" --ignore-not-found \
+      -o jsonpath='{.metadata.uid}' 2&gt;/dev/null)" || cleanup_ok=1
+    if [ -n "$namespace_uid" ]; then
+      ns_owner="$(kubectl --context "$CONTEXT" get namespace "$NAMESPACE" \
+        -o jsonpath='{.metadata.labels.courseowner}/{.metadata.labels.courserun}' 2&gt;/dev/null)" ||
+        cleanup_ok=1
+      [ "$namespace_uid" = "$NAMESPACE_UID" ] &amp;&amp;
+        [ "$ns_owner" = "$OWNER/$RUN_ID" ] || cleanup_ok=1
+      if [ "$cleanup_ok" -eq 0 ]; then
+        kubectl --context "$CONTEXT" delete namespace "$NAMESPACE" \
+          --wait=true &gt;/dev/null || cleanup_ok=1
+      fi
+    fi
+  fi
+  remove_images || cleanup_ok=1
+  if [ "$cleanup_ok" -eq 0 ]; then
+    snapshot_cluster "$WORK_DIR/cluster-final.txt" &gt;/dev/null 2&gt;&amp;1 ||
+      cleanup_ok=1
+    if [ "$cleanup_ok" -eq 0 ] &amp;&amp;
+      cmp -s -- "$WORK_DIR/cluster-final.txt" "$WORK_DIR/cluster-baseline.txt"
+    then
+      printf 'K8S_CLEANUP=PASS namespace=%s images=removed external_baseline=unchanged\n' \
+        "$NAMESPACE"
+    else
+      cleanup_ok=1
+    fi
+  fi
+  if [ "$cleanup_ok" -ne 0 ]; then
+    printf 'K8S_CLEANUP=FAIL manifest=%s namespace=%s\n' \
+      "$MANIFEST" "$NAMESPACE" &gt;&amp;2
+    [ "$original_rc" -ne 0 ] || original_rc=1
+  fi
+  exit "$original_rc"
+}
+trap cleanup EXIT INT TERM HUP
+
+docker build --label "com.example.textbook=10-course" \
+  --label "com.example.lesson=7-k8s" -t "$IMAGE" "$PROJECT_DIR" ||
+  fail "image-build"
+IMAGE_ID="$(docker image inspect "$IMAGE" --format '{{.Id}}')" ||
+  fail "image-id"
+[ -n "$IMAGE_ID" ] || fail "image-id-empty"
+if [ "$IMPORT_MODE" = "kind" ]; then
+  kind load docker-image --name "$KIND_CLUSTER" "$IMAGE" ||
+    fail "kind-image-import"
+  IMPORTED_IMAGE_ID="$(docker exec "$KIND_CLUSTER-control-plane" \
+    crictl images -q "$IMAGE" | head -n 1)" ||
+    fail "kind-image-query"
+  [ -n "$IMPORTED_IMAGE_ID" ] || fail "kind-image-id-empty"
+else
+  before_k3s="$WORK_DIR/k3s-images.before"
+  sudo k3s ctr -n k8s.io images list -q | sort &gt; "$before_k3s" ||
+    fail "k3s-image-baseline"
+  docker save "$IMAGE" |
+    sudo k3s ctr -n k8s.io images import - &gt;/dev/null ||
+    fail "k3s-image-import"
+  sudo k3s ctr -n k8s.io images list -q |
+    grep -Fx "$IMPORT_REF" &gt; "$WORK_DIR/k3s-image.imported" ||
+    fail "k3s-image-not-visible"
+fi
+
+kubectl --context "$CONTEXT" create namespace "$NAMESPACE" ||
+  fail "namespace-create"
+NAMESPACE_READY=1
+NAMESPACE_UID="$(kubectl --context "$CONTEXT" get namespace "$NAMESPACE" \
+  -o jsonpath='{.metadata.uid}')" || fail "namespace-uid"
+[ -n "$NAMESPACE_UID" ] || fail "namespace-uid-empty"
+kubectl --context "$CONTEXT" label namespace "$NAMESPACE" \
+  "courseowner=$OWNER" "courserun=$RUN_ID" &gt;/dev/null ||
+  fail "namespace-label"
+
+kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  create deployment "$DEPLOY" --image="$IMAGE" --replicas=1 ||
+  fail "deployment-create"
+DEPLOY_UID="$(kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  get deployment "$DEPLOY" -o jsonpath='{.metadata.uid}')" ||
+  fail "deployment-uid"
+kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  label deployment "$DEPLOY" "courseowner=$OWNER" \
+  "courserun=$RUN_ID" "app=$DEPLOY" --overwrite &gt;/dev/null ||
+  fail "deployment-label"
+
+patch="{\"spec\":{\"template\":{\"metadata\":{\"labels\":{\"app\":\"$DEPLOY\",\"courseowner\":\"$OWNER\",\"courserun\":\"$RUN_ID\"}},\"spec\":{\"containers\":[{\"name\":\"$DEPLOY\",\"image\":\"$IMAGE\",\"command\":[\"python3\",\"server_check.py\",\"--serve\",\"--serve-host\",\"0.0.0.0\",\"--skip-service\"],\"ports\":[{\"containerPort\":9101}]}]}}}}"
+kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  patch deployment "$DEPLOY" --type=merge --patch "$patch" &gt;/dev/null ||
+  fail "deployment-patch"
+kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  rollout status "deployment/$DEPLOY" --timeout=120s ||
+  fail "deployment-rollout"
+
+kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  expose deployment "$DEPLOY" --name="$SERVICE" --port=80 --target-port=9101 \
+  --labels="courseowner=$OWNER,courserun=$RUN_ID" &gt;/dev/null ||
+  fail "service-create"
+SERVICE_UID="$(kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  get service "$SERVICE" -o jsonpath='{.metadata.uid}')" ||
+  fail "service-uid"
+
+check_code="import urllib.request; d=urllib.request.urlopen('http://$SERVICE.$NAMESPACE.svc.cluster.local/metrics',timeout=10).read().decode(); assert 'health_disk_percent' in d and 'health_mem_available_percent' in d and 'health_load1' in d"
+kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  run "$CHECK_POD" --image="$IMAGE" --restart=Never \
+  --labels="courseowner=$OWNER,courserun=$RUN_ID" \
+  --command -- python3 -c "$check_code" ||
+  fail "check-pod-create"
+CHECK_UID="$(kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  get pod "$CHECK_POD" -o jsonpath='{.metadata.uid}')" ||
+  fail "check-pod-uid"
+kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  wait --for=jsonpath='{.status.phase}'=Succeeded "pod/$CHECK_POD" \
+  --timeout=120s || {
+    kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+      logs "$CHECK_POD" &gt;&amp;2 || true
+    fail "metrics-check-pod"
+  }
+
+old_pods="$(kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  get pods -l "app=$DEPLOY,courseowner=$OWNER,courserun=$RUN_ID" \
+  -o jsonpath='{.items[*].metadata.name}')" || fail "old-pods"
+set -- $old_pods
+[ "$#" -eq 1 ] || fail "work-pod-count"
+OLD_POD="$1"
+OLD_POD_UID="$(kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  get pod "$OLD_POD" -o jsonpath='{.metadata.uid}')" ||
+  fail "old-pod-uid"
+kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  delete pod "$OLD_POD" --wait=false &gt;/dev/null || fail "old-pod-delete"
+kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  wait --for=delete "pod/$OLD_POD" --timeout=120s ||
+  fail "old-pod-wait-delete"
+kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  rollout status "deployment/$DEPLOY" --timeout=120s ||
+  fail "self-heal-rollout"
+new_pods="$(kubectl --context "$CONTEXT" --namespace "$NAMESPACE" \
+  get pods -l "app=$DEPLOY,courseowner=$OWNER,courserun=$RUN_ID" \
+  -o jsonpath='{.items[*].metadata.name}')" ||
+  fail "new-pods"
+set -- $new_pods
+[ "$#" -eq 1 ] &amp;&amp; [ "$1" != "$OLD_POD" ] ||
+  fail "new-pod-not-unique"
+
+cat &gt;&gt; "$MANIFEST" &lt;&lt;EOF
+NAMESPACE_UID=$NAMESPACE_UID
+IMAGE_ID=$IMAGE_ID
+IMPORTED_IMAGE_ID=$IMPORTED_IMAGE_ID
+DEPLOY_UID=$DEPLOY_UID
+SERVICE_UID=$SERVICE_UID
+CHECK_UID=$CHECK_UID
+OLD_POD=$OLD_POD
+OLD_POD_UID=$OLD_POD_UID
+NEW_POD=$1
+EOF
+
+printf 'K8S_EXTENSION=verified\n'
+printf 'K8S_CONTEXT=%s\n' "$CONTEXT"
+printf 'K8S_SERVER=%s\n' "$SERVER"
+printf 'K8S_NAMESPACE=%s\n' "$NAMESPACE"
+printf 'K8S_IMAGE=%s\n' "$IMAGE"
+printf 'K8S_SELF_HEAL=1 old_pod=%s new_pod=%s\n' "$OLD_POD" "$1"
+trap - EXIT INT TERM HUP
+cleanup</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>运行 / 清理 K8s 延伸</b><br><span class="code-path">bash k8s_extension.sh</span></span>
+    <button class="copy-button" type="button" data-copy-target="code-10-057">复制命令</button>
+  </div>
+  <pre id="code-10-057" data-code-role="host-command" data-code-language="bash" data-code-label="bash k8s_extension.sh" data-code-file="bash k8s_extension.sh" tabindex="0">set -euo pipefail
+PROJECT_BASE="$HOME/lab/server-health-check-runs"
+VERIFY_PROJECT="$PROJECT_BASE/verify_project.py"
+test -f "$VERIFY_PROJECT" &amp;&amp; test ! -L "$VERIFY_PROJECT" || exit 1
+PROJECT_DIR="$(python3 "$VERIFY_PROJECT")" || exit 1
+cd -- "$PROJECT_DIR" || exit 1
+bash k8s_extension.sh | tee docs/evidence/k8s-extension.out</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar">
+    <span class="code-label"><b>K8s 延伸样例</b><br><span class="code-path">k8s-extension.out</span></span>
+    <span class="read-only">只读样例，数值和路径随环境变化</span>
+  </div>
+  <pre id="code-10-058" data-code-role="output" data-code-language="text" data-code-label="k8s-extension.out" data-code-file="k8s-extension.out" tabindex="0">K8S_EXTENSION=verified
+K8S_CONTEXT=default
+K8S_SERVER=https://127.0.0.1:6443
+K8S_NAMESPACE=course10-k8s-20261102-isolation-42
+K8S_IMAGE=server-health-check:k8s-20261102-isolation-42
+K8S_SELF_HEAL=1 old_pod=&lt;旧Pod&gt; new_pod=&lt;新Pod&gt;
+K8S_CLEANUP=PASS namespace=course10-k8s-20261102-isolation-42 images=removed external_baseline=unchanged</pre>
+</div>
+<p class="note">本轮外部测试使用真实 k3s.临时 kubeconfig 的 context namespace 故意设为不存在，default namespace 预置同名 Deployment 与 Service；延伸仍只在唯一 namespace 创建对象，结束后这两个 default fixture、namespace 集合、CRD 与集群级摘要保持不变.</p>
+
+<h3 id="sec-h3-037">阶段 7 学习总结</h3>
+<div class="stage-card">
+  <b>毕业判据</b>：陌生人从干净副本按 README 跑通本机与 Docker；<span class="code">--serve</span> 返回 HTTP 200 与三项指标；Prometheus Target UP，告警规则已加载，Grafana 面板或明确替代证据存在；四件套、设计记录、讲述与证据路径齐全；运行对象、cron 行、端口和镜像无残留.
+</div>
+<p><b>维护原则</b>：改变检查项时同步更新清单、脚本字段、README、指标、面板和测试；改变磁盘路径时让 <span class="code">df</span>、报告、指标和告警引用同一路径；失败证据保留，未知对象不接管，清理只凭 owner、UID、PID／inode 与 manifest.</p>
+<p class="note"><b>本册测试环境</b>：Ubuntu 26.04.1 LTS／WSL2；Bash；Python 3.14.4；Docker 29.1.3；Compose 2.40.3；k3s kubectl v1.31.0+k3s1.外部网络、Grafana UI 或版本不可得时记录 ENV_BLOCKED，不把配置检查冒充界面验收.</p>
+</main>
+
+<script id="ten-v1-3-interactions">
+(() => {
+  const copyText = async (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    if (!ok) throw new Error('copy failed');
+  };
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('.copy-button');
+    if (!button) return;
+    const target = document.getElementById(button.dataset.copyTarget);
+    if (!target) return;
+    try {
+      await copyText(target.textContent);
+      button.dataset.originalLabel = button.dataset.originalLabel || button.textContent;
+      button.textContent = '已复制';
+      setTimeout(() => {
+        button.textContent = button.dataset.originalLabel || '复制';
+      }, 1200);
+    } catch (error) {
+      button.textContent = '复制失败';
+    }
+  });
+  const refresh = () => {
+    document.querySelectorAll('pre[data-code-role]').forEach((pre) => {
+      const flowing = pre.scrollWidth > pre.clientWidth + 1;
+      const card = pre.closest('.code-card');
+      if (!card) return;
+      let hint = card.nextElementSibling;
+      if (!hint || !hint.classList.contains('code-scroll-hint')) {
+        hint = document.createElement('p');
+        hint.className = 'mobile-scroll-hint code-scroll-hint';
+        hint.textContent = '可横向滑动查看完整代码';
+        card.insertAdjacentElement('afterend', hint);
+      }
+      hint.classList.toggle('is-visible', flowing);
+    });
+    document.querySelectorAll('.table-scroll').forEach((wrapper) => {
+      const flowing = wrapper.scrollWidth > wrapper.clientWidth + 1;
+      const hint = wrapper.nextElementSibling;
+      if (hint && hint.classList.contains('mobile-scroll-hint')) {
+        hint.classList.toggle('is-visible', flowing);
+      }
+    });
+  };
+  addEventListener('load', refresh);
+  addEventListener('resize', refresh);
+})();
+</script>
+</body>
+</html>

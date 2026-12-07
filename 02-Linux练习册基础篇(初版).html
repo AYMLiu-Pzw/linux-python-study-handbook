@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-document-version="v2.1" data-input-version="v2" data-input-sha256="207C98191E3D0DECA6BFB9D90AF6086085EB1F9F64EB0C52083FA7C8889CEBFE">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="document-version" content="v2">
+<meta name="document-version" content="v2.1">
+<meta name="input-version" content="v2">
+<meta name="input-sha256" content="207C98191E3D0DECA6BFB9D90AF6086085EB1F9F64EB0C52083FA7C8889CEBFE">
 
-<title>Linux指令练习册·基础篇</title>
+<title>Linux指令练习册·基础篇 v2.1</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-size: 11pt; line-height: 1.5; color: #222; }
@@ -398,7 +400,7 @@ h2 + p, h3 + p { break-after: avoid; page-break-after: avoid; }
 }
 </style>
 </head>
-<body>
+<body data-document-version="v2.1" data-input-version="v2" data-input-sha256="207C98191E3D0DECA6BFB9D90AF6086085EB1F9F64EB0C52083FA7C8889CEBFE">
 <!-- ELEVENTH-FRONTMATTER:START -->
 <section class="book-front book-cover" data-frontmatter="cover" aria-label="封面">
   <div class="cover-series">九阶 · Linux 与 Python 自学资料</div>
@@ -616,7 +618,7 @@ warn retry
 <tr data-original-id="3-3"><td>3-02 ★</td><td class="type-d">动手</td><td>建用户</td><td>用 <span class="code cmd">sudo</span> 创建两个新用户 alice 和 bob，并设置密码；每个账号创建后立即写入本次运行标记，密码成功后才转为正式记录</td><td>第 5 章</td></tr>
 <tr data-original-id="3-4"><td>3-03 ★</td><td class="type-z">组合</td><td>越权验证</td><td>分别以 alice、bob 身份访问对方家目录，记录被拒绝的现象，并解释是哪一位权限拦住了（提示：切身份用 <span class="code cmd">sudo -u alice 命令</span>；看权限数字用 <span class="code cmd">stat -c %a 文件</span>）</td><td>第 5 章</td></tr>
 <tr data-original-id="3-5"><td>3-04 ★</td><td class="type-b">辨析</td><td>chown 影响</td><td>把 alice 的一个文件 <span class="code cmd">chown</span> 给 bob 后，alice 还能不能读或改它？动手验证并解释（提示：切身份验证用 <span class="code cmd">sudo -u alice cat 文件</span>；被家目录权限挡路时先临时 <span class="code code">chmod 711</span>、做完改回；当前目录用 <span class="code cmd">echo $PWD</span> 确认）</td><td>第 5 章</td></tr>
-<tr data-original-id="3-6"><td>3-05 ★</td><td class="type-d">动手</td><td>组共享</td><td>在阶段 3 同一终端、完成 3-02 后，沿用 3-02 与准备材料 3-02-A 已保存的 <span class="code">ACCOUNT_RUN_ID</span>，以运行期唯一组名 <span class="code">l2group-$ACCOUNT_RUN_ID</span> 建组；先确认该组名不存在，把 alice、bob 加入并做 2770 共享目录；提交 <span class="code">id</span>、<span class="code">ls -ld</span> 和双方文件记录。不得创建、修改或删除既有 <span class="code">shared</span> 组</td><td>第 5 章；依赖 3-02</td></tr>
+<tr data-original-id="3-6"><td>3-05 ★</td><td class="type-d">动手</td><td>组共享</td><td>在阶段 3 同一终端、完成 3-02 后，沿用 3-02 与准备材料 3-02-A 已保存的 <span class="code">ACCOUNT_RUN_ID</span>，以运行期唯一组名 <span class="code">l2group-$ACCOUNT_RUN_ID</span> 建组；先确认该组名不存在，把 alice、bob 加入并做 2770 共享目录；提交 <span class="code">id</span>、<span class="code">ls -ld</span> 和双方文件记录；不得创建、修改或删除既有 <span class="code">shared</span> 组</td><td>第 5 章；依赖 3-02</td></tr>
 <tr data-original-id="3-7"><td>3-06 ★</td><td class="type-o">观察</td><td>账号文件</td><td>查看 /etc/passwd 和 /etc/group，找到自己的账号行，解释每个冒号分隔字段的含义（提示：passwd 每行 7 段——用户名:密码占位(x):UID:GID:备注:家目录:登录 shell；group 每行 4 段——组名:密码占位(x):GID:成员列表；第 01 册《Linux 入门》5.6“其他用户管理命令”有对照表）</td><td>第 5 章</td></tr>
 <tr data-original-id="3-8"><td>3-07 ★</td><td class="type-b">辨析</td><td>权限判断流程图</td><td>画出进入目录、读文件、写文件、删除目录项四项判断，并用 1-05 和 3-03～3-05 的实际结果标注分支<br><span class="note">应提交：四条判断路径，以及两个真实的 Permission denied 或删除结果</span></td><td>第 5 章</td></tr>
 <tr data-original-id="3-2"><td>3-08 ☆</td><td class="type-d">动手</td><td>两种改法</td><td>对一个 644 的文件，先用符号法（<span class="code cmd">chmod u+x</span>）再用数字法（<span class="code cmd">chmod 744</span>）改成同一目标权限，验证两种方法结果一致，并说清"只动一位"和"整体覆盖"的区别</td><td>第 5 章</td></tr>
@@ -644,7 +646,7 @@ warn retry
 <table style="break-inside: avoid; page-break-inside: avoid;">
 <thead><tr><th style="width:8%">编号</th><th style="width:8%">题型</th><th style="width:16%">考点</th><th>题目目标</th><th style="width:14%">前置知识</th></tr></thead>
 <tr data-original-id="5-1"><td>5-01 ★</td><td class="type-d">动手</td><td>按名查找</td><td>用 <span class="code cmd">find</span>（按条件查找文件）在整个家目录里找出所有 .log 结尾的文件</td><td>第 3 章</td></tr>
-<tr data-original-id="5-3"><td>5-02 ★</td><td class="type-z">组合</td><td>查找+执行</td><td>本题先新建唯一临时目录并在其中放 2 个 <span class="code">.tmp</span> 与 1 个 <span class="code">keep.txt</span>；先用 <span class="code cmd">find</span> 不加动作列出匹配项，确认名单后再用 <span class="code">-delete</span> 删除同一目录中的目标。只允许对本题唯一目录操作，禁止从 <span class="code">$HOME</span> 或 <span class="code">/tmp</span> 根直接执行 <span class="code">-delete</span></td><td>第 3 章</td></tr>
+<tr data-original-id="5-3"><td>5-02 ★</td><td class="type-z">组合</td><td>查找+执行</td><td>本题先新建唯一临时目录并在其中放 2 个 <span class="code">.tmp</span> 与 1 个 <span class="code">keep.txt</span>；先用 <span class="code cmd">find</span> 不加动作列出匹配项，确认名单后再用 <span class="code">-delete</span> 删除同一目录中的目标；只允许对本题唯一目录操作，禁止从 <span class="code">$HOME</span> 或 <span class="code">/tmp</span> 根直接执行 <span class="code">-delete</span></td><td>第 3 章</td></tr>
 <tr data-original-id="5-4"><td>5-03 ★</td><td class="type-d">动手</td><td>排序去重</td><td>对一份有重复行的名单文件做 <span class="code cmd">sort</span>（排序）+ <span class="code cmd">uniq</span>（去重）+ <span class="code cmd">uniq -c</span>（计数）三步操作</td><td>第 4 章</td></tr>
 <tr data-original-id="5-6"><td>5-04 ★</td><td class="type-d">动手</td><td>打包压缩</td><td>用 <span class="code cmd">tar</span>（打包归档）把整个练习目录打包，再分别用普通打包和 gzip 压缩，对比两种产物大小</td><td>第 12 章</td></tr>
 <tr data-original-id="5-8"><td>5-05 ★</td><td class="type-b">辨析</td><td>引号原理</td><td>解释 <span class="code">find -name "*.log"</span> 为什么通常要加引号<br><span class="note">应提交：用 <span class="code">set -x</span> 各跑一次带引号和不带引号命令，记录实际传给 find 的参数</span></td><td>第 3 章</td></tr>

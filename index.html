@@ -111,41 +111,49 @@ ul.st { columns: 1; }
 body { max-width: 900px; margin: 0 auto; padding: 24px 18px; }
 td.num { width: 2.2em; color: #0a6b1e; font-weight: bold; font-size: 13pt; }
 td.kind { width: 5.5em; color: #666; font-size: 9.5pt; }
-td.links { width: 8.5em; font-size: 10pt; white-space: nowrap; }
+td.links { width: 9.8em; font-size: 10pt; line-height: 1.35; white-space: normal; }
+td.links .current { font-weight: bold; text-decoration: none; }
+td.links .pdf-link { display: inline-block; margin-top: 2px; color: #777; font-size: 8.5pt; font-weight: normal; text-decoration: underline dotted; }
 .desc { color: #666; font-size: 9.5pt; }
 a { color: #0a6b1e; }
 </style>
 </head>
 <body>
 <h1>九阶 · Linux 与 Python 自学资料</h1>
-<p class="note">共 <b>17 份资料</b>（v3.2 · 定稿）——<b>01~11 是主线必学</b>（Linux → Python → Docker → 监控 → K8s → 综合项目 → AI/GPU），<b>12~16 是字典</b>（禁止通读，只许查），<b>17 是关卡总表</b>（打勾用）。每册开篇一行写明这本册子有几关、学完能达到什么目标。全套 <b>125 关</b>。</p>
+<p class="note">共 <b>17 份资料</b>（HTML 为当前学习与打印入口，PDF 版为未同步历史副本）——<b>01~11 是主线必学</b>（Linux → Python → Docker → 监控 → K8s → 综合项目 → AI/GPU），<b>12–15 是查阅手册；16 的阶段 0 必做，其余随查</b>，<b>17 是关卡总表</b>（查完成判定）。每册开篇一行写明这本册子有几关、学完能达到什么目标。课程共 <b>125 个公开关</b>；阶段 5／8 必做非编号总验收与阶段 9 私人关另行说明，不计入该数。阶段 0 顺序固定为 0-01（GitHub 网页）→ 0-03 或 0-05（设备二选一）→ 0-04 → Git／SSH → 0-02（clone GitHub learning-journey）→ 0-06（logs/YYYY/MM/YYYY-MM-DD.md，每天 push）→ 0-07（连续三天 GitHub 提交证据）；阶段 1 为 43 ★＋2 ☆。1-45、阶段 5／8 必做非编号总验收与 K8s 可选延伸均已在正文和 17 表中设置专属入口。</p>
+<p class="note"><b>关键入口</b>：<a href="01-Linux入门(初版).html#editor-004">0-04 编辑器</a> · <a href="01-Linux入门(初版).html#sec-h2-1-45">1-45 总验收</a> · <a href="08-监控入门(初版).html#sec-h2-stage5">阶段 5 总验收</a> · <a href="11-AI与GPU入门(初版).html#sec-h2-stage8-summary">阶段 8 总验收</a> · <a href="10-综合项目(初版).html#sec-h3-036">K8s 可选延伸</a></p>
 <table>
 <tr><th>#</th><th>资料</th><th>类型</th><th>阅读</th></tr>
-<tr><td class="num">01</td><td><b>Linux入门</b><br><span class="desc">终端、目录、文件、权限、进程、服务、网络、Shell 脚本</span></td><td class="kind">教科书</td><td class="links"><a href="01-Linux入门.html">在线阅读</a> · <a href="PDF版/01-Linux入门.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">02</td><td><b>Linux练习册基础篇</b><br><span class="desc">5 个阶段、40 道基础操作题</span></td><td class="kind">练习册</td><td class="links"><a href="02-Linux练习册基础篇.html">在线阅读</a> · <a href="PDF版/02-Linux练习册基础篇.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">03</td><td><b>Linux练习册进阶篇</b><br><span class="desc">5 个故障场景：服务起不来、端口不通、磁盘满…</span></td><td class="kind">练习册</td><td class="links"><a href="03-Linux练习册进阶篇.html">在线阅读</a> · <a href="PDF版/03-Linux练习册进阶篇.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">04</td><td><b>Python入门</b><br><span class="desc">12 章：语法、函数、文件、异常、模块；附 venv/pip 附录</span></td><td class="kind">教科书</td><td class="links"><a href="04-Python入门.html">在线阅读</a> · <a href="PDF版/04-Python入门.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">05</td><td><b>Python练习册基础篇</b><br><span class="desc">6 个阶段、49 道基础编程题</span></td><td class="kind">练习册</td><td class="links"><a href="05-Python练习册基础篇.html">在线阅读</a> · <a href="PDF版/05-Python练习册基础篇.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">06</td><td><b>Python练习册进阶篇</b><br><span class="desc">5 个自动化场景：批量改名、天气 API、巡检、日志分析</span></td><td class="kind">练习册</td><td class="links"><a href="06-Python练习册进阶篇.html">在线阅读</a> · <a href="PDF版/06-Python练习册进阶篇.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">07</td><td><b>Docker 入门</b><br><span class="desc">主线第七册（阶段 4）：YAML 前置 → 镜像与容器 → 六件套 → 数据卷与端口 → Dockerfile → 把自己的脚本打包成镜像 → 镜像瘦身 → docker compose → 网络与依赖顺序 → 容器排障 → 阶段总结练习（4-00~4-10，11 关）</span></td><td class="kind">课程（主线）</td><td class="links"><a href="07-Docker入门.html">在线阅读</a> · <a href="PDF版/07-Docker入门.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">08</td><td><b>监控入门</b><br><span class="desc">主线第八册（阶段 5）：监控三件套地图 → compose 起 Prometheus + Grafana + node_exporter → 导入面板看懂三条曲线 → 手写 PromQL → 阈值告警规则 → 招牌关：用 Python 拉指标报警（5-01~5-06，6 关）</span></td><td class="kind">课程（主线）</td><td class="links"><a href="08-监控入门.html">在线阅读</a> · <a href="PDF版/08-监控入门.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">09</td><td><b>K8s 入门</b><br><span class="desc">主线第九册（阶段 6）：Killercoda 沙箱 → Deployment/Service → 三只眼（get/describe/logs）→ 自愈 → ImagePullBackOff 排障 → requests/limits 与调度（含《Pod 起不来排查手册》练习）</span></td><td class="kind">课程（主线）</td><td class="links"><a href="09-K8s入门.html">在线阅读</a> · <a href="PDF版/09-K8s入门.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">10</td><td><b>综合项目（server-health-check）</b><br><span class="desc">主线第十册（阶段 7）：巡检清单 → subprocess 四项检查 ＋ 阈值告警 → 报告与历史对比 → 容器化 → 指标接进 Prometheus → README ＋ 设计决策记录 ＋ 三分钟讲述稿</span></td><td class="kind">课程（主线）</td><td class="links"><a href="10-综合项目.html">在线阅读</a> · <a href="PDF版/10-综合项目.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">11</td><td><b>AI 与 GPU 入门</b><br><span class="desc">主线第十一册（阶段 8）：Ollama 跑本地模型 → Colab 看懂 nvidia-smi → 复现 CUDA OOM → 最小训练 → DeepSeek API 助手 → vLLM 部署 → GPU 指标进监控 → MoE/MLA 笔记 → 全景图（★）</span></td><td class="kind">课程（主线）</td><td class="links"><a href="11-AI与GPU入门.html">在线阅读</a> · <a href="PDF版/11-AI与GPU入门.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">12</td><td><b>Python内置函数手册</b><br><span class="desc">字典：常用内置函数、字符串方法、文件与 JSON 速查（禁止通读，只许查）</span></td><td class="kind">手册（字典）</td><td class="links"><a href="12-Python内置函数手册.html">在线阅读</a> · <a href="PDF版/12-Python内置函数手册.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">13</td><td><b>报错英语单词手册</b><br><span class="desc">字典：A~F 六组报错高频词，看懂英文报错（禁止通读，只许查）</span></td><td class="kind">手册（字典）</td><td class="links"><a href="13-报错英语单词手册.html">在线阅读</a> · <a href="PDF版/13-报错英语单词手册.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">14</td><td><b>日志报错解读手册</b><br><span class="desc">字典：日志结构、级别、常见 Linux/Python 报错逐词解读（禁止通读，只许查）</span></td><td class="kind">手册（字典）</td><td class="links"><a href="14-日志报错解读手册.html">在线阅读</a> · <a href="PDF版/14-日志报错解读手册.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">15</td><td><b>命名手册</b><br><span class="desc">字典：起名三原则、四步法、分组词表与避坑清单（禁止通读，只许查）</span></td><td class="kind">手册（字典）</td><td class="links"><a href="15-命名手册.html">在线阅读</a> · <a href="PDF版/15-命名手册.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">16</td><td><b>Git与GitHub速查</b><br><span class="desc">字典：最小工作流六条命令、.gitignore、常见报错（附《一个合格的 README 长什么样》）</span></td><td class="kind">手册（字典）</td><td class="links"><a href="16-Git与GitHub速查.html">在线阅读</a> · <a href="PDF版/16-Git与GitHub速查.pdf">下载 PDF</a></td></tr>
-<tr><td class="num">17</td><td><b>关卡总表</b><br><span class="desc">指挥中心：125 关，按阶段 0~8 分组（每阶段标注「入场 → 毕业」，关键关带「先学：X-X」）：编号 / 关卡名 / 教材位置 / 完成判定 / ★题号 / 打勾框；含 7 道阶段学习总结练习（阶段 0~8 各有总结练习，其中 7 个已编成关卡；106 条检验点归位到附录 A）</span></td><td class="kind">指挥中心</td><td class="links"><a href="17-关卡总表.html">在线阅读</a> · <a href="PDF版/17-关卡总表.pdf">下载 PDF</a></td></tr>
+<tr><td class="num">01</td><td><b>Linux入门</b><br><span class="desc">终端、目录、文件、权限、进程、服务、网络、Shell 脚本</span></td><td class="kind">教科书</td><td class="links"><a class="current" href="01-Linux入门(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/01-Linux入门(初版).pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">02</td><td><b>Linux练习册基础篇</b><br><span class="desc">5 个阶段、40 道基础操作题</span></td><td class="kind">练习册</td><td class="links"><a class="current" href="02-Linux练习册基础篇(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/02-Linux练习册基础篇(初版).pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">03</td><td><b>Linux练习册进阶篇</b><br><span class="desc">5 个故障场景：服务起不来、端口不通、磁盘满…</span></td><td class="kind">练习册</td><td class="links"><a class="current" href="03-Linux练习册进阶篇(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/03-Linux练习册进阶篇(初版).pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">04</td><td><b>Python入门</b><br><span class="desc">12 章：语法、函数、文件、异常、模块；附 venv/pip 附录</span></td><td class="kind">教科书</td><td class="links"><a class="current" href="04-Python入门(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/04-Python入门.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">05</td><td><b>Python练习册基础篇</b><br><span class="desc">6 个阶段、49 道基础编程题</span></td><td class="kind">练习册</td><td class="links"><a class="current" href="05-Python练习册基础篇(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/05-Python练习册基础篇.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">06</td><td><b>Python练习册进阶篇</b><br><span class="desc">5 个自动化场景：批量改名、天气 API、巡检、日志分析</span></td><td class="kind">练习册</td><td class="links"><a class="current" href="06-Python练习册进阶篇(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/06-Python练习册进阶篇.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">07</td><td><b>Docker 入门</b><br><span class="desc">主线第七册（阶段 4）：YAML 前置 → 镜像与容器 → 六件套 → 数据卷与端口 → Dockerfile → 把自己的脚本打包成镜像 → 镜像瘦身 → docker compose → 网络与依赖顺序 → 容器排障 → 阶段总结练习（4-00~4-10，11 关）</span></td><td class="kind">课程（主线）</td><td class="links"><a class="current" href="07-Docker入门(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/07-Docker入门.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">08</td><td><b>监控入门</b><br><span class="desc">主线第八册（阶段 5）：监控三件套地图 → compose 起 Prometheus + Grafana + node_exporter → 导入面板看懂三条曲线 → 手写 PromQL → 阈值告警规则 → 招牌关：用 Python 拉指标报警（5-01~5-06，6 关）</span></td><td class="kind">课程（主线）</td><td class="links"><a class="current" href="08-监控入门(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/08-监控入门.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">09</td><td><b>K8s 入门</b><br><span class="desc">主线第九册（阶段 6）：Killercoda 沙箱 → Deployment/Service → 三只眼（get/describe/logs）→ 自愈 → ImagePullBackOff 排障 → requests/limits 与调度（含《Pod 起不来排查手册》练习）</span></td><td class="kind">课程（主线）</td><td class="links"><a class="current" href="09-K8s入门(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/09-K8s入门.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">10</td><td><b>综合项目（server-health-check）</b><br><span class="desc">主线第十册（阶段 7）：巡检清单 → subprocess 四项检查 ＋ 阈值告警 → 报告与历史对比 → 容器化 → 指标接进 Prometheus → README ＋ 设计决策记录 ＋ 三分钟讲述稿</span></td><td class="kind">课程（主线）</td><td class="links"><a class="current" href="10-综合项目(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/10-综合项目.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">11</td><td><b>AI 与 GPU 入门</b><br><span class="desc">主线第十一册（阶段 8）：Ollama 跑本地模型 → Colab 看懂 nvidia-smi → 复现 CUDA OOM → 最小训练 → DeepSeek API 助手 → vLLM 部署 → GPU 指标进监控 → MoE/MLA 笔记 → 全景图（★）</span></td><td class="kind">课程（主线）</td><td class="links"><a class="current" href="11-AI与GPU入门(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/11-AI与GPU入门.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">12</td><td><b>Python内置函数手册</b><br><span class="desc">字典：常用内置函数、字符串方法、文件与 JSON 速查（禁止通读，只许查）</span></td><td class="kind">手册（字典）</td><td class="links"><a class="current" href="12-Python内置函数手册(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/12-Python内置函数手册.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">13</td><td><b>报错英语单词手册</b><br><span class="desc">字典：A~F 六组报错高频词，看懂英文报错（禁止通读，只许查）</span></td><td class="kind">手册（字典）</td><td class="links"><a class="current" href="13-报错英语单词手册(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/13-报错英语单词手册.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">14</td><td><b>日志报错解读手册</b><br><span class="desc">字典：日志结构、级别、常见 Linux/Python 报错逐词解读（禁止通读，只许查）</span></td><td class="kind">手册（字典）</td><td class="links"><a class="current" href="14-日志报错解读手册(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/14-日志报错解读手册.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">15</td><td><b>命名手册</b><br><span class="desc">字典：起名三原则、四步法、分组词表与避坑清单（禁止通读，只许查）</span></td><td class="kind">手册（字典）</td><td class="links"><a class="current" href="15-命名手册(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/15-命名手册.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">16</td><td><b>Git与GitHub速查</b><br><span class="desc">字典：日常循环四条命令、首次建仓另八条 Git 子命令、提交前 .gitignore、常见报错（附《一个合格的 README 长什么样》）</span></td><td class="kind">手册（字典）</td><td class="links"><a class="current" href="16-Git与GitHub速查(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/16-Git与GitHub速查.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
+<tr><td class="num">17</td><td><b>关卡总表</b><br><span class="desc">指挥中心：125 个公开关，★/☆ 编号按阶段 0~8 分组（每阶段标注「入场 → 毕业」，关键关带「先学：X-X」）：编号 / 关卡名 / 教材位置 / 完成判定；另含阶段总结练习、附录 A 的章节级检验点，以及不计入 125 的阶段 5／8 必做总验收与阶段 9 私人关说明</span></td><td class="kind">指挥中心</td><td class="links"><a class="current" href="17-关卡总表(初版).html">在线阅读</a><br><a class="pdf-link" href="PDF版/17-关卡总表.pdf" title="历史 PDF，未随本轮 HTML 修订同步；如与当前 HTML 不一致，以当前 HTML 为准">历史 PDF（未同步）</a></td></tr>
 </table>
 <h2>怎么用</h2>
-<p>① <b>在线阅读</b>：点上表「在线阅读」，直接在浏览器打开（排版和打印版一致，无需下载）。<br>
-② <b>打印 / 离线</b>：点「下载 PDF」，已排好页码与书签，A4 直接打印。<br>
-③ <b>学习顺序</b>：01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 10 → 11（12~16 只查不通读；17 用来打勾验收）。<br>
-④ <b>换轨说明</b>：阶段 0~2 全程不需要 Python；Python 从「3-00」门槛关开始——先学完 Linux 再学 Python 不会卡（详见《17-关卡总表》与挂墙进度表的「学程标注」）。</p>
-<p class="note">另有配套：<a href="PDF版/挂墙进度表.pdf">挂墙进度表.pdf</a>（A3 打印贴墙打勾）；<span class="code">PDF版/打印版/</span> 里只放和电子版不同的 8 份——02 / 03 / 05 / 06 四本练习册拆出的「题目／答案」两叠（其余 13 册打印直接用上表 PDF，内容一致；合计 25 份 / 392 页）。</p>
-<p class="note">环境基准：Ubuntu 26.04 LTS + Python 3.14（命令在 22.04 / 24.04 上通用）。全部内容为单文件自包含，不依赖任何外部服务。</p>
-<p class="footer">九阶 · Linux 与 Python 自学资料 · 站点首页 · v3.2</p>
+<p>① <b>在线阅读</b>：点上表「在线阅读」，直接用浏览器打开当前 HTML；打印时也使用这一份当前 HTML。<br>
+② <b>打印 / 离线</b>：从当前 HTML 使用浏览器的「打印」功能；打印前先在预览中核对分页。仓库内 PDF 是未同步历史副本；阅读和打印以当前 HTML 为准。<br>
+③ <b>学习顺序</b>：01 → 02 → 03 →（04 第 0～5 章 → 05 阶段 1～4 → 04 第 6～11 章 → 05 阶段 5～6 → 06）→ 07 → 08 → 09 → 10 → 11（12–15 按需查阅；16 的阶段 0 必做、其余随查；17 用来核对完成判定）。<br>
+④ <b>换轨说明</b>：阶段 0~2 全程不需要 Python；Python 从「3-00」门槛关开始。<span class="code">3-00</span> 是学后诊断：先读 04 册第 0~5 章（含 random／os／time），再做 05 册阶段 1~4 的 20 道 ★题；低于 18 道按题号回 04 补（详见《17-关卡总表》的「学程标注」）。</p>
+<p class="note">现行学习入口是上方 17 份 HTML；PDF 版是未同步历史副本，阅读和打印以当前 HTML 为准。习题、提示、答案和技术边界均在各册正文或对应附录中说明。</p>
+<p class="note">环境基准：Ubuntu 26.04 LTS + Python 3.14。Shell 语法与大部分操作在 22.04／24.04 通用，但 Python 与包名要按发行版替换：24.04 通常用 Python 3.12 和 <span class="code">python3.12-venv</span>；22.04 通常用 Python 3.10 和 <span class="code">python3.10-venv</span>，vLLM 0.32.0 要求 Python ≥3.11 且 &lt;3.15。每册 HTML 可单文件离线打开，但天气 API、GitHub、Killercoda、镜像仓库及云模型等实验仍需相应网络/账号；条件不足时按正文标注跳过或走替代路径。</p>
+
+<h2>跨册索引</h2>
+<p><a href="INDEX.md">按命令、工具和概念查找对应章节</a></p>
+<p class="note">各册正文已包含操作说明、易错边界、练习和完成判定；索引只负责跳转，不替代正文。</p>
+
+<p class="footer">九阶 · Linux 与 Python 自学资料 · 站点首页 · v3.2 · 第 1 版</p>
 </body>
 </html>

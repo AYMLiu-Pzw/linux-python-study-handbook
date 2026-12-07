@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-document-version="v1.3" data-input-version="v1.2" data-input-sha256="3EB495C6A49F048A39AA0B9AA2A9B8241E5E06E4DBC986C5DD98269B01E9D596">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="document-version" content="v1.3">
+  <meta name="input-version" content="v1.2">
+  <meta name="input-sha256" content="3EB495C6A49F048A39AA0B9AA2A9B8241E5E06E4DBC986C5DD98269B01E9D596">
+  <meta name="description" content="Git 与 GitHub 安全速查：暂存、提交、认证、协作、冲突与恢复">
+  <meta name="keywords" content="Git,GitHub,SSH,PAT,credential manager,commit,push,pull,reflog,LFS,submodule,速查">
+  <title>Git 与 GitHub 速查 v1.3 · HTML 查阅版</title>
+  <style id="git-quick-reference-v11-style">
+:root {
+  --ink: #1b2633;
+  --muted: #5e6b78;
+  --line: #d8dee6;
+  --paper: #ffffff;
+  --soft: #f5f7fa;
+  --accent: #a20f1a;
+  --accent-dark: #730910;
+  --accent-soft: #fff1f2;
+  --blue: #174f78;
+  --blue-soft: #eef6fc;
+  --green: #146b46;
+  --green-soft: #edf8f2;
+  --amber: #8a4b08;
+  --amber-soft: #fff8e8;
+  --danger: #9b1c1c;
+  --danger-soft: #fff0f0;
+  --radius: 8px;
+  --mono: Consolas, "Cascadia Mono", "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #edf0f4;
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 15px;
+  line-height: 1.68;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+a { color: #0c568c; }
+a:hover { color: var(--accent); }
+h1, h2, h3, h4 { line-height: 1.3; }
+h1 {
+  margin: 0 0 12px;
+  color: var(--accent-dark);
+  font-size: clamp(26px, 4vw, 38px);
+  text-wrap: balance;
+}
+h2 {
+  margin: 34px 0 14px;
+  padding: 10px 14px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--accent), #c8323d);
+  color: #fff;
+  font-size: 22px;
+  letter-spacing: .01em;
+}
+h3 {
+  margin: 22px 0 9px;
+  padding-left: 10px;
+  border-left: 5px solid var(--accent);
+  color: var(--accent-dark);
+  font-size: 18px;
+}
+h4 { margin: 16px 0 7px; color: var(--blue); font-size: 16px; }
+p { margin: 7px 0; }
+ol, ul { margin: 8px 0; padding-left: 1.8em; }
+li { margin: 4px 0; }
+
+.book-main {
+  width: min(1160px, calc(100% - 32px));
+  margin: 24px auto 44px;
+  padding: 36px 42px 48px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 6px 30px rgba(24, 39, 57, .12);
+  overflow-wrap: anywhere;
+}
+
+.book-front {
+  position: relative;
+  width: min(210mm, calc(100% - 32px));
+  min-height: 254mm;
+  margin: 24px auto;
+  padding: 20mm 18mm;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 3px 18px rgba(24, 39, 57, .13);
+  break-after: page;
+  page-break-after: always;
+}
+.book-cover {
+  border-top: 9mm solid var(--accent);
+  background:
+    linear-gradient(135deg, rgba(162, 15, 26, .08), transparent 45%),
+    linear-gradient(315deg, rgba(23, 79, 120, .09), transparent 52%),
+    #fff;
+}
+.cover-series, .front-kicker {
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.cover-number {
+  margin: 25mm 0 6mm;
+  color: rgba(162, 15, 26, .17);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 96px;
+  font-weight: 800;
+  line-height: .9;
+  text-align: right;
+}
+.cover-title {
+  color: #162436;
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 850;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.cover-subtitle { margin-top: 8mm; color: var(--muted); font-size: 20px; }
+.cover-bottom, .front-foot {
+  position: absolute;
+  left: 18mm;
+  right: 18mm;
+  bottom: 13mm;
+  display: flex;
+  justify-content: space-between;
+  gap: 10mm;
+  border-top: 1px solid var(--line);
+  padding-top: 4mm;
+  color: var(--muted);
+  font-size: 12px;
+}
+.front-volume { margin-top: 16mm; color: var(--accent); font-size: 20px; font-weight: 800; }
+.front-title { margin-top: 6mm; color: #162436; font-size: 36px; font-weight: 850; text-wrap: balance; }
+.front-subtitle { margin-top: 5mm; color: var(--muted); font-size: 18px; }
+.edition-badge {
+  display: inline-block;
+  margin-top: 8mm;
+  padding: 5px 11px;
+  border: 1.5px solid var(--accent);
+  border-radius: 5px;
+  color: var(--accent-dark);
+  font-weight: 800;
+}
+.contents-title {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 4mm;
+  color: #162436;
+  font-size: 30px;
+  font-weight: 850;
+}
+.contents-note { margin: 5mm 0 7mm; color: var(--muted); font-size: 13px; }
+.front-toc-list { margin: 0; padding-left: 1.8em; columns: 2; column-gap: 14mm; }
+.front-toc-list li {
+  margin: 0 0 3mm;
+  padding-bottom: 2mm;
+  border-bottom: 1px dotted #cfd6df;
+  break-inside: avoid;
+  font-size: 13px;
+}
+.front-toc-list a { color: #26384b; text-decoration: none; }
+
+.intro-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 13px 0; }
+.mini-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+.mini-card b { display: block; color: var(--accent-dark); margin-bottom: 3px; }
+.note, .small { color: var(--muted); font-size: 13px; }
+.callout {
+  margin: 12px 0;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--blue);
+  border-radius: 5px;
+  background: var(--blue-soft);
+}
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+.callout.ok { border-left-color: var(--green); background: var(--green-soft); }
+.guide { border-left-color: var(--green); background: var(--green-soft); }
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.flow span {
+  padding: 5px 9px;
+  border: 1px solid #b9c9d8;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.flow i { color: var(--accent); font-style: normal; font-weight: 900; }
+
+.lookup-panel {
+  margin: 14px 0 16px;
+  padding: 14px;
+  border: 1px solid #b8c7d6;
+  border-radius: var(--radius);
+  background: #f7fafc;
+}
+.search-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.search-row input {
+  flex: 1 1 320px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1.5px solid #8fa6ba;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.ui-button, .copy-button {
+  border: 1px solid #9aacbc;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 10px;
+}
+.ui-button:hover, .copy-button:hover { border-color: var(--accent); color: var(--accent-dark); }
+.ui-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.filter-block { margin-top: 10px; }
+.filter-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 12px; font-weight: 800; }
+.filter-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.alpha-filter { min-width: 31px; padding: 3px 6px; font-family: var(--mono); }
+.search-status { margin: 9px 0 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px 10px;
+  max-height: 330px;
+  margin: 0;
+  padding: 8px 8px 8px 2.2em;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+}
+.search-results a { text-decoration: none; }
+
+.table-scroll, .code-card {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+.table-scroll { width: 100%; min-width: 0; overflow: auto; margin: 8px 0 3px; }
+.table-scroll:focus, .code-card:focus, pre:focus {
+  outline: 3px solid rgba(23, 79, 120, .25);
+  outline-offset: 2px;
+}
+.table-scroll > table { width: 100%; min-width: 720px; margin: 0; }
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 7px 8px;
+  border: 1px solid #c7d0d9;
+  background: #24384c;
+  color: #fff;
+  font-size: 13px;
+  text-align: left;
+}
+td {
+  padding: 6px 8px;
+  border: 1px solid #d7dde4;
+  vertical-align: top;
+  font-size: 13px;
+}
+tbody tr:nth-child(even) td { background: #f8fafc; }
+.front-meta { margin-top: 14mm; }
+.front-meta th { width: 31mm; background: transparent; color: var(--accent-dark); border: 0; border-bottom: 1px solid var(--line); }
+.front-meta td { border: 0; border-bottom: 1px solid var(--line); background: transparent !important; }
+
+.scroll-hint {
+  display: none;
+  margin: 2px 0 9px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+.scroll-hint.is-visible { display: block; }
+
+.code-card { margin: 10px 0 2px; overflow: hidden; }
+.code-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 35px;
+  padding: 5px 8px 5px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #f2f5f8;
+  color: #3d4d5d;
+  font-size: 12px;
+  font-weight: 750;
+}
+.code-card-head .copy-button { margin-left: auto; }
+.copy-button.is-copied { border-color: var(--green); color: var(--green); }
+pre {
+  margin: 0;
+  padding: 11px 13px;
+  overflow: auto;
+  background: #fbfcfd;
+  color: #202b36;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+  tab-size: 2;
+  white-space: pre;
+}
+.code-card pre { max-height: 520px; }
+.output-card pre, .danger-card pre, .context-card pre {
+  max-height: 520px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.prompt { color: var(--green); font-weight: 800; user-select: none; }
+.danger-card { border-color: #d89c9c; }
+.danger-card .code-card-head { background: var(--danger-soft); color: var(--danger); }
+.output-card .code-card-head { background: var(--green-soft); color: var(--green); }
+.context-card .code-card-head { background: var(--blue-soft); color: var(--blue); }
+
+code.term, .term-entry {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #eef2f6;
+  color: #273849;
+  font-family: var(--mono);
+  font-size: .94em;
+  overflow-wrap: anywhere;
+}
+.term-entry { font-weight: 750; }
+.safety {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.safety.readonly { color: var(--blue); background: var(--blue-soft); }
+.safety.local { color: var(--green); background: var(--green-soft); }
+.safety.remote { color: var(--amber); background: var(--amber-soft); }
+.safety.danger { color: var(--danger); background: var(--danger-soft); }
+.letter-badge {
+  display: inline-block;
+  min-width: 24px;
+  margin-right: 5px;
+  color: var(--accent-dark);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 900;
+}
+.state-line { display: flex; gap: 10px; align-items: flex-start; margin: 7px 0; }
+.state-line b { min-width: 92px; color: var(--accent-dark); }
+.source-list { margin: 8px 0; padding-left: 1.6em; columns: 2; column-gap: 14mm; }
+.source-list li { break-inside: avoid; font-size: 13px; }
+.micro { color: var(--muted); font-size: 11px; }
+.print-only { display: none; }
+
+@media (max-width: 760px) {
+  body { font-size: 14px; }
+  .book-front { width: calc(100% - 16px); min-height: auto; margin: 8px; padding: 24px 20px 72px; }
+  .book-main { width: calc(100% - 16px); margin: 10px auto 24px; padding: 24px 16px 34px; }
+  h2 { font-size: 19px; }
+  h3 { font-size: 16.5px; }
+  .front-toc-list, .source-list { columns: 1; }
+  .intro-grid, .search-results { grid-template-columns: 1fr; }
+  .table-scroll > table { min-width: 760px !important; }
+  .cover-title { font-size: clamp(30px, 10vw, 40px); }
+  .cover-bottom { left: 20px; right: 20px; }
+}
+
+@page { size: A4; margin: 7mm; }
+@media print {
+  html, body { background: #fff; font-size: 9.3pt; line-height: 1.32; }
+  .book-front {
+    width: 100%;
+    height: 254mm;
+    min-height: 254mm;
+    margin: 0;
+    box-shadow: none;
+  )}
+  .book-main {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  )}
+  .search-panel, .lookup-panel, .copy-button, .scroll-hint, button, .screen-only {
+    display: none !important;
+  )}
+  h2.chapter-start {
+    break-before: page;
+    page-break-before: always;
+  )}
+  h3, h4 { break-after: avoid; page-break-after: avoid; break-inside: avoid; }
+  .table-scroll, .code-card { width: auto; max-width: none; overflow: visible; border-color: #bbb; }
+  .table-scroll > table { min-width: 0 !important; }
+  thead { display: table-header-group; }
+  tr, .mini-card, .callout { break-inside: avoid; page-break-inside: avoid; }
+  table, pre { break-inside: auto; page-break-inside: auto; }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: visible;
+    max-height: none !important;
+    font-size: 8.3pt;
+    line-height: 1.25;
+  }
+  .code-card-head { display: block; padding: 2px 5px; font-size: 7.8pt; }
+  .print-only { display: block; }
+}
+</style>
+</head>
+<body data-document-version="v1.3" data-input-version="v1.2" data-input-sha256="3EB495C6A49F048A39AA0B9AA2A9B8241E5E06E4DBC986C5DD98269B01E9D596">
+
+<section class="book-front book-cover" data-frontmatter="cover" aria-label="封面">
+  <div class="cover-series">九阶 · Linux 与 Python 自学资料</div>
+  <div class="cover-number">16</div>
+  <div class="cover-title">Git 与 GitHub 速查</div>
+  <div class="cover-subtitle">安全提交、认证、协作与恢复的本地查阅手册</div>
+  <div class="cover-bottom"><span>第 16 册</span><span>v1.3 · HTML 查阅版</span></div>
+</section>
+<section class="book-front book-title-page" data-frontmatter="title" aria-label="书名页">
+  <div class="front-kicker">九阶 · Linux 与 Python 自学资料</div>
+  <div class="front-volume">第 16 册</div>
+  <div class="front-title">Git 与 GitHub 速查</div>
+  <div class="front-subtitle">先看状态，再做最小变更，最后回验远端</div>
+  <div class="edition-badge">v1.3</div>
+  <table class="front-meta">
+    <thead><tr><th>资料</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><th>文档版本</th><td>v1.3</td></tr>
+      <tr><th>输入版本</th><td>v1.2</td></tr>
+      <tr><th>输入 SHA-256</th><td style="overflow-wrap:anywhere">3EB495C6A49F048A39AA0B9AA2A9B8241E5E06E4DBC986C5DD98269B01E9D596</td></tr>
+      <tr><th>使用方式</th><td>字典册，随查随用，不要求顺序通读</td></tr>
+      <tr><th>安全主路径</th><td>精确路径暂存、显式远端分支、写后比较 HEAD</td></tr>
+    </tbody>
+  </table>
+  <div class="front-foot"><span id="input-version-note">文档 v1.3 · 输入 v1.2</span><span>第 16 册</span></div>
+</section>
+<section class="book-front book-contents" data-frontmatter="contents" aria-labelledby="book-contents-title">
+  <div class="contents-title" id="book-contents-title" role="heading" aria-level="2">阅读导航</div>
+  <div class="contents-note">前置目录与正文目录使用同一组 11 个锚点，顺序完全一致</div>
+  <ol class="front-toc-list"><li><a href="#sec-lookup">本地速查</a></li><li><a href="#sec-model">30 秒模型</a></li><li><a href="#sec-setup">首次配置与 clone</a></li><li><a href="#sec-auth">认证与凭据</a></li><li><a href="#sec-daily">日常安全循环</a></li><li><a href="#sec-undo">查看、撤销与恢复</a></li><li><a href="#sec-branch">分支、冲突与远端</a></li><li><a href="#sec-advanced">PR 与历史安全边界</a></li><li><a href="#sec-special">忽略、子模块与大文件</a></li><li><a href="#sec-errors">错误速查</a></li><li><a href="#sec-sources">来源与版本</a></li></ol>
+  <div class="front-foot"><span>Git 与 GitHub 速查</span><span>v1.3</span></div>
+</section>
+
+<main class="book-main" id="book-main" data-document-version="v1.3" data-input-version="v1.2" data-input-sha256="3EB495C6A49F048A39AA0B9AA2A9B8241E5E06E4DBC986C5DD98269B01E9D596">
+  <h1>Git 与 GitHub 速查</h1>
+  <p class="note">文档 v1.3 · 输入 v1.2 · 输入 SHA 3EB495C6A49F048A39AA0B9AA2A9B8241E5E06E4DBC986C5DD98269B01E9D596</p>
+  <div class="callout">
+    <b>本册是字典册，随查随用</b><br>
+    Git 给代码拍快照，GitHub 把快照放到可协作的云端.每次动作都先识别当前工作区、索引、提交、远端跟踪分支与远端仓库，再用最小命令完成一步.
+  </div>
+  
+<div class="callout guide" id="input-guide" data-input-guide="16-v1.3">
+  <b>输入区唯一说明</b><br>
+  行首 <span class="prompt-guide">$</span> 是终端提示符，不输入.输出、错误原文和高风险边界卡都不可复制，复制按钮只复制可执行载荷或多行文件内容，整块复制后整块粘贴.终端整块粘贴前先读标题、版本、当前目录和停止条件.
+</div>
+
+  
+<section class="content-section" data-content-group="lookup">
+  <h2 class="chapter-start" id="sec-lookup">本地速查</h2>
+  <h3 id="lookup-start">先确定自己要解决哪一种问题</h3>
+  <div class="intro-grid">
+    <div class="mini-card"><b>提交前</b><span>先看 status 与 diff，再只暂存本次具体路径</span></div>
+    <div class="mini-card"><b>同步前</b><span>先核对命名分支、upstream、本地 HEAD 和远端 HEAD</span></div>
+    <div class="mini-card"><b>出错后</b><span>先停止下一步，按工作区、索引、提交、远端分层恢复</span></div>
+  </div>
+  <div class="toc" id="body-toc"><h3 id="body-toc-title">正文目录</h3><div class="toc-row"><a href="#sec-lookup"><span class="letter-badge">01</span><span>本地速查</span></a></div><div class="toc-row"><a href="#sec-model"><span class="letter-badge">02</span><span>30 秒模型</span></a></div><div class="toc-row"><a href="#sec-setup"><span class="letter-badge">03</span><span>首次配置与 clone</span></a></div><div class="toc-row"><a href="#sec-auth"><span class="letter-badge">04</span><span>认证与凭据</span></a></div><div class="toc-row"><a href="#sec-daily"><span class="letter-badge">05</span><span>日常安全循环</span></a></div><div class="toc-row"><a href="#sec-undo"><span class="letter-badge">06</span><span>查看、撤销与恢复</span></a></div><div class="toc-row"><a href="#sec-branch"><span class="letter-badge">07</span><span>分支、冲突与远端</span></a></div><div class="toc-row"><a href="#sec-advanced"><span class="letter-badge">08</span><span>PR 与历史安全边界</span></a></div><div class="toc-row"><a href="#sec-special"><span class="letter-badge">09</span><span>忽略、子模块与大文件</span></a></div><div class="toc-row"><a href="#sec-errors"><span class="letter-badge">10</span><span>错误速查</span></a></div><div class="toc-row"><a href="#sec-sources"><span class="letter-badge">11</span><span>来源与版本</span></a></div></div>
+  <h3 id="lookup-index">本地搜索与索引</h3>
+  <div class="lookup-panel search-panel" id="lookup-panel"><label for="git-search"><b>本地搜索</b></label><div class="search-row"><input id="git-search" type="search" autocomplete="off" placeholder="例如：精确暂存、pull --ff-only、PAT、冲突、LFS"><button type="button" class="ui-button" id="git-search-clear">清除条件</button></div><div class="filter-block"><span class="filter-label">类别索引</span><div class="filter-list"><button type="button" class="ui-button category-filter" data-category-filter="ALL" aria-pressed="true">全部</button><button type="button" class="ui-button category-filter" data-category-filter="install" aria-pressed="false">安装／版本</button><button type="button" class="ui-button category-filter" data-category-filter="state" aria-pressed="false">工作区／暂存区</button><button type="button" class="ui-button category-filter" data-category-filter="history" aria-pressed="false">提交／历史</button><button type="button" class="ui-button category-filter" data-category-filter="undo" aria-pressed="false">撤销／恢复</button><button type="button" class="ui-button category-filter" data-category-filter="branch" aria-pressed="false">分支／冲突</button><button type="button" class="ui-button category-filter" data-category-filter="remote" aria-pressed="false">远端／PR</button><button type="button" class="ui-button category-filter" data-category-filter="auth" aria-pressed="false">认证／凭据</button><button type="button" class="ui-button category-filter" data-category-filter="special" aria-pressed="false">忽略／子模块／LFS</button><button type="button" class="ui-button category-filter" data-category-filter="errors" aria-pressed="false">报错</button><button type="button" class="ui-button category-filter" data-category-filter="workflow" aria-pressed="false">流程／文件</button><button type="button" class="ui-button category-filter" data-category-filter="danger" aria-pressed="false">高风险边界</button></div></div><div class="filter-block"><span class="filter-label">字母与符号索引 A–Z ＋ #</span><div class="filter-list"><button type="button" class="ui-button alpha-filter" data-alpha-letter="#" aria-pressed="false">#</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="A" aria-pressed="false">A</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="B" aria-pressed="false">B</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="C" aria-pressed="false">C</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="D" aria-pressed="false">D</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="E" aria-pressed="false">E</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="F" aria-pressed="false">F</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="G" aria-pressed="false">G</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="H" aria-pressed="false">H</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="I" aria-pressed="false">I</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="J" aria-pressed="false">J</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="K" aria-pressed="false">K</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="L" aria-pressed="false">L</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="M" aria-pressed="false">M</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="N" aria-pressed="false">N</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="O" aria-pressed="false">O</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="P" aria-pressed="false">P</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="Q" aria-pressed="false">Q</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="R" aria-pressed="false">R</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="S" aria-pressed="false">S</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="T" aria-pressed="false">T</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="U" aria-pressed="false">U</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="V" aria-pressed="false">V</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="W" aria-pressed="false">W</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="X" aria-pressed="false">X</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="Y" aria-pressed="false">Y</button><button type="button" class="ui-button alpha-filter" data-alpha-letter="Z" aria-pressed="false">Z</button></div></div><p class="search-status" id="git-search-status" role="status" aria-live="polite">显示 77 / 77 条本地条目</p><ol class="search-results" id="git-search-results"></ol><p class="micro">搜索只读取本页 DOM，不提交输入，不产生网络请求</p></div>
+  <div class="callout warn">
+    <b>不可复制的边界不是普通命令答案</b><br>
+    硬重置、强制清理未跟踪文件、改写已共享历史和强推都只展示停止条件.需要执行时，先由仓库所有者备份引用、保存 SHA、协调协作者并批准具体流程.
+  </div>
+  <div class="table-scroll" tabindex="0" aria-label="本地速查表 1"><table id="table-lookup-01" style="min-width:720px"><thead><tr><th>入口</th><th>命令／概念</th><th>用途</th><th>安全级别</th><th>完成判据</th></tr></thead><tbody><tr id="lookup-git-version" data-search-entry="1" data-label="检查 Git 版本" data-letter="G" data-category="install" data-search="检查 Git 版本 git --version 确认当前 Git 能力与版本边界 只读 能读到当前版本号 git version 版本 安装 兼容 install G 场景 完成判据 别名 速查"><td><span class="letter-badge">G</span>检查 Git 版本</td><td><code class="term" id="term-001" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="检查 Git 版本 命令或概念" data-authenticity="原文术语或安全示例">git --version</code></td><td>确认当前 Git 能力与版本边界</td><td><span class="safety readonly">只读</span></td><td>能读到当前版本号</td></tr><tr id="lookup-install-ubuntu" data-search-entry="1" data-label="Ubuntu 安装 Git 与 SSH" data-letter="A" data-category="install" data-search="Ubuntu 安装 Git 与 SSH sudo apt update 桌面、云服务器或 WSL 的准备入口 本地变更 Git 与 ssh -V 都有输出 apt install git openssh-client ubuntu 安装 install A 场景 完成判据 别名 速查"><td><span class="letter-badge">A</span>Ubuntu 安装 Git 与 SSH</td><td><code class="term" id="term-002" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="Ubuntu 安装 Git 与 SSH 命令或概念" data-authenticity="原文术语或安全示例">sudo apt update</code></td><td>桌面、云服务器或 WSL 的准备入口</td><td><span class="safety local">本地变更</span></td><td>Git 与 ssh -V 都有输出</td></tr><tr id="lookup-install-termux" data-search-entry="1" data-label="Termux 安装 Git 与 SSH" data-letter="T" data-category="install" data-search="Termux 安装 Git 与 SSH pkg update 平板终端的准备入口 本地变更 两条版本命令都有输出 termux pkg install openssh 平板 install T 场景 完成判据 别名 速查"><td><span class="letter-badge">T</span>Termux 安装 Git 与 SSH</td><td><code class="term" id="term-003" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="Termux 安装 Git 与 SSH 命令或概念" data-authenticity="原文术语或安全示例">pkg update</code></td><td>平板终端的准备入口</td><td><span class="safety local">本地变更</span></td><td>两条版本命令都有输出</td></tr><tr id="lookup-ssh-version" data-search-entry="1" data-label="检查 SSH 客户端" data-letter="V" data-category="install" data-search="检查 SSH 客户端 ssh -V 确认 OpenSSH 可用 只读 输出版本行 openssh 版本 客户端 install V 场景 完成判据 别名 速查"><td><span class="letter-badge">V</span>检查 SSH 客户端</td><td><code class="term" id="term-004" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="检查 SSH 客户端 命令或概念" data-authenticity="原文术语或安全示例">ssh -V</code></td><td>确认 OpenSSH 可用</td><td><span class="safety readonly">只读</span></td><td>输出版本行</td></tr><tr id="lookup-vimtutor" data-search-entry="1" data-label="Vim 入门" data-letter="W" data-category="workflow" data-search="Vim 入门 vimtutor 练习打开、插入、保存、退出与回读 只读 能完成编辑并 cat 回读 编辑器 vim 保存 退出 workflow W 场景 完成判据 别名 速查"><td><span class="letter-badge">W</span>Vim 入门</td><td><code class="term" id="term-005" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="Vim 入门 命令或概念" data-authenticity="原文术语或安全示例">vimtutor</code></td><td>练习打开、插入、保存、退出与回读</td><td><span class="safety readonly">只读</span></td><td>能完成编辑并 cat 回读</td></tr><tr id="lookup-version-boundary" data-search-entry="1" data-label="Git 2.23 边界" data-letter="I" data-category="install" data-search="Git 2.23 边界 switch／restore 新命令从 Git 2.23 起提供 只读 先查版本再选命令 旧版本 checkout fallback 兼容 install I 场景 完成判据 别名 速查"><td><span class="letter-badge">I</span>Git 2.23 边界</td><td><code class="term" id="term-006" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="Git 2.23 边界 命令或概念" data-authenticity="原文术语或安全示例">switch／restore</code></td><td>新命令从 Git 2.23 起提供</td><td><span class="safety readonly">只读</span></td><td>先查版本再选命令</td></tr><tr id="lookup-init" data-search-entry="1" data-label="初始化本地仓库" data-letter="I" data-category="state" data-search="初始化本地仓库 git init 把当前空目录变成 Git 仓库 本地变更 git status 能识别仓库根 init 仓库 新建 repository state I 场景 完成判据 别名 速查"><td><span class="letter-badge">I</span>初始化本地仓库</td><td><code class="term" id="term-007" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="初始化本地仓库 命令或概念" data-authenticity="原文术语或安全示例">git init</code></td><td>把当前空目录变成 Git 仓库</td><td><span class="safety local">本地变更</span></td><td>git status 能识别仓库根</td></tr><tr id="lookup-status" data-search-entry="1" data-label="查看仓库状态" data-letter="S" data-category="state" data-search="查看仓库状态 git status 辨识分支、暂存、修改和未跟踪文件 只读 能分清各状态区 working tree 状态 未跟踪 state S 场景 完成判据 别名 速查"><td><span class="letter-badge">S</span>查看仓库状态</td><td><code class="term" id="term-008" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="查看仓库状态 命令或概念" data-authenticity="原文术语或安全示例">git status</code></td><td>辨识分支、暂存、修改和未跟踪文件</td><td><span class="safety readonly">只读</span></td><td>能分清各状态区</td></tr><tr id="lookup-status-short" data-search-entry="1" data-label="紧凑状态与分支" data-letter="B" data-category="state" data-search="紧凑状态与分支 git status --short --branch 日常循环的第一条检查 只读 输出分支关系与路径清单 status branch short 状态 state B 场景 完成判据 别名 速查"><td><span class="letter-badge">B</span>紧凑状态与分支</td><td><code class="term" id="term-009" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="紧凑状态与分支 命令或概念" data-authenticity="原文术语或安全示例">git status --short --branch</code></td><td>日常循环的第一条检查</td><td><span class="safety readonly">只读</span></td><td>输出分支关系与路径清单</td></tr><tr id="lookup-diff" data-search-entry="1" data-label="查看未暂存差异" data-letter="D" data-category="state" data-search="查看未暂存差异 git diff 逐行阅读工作区相对索引的变化 只读 看到本次修改内容 diff 工作区 未暂存 difference state D 场景 完成判据 别名 速查"><td><span class="letter-badge">D</span>查看未暂存差异</td><td><code class="term" id="term-010" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="查看未暂存差异 命令或概念" data-authenticity="原文术语或安全示例">git diff</code></td><td>逐行阅读工作区相对索引的变化</td><td><span class="safety readonly">只读</span></td><td>看到本次修改内容</td></tr><tr id="lookup-add-path" data-search-entry="1" data-label="精确暂存文件" data-letter="Z" data-category="state" data-search="精确暂存文件 git add -- &lt;本次文件&gt; 只把一个明确路径加入索引 本地变更 cached diff 只出现该路径 add 精确路径 暂存 staged exact add exact path state Z 场景 完成判据 别名 速查"><td><span class="letter-badge">Z</span>精确暂存文件</td><td><code class="term" id="term-011" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="精确暂存文件 命令或概念" data-authenticity="原文术语或安全示例">git add -- &lt;本次文件&gt;</code></td><td>只把一个明确路径加入索引</td><td><span class="safety local">本地变更</span></td><td>cached diff 只出现该路径</td></tr><tr id="lookup-cached-check" data-search-entry="1" data-label="暂存检查" data-letter="C" data-category="state" data-search="暂存检查 git diff --cached --check 先查空白、冲突标记与明显异常 只读 命令返回 0 cached check 暂存 检查 state C 场景 完成判据 别名 速查"><td><span class="letter-badge">C</span>暂存检查</td><td><code class="term" id="term-012" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="暂存检查 命令或概念" data-authenticity="原文术语或安全示例">git diff --cached --check</code></td><td>先查空白、冲突标记与明显异常</td><td><span class="safety readonly">只读</span></td><td>命令返回 0</td></tr><tr id="lookup-cached-diff" data-search-entry="1" data-label="审阅暂存内容" data-letter="D" data-category="state" data-search="审阅暂存内容 git diff --cached 提交前逐行核对实际快照 只读 暂存范围和内容均正确 cached diff 暂存 内容 state D 场景 完成判据 别名 速查"><td><span class="letter-badge">D</span>审阅暂存内容</td><td><code class="term" id="term-013" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="审阅暂存内容 命令或概念" data-authenticity="原文术语或安全示例">git diff --cached</code></td><td>提交前逐行核对实际快照</td><td><span class="safety readonly">只读</span></td><td>暂存范围和内容均正确</td></tr><tr id="lookup-commit" data-search-entry="1" data-label="创建本地提交" data-letter="C" data-category="history" data-search="创建本地提交 git commit -m &quot;&lt;清楚说明&gt;&quot; 把索引快照写入本地历史 本地变更 新提交作者和内容正确 commit 提交 快照 message history C 场景 完成判据 别名 速查"><td><span class="letter-badge">C</span>创建本地提交</td><td><code class="term" id="term-014" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="创建本地提交 命令或概念" data-authenticity="原文术语或安全示例">git commit -m "&lt;清楚说明&gt;"</code></td><td>把索引快照写入本地历史</td><td><span class="safety local">本地变更</span></td><td>新提交作者和内容正确</td></tr><tr id="lookup-rm-cached" data-search-entry="1" data-label="停止跟踪已跟踪文件" data-letter="X" data-category="state" data-search="停止跟踪已跟踪文件 git rm --cached -- &lt;路径&gt; 从索引移除但保留工作区文件 本地变更 文件仍在磁盘且状态正确 rm cached 已跟踪 ignore 删除索引 state X 场景 完成判据 别名 速查"><td><span class="letter-badge">X</span>停止跟踪已跟踪文件</td><td><code class="term" id="term-015" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="停止跟踪已跟踪文件 命令或概念" data-authenticity="原文术语或安全示例">git rm --cached -- &lt;路径&gt;</code></td><td>从索引移除但保留工作区文件</td><td><span class="safety local">本地变更</span></td><td>文件仍在磁盘且状态正确</td></tr><tr id="lookup-log" data-search-entry="1" data-label="单行历史" data-letter="L" data-category="history" data-search="单行历史 git log --oneline 快速查看提交顺序与主题 只读 按 q 返回终端 log 历史 提交 oneline history L 场景 完成判据 别名 速查"><td><span class="letter-badge">L</span>单行历史</td><td><code class="term" id="term-016" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="单行历史 命令或概念" data-authenticity="原文术语或安全示例">git log --oneline</code></td><td>快速查看提交顺序与主题</td><td><span class="safety readonly">只读</span></td><td>按 q 返回终端</td></tr><tr id="lookup-show" data-search-entry="1" data-label="查看一次提交" data-letter="S" data-category="history" data-search="查看一次提交 git show --stat &lt;commit-sha&gt; 查看提交元数据与变更文件 只读 提交 SHA、作者和文件可核验 show 提交 内容 stat history S 场景 完成判据 别名 速查"><td><span class="letter-badge">S</span>查看一次提交</td><td><code class="term" id="term-017" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="查看一次提交 命令或概念" data-authenticity="原文术语或安全示例">git show --stat &lt;commit-sha&gt;</code></td><td>查看提交元数据与变更文件</td><td><span class="safety readonly">只读</span></td><td>提交 SHA、作者和文件可核验</td></tr><tr id="lookup-log-author" data-search-entry="1" data-label="核对提交作者" data-letter="H" data-category="history" data-search="核对提交作者 git log -1 --format=&#x27;%an &lt;%ae&gt;&#x27; 推送前检查公开身份 只读 作者是公开昵称与 noreply author 作者 identity 身份 history H 场景 完成判据 别名 速查"><td><span class="letter-badge">H</span>核对提交作者</td><td><code class="term" id="term-018" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="核对提交作者 命令或概念" data-authenticity="原文术语或安全示例">git log -1 --format='%an &lt;%ae&gt;'</code></td><td>推送前检查公开身份</td><td><span class="safety readonly">只读</span></td><td>作者是公开昵称与 noreply</td></tr><tr id="lookup-diff-head" data-search-entry="1" data-label="比较指定历史" data-letter="D" data-category="history" data-search="比较指定历史 git diff HEAD~1..HEAD 查看最近一次提交的差异 只读 差异范围清楚 diff head 比较 历史 history D 场景 完成判据 别名 速查"><td><span class="letter-badge">D</span>比较指定历史</td><td><code class="term" id="term-019" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="比较指定历史 命令或概念" data-authenticity="原文术语或安全示例">git diff HEAD~1..HEAD</code></td><td>查看最近一次提交的差异</td><td><span class="safety readonly">只读</span></td><td>差异范围清楚</td></tr><tr id="lookup-daily-loop" data-search-entry="1" data-label="日常安全循环" data-letter="D" data-category="workflow" data-search="日常安全循环 status → diff → add path → cached diff → commit → push 从查看状态到写后回验的最短闭环 本地变更 暂存范围准确且两端 HEAD 相等 daily loop 日常 循环 流程 workflow D 场景 完成判据 别名 速查"><td><span class="letter-badge">D</span>日常安全循环</td><td><code class="term" id="term-020" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="日常安全循环 命令或概念" data-authenticity="原文术语或安全示例">status → diff → add path → cached diff → commit → push</code></td><td>从查看状态到写后回验的最短闭环</td><td><span class="safety local">本地变更</span></td><td>暂存范围准确且两端 HEAD 相等</td></tr><tr id="lookup-stage-audit" data-search-entry="1" data-label="提交前泄露检查" data-letter="A" data-category="workflow" data-search="提交前泄露检查 git diff --cached --name-only 检查本次暂存路径是否出现敏感名 只读 没有 env、key、token、log 或无关键 stage audit secret token 探针 暂存 workflow A 场景 完成判据 别名 速查"><td><span class="letter-badge">A</span>提交前泄露检查</td><td><code class="term" id="term-021" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="提交前泄露检查 命令或概念" data-authenticity="原文术语或安全示例">git diff --cached --name-only</code></td><td>检查本次暂存路径是否出现敏感名</td><td><span class="safety readonly">只读</span></td><td>没有 env、key、token、log 或无关键</td></tr><tr id="lookup-safe-python" data-search-entry="1" data-label="完整 Python 仓库检查" data-letter="P" data-category="workflow" data-search="完整 Python 仓库检查 python3 git_safe_check.py 用完整脚本读取根、分支、upstream、HEAD 与干净状态 只读 JSON 字段与仓库一致 python check script complete input py_compile workflow P 场景 完成判据 别名 速查"><td><span class="letter-badge">P</span>完整 Python 仓库检查</td><td><code class="term" id="term-022" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="完整 Python 仓库检查 命令或概念" data-authenticity="原文术语或安全示例">python3 git_safe_check.py</code></td><td>用完整脚本读取根、分支、upstream、HEAD 与干净状态</td><td><span class="safety readonly">只读</span></td><td>JSON 字段与仓库一致</td></tr><tr id="lookup-daily-log" data-search-entry="1" data-label="每日日志模板" data-letter="L" data-category="workflow" data-search="每日日志模板 logs/YYYY/MM/YYYY-MM-DD.md 按固定路径记录做了什么、卡点和下一件事 文件 当天三行内容可回读 daily log 日志 模板 三天 workflow L 场景 完成判据 别名 速查"><td><span class="letter-badge">L</span>每日日志模板</td><td><code class="term" id="term-023" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="每日日志模板 命令或概念" data-authenticity="原文术语或安全示例">logs/YYYY/MM/YYYY-MM-DD.md</code></td><td>按固定路径记录做了什么、卡点和下一件事</td><td><span class="safety local">文件</span></td><td>当天三行内容可回读</td></tr><tr id="lookup-readme" data-search-entry="1" data-label="README 五段骨架" data-letter="W" data-category="workflow" data-search="README 五段骨架 README.md 写清用途、用法、环境、效果与踩坑 文件 陌生人能按步骤复现 README 模板 五段 项目说明 workflow W 场景 完成判据 别名 速查"><td><span class="letter-badge">W</span>README 五段骨架</td><td><code class="term" id="term-024" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="README 五段骨架 命令或概念" data-authenticity="原文术语或安全示例">README.md</code></td><td>写清用途、用法、环境、效果与踩坑</td><td><span class="safety local">文件</span></td><td>陌生人能按步骤复现</td></tr><tr id="lookup-vim" data-search-entry="1" data-label="Vim 保存回读闭环" data-letter="W" data-category="workflow" data-search="Vim 保存回读闭环 vim ／ i ／ Esc ／ :wq ／ cat 编辑文件后关闭再回读 本地变更 cat 输出与保存内容一致 Vim 编辑器 保存 退出 回读 workflow W 场景 完成判据 别名 速查"><td><span class="letter-badge">W</span>Vim 保存回读闭环</td><td><code class="term" id="term-025" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="Vim 保存回读闭环 命令或概念" data-authenticity="原文术语或安全示例">vim ／ i ／ Esc ／ :wq ／ cat</code></td><td>编辑文件后关闭再回读</td><td><span class="safety local">本地变更</span></td><td>cat 输出与保存内容一致</td></tr><tr id="lookup-five-layer" data-search-entry="1" data-label="五层状态模型" data-letter="M" data-category="workflow" data-search="五层状态模型 工作区 → 索引 → 提交 → 远端跟踪分支 → 远端 判断每个命令读写哪一层 只读 能说清提交不是全部工作区 model 工作区 暂存区 commit remote tracking workflow M 场景 完成判据 别名 速查"><td><span class="letter-badge">M</span>五层状态模型</td><td><code class="term" id="term-026" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="五层状态模型 命令或概念" data-authenticity="原文术语或安全示例">工作区 → 索引 → 提交 → 远端跟踪分支 → 远端</code></td><td>判断每个命令读写哪一层</td><td><span class="safety readonly">只读</span></td><td>能说清提交不是全部工作区</td></tr></tbody></table></div><div class="scroll-hint" aria-hidden="true"></div><div class="table-scroll" tabindex="0" aria-label="本地速查表 2"><table id="table-lookup-02" style="min-width:720px"><thead><tr><th>入口</th><th>命令／概念</th><th>用途</th><th>安全级别</th><th>完成判据</th></tr></thead><tbody><tr id="lookup-default-branch" data-search-entry="1" data-label="查询远端默认分支" data-letter="Q" data-category="remote" data-search="查询远端默认分支 git ls-remote --symref origin HEAD 读取 origin 实际默认分支 只读 输出 ref 与实际分支名 symref 默认分支 main master query remote Q 场景 完成判据 别名 速查"><td><span class="letter-badge">Q</span>查询远端默认分支</td><td><code class="term" id="term-027" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="查询远端默认分支 命令或概念" data-authenticity="原文术语或安全示例">git ls-remote --symref origin HEAD</code></td><td>读取 origin 实际默认分支</td><td><span class="safety readonly">只读</span></td><td>输出 ref 与实际分支名</td></tr><tr id="lookup-branch" data-search-entry="1" data-label="列出本地分支" data-letter="B" data-category="branch" data-search="列出本地分支 git branch -vv 查看当前分支、upstream 与提交 只读 * 指向当前分支 branch vv 分支 upstream branch B 场景 完成判据 别名 速查"><td><span class="letter-badge">B</span>列出本地分支</td><td><code class="term" id="term-028" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="列出本地分支 命令或概念" data-authenticity="原文术语或安全示例">git branch -vv</code></td><td>查看当前分支、upstream 与提交</td><td><span class="safety readonly">只读</span></td><td>* 指向当前分支</td></tr><tr id="lookup-switch-create" data-search-entry="1" data-label="创建并切换分支" data-letter="S" data-category="branch" data-search="创建并切换分支 git switch -c &lt;新分支&gt; 在独立分支上试验改动 本地变更 命名分支与 upstream 状态可读 switch new branch 分支 创建 branch S 场景 完成判据 别名 速查"><td><span class="letter-badge">S</span>创建并切换分支</td><td><code class="term" id="term-029" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="创建并切换分支 命令或概念" data-authenticity="原文术语或安全示例">git switch -c &lt;新分支&gt;</code></td><td>在独立分支上试验改动</td><td><span class="safety local">本地变更</span></td><td>命名分支与 upstream 状态可读</td></tr><tr id="lookup-switch" data-search-entry="1" data-label="切换已有分支" data-letter="S" data-category="branch" data-search="切换已有分支 git switch &lt;分支&gt; 切换当前命名分支 本地变更 status 显示目标分支 switch checkout 分支 切换 branch S 场景 完成判据 别名 速查"><td><span class="letter-badge">S</span>切换已有分支</td><td><code class="term" id="term-030" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="切换已有分支 命令或概念" data-authenticity="原文术语或安全示例">git switch &lt;分支&gt;</code></td><td>切换当前命名分支</td><td><span class="safety local">本地变更</span></td><td>status 显示目标分支</td></tr><tr id="lookup-merge" data-search-entry="1" data-label="合并分支" data-letter="M" data-category="branch" data-search="合并分支 git merge --no-ff &lt;分支&gt; 把已测试分支合入当前目标分支 本地变更 新合并提交与测试证据齐全 merge 合并 分支 branch M 场景 完成判据 别名 速查"><td><span class="letter-badge">M</span>合并分支</td><td><code class="term" id="term-031" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="合并分支 命令或概念" data-authenticity="原文术语或安全示例">git merge --no-ff &lt;分支&gt;</code></td><td>把已测试分支合入当前目标分支</td><td><span class="safety local">本地变更</span></td><td>新合并提交与测试证据齐全</td></tr><tr id="lookup-merge-abort" data-search-entry="1" data-label="中止合并" data-letter="M" data-category="branch" data-search="中止合并 git merge --abort 放弃未完成的本地合并并恢复现场 本地变更 status 不再显示合并中 merge abort 冲突 中止 branch M 场景 完成判据 别名 速查"><td><span class="letter-badge">M</span>中止合并</td><td><code class="term" id="term-032" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="中止合并 命令或概念" data-authenticity="原文术语或安全示例">git merge --abort</code></td><td>放弃未完成的本地合并并恢复现场</td><td><span class="safety local">本地变更</span></td><td>status 不再显示合并中</td></tr><tr id="lookup-conflict-markers" data-search-entry="1" data-label="识别冲突三标记" data-letter="#" data-category="branch" data-search="识别冲突三标记 &lt;&lt;&lt;&lt;&lt;&lt;&lt; ／ ======= ／ &gt;&gt;&gt;&gt;&gt;&gt;&gt; 定位双方内容边界并人工选择 只读 三组标记都已处理 conflict markers 冲突 标记 branch # 场景 完成判据 别名 速查"><td><span class="letter-badge">#</span>识别冲突三标记</td><td><code class="term" id="term-033" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="识别冲突三标记 命令或概念" data-authenticity="原文术语或安全示例">&lt;&lt;&lt;&lt;&lt;&lt;&lt; ／ ======= ／ &gt;&gt;&gt;&gt;&gt;&gt;&gt;</code></td><td>定位双方内容边界并人工选择</td><td><span class="safety readonly">只读</span></td><td>三组标记都已处理</td></tr><tr id="lookup-rebase-status" data-search-entry="1" data-label="查看 rebase 状态" data-letter="R" data-category="branch" data-search="查看 rebase 状态 git rebase --status 辨认 rebase 停在哪一步 只读 当前操作与待处理路径明确 rebase status 状态 branch R 场景 完成判据 别名 速查"><td><span class="letter-badge">R</span>查看 rebase 状态</td><td><code class="term" id="term-034" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="查看 rebase 状态 命令或概念" data-authenticity="原文术语或安全示例">git rebase --status</code></td><td>辨认 rebase 停在哪一步</td><td><span class="safety readonly">只读</span></td><td>当前操作与待处理路径明确</td></tr><tr id="lookup-rebase-abort" data-search-entry="1" data-label="中止 rebase" data-letter="R" data-category="branch" data-search="中止 rebase git rebase --abort 退出未完成的本地 rebase 本地变更 回到 rebase 前命名分支 rebase abort 中止 冲突 branch R 场景 完成判据 别名 速查"><td><span class="letter-badge">R</span>中止 rebase</td><td><code class="term" id="term-035" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="中止 rebase 命令或概念" data-authenticity="原文术语或安全示例">git rebase --abort</code></td><td>退出未完成的本地 rebase</td><td><span class="safety local">本地变更</span></td><td>回到 rebase 前命名分支</td></tr><tr id="lookup-clone-ssh" data-search-entry="1" data-label="SSH 克隆" data-letter="C" data-category="remote" data-search="SSH 克隆 git clone git@github.com:&lt;账号&gt;/&lt;仓库&gt;.git 课程主路径使用 SSH 远端 本地变更 origin 与 README 均可核验 clone ssh 克隆 课程 route B remote C 场景 完成判据 别名 速查"><td><span class="letter-badge">C</span>SSH 克隆</td><td><code class="term" id="term-036" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="SSH 克隆 命令或概念" data-authenticity="原文术语或安全示例">git clone git@github.com:&lt;账号&gt;/&lt;仓库&gt;.git</code></td><td>课程主路径使用 SSH 远端</td><td><span class="safety local">本地变更</span></td><td>origin 与 README 均可核验</td></tr><tr id="lookup-clone-https" data-search-entry="1" data-label="HTTPS 克隆" data-letter="C" data-category="remote" data-search="HTTPS 克隆 git clone https://github.com/&lt;账号&gt;/&lt;仓库&gt;.git HTTPS 认证路径使用安全提示复用凭据 本地变更 凭据由系统管理器保存 clone https 克隆 认证 remote C 场景 完成判据 别名 速查"><td><span class="letter-badge">C</span>HTTPS 克隆</td><td><code class="term" id="term-037" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="HTTPS 克隆 命令或概念" data-authenticity="原文术语或安全示例">git clone https://github.com/&lt;账号&gt;/&lt;仓库&gt;.git</code></td><td>HTTPS 认证路径使用安全提示复用凭据</td><td><span class="safety local">本地变更</span></td><td>凭据由系统管理器保存</td></tr><tr id="lookup-remote-v" data-search-entry="1" data-label="查看远端地址" data-letter="O" data-category="remote" data-search="查看远端地址 git remote -v 核对 fetch 与 push 的 origin URL 只读 地址无 token userinfo remote origin 远端 地址 remote O 场景 完成判据 别名 速查"><td><span class="letter-badge">O</span>查看远端地址</td><td><code class="term" id="term-038" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="查看远端地址 命令或概念" data-authenticity="原文术语或安全示例">git remote -v</code></td><td>核对 fetch 与 push 的 origin URL</td><td><span class="safety readonly">只读</span></td><td>地址无 token userinfo</td></tr><tr id="lookup-fetch" data-search-entry="1" data-label="只更新远端引用" data-letter="F" data-category="remote" data-search="只更新远端引用 git fetch --prune origin &lt;分支&gt; 下载对象并更新远端跟踪分支 只读 origin/分支 已刷新 fetch 远端 拉取 只读 remote F 场景 完成判据 别名 速查"><td><span class="letter-badge">F</span>只更新远端引用</td><td><code class="term" id="term-039" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="只更新远端引用 命令或概念" data-authenticity="原文术语或安全示例">git fetch --prune origin &lt;分支&gt;</code></td><td>下载对象并更新远端跟踪分支</td><td><span class="safety readonly">只读</span></td><td>origin/分支 已刷新</td></tr><tr id="lookup-pull-ff" data-search-entry="1" data-label="仅快进拉取" data-letter="P" data-category="remote" data-search="仅快进拉取 git pull --ff-only origin &lt;分支&gt; 在无分叉前提下拉取并快进 本地变更 本地 HEAD 快进到远端 pull ff only 拉取 快进 remote P 场景 完成判据 别名 速查"><td><span class="letter-badge">P</span>仅快进拉取</td><td><code class="term" id="term-040" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="仅快进拉取 命令或概念" data-authenticity="原文术语或安全示例">git pull --ff-only origin &lt;分支&gt;</code></td><td>在无分叉前提下拉取并快进</td><td><span class="safety local">本地变更</span></td><td>本地 HEAD 快进到远端</td></tr><tr id="lookup-push" data-search-entry="1" data-label="显式推送" data-letter="P" data-category="remote" data-search="显式推送 git push origin &lt;当前分支&gt; 把本地提交写到明确远端分支 远端写 本地与远端 HEAD 相等 push 推送 远端 写 remote P 场景 完成判据 别名 速查"><td><span class="letter-badge">P</span>显式推送</td><td><code class="term" id="term-041" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="显式推送 命令或概念" data-authenticity="原文术语或安全示例">git push origin &lt;当前分支&gt;</code></td><td>把本地提交写到明确远端分支</td><td><span class="safety remote">远端写</span></td><td>本地与远端 HEAD 相等</td></tr><tr id="lookup-ls-remote" data-search-entry="1" data-label="读取远端 HEAD" data-letter="L" data-category="remote" data-search="读取远端 HEAD git ls-remote --exit-code origin refs/heads/&lt;分支&gt; 获得远端分支精确 SHA 只读 输出一行期望 SHA ls remote 远端 head SHA remote L 场景 完成判据 别名 速查"><td><span class="letter-badge">L</span>读取远端 HEAD</td><td><code class="term" id="term-042" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="读取远端 HEAD 命令或概念" data-authenticity="原文术语或安全示例">git ls-remote --exit-code origin refs/heads/&lt;分支&gt;</code></td><td>获得远端分支精确 SHA</td><td><span class="safety readonly">只读</span></td><td>输出一行期望 SHA</td></tr><tr id="lookup-upstream" data-search-entry="1" data-label="核对 upstream" data-letter="U" data-category="remote" data-search="核对 upstream git rev-parse --abbrev-ref --symbolic-full-name &#x27;@{u}&#x27; 确认当前分支跟踪哪个远端分支 只读 结果等于 origin/分支 upstream 跟踪 分支 remote U 场景 完成判据 别名 速查"><td><span class="letter-badge">U</span>核对 upstream</td><td><code class="term" id="term-043" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="核对 upstream 命令或概念" data-authenticity="原文术语或安全示例">git rev-parse --abbrev-ref --symbolic-full-name '@{u}'</code></td><td>确认当前分支跟踪哪个远端分支</td><td><span class="safety readonly">只读</span></td><td>结果等于 origin/分支</td></tr><tr id="lookup-head-compare" data-search-entry="1" data-label="比较本地与远端 HEAD" data-letter="H" data-category="remote" data-search="比较本地与远端 HEAD rev-parse HEAD 写入后拿到同一 SHA 证据 只读 两边 SHA 完全相同 head compare 本地 远端 SHA remote H 场景 完成判据 别名 速查"><td><span class="letter-badge">H</span>比较本地与远端 HEAD</td><td><code class="term" id="term-044" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="比较本地与远端 HEAD 命令或概念" data-authenticity="原文术语或安全示例">rev-parse HEAD</code></td><td>写入后拿到同一 SHA 证据</td><td><span class="safety readonly">只读</span></td><td>两边 SHA 完全相同</td></tr><tr id="lookup-pr" data-search-entry="1" data-label="Pull Request 生命周期" data-letter="P" data-category="remote" data-search="Pull Request 生命周期 PR：分支 → base → 审查 → 合并 把本地分支变成可审查的协作提议 远端写 变更、检查、审查与合并均留痕 PR pull request 审查 base merge remote P 场景 完成判据 别名 速查"><td><span class="letter-badge">P</span>Pull Request 生命周期</td><td><code class="term" id="term-045" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="Pull Request 生命周期 命令或概念" data-authenticity="原文术语或安全示例">PR：分支 → base → 审查 → 合并</code></td><td>把本地分支变成可审查的协作提议</td><td><span class="safety remote">远端写</span></td><td>变更、检查、审查与合并均留痕</td></tr><tr id="lookup-ssh-keygen" data-search-entry="1" data-label="生成 SSH 钥匙" data-letter="K" data-category="auth" data-search="生成 SSH 钥匙 ssh-keygen -t ed25519 创建 GitHub 账户认证钥匙 本地变更 公钥粘贴到 GitHub 且私钥未入仓 SSH key 钥匙 ed25519 认证 auth K 场景 完成判据 别名 速查"><td><span class="letter-badge">K</span>生成 SSH 钥匙</td><td><code class="term" id="term-046" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="生成 SSH 钥匙 命令或概念" data-authenticity="原文术语或安全示例">ssh-keygen -t ed25519</code></td><td>创建 GitHub 账户认证钥匙</td><td><span class="safety local">本地变更</span></td><td>公钥粘贴到 GitHub 且私钥未入仓</td></tr><tr id="lookup-ssh-keyscan" data-search-entry="1" data-label="读取主机指纹" data-letter="Y" data-category="auth" data-search="读取主机指纹 ssh-keyscan -t ed25519 github.com 在首次连接前核对主机键 只读 与官方当前指纹一致 host key fingerprints yes no 主机指纹 auth Y 场景 完成判据 别名 速查"><td><span class="letter-badge">Y</span>读取主机指纹</td><td><code class="term" id="term-047" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="读取主机指纹 命令或概念" data-authenticity="原文术语或安全示例">ssh-keyscan -t ed25519 github.com</code></td><td>在首次连接前核对主机键</td><td><span class="safety readonly">只读</span></td><td>与官方当前指纹一致</td></tr><tr id="lookup-ssh-test" data-search-entry="1" data-label="测试 SSH 认证" data-letter="T" data-category="auth" data-search="测试 SSH 认证 ssh -T git@github.com 确认 GitHub 识别的账号 只读 出现 Hi 用户名 即认证成功 ssh test publickey 认证 auth T 场景 完成判据 别名 速查"><td><span class="letter-badge">T</span>测试 SSH 认证</td><td><code class="term" id="term-048" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="测试 SSH 认证 命令或概念" data-authenticity="原文术语或安全示例">ssh -T git@github.com</code></td><td>确认 GitHub 识别的账号</td><td><span class="safety readonly">只读</span></td><td>出现 Hi 用户名 即认证成功</td></tr><tr id="lookup-pat" data-search-entry="1" data-label="fine-grained PAT" data-letter="P" data-category="auth" data-search="fine-grained PAT GitHub Settings → Developer settings → Fine-grained tokens 创建最小仓库与最小权限短期 token 远端写 到期、撤销、权限和仓库范围已核对 PAT personal access token fine-grained 细粒度 auth P 场景 完成判据 别名 速查"><td><span class="letter-badge">P</span>fine-grained PAT</td><td><code class="term" id="term-049" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="fine-grained PAT 命令或概念" data-authenticity="原文术语或安全示例">GitHub Settings → Developer settings → Fine-grained tokens</code></td><td>创建最小仓库与最小权限短期 token</td><td><span class="safety remote">远端写</span></td><td>到期、撤销、权限和仓库范围已核对</td></tr><tr id="lookup-credential-helper" data-search-entry="1" data-label="配置凭据管理器" data-letter="C" data-category="auth" data-search="配置凭据管理器 git config --local credential.helper manager 让系统凭据库安全复用 HTTPS 凭据 本地变更 只看到 helper 名称而非 token Credential Manager credential helper 凭据 auth C 场景 完成判据 别名 速查"><td><span class="letter-badge">C</span>配置凭据管理器</td><td><code class="term" id="term-050" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="配置凭据管理器 命令或概念" data-authenticity="原文术语或安全示例">git config --local credential.helper manager</code></td><td>让系统凭据库安全复用 HTTPS 凭据</td><td><span class="safety local">本地变更</span></td><td>只看到 helper 名称而非 token</td></tr><tr id="lookup-credential-check" data-search-entry="1" data-label="检查凭据 helper" data-letter="C" data-category="auth" data-search="检查凭据 helper git config --local --show-origin --get-all credential.helper 确认仓库级 helper 来源 只读 来源与 helper 值明确 credential check helper 检查 auth C 场景 完成判据 别名 速查"><td><span class="letter-badge">C</span>检查凭据 helper</td><td><code class="term" id="term-051" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="检查凭据 helper 命令或概念" data-authenticity="原文术语或安全示例">git config --local --show-origin --get-all credential.helper</code></td><td>确认仓库级 helper 来源</td><td><span class="safety readonly">只读</span></td><td>来源与 helper 值明确</td></tr><tr id="lookup-credential-clear" data-search-entry="1" data-label="清除 GitHub HTTPS 凭据" data-letter="Q" data-category="auth" data-search="清除 GitHub HTTPS 凭据 printf &#x27;protocol=https\nhost=github.com\n\n&#x27; | git credential reject 让凭据管理器删除旧凭据入口 本地变更 下次请求重新安全认证 credential reject 清除 logout token auth Q 场景 完成判据 别名 速查"><td><span class="letter-badge">Q</span>清除 GitHub HTTPS 凭据</td><td><code class="term" id="term-052" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="清除 GitHub HTTPS 凭据 命令或概念" data-authenticity="原文术语或安全示例">printf 'protocol=https\nhost=github.com\n\n' | git credential reject</code></td><td>让凭据管理器删除旧凭据入口</td><td><span class="safety local">本地变更</span></td><td>下次请求重新安全认证</td></tr><tr id="lookup-token-mask" data-search-entry="1" data-label="token 脱敏" data-letter="T" data-category="auth" data-search="token 脱敏 github_pat_FAKE... → github_pat_*** 日志、截图与工单只保留前后缀判断 只读 不能还原完整凭据 mask redact token 脱敏 示例 auth T 场景 完成判据 别名 速查"><td><span class="letter-badge">T</span>token 脱敏</td><td><code class="term" id="term-053" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="token 脱敏 命令或概念" data-authenticity="原文术语或安全示例">github_pat_FAKE... → github_pat_***</code></td><td>日志、截图与工单只保留前后缀判断</td><td><span class="safety readonly">只读</span></td><td>不能还原完整凭据</td></tr><tr id="lookup-token-leak" data-search-entry="1" data-label="凭据泄漏响应" data-letter="X" data-category="auth" data-search="凭据泄漏响应 撤销／轮换 → 确认影响 → 停止跟踪 → 清历史 → 通知 先让旧凭据失效再处理仓库历史 高风险 旧 token 已失效且协作方知情 leak secret 泄漏 轮换 revoke 历史 auth X 场景 完成判据 别名 速查"><td><span class="letter-badge">X</span>凭据泄漏响应</td><td><code class="term" id="term-054" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="凭据泄漏响应 命令或概念" data-authenticity="原文术语或安全示例">撤销／轮换 → 确认影响 → 停止跟踪 → 清历史 → 通知</code></td><td>先让旧凭据失效再处理仓库历史</td><td><span class="safety danger">高风险</span></td><td>旧 token 已失效且协作方知情</td></tr><tr id="lookup-auth-matrix" data-search-entry="1" data-label="认证方式选择" data-letter="A" data-category="auth" data-search="认证方式选择 SSH／HTTPS PAT／Credential Manager 按设备与团队约束选择认证 只读 凭据不进入 URL、命令或仓库 authentication 认证 matrix 矩阵 auth A 场景 完成判据 别名 速查"><td><span class="letter-badge">A</span>认证方式选择</td><td><code class="term" id="term-055" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="认证方式选择 命令或概念" data-authenticity="原文术语或安全示例">SSH／HTTPS PAT／Credential Manager</code></td><td>按设备与团队约束选择认证</td><td><span class="safety readonly">只读</span></td><td>凭据不进入 URL、命令或仓库</td></tr></tbody></table></div><div class="scroll-hint" aria-hidden="true"></div><div class="table-scroll" tabindex="0" aria-label="本地速查表 3"><table id="table-lookup-03" style="min-width:720px"><thead><tr><th>入口</th><th>命令／概念</th><th>用途</th><th>安全级别</th><th>完成判据</th></tr></thead><tbody><tr id="lookup-reflog" data-search-entry="1" data-label="查看引用移动史" data-letter="R" data-category="undo" data-search="查看引用移动史 git reflog --date=iso 在误操作后找到仍被 reflog 记录的提交 只读 记录 SHA、动作与时间 reflog 恢复 引用 历史 undo R 场景 完成判据 别名 速查"><td><span class="letter-badge">R</span>查看引用移动史</td><td><code class="term" id="term-056" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="查看引用移动史 命令或概念" data-authenticity="原文术语或安全示例">git reflog --date=iso</code></td><td>在误操作后找到仍被 reflog 记录的提交</td><td><span class="safety readonly">只读</span></td><td>记录 SHA、动作与时间</td></tr><tr id="lookup-revert" data-search-entry="1" data-label="反向提交" data-letter="R" data-category="undo" data-search="反向提交 git revert &lt;commit-sha&gt; 用新提交抵消已推送提交 本地变更 产生新提交且旧历史仍在 revert 撤销 已推送 反向 undo R 场景 完成判据 别名 速查"><td><span class="letter-badge">R</span>反向提交</td><td><code class="term" id="term-057" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="反向提交 命令或概念" data-authenticity="原文术语或安全示例">git revert &lt;commit-sha&gt;</code></td><td>用新提交抵消已推送提交</td><td><span class="safety local">本地变更</span></td><td>产生新提交且旧历史仍在</td></tr><tr id="lookup-gitignore" data-search-entry="1" data-label="创建 ignore 规则" data-letter="#" data-category="special" data-search="创建 ignore 规则 .gitignore 忽略尚未跟踪的依赖、缓存、日志、密钥和环境文件 配置 check-ignore 命中且未跟踪探针不显示 gitignore .env 依赖 缓存 日志 密钥 special # 场景 完成判据 别名 速查"><td><span class="letter-badge">#</span>创建 ignore 规则</td><td><code class="term" id="term-058" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="创建 ignore 规则 命令或概念" data-authenticity="原文术语或安全示例">.gitignore</code></td><td>忽略尚未跟踪的依赖、缓存、日志、密钥和环境文件</td><td><span class="safety local">配置</span></td><td>check-ignore 命中且未跟踪探针不显示</td></tr><tr id="lookup-check-ignore" data-search-entry="1" data-label="检查忽略命中" data-letter="J" data-category="special" data-search="检查忽略命中 git check-ignore -v -- &lt;路径&gt; 定位具体规则与来源 只读 输出规则文件、行号与路径 check ignore 检查 忽略规则 special J 场景 完成判据 别名 速查"><td><span class="letter-badge">J</span>检查忽略命中</td><td><code class="term" id="term-059" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="检查忽略命中 命令或概念" data-authenticity="原文术语或安全示例">git check-ignore -v -- &lt;路径&gt;</code></td><td>定位具体规则与来源</td><td><span class="safety readonly">只读</span></td><td>输出规则文件、行号与路径</td></tr><tr id="lookup-tracked-secret" data-search-entry="1" data-label="已跟踪敏感文件" data-letter="X" data-category="special" data-search="已跟踪敏感文件 git rm --cached -- &lt;路径&gt; 在轮换凭据后停止继续跟踪 本地变更 文件仍在工作区但离开索引 tracked secret 已跟踪 敏感 停止跟踪 special X 场景 完成判据 别名 速查"><td><span class="letter-badge">X</span>已跟踪敏感文件</td><td><code class="term" id="term-060" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="已跟踪敏感文件 命令或概念" data-authenticity="原文术语或安全示例">git rm --cached -- &lt;路径&gt;</code></td><td>在轮换凭据后停止继续跟踪</td><td><span class="safety local">本地变更</span></td><td>文件仍在工作区但离开索引</td></tr><tr id="lookup-submodule-status" data-search-entry="1" data-label="查看子模块状态" data-letter="S" data-category="special" data-search="查看子模块状态 git submodule status 读取每个独立仓库的提交指针 只读 SHA 与初始化状态可读 submodule 子模块 status special S 场景 完成判据 别名 速查"><td><span class="letter-badge">S</span>查看子模块状态</td><td><code class="term" id="term-061" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="查看子模块状态 命令或概念" data-authenticity="原文术语或安全示例">git submodule status</code></td><td>读取每个独立仓库的提交指针</td><td><span class="safety readonly">只读</span></td><td>SHA 与初始化状态可读</td></tr><tr id="lookup-submodule-update" data-search-entry="1" data-label="初始化子模块" data-letter="S" data-category="special" data-search="初始化子模块 git submodule update --init --recursive 按父仓库记录拉取子模块内容 本地变更 目录与指针匹配 submodule init update recursive 子模块 special S 场景 完成判据 别名 速查"><td><span class="letter-badge">S</span>初始化子模块</td><td><code class="term" id="term-062" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="初始化子模块 命令或概念" data-authenticity="原文术语或安全示例">git submodule update --init --recursive</code></td><td>按父仓库记录拉取子模块内容</td><td><span class="safety local">本地变更</span></td><td>目录与指针匹配</td></tr><tr id="lookup-lfs-version" data-search-entry="1" data-label="检查 Git LFS" data-letter="L" data-category="special" data-search="检查 Git LFS git lfs version 确认大文件客户端已安装 只读 输出版本 LFS large file storage 大文件 版本 special L 场景 完成判据 别名 速查"><td><span class="letter-badge">L</span>检查 Git LFS</td><td><code class="term" id="term-063" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="检查 Git LFS 命令或概念" data-authenticity="原文术语或安全示例">git lfs version</code></td><td>确认大文件客户端已安装</td><td><span class="safety readonly">只读</span></td><td>输出版本</td></tr><tr id="lookup-lfs-track" data-search-entry="1" data-label="声明 LFS 文件模式" data-letter="L" data-category="special" data-search="声明 LFS 文件模式 git lfs track &quot;*.psd&quot; 把匹配模式写入属性文件 本地变更 .gitattributes 出现 filter=lfs lfs track gitattributes 大文件 special L 场景 完成判据 别名 速查"><td><span class="letter-badge">L</span>声明 LFS 文件模式</td><td><code class="term" id="term-064" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="声明 LFS 文件模式 命令或概念" data-authenticity="原文术语或安全示例">git lfs track "*.psd"</code></td><td>把匹配模式写入属性文件</td><td><span class="safety local">本地变更</span></td><td>.gitattributes 出现 filter=lfs</td></tr><tr id="lookup-lfs-ls" data-search-entry="1" data-label="列出 LFS 文件" data-letter="L" data-category="special" data-search="列出 LFS 文件 git lfs ls-files 核对索引中的大文件指针 只读 路径与对象 ID 可读 lfs ls files 大文件 指针 special L 场景 完成判据 别名 速查"><td><span class="letter-badge">L</span>列出 LFS 文件</td><td><code class="term" id="term-065" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="列出 LFS 文件 命令或概念" data-authenticity="原文术语或安全示例">git lfs ls-files</code></td><td>核对索引中的大文件指针</td><td><span class="safety readonly">只读</span></td><td>路径与对象 ID 可读</td></tr><tr id="lookup-gitattributes" data-search-entry="1" data-label="LFS 属性文件" data-letter="#" data-category="special" data-search="LFS 属性文件 .gitattributes 让团队与平台识别 LFS 指针规则 配置 规则已提交且团队安装客户端 gitattributes lfs text eol 属性 special # 场景 完成判据 别名 速查"><td><span class="letter-badge">#</span>LFS 属性文件</td><td><code class="term" id="term-066" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="LFS 属性文件 命令或概念" data-authenticity="原文术语或安全示例">.gitattributes</code></td><td>让团队与平台识别 LFS 指针规则</td><td><span class="safety local">配置</span></td><td>规则已提交且团队安装客户端</td></tr><tr id="lookup-not-repo" data-search-entry="1" data-label="fatal: not a git repository" data-letter="E" data-category="errors" data-search="fatal: not a git repository fatal: not a git repository 当前目录不在仓库工作树中 只读 回到仓库根或用 git init not a git repository 报错 仓库 errors E 场景 完成判据 别名 速查"><td><span class="letter-badge">E</span>fatal: not a git repository</td><td><code class="term" id="term-067" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="fatal: not a git repository 命令或概念" data-authenticity="原文术语或安全示例">fatal: not a git repository</code></td><td>当前目录不在仓库工作树中</td><td><span class="safety readonly">只读</span></td><td>回到仓库根或用 git init</td></tr><tr id="lookup-clean-tree" data-search-entry="1" data-label="nothing to commit, working tree clean" data-letter="N" data-category="errors" data-search="nothing to commit, working tree clean nothing to commit, working tree clean 没有可提交变化或已提交 只读 status 与 diff 均为空 nothing commit working tree clean 干净 errors N 场景 完成判据 别名 速查"><td><span class="letter-badge">N</span>nothing to commit, working tree clean</td><td><code class="term" id="term-068" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="nothing to commit, working tree clean 命令或概念" data-authenticity="原文术语或安全示例">nothing to commit, working tree clean</code></td><td>没有可提交变化或已提交</td><td><span class="safety readonly">只读</span></td><td>status 与 diff 均为空</td></tr><tr id="lookup-push-refs" data-search-entry="1" data-label="failed to push some refs" data-letter="E" data-category="errors" data-search="failed to push some refs failed to push some refs 远端拒绝后的汇总报错 只读 阅读 preceding rejected 原因 failed push refs rejected non-fast-forward protected errors E 场景 完成判据 别名 速查"><td><span class="letter-badge">E</span>failed to push some refs</td><td><code class="term" id="term-069" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="failed to push some refs 命令或概念" data-authenticity="原文术语或安全示例">failed to push some refs</code></td><td>远端拒绝后的汇总报错</td><td><span class="safety readonly">只读</span></td><td>阅读 preceding rejected 原因</td></tr><tr id="lookup-permission-denied" data-search-entry="1" data-label="Permission denied (publickey)" data-letter="E" data-category="errors" data-search="Permission denied (publickey) Permission denied (publickey) SSH 没有匹配账户公钥 只读 ssh -T 与网页公钥核对完成 permission denied publickey SSH key 认证 errors E 场景 完成判据 别名 速查"><td><span class="letter-badge">E</span>Permission denied (publickey)</td><td><code class="term" id="term-070" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="Permission denied (publickey) 命令或概念" data-authenticity="原文术语或安全示例">Permission denied (publickey)</code></td><td>SSH 没有匹配账户公钥</td><td><span class="safety readonly">只读</span></td><td>ssh -T 与网页公钥核对完成</td></tr><tr id="lookup-conflict-error" data-search-entry="1" data-label="CONFLICT (content)" data-letter="C" data-category="errors" data-search="CONFLICT (content) CONFLICT (content): Merge conflict 合并或变基时同一处出现冲突 只读 三标记、测试、精确暂存均已处理 conflict merge rebase 冲突 errors C 场景 完成判据 别名 速查"><td><span class="letter-badge">C</span>CONFLICT (content)</td><td><code class="term" id="term-071" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="CONFLICT (content) 命令或概念" data-authenticity="原文术语或安全示例">CONFLICT (content): Merge conflict</code></td><td>合并或变基时同一处出现冲突</td><td><span class="safety readonly">只读</span></td><td>三标记、测试、精确暂存均已处理</td></tr><tr id="lookup-repo-not-found" data-search-entry="1" data-label="Repository not found" data-letter="R" data-category="errors" data-search="Repository not found Repository not found 地址、网页状态或身份权限不匹配 只读 URL、账号、权限逐项排除 repository not found 权限 私有仓库 errors R 场景 完成判据 别名 速查"><td><span class="letter-badge">R</span>Repository not found</td><td><code class="term" id="term-072" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="Repository not found 命令或概念" data-authenticity="原文术语或安全示例">Repository not found</code></td><td>地址、网页状态或身份权限不匹配</td><td><span class="safety readonly">只读</span></td><td>URL、账号、权限逐项排除</td></tr><tr id="lookup-amend-danger" data-search-entry="1" data-label="降低 amend 风险" data-letter="A" data-category="danger" data-search="降低 amend 风险 仅未共享最近一次提交 先保存 SHA、核对远端并建 rescue 分支 高风险 远端仍指向旧父提交且已备份 amend 修改提交 高风险 未推送 danger A 场景 完成判据 别名 速查"><td><span class="letter-badge">A</span>降低 amend 风险</td><td><code class="term" id="term-073" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="降低 amend 风险 命令或概念" data-authenticity="原文术语或安全示例">仅未共享最近一次提交</code></td><td>先保存 SHA、核对远端并建 rescue 分支</td><td><span class="safety danger">高风险</span></td><td>远端仍指向旧父提交且已备份</td></tr><tr id="lookup-reset-danger" data-search-entry="1" data-label="硬重置边界" data-letter="R" data-category="danger" data-search="硬重置边界 硬重置参数 可能覆盖工作区或索引，默认停止 高风险 本书主路径不执行且有完整备份 reset hard 硬重置 丢改动 高风险 danger R 场景 完成判据 别名 速查"><td><span class="letter-badge">R</span>硬重置边界</td><td><code class="term" id="term-074" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="硬重置边界 命令或概念" data-authenticity="原文术语或安全示例">硬重置参数</code></td><td>可能覆盖工作区或索引，默认停止</td><td><span class="safety danger">高风险</span></td><td>本书主路径不执行且有完整备份</td></tr><tr id="lookup-clean-danger" data-search-entry="1" data-label="清理未跟踪边界" data-letter="C" data-category="danger" data-search="清理未跟踪边界 强制清理未跟踪参数 可能删除尚未备份的新文件，默认停止 高风险 人工清单、备份和批准均齐全 clean fd 未跟踪 删除 高风险 danger C 场景 完成判据 别名 速查"><td><span class="letter-badge">C</span>清理未跟踪边界</td><td><code class="term" id="term-075" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="清理未跟踪边界 命令或概念" data-authenticity="原文术语或安全示例">强制清理未跟踪参数</code></td><td>可能删除尚未备份的新文件，默认停止</td><td><span class="safety danger">高风险</span></td><td>人工清单、备份和批准均齐全</td></tr><tr id="lookup-force-danger" data-search-entry="1" data-label="强推边界" data-letter="F" data-category="danger" data-search="强推边界 force push（强推） 默认禁止改写共享远端历史 高风险 团队批准、备份和 lease 保护均齐全 force push 强推 改写历史 高风险 danger F 场景 完成判据 别名 速查"><td><span class="letter-badge">F</span>强推边界</td><td><code class="term" id="term-076" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="强推边界 命令或概念" data-authenticity="原文术语或安全示例">force push（强推）</code></td><td>默认禁止改写共享远端历史</td><td><span class="safety danger">高风险</span></td><td>团队批准、备份和 lease 保护均齐全</td></tr><tr id="lookup-rebase-danger" data-search-entry="1" data-label="rebase 共享历史边界" data-letter="R" data-category="danger" data-search="rebase 共享历史边界 共享分支优先 merge／PR 只对未共享历史按团队策略使用 高风险 分支边界、审查与中止入口明确 rebase 共享历史 改写 冲突 abort danger R 场景 完成判据 别名 速查"><td><span class="letter-badge">R</span>rebase 共享历史边界</td><td><code class="term" id="term-077" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="rebase 共享历史边界 命令或概念" data-authenticity="原文术语或安全示例">共享分支优先 merge／PR</code></td><td>只对未共享历史按团队策略使用</td><td><span class="safety danger">高风险</span></td><td>分支边界、审查与中止入口明确</td></tr></tbody></table></div><div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<section class="content-section" data-content-group="model">
+  <h2 class="chapter-start" id="sec-model">30 秒模型</h2>
+  <h3 id="model-five-layers">五层关系与一句话判据</h3>
+  <p>Git 的可靠性来自分层：先识别文件在哪一层，再决定命令.提交记录的是索引里的树快照；未暂存与未跟踪文件不会自动进入本次提交.</p>
+  <div class="flow" aria-label="五层状态流">
+    <span>工作区</span><i>→</i><span>索引</span><i>→</i><span>本地提交</span>
+    <i>→</i><span>远端跟踪分支</span><i>→</i><span>远端仓库</span>
+  </div>
+  <div class="table-scroll" tabindex="0" aria-label="五层状态模型"><table id="table-five-layers" style="min-width:780px"><thead><tr><th>层</th><th>含义</th><th>常用命令</th><th>边界</th></tr></thead><tbody><tr><td><b>工作区</b></td><td>你正在编辑的文件与目录</td><td><code class="term" id="term-078" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="查看工作区与索引差异" data-authenticity="原文术语或安全示例">git diff</code></td><td>不会自动进入提交</td></tr><tr><td><b>索引／暂存区</b></td><td>下一次提交将采用的路径和内容</td><td><code class="term" id="term-079" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="审阅索引快照" data-authenticity="原文术语或安全示例">git diff --cached</code></td><td>commit 记录这里的内容，不是全部工作区</td></tr><tr><td><b>本地提交</b></td><td>不可变的树快照与父提交关系</td><td><code class="term" id="term-080" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="把索引写成提交" data-authenticity="原文术语或安全示例">git commit</code></td><td>只包含已暂存内容</td></tr><tr><td><b>远端跟踪分支</b></td><td>本机对上一次 fetch 结果的缓存</td><td><code class="term" id="term-081" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="远端跟踪引用示例" data-authenticity="原文术语或安全示例">origin/main</code></td><td>fetch 会更新引用，不自动改工作区</td></tr><tr><td><b>远端仓库</b></td><td>GitHub 或自建服务器上的实际引用</td><td><code class="term" id="term-082" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="把提交写到显式远端分支" data-authenticity="原文术语或安全示例">git push</code></td><td>push 是网络写操作，写后必须比较 HEAD</td></tr></tbody></table></div><div class="scroll-hint" aria-hidden="true"></div>
+  <h3 id="model-fetch-pull-push">fetch、pull、push 的读写差异</h3>
+  <div class="table-scroll" tabindex="0" aria-label="网络命令读写差异"><table id="table-transfer-modes" style="min-width:740px"><thead><tr><th>命令</th><th>作用</th><th>类别</th><th>边界</th></tr></thead><tbody><tr><td><code class="term" id="term-083" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="远端命令差异" data-authenticity="原文术语或安全示例">git fetch</code></td><td>下载对象并更新远端跟踪引用</td><td>只读式网络访问</td><td>不自动合并工作区</td></tr><tr><td><code class="term" id="term-084" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="远端命令差异" data-authenticity="原文术语或安全示例">git pull</code></td><td>fetch 后再执行集成策略</td><td>网络读 ＋ 本地写</td><td>不是纯只读；分叉时先停止</td></tr><tr><td><code class="term" id="term-085" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="远端命令差异" data-authenticity="原文术语或安全示例">git push</code></td><td>把本地引用与对象写到远端</td><td>远端写</td><td>显式写 remote 与命名分支</td></tr></tbody></table></div><div class="scroll-hint" aria-hidden="true"></div>
+  <h3 id="model-safety-labels">安全级别文字标签</h3>
+  <div class="intro-grid">
+    <div class="mini-card"><b><span class="safety readonly">只读</span></b>查看状态、差异、历史、ref、远端 HEAD，不改工作区或引用</div>
+    <div class="mini-card"><b><span class="safety local">本地变更</span></b>写索引、工作区或本地引用，执行前保存状态证据</div>
+    <div class="mini-card"><b><span class="safety remote">远端写</span></b>改变 GitHub 或网络远端，先确认目标与权限</div>
+  </div>
+  <div class="callout danger"><b><span class="safety danger">高风险</span></b>可能丢未提交内容或改写共享历史.默认不执行、不复制，只给停止条件和人工批准入口.</div>
+  <h3 id="model-ten-second-check">十秒判据</h3>
+  <ul>
+    <li>我在哪个仓库根，当前是命名分支还是 detached HEAD</li>
+    <li>status 里哪些是已暂存、未暂存、未跟踪</li>
+    <li>当前分支跟踪哪个 remote 与分支</li>
+    <li>本地 HEAD、远端 HEAD 和 merge base 分别是什么</li>
+    <li>本次动作是否需要协作者批准或备份</li>
+  </ul>
+</section>
+
+<section class="content-section" data-content-group="setup">
+  <h2 class="chapter-start" id="sec-setup">首次配置与 clone</h2>
+  <h3 id="setup-install">设备环境：先装 Git、SSH 与 Vim</h3>
+  <p>桌面、云服务器和 WSL 走 Ubuntu 路线；Termux 平板走 pkg 路线.两条路线都必须能读到 Git 与 SSH 版本，再进入钥匙和仓库步骤.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · Ubuntu／WSL 环境</span><button type="button" class="copy-button" data-copy-target="install-ubuntu-input" aria-label="复制终端输入 · Ubuntu／WSL 环境">复制</button></div><pre class="code-pre" id="install-ubuntu-input" role="code" data-code-role="command-input" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="Ubuntu 安装 Git、OpenSSH 客户端与 Vim" data-authenticity="复制可执行的安装输入" data-copy-text="sudo apt update
+sudo apt install git openssh-client vim
+git --version
+ssh -V" data-original-pre-index="1"><span class="prompt" aria-hidden="true">$ </span>sudo apt update
+<span class="prompt" aria-hidden="true">$ </span>sudo apt install git openssh-client vim
+<span class="prompt" aria-hidden="true">$ </span>git --version
+<span class="prompt" aria-hidden="true">$ </span>ssh -V</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · Termux 平板</span><button type="button" class="copy-button" data-copy-target="install-termux-input" aria-label="复制终端输入 · Termux 平板">复制</button></div><pre class="code-pre" id="install-termux-input" role="code" data-code-role="command-input" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="Termux 安装 Git、OpenSSH 与 Vim" data-authenticity="复制可执行的安装输入" data-copy-text="pkg update
+pkg install git openssh vim
+git --version
+ssh -V" data-original-pre-index="2"><span class="prompt" aria-hidden="true">$ </span>pkg update
+<span class="prompt" aria-hidden="true">$ </span>pkg install git openssh vim
+<span class="prompt" aria-hidden="true">$ </span>git --version
+<span class="prompt" aria-hidden="true">$ </span>ssh -V</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="callout warn">安装失败时停在环境关，不生成钥匙，也不创建仓库.先处理包源、权限或网络，再继续.</div>
+
+  <h3 id="setup-vim-editor">编辑器闭环统一为 Vim</h3>
+  <p>完整步骤见 <a href="01-Linux入门(初版).html#editor-004">01《Linux 入门（初版）》0-04 · 编辑器首次设置：打开、修改、保存、关闭与回读</a>.本册只保留必做闭环：打开文件、按 <kbd>i</kbd>、粘贴、按 <kbd>Esc</kbd>、输入 <kbd>:wq</kbd>、再用 cat 回读.</p>
+  <div class="code-card context-card" tabindex="0"><div class="code-card-head"><span>人工操作顺序 · 不可一次粘贴</span></div><pre class="code-pre" id="vim-steps-context" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="展示 Vim 插入、保存、退出和回读顺序" data-authenticity="人工按键与终端命令混合说明">i
+粘贴内容
+Esc
+:wq
+cat git_safe_check.py</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p><a href="01-Linux入门(初版).html#editor-004">再次打开 0-04 编辑器首次设置</a>.Vim 中按 <kbd>Esc</kbd> 后输入冒号命令 <kbd>:q</kbd> 可退出，已改但不想保存时使用 <kbd>:q!</kbd>.需要练习时运行 vimtutor.</p>
+
+  <h3 id="setup-ssh">SSH 钥匙与主机指纹</h3>
+  <p>先查已有钥匙，绝不覆盖.生成后只把 .pub 公钥粘贴到 GitHub；私钥留在本机且不得进入仓库.首次连接不要盲输 yes，先从 GitHub 官方指纹页核对当前主机键.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · SSH 钥匙</span><button type="button" class="copy-button" data-copy-target="ssh-keygen-input" aria-label="复制终端输入 · SSH 钥匙">复制</button></div><pre class="code-pre" id="ssh-keygen-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="安全生成 Ed25519 钥匙并显示公钥" data-authenticity="复制可执行完整脚本" data-copy-text="SSH_DIR=&quot;$HOME/.ssh&quot;
+test ! -e &quot;$SSH_DIR/id_ed25519&quot; || {
+  echo &quot;已有 SSH 私钥，停止并先验证，禁止覆盖&quot; &gt;&amp;2
+  exit 1
+}
+if test -e &quot;$SSH_DIR&quot; || test -L &quot;$SSH_DIR&quot;; then
+  test -d &quot;$SSH_DIR&quot; &amp;&amp; test ! -L &quot;$SSH_DIR&quot; || {
+    echo &quot;.ssh 路径不是普通目录，停止&quot; &gt;&amp;2
+    exit 1
+  }
+else
+  mkdir -m 700 &quot;$SSH_DIR&quot; || {
+    echo &quot;.ssh 目录不可用，停止&quot; &gt;&amp;2
+    exit 1
+  }
+fi
+chmod 700 &quot;$SSH_DIR&quot; || exit 1
+ssh-keygen -t ed25519 -f &quot;$SSH_DIR/id_ed25519&quot;
+cat &quot;$SSH_DIR/id_ed25519.pub&quot;" data-original-pre-index="3"><span class="prompt" aria-hidden="true">$ </span>SSH_DIR="$HOME/.ssh"
+<span class="prompt" aria-hidden="true">$ </span>test ! -e "$SSH_DIR/id_ed25519" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "已有 SSH 私钥，停止并先验证，禁止覆盖" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>if test -e "$SSH_DIR" || test -L "$SSH_DIR"; then
+<span class="prompt" aria-hidden="true">$ </span>  test -d "$SSH_DIR" &amp;&amp; test ! -L "$SSH_DIR" || {
+<span class="prompt" aria-hidden="true">$ </span>    echo ".ssh 路径不是普通目录，停止" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>    exit 1
+<span class="prompt" aria-hidden="true">$ </span>  }
+<span class="prompt" aria-hidden="true">$ </span>else
+<span class="prompt" aria-hidden="true">$ </span>  mkdir -m 700 "$SSH_DIR" || {
+<span class="prompt" aria-hidden="true">$ </span>    echo ".ssh 目录不可用，停止" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>    exit 1
+<span class="prompt" aria-hidden="true">$ </span>  }
+<span class="prompt" aria-hidden="true">$ </span>fi
+<span class="prompt" aria-hidden="true">$ </span>chmod 700 "$SSH_DIR" || exit 1
+<span class="prompt" aria-hidden="true">$ </span>ssh-keygen -t ed25519 -f "$SSH_DIR/id_ed25519"
+<span class="prompt" aria-hidden="true">$ </span>cat "$SSH_DIR/id_ed25519.pub"</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 主机指纹核对</span><button type="button" class="copy-button" data-copy-target="ssh-fingerprint-input" aria-label="复制终端输入 · 主机指纹核对">复制</button></div><pre class="code-pre" id="ssh-fingerprint-input" role="code" data-code-role="command-input" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="读取 GitHub 实际提供的主机键指纹" data-authenticity="只读网络命令" data-copy-text="ssh-keyscan -t ed25519 github.com 2&gt;/dev/null | ssh-keygen -lf -"><span class="prompt" aria-hidden="true">$ </span>ssh-keyscan -t ed25519 github.com 2&gt;/dev/null | ssh-keygen -lf -</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>把输出与 <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints">GitHub SSH key fingerprints</a> 当前页面逐字比较.页面值会更新，本册不承诺某个 SHA256 永久有效.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · SSH 认证探测</span><button type="button" class="copy-button" data-copy-target="ssh-test-input" aria-label="复制终端输入 · SSH 认证探测">复制</button></div><pre class="code-pre" id="ssh-test-input" role="code" data-code-role="command-input" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="验证 GitHub SSH 身份" data-authenticity="只读认证探测" data-copy-text="ssh -T git@github.com"><span class="prompt" aria-hidden="true">$ </span>ssh -T git@github.com</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="callout warn">GitHub 不提供交互 shell.出现 Hi 用户名 就说明认证成功；这条探测常见非 0 返回，不能只看退出码判失败.</div>
+  <p>22 端口不可用时，参考 GitHub 官方 SSH 文档使用 ssh.github.com 的 443 入口，并单独核对对应主机键.修改连接配置前先保留原文件.</p>
+
+  <h3 id="setup-clone-route-b">路线 B：clone 课程仓库</h3>
+  <p>0-01 已在 GitHub 网页建立带 README 的 learning-journey.课程主路径必须在目标不存在时 clone 同一个仓库，不复用旧目录，不覆盖已有内容.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 课程主路径</span><button type="button" class="copy-button" data-copy-target="clone-course-input" aria-label="复制终端输入 · 课程主路径">复制</button></div><pre class="code-pre" id="clone-course-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="安全 clone learning-journey 并核对仓库根与 origin" data-authenticity="复制可执行完整脚本" data-copy-text="GITHUB_USER=&quot;&quot;
+while test -z &quot;$GITHUB_USER&quot;; do
+  read -r -p &quot;GitHub 用户名: &quot; GITHUB_USER
+done
+target=&quot;$HOME/lab/learning-journey&quot;
+test ! -e &quot;$target&quot; &amp;&amp; test ! -L &quot;$target&quot; || {
+  echo &quot;目标已存在，停止并人工确认&quot; &gt;&amp;2
+  exit 1
+}
+mkdir -p &quot;$HOME/lab&quot;
+git clone &quot;git@github.com:$GITHUB_USER/learning-journey.git&quot; &quot;$target&quot;
+cd &quot;$target&quot;
+test &quot;$(git rev-parse --show-toplevel)&quot; = &quot;$(pwd -P)&quot; || exit 1
+git remote -v
+git status --short --branch" data-original-pre-index="6"><span class="prompt" aria-hidden="true">$ </span>GITHUB_USER=""
+<span class="prompt" aria-hidden="true">$ </span>while test -z "$GITHUB_USER"; do
+<span class="prompt" aria-hidden="true">$ </span>  read -r -p "GitHub 用户名: " GITHUB_USER
+<span class="prompt" aria-hidden="true">$ </span>done
+<span class="prompt" aria-hidden="true">$ </span>target="$HOME/lab/learning-journey"
+<span class="prompt" aria-hidden="true">$ </span>test ! -e "$target" &amp;&amp; test ! -L "$target" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "目标已存在，停止并人工确认" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>mkdir -p "$HOME/lab"
+<span class="prompt" aria-hidden="true">$ </span>git clone "git@github.com:$GITHUB_USER/learning-journey.git" "$target"
+<span class="prompt" aria-hidden="true">$ </span>cd "$target"
+<span class="prompt" aria-hidden="true">$ </span>test "$(git rev-parse --show-toplevel)" = "$(pwd -P)" || exit 1
+<span class="prompt" aria-hidden="true">$ </span>git remote -v
+<span class="prompt" aria-hidden="true">$ </span>git status --short --branch</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p class="note">路线 B 的完成证据：目标原先不存在；README 是普通文件；origin 是课程 GitHub 仓库；当前目录等于仓库根；status 可读.</p>
+
+  <h3 id="setup-identity">公开提交身份</h3>
+  <p>user.name、user.email 与提交时间会写进公开提交元数据.默认使用公开昵称和 GitHub noreply 邮箱；真实姓名和注册邮箱不作为默认值.身份配置放在 clone 后，使用 --local，只影响当前仓库.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 仓库级身份</span><button type="button" class="copy-button" data-copy-target="identity-set-input" aria-label="复制终端输入 · 仓库级身份">复制</button></div><pre class="code-pre" id="identity-set-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="设置并回读仓库级公开提交身份" data-authenticity="复制可执行完整脚本" data-copy-text="read -r -p &quot;公开昵称: &quot; PUBLIC_NAME
+read -r -p &quot;GitHub noreply 邮箱: &quot; NOREPLY_EMAIL
+case &quot;$NOREPLY_EMAIL&quot; in
+  *@users.noreply.github.com) ;;
+  *) echo &quot;不是 GitHub noreply，停止&quot; &gt;&amp;2; exit 1 ;;
+esac
+git config --local user.name &quot;$PUBLIC_NAME&quot;
+git config --local user.email &quot;$NOREPLY_EMAIL&quot;
+git config --local --get user.name
+git config --local --get user.email" data-original-pre-index="7"><span class="prompt" aria-hidden="true">$ </span>read -r -p "公开昵称: " PUBLIC_NAME
+<span class="prompt" aria-hidden="true">$ </span>read -r -p "GitHub noreply 邮箱: " NOREPLY_EMAIL
+<span class="prompt" aria-hidden="true">$ </span>case "$NOREPLY_EMAIL" in
+<span class="prompt" aria-hidden="true">$ </span>  *@users.noreply.github.com) ;;
+<span class="prompt" aria-hidden="true">$ </span>  *) echo "不是 GitHub noreply，停止" &gt;&amp;2; exit 1 ;;
+<span class="prompt" aria-hidden="true">$ </span>esac
+<span class="prompt" aria-hidden="true">$ </span>git config --local user.name "$PUBLIC_NAME"
+<span class="prompt" aria-hidden="true">$ </span>git config --local user.email "$NOREPLY_EMAIL"
+<span class="prompt" aria-hidden="true">$ </span>git config --local --get user.name
+<span class="prompt" aria-hidden="true">$ </span>git config --local --get user.email</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>提交后、推送前运行 git log -1 --format='%an &lt;%ae&gt;' 核对作者.作者错误且尚未共享时进入 amend 高风险边界；已经共享时先停止并协调.</p>
+
+  <h3 id="setup-route-a">路线 A：新建空仓库加练</h3>
+  <p>路线 A 只能在路线 B 后另做，不能替代课程仓库.目标目录必须由本次创建，旧目录存在时停止.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 可选加练</span><button type="button" class="copy-button" data-copy-target="route-a-input" aria-label="复制终端输入 · 可选加练">复制</button></div><pre class="code-pre" id="route-a-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="在全新临时目录初始化加练仓库" data-authenticity="复制可执行完整脚本" data-copy-text="test ! -e &quot;$HOME/lab/myproject&quot; &amp;&amp; test ! -L &quot;$HOME/lab/myproject&quot; || {
+  echo &quot;~/lab/myproject 已存在，停止&quot; &gt;&amp;2
+  exit 1
+}
+MY_TARGET=&quot;$(mktemp -d &quot;$HOME/lab/myproject.XXXXXX&quot;)&quot;
+cd &quot;$MY_TARGET&quot;
+git init
+git config --local user.name &quot;你的公开昵称&quot;
+git config --local user.email &quot;GitHub-noreply@users.noreply.github.com&quot;
+git status --short --branch" data-original-pre-index="11"><span class="prompt" aria-hidden="true">$ </span>test ! -e "$HOME/lab/myproject" &amp;&amp; test ! -L "$HOME/lab/myproject" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "~/lab/myproject 已存在，停止" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>MY_TARGET="$(mktemp -d "$HOME/lab/myproject.XXXXXX")"
+<span class="prompt" aria-hidden="true">$ </span>cd "$MY_TARGET"
+<span class="prompt" aria-hidden="true">$ </span>git init
+<span class="prompt" aria-hidden="true">$ </span>git config --local user.name "你的公开昵称"
+<span class="prompt" aria-hidden="true">$ </span>git config --local user.email "GitHub-noreply@users.noreply.github.com"
+<span class="prompt" aria-hidden="true">$ </span>git status --short --branch</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+
+  <h3 id="setup-gitignore">首次暂存前先写 .gitignore</h3>
+  <p>先创建规则文件，再用探针证明依赖目录与 .env 被忽略，最后用精确路径暂存.规则只影响尚未跟踪文件；已跟踪文件不会因加入规则自动离开索引.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>文件内容 · .gitignore</span><button type="button" class="copy-button" data-copy-target="gitignore-file-input" aria-label="复制文件内容 · .gitignore">复制</button></div><pre class="code-pre" id="gitignore-file-input" role="code" data-code-role="config-input" data-source="本册 v1.1 修订正文" data-language="gitignore" data-purpose="提供课程仓库的初始忽略规则" data-authenticity="复制可写入 .gitignore 的文件内容" data-copy-text="# dependencies and caches
+.venv/
+__pycache__/
+*.pyc
+
+# logs and temporary files
+*.log
+tmp/
+
+# secrets and local environment files
+.env
+.env.*
+*.env
+config_secret.*
+
+# private keys
+*.pem
+*.key
+id_rsa*
+id_ed25519*" data-original-pre-index="4"># dependencies and caches
+.venv/
+__pycache__/
+*.pyc
+
+# logs and temporary files
+*.log
+tmp/
+
+# secrets and local environment files
+.env
+.env.*
+*.env
+config_secret.*
+
+# private keys
+*.pem
+*.key
+id_rsa*
+id_ed25519*</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>用 Vim 打开 .gitignore，粘贴文件内容，保存后用 cat 回读.不要用通配暂存替代逐路径核对.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 忽略规则验证</span><button type="button" class="copy-button" data-copy-target="ignore-verify-input" aria-label="复制终端输入 · 忽略规则验证">复制</button></div><pre class="code-pre" id="ignore-verify-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="用唯一探针验证忽略规则且不产生待提交路径" data-authenticity="复制可执行隔离探针脚本" data-copy-text="probe_dir=&quot;$(mktemp -d ./.gitignore-probe.XXXXXX)&quot;
+trap &#x27;rm -rf -- &quot;$probe_dir&quot;&#x27; EXIT
+mkdir &quot;$probe_dir/.venv&quot;
+printf &#x27;%s\n&#x27; probe &gt; &quot;$probe_dir/.env&quot;
+git check-ignore --no-index -q -- &quot;$probe_dir/.env&quot;
+git check-ignore --no-index -q -- &quot;$probe_dir/.venv&quot;
+status_output=&quot;$(git status --short --untracked-files=all)&quot;
+printf &#x27;%s\n&#x27; &quot;$status_output&quot;
+test -z &quot;$(git status --short --untracked-files=all -- &quot;$probe_dir&quot;)&quot;
+rm -rf -- &quot;$probe_dir&quot;
+trap - EXIT" data-original-pre-index="8"><span class="prompt" aria-hidden="true">$ </span>probe_dir="$(mktemp -d ./.gitignore-probe.XXXXXX)"
+<span class="prompt" aria-hidden="true">$ </span>trap 'rm -rf -- "$probe_dir"' EXIT
+<span class="prompt" aria-hidden="true">$ </span>mkdir "$probe_dir/.venv"
+<span class="prompt" aria-hidden="true">$ </span>printf '%s\n' probe &gt; "$probe_dir/.env"
+<span class="prompt" aria-hidden="true">$ </span>git check-ignore --no-index -q -- "$probe_dir/.env"
+<span class="prompt" aria-hidden="true">$ </span>git check-ignore --no-index -q -- "$probe_dir/.venv"
+<span class="prompt" aria-hidden="true">$ </span>status_output="$(git status --short --untracked-files=all)"
+<span class="prompt" aria-hidden="true">$ </span>printf '%s\n' "$status_output"
+<span class="prompt" aria-hidden="true">$ </span>test -z "$(git status --short --untracked-files=all -- "$probe_dir")"
+<span class="prompt" aria-hidden="true">$ </span>rm -rf -- "$probe_dir"
+<span class="prompt" aria-hidden="true">$ </span>trap - EXIT</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="callout ok">完成判据：两个 check-ignore 命令返回 0；status 不显示依赖探针或 .env；探针目录在脚本退出时清除.</div>
+</section>
+
+<section class="content-section" data-content-group="auth">
+  <h2 class="chapter-start" id="sec-auth">认证与凭据</h2>
+  <h3 id="auth-matrix">认证方式矩阵</h3>
+  <p>GitHub 不接受账户密码作为 Git HTTPS 认证.选择认证方式时，关键是让凭据留在系统安全存储或本机私钥中，绝不进入 URL、命令参数、终端截图或仓库文件.</p>
+  <div class="table-scroll" tabindex="0" aria-label="SSH、HTTPS 与凭据管理器"><table id="table-auth-matrix" style="min-width:820px"><thead><tr><th>方式</th><th>凭据类型</th><th>适用场景</th><th>禁止事项</th></tr></thead><tbody><tr><td><b>SSH</b></td><td>本机私钥 ＋ GitHub 账户公钥</td><td>当前课程主路径，长期开发设备</td><td>私钥入仓、公开私钥、跳过主机指纹</td></tr><tr><td><b>HTTPS ＋ PAT</b></td><td>fine-grained PAT 或合适的 access token</td><td>SSH 不可用或团队要求 HTTPS</td><td>账户密码、token 入 URL、token 入仓、宽权限长期 token</td></tr><tr><td><b>Credential Manager</b></td><td>系统凭据库中的认证记录</td><td>本机 HTTPS 认证安全复用</td><td>明文 token 写入仓库、shell 配置或远程 URL</td></tr></tbody></table></div><div class="scroll-hint" aria-hidden="true"></div>
+
+  <h3 id="auth-pat">HTTPS＋fine-grained PAT</h3>
+  <ol>
+    <li>在 GitHub Settings 打开 Developer settings，选择 Fine-grained tokens，创建只覆盖目标仓库的 token</li>
+    <li>权限只授予完成当前任务所需的最小集合，设置最短可行到期时间</li>
+    <li>需要输入时使用 Git 或 credential manager 的安全提示，不把 token 写成命令行参数</li>
+    <li>token 行为异常或权限变化时立即撤销并创建新 token，先处理失效再处理历史</li>
+  </ol>
+  <div class="code-card context-card" tabindex="0"><div class="code-card-head"><span>只读说明 · 凭据边界</span></div><pre class="code-pre" id="auth-matrix-context" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="汇总三种认证方式的共同红线" data-authenticity="安全说明，不含真实凭据">SSH
+  私钥留在本机 · 公钥登记到 GitHub · 首次连接先核对主机指纹
+
+HTTPS + fine-grained PAT
+  token 只交给安全提示或 credential manager
+  权限只覆盖目标仓库 · 设置到期时间 · 随时可撤销
+
+Credential Manager
+  由系统凭据库保存 · 不写入仓库或 shell 配置
+
+统一红线
+  账户密码不作 Git HTTPS 认证
+  token 不写 URL · 不写命令行参数 · 不写仓库文件</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>官方入口：<a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub personal access tokens</a></p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · HTTPS 克隆</span><button type="button" class="copy-button" data-copy-target="https-clone-input" aria-label="复制终端输入 · HTTPS 克隆">复制</button></div><pre class="code-pre" id="https-clone-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="以无 token URL 的 HTTPS 地址克隆并触发安全认证" data-authenticity="复制可执行示例，不含凭据" data-copy-text="GITHUB_USER=&quot;&quot;
+while test -z &quot;$GITHUB_USER&quot;; do
+  read -r -p &quot;GitHub 用户名: &quot; GITHUB_USER
+done
+target=&quot;$HOME/lab/learning-journey-https&quot;
+test ! -e &quot;$target&quot; &amp;&amp; test ! -L &quot;$target&quot; || exit 1
+mkdir -p &quot;$HOME/lab&quot;
+git clone &quot;https://github.com/$GITHUB_USER/learning-journey.git&quot; &quot;$target&quot;"><span class="prompt" aria-hidden="true">$ </span>GITHUB_USER=""
+<span class="prompt" aria-hidden="true">$ </span>while test -z "$GITHUB_USER"; do
+<span class="prompt" aria-hidden="true">$ </span>  read -r -p "GitHub 用户名: " GITHUB_USER
+<span class="prompt" aria-hidden="true">$ </span>done
+<span class="prompt" aria-hidden="true">$ </span>target="$HOME/lab/learning-journey-https"
+<span class="prompt" aria-hidden="true">$ </span>test ! -e "$target" &amp;&amp; test ! -L "$target" || exit 1
+<span class="prompt" aria-hidden="true">$ </span>mkdir -p "$HOME/lab"
+<span class="prompt" aria-hidden="true">$ </span>git clone "https://github.com/$GITHUB_USER/learning-journey.git" "$target"</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>HTTPS 的 remote 地址只保留普通仓库 URL.认证由系统提示和 credential manager 处理，后续 push 同样不会把 token 写入 Git 配置.</p>
+
+  <h3 id="auth-credential-manager">Credential Manager：配置、检查、清除</h3>
+  <p>Windows Git 通常随 Git for Windows 提供 Git Credential Manager.macOS 与 Linux 可按官方说明安装对应凭据后端.Git 只保存 helper 配置，凭据本体进入系统钥匙串或凭据库，例如 Windows Credential Manager、macOS Keychain 或 Linux libsecret.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 凭据 helper</span><button type="button" class="copy-button" data-copy-target="credential-config-input" aria-label="复制终端输入 · 凭据 helper">复制</button></div><pre class="code-pre" id="credential-config-input" role="code" data-code-role="config-input" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="配置仓库级 manager 并回读来源" data-authenticity="复制可执行配置与检查命令" data-copy-text="git config --local credential.helper manager
+git config --local --show-origin --get-all credential.helper"><span class="prompt" aria-hidden="true">$ </span>git config --local credential.helper manager
+<span class="prompt" aria-hidden="true">$ </span>git config --local --show-origin --get-all credential.helper</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 检查 helper</span><button type="button" class="copy-button" data-copy-target="credential-check-input" aria-label="复制终端输入 · 检查 helper">复制</button></div><pre class="code-pre" id="credential-check-input" role="code" data-code-role="command-input" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="只读查看仓库级 credential helper 来源" data-authenticity="复制可执行只读检查" data-copy-text="git config --local --show-origin --get-all credential.helper"><span class="prompt" aria-hidden="true">$ </span>git config --local --show-origin --get-all credential.helper</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 清除旧凭据</span><button type="button" class="copy-button" data-copy-target="credential-clear-input" aria-label="复制终端输入 · 清除旧凭据">复制</button></div><pre class="code-pre" id="credential-clear-input" role="code" data-code-role="command-input" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="请求凭据管理器删除 github.com HTTPS 凭据" data-authenticity="复制可执行清除入口" data-copy-text="printf &#x27;protocol=https\nhost=github.com\n\n&#x27; | git credential reject"><span class="prompt" aria-hidden="true">$ </span>printf 'protocol=https\nhost=github.com\n\n' | git credential reject</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="callout warn">清除命令只移除凭据存储入口，不会撤销 token 本身.怀疑泄漏时第一步仍是到 GitHub 撤销或轮换 token，再清理本机凭据.</div>
+
+  <h3 id="auth-mask">脱敏与泄漏响应</h3>
+  <div class="code-card output-card" tabindex="0"><div class="code-card-head"><span>只读输出 · 脱敏示例</span></div><pre class="code-pre" id="token-mask-output" role="code" data-code-role="output" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="展示 token 脱敏前后对照" data-authenticity="仅使用明显假值，不可复制">before: github_pat_FAKE
+after:  github_pat_***
+rule:   only expose a short prefix and never the full value</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card danger-card" tabindex="0"><div class="code-card-head"><span>高风险边界 · 凭据泄漏</span></div><pre class="code-pre" id="token-leak-danger" role="code" data-code-role="danger-static" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="给出凭据泄漏后的强制响应顺序" data-authenticity="高风险流程边界，不提供可执行载荷">撤销／轮换 → 确认影响 → 停止继续跟踪 → 按平台流程清理历史 → 通知协作方</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <ol>
+    <li>先撤销或轮换旧 token、私钥或会话，官方说明见 <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">removing sensitive data from a repository</a></li>
+    <li>确认影响范围：仓库公开性、推送对象、缓存、日志、截图和协作者可见性</li>
+    <li>轮换后，对已跟踪敏感文件使用精确路径停止跟踪，再提交这次索引变更</li>
+    <li>按平台流程清理历史，并通知协作方重新获取或更新仓库</li>
+  </ol>
+  <p>敏感值检查不得把 token 放回终端参数.页面禁止把 URL userinfo、环境文件、私钥、日志或凭证缓存加入暂存区.</p>
+</section>
+
+<section class="content-section" data-content-group="daily">
+  <h2 class="chapter-start" id="sec-daily">日常安全循环</h2>
+  <h3 id="daily-loop">日常安全循环</h3>
+  <p>主循环不是四条背下来的短命令，而是“查看 → 精确保留 → 审阅快照 → 本地提交 → 远端核验”的闭环.每次只暂存已知路径；整目录通配暂存不进入本册主路径.</p>
+  <div class="flow">
+    <span>status</span><i>→</i><span>diff</span><i>→</i><span>add path</span>
+    <i>→</i><span>cached check</span><i>→</i><span>cached diff</span>
+    <i>→</i><span>commit</span><i>→</i><span>push</span><i>→</i><span>HEAD compare</span>
+  </div>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 日常安全循环</span><button type="button" class="copy-button" data-copy-target="daily-loop-input" aria-label="复制终端输入 · 日常安全循环">复制</button></div><pre class="code-pre" id="daily-loop-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="以明确路径走完状态、暂存、提交和回读" data-authenticity="复制可执行完整脚本" data-copy-text="git status --short --branch
+git diff -- README.md
+read -r -p &quot;本次文件路径: &quot; TARGET_FILE
+test -n &quot;$TARGET_FILE&quot; &amp;&amp; test ! -L &quot;$TARGET_FILE&quot; || exit 1
+git add -- &quot;$TARGET_FILE&quot;
+git diff --cached --check
+git diff --cached
+git commit -m &quot;docs: update learning guide&quot;
+git status --short --branch" data-original-pre-index="5"><span class="prompt" aria-hidden="true">$ </span>git status --short --branch
+<span class="prompt" aria-hidden="true">$ </span>git diff -- README.md
+<span class="prompt" aria-hidden="true">$ </span>read -r -p "本次文件路径: " TARGET_FILE
+<span class="prompt" aria-hidden="true">$ </span>test -n "$TARGET_FILE" &amp;&amp; test ! -L "$TARGET_FILE" || exit 1
+<span class="prompt" aria-hidden="true">$ </span>git add -- "$TARGET_FILE"
+<span class="prompt" aria-hidden="true">$ </span>git diff --cached --check
+<span class="prompt" aria-hidden="true">$ </span>git diff --cached
+<span class="prompt" aria-hidden="true">$ </span>git commit -m "docs: update learning guide"
+<span class="prompt" aria-hidden="true">$ </span>git status --short --branch</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="callout warn">提交前人工确认：暂存清单只含本次路径；cached diff 中没有 token、私钥、环境文件、日志、缓存或无关内容；提交说明能说清做了什么.</div>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 暂存泄露检查</span><button type="button" class="copy-button" data-copy-target="stage-audit-input" aria-label="复制终端输入 · 暂存泄露检查">复制</button></div><pre class="code-pre" id="stage-audit-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="检查暂存路径中的敏感名并验证空白问题" data-authenticity="复制可执行只读检查脚本" data-copy-text="staged=&quot;$(git diff --cached --name-only)&quot;
+printf &#x27;%s\n&#x27; &quot;$staged&quot;
+if printf &#x27;%s\n&#x27; &quot;$staged&quot; | grep -Eiq &#x27;(^|/)(\.env($|\.)|id_(rsa|ed25519)|.*\.(pem|key)$|token[^/]*)$&#x27;; then
+  echo &quot;暂存区出现敏感名，停止提交&quot; &gt;&amp;2
+  exit 1
+fi
+git diff --cached --check"><span class="prompt" aria-hidden="true">$ </span>staged="$(git diff --cached --name-only)"
+<span class="prompt" aria-hidden="true">$ </span>printf '%s\n' "$staged"
+<span class="prompt" aria-hidden="true">$ </span>if printf '%s\n' "$staged" | grep -Eiq '(^|/)(\.env($|\.)|id_(rsa|ed25519)|.*\.(pem|key)$|token[^/]*)$'; then
+<span class="prompt" aria-hidden="true">$ </span>  echo "暂存区出现敏感名，停止提交" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>fi
+<span class="prompt" aria-hidden="true">$ </span>git diff --cached --check</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card output-card" tabindex="0"><div class="code-card-head"><span>预期状态 · 精确暂存不吸收无关文件</span></div><pre class="code-pre" id="token-probe-output" role="code" data-code-role="output" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="展示精确暂存后无关 token 探针仍在未跟踪区" data-authenticity="隔离测试示意输出，不可复制">?? token.txt
+?? notes/ignore-me.log
+!! .env
+!! .venv/</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>即使 .gitignore 已写好，也不能用一个目录范围命令证明暂存准确.token.txt 这种未预见文件名仍可能进入索引；只有 checked path 与 cached diff 才是本次提交的真实证据.</p>
+
+  <h3 id="daily-historical-view">历史与差异</h3>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 历史与差异</span><button type="button" class="copy-button" data-copy-target="history-input" aria-label="复制终端输入 · 历史与差异">复制</button></div><pre class="code-pre" id="history-input" role="code" data-code-role="command-input" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="查看近期历史、一次提交摘要与 README 差异" data-authenticity="复制可执行只读命令组" data-copy-text="git log --oneline -n 8
+git show --stat --oneline HEAD
+git diff -- README.md" data-original-pre-index="12"><span class="prompt" aria-hidden="true">$ </span>git log --oneline -n 8
+<span class="prompt" aria-hidden="true">$ </span>git show --stat --oneline HEAD
+<span class="prompt" aria-hidden="true">$ </span>git diff -- README.md</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card output-card" tabindex="0"><div class="code-card-head"><span>预期状态 · 提交前后自查</span></div><pre class="code-pre" id="stage-diff-output" role="code" data-code-role="output" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="展示已暂存 README 与领先一提交的预期状态" data-authenticity="示例输出，不可复制">A  README.md
+## main...origin/main
+[ahead 1] docs: update learning guide</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+
+  <h3 id="daily-remote-preflight">同步前保存现场并判断分叉</h3>
+  <p>pull 不是纯只读.它先 fetch，再按策略集成到当前分支.执行前必须确认命名分支、upstream、工作区干净，并保存分支、remote、本地 HEAD 与远端 HEAD.detached HEAD、无 upstream 或分叉时停止.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 拉取前完整判断</span><button type="button" class="copy-button" data-copy-target="pull-safety-input" aria-label="复制终端输入 · 拉取前完整判断">复制</button></div><pre class="code-pre" id="pull-safety-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="保存同步证据，并在仅快进时安全拉取" data-authenticity="复制可执行完整分支判断脚本" data-copy-text="branch=&quot;$(git symbolic-ref --short HEAD)&quot; || {
+  echo &quot;detached HEAD，停止&quot; &gt;&amp;2
+  exit 1
+}
+upstream=&quot;$(git rev-parse --abbrev-ref --symbolic-full-name &#x27;@{u}&#x27;)&quot; || {
+  echo &quot;没有 upstream，停止&quot; &gt;&amp;2
+  exit 1
+}
+test &quot;$upstream&quot; = &quot;origin/$branch&quot; || {
+  echo &quot;upstream 不是 origin/$branch，停止&quot; &gt;&amp;2
+  exit 1
+}
+test -z &quot;$(git status --porcelain)&quot; || {
+  echo &quot;工作区不干净，停止拉取&quot; &gt;&amp;2
+  exit 1
+}
+git remote -v
+git branch -vv
+local_head=&quot;$(git rev-parse HEAD)&quot;
+git fetch --prune origin &quot;$branch&quot;
+remote_head=&quot;$(git rev-parse &quot;refs/remotes/origin/$branch&quot;)&quot;
+base=&quot;$(git merge-base &quot;$local_head&quot; &quot;$remote_head&quot;)&quot;
+if test &quot;$local_head&quot; = &quot;$remote_head&quot;; then
+  echo &quot;already up to date&quot;
+elif test &quot;$remote_head&quot; = &quot;$base&quot;; then
+  echo &quot;local is ahead: push after review&quot;
+elif test &quot;$local_head&quot; = &quot;$base&quot;; then
+  git pull --ff-only origin &quot;$branch&quot;
+else
+  echo &quot; histories diverged: stop and choose merge or rebase with the team&quot; &gt;&amp;2
+  exit 1
+fi" data-original-pre-index="14"><span class="prompt" aria-hidden="true">$ </span>branch="$(git symbolic-ref --short HEAD)" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "detached HEAD，停止" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}')" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "没有 upstream，停止" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>test "$upstream" = "origin/$branch" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "upstream 不是 origin/$branch，停止" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>test -z "$(git status --porcelain)" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "工作区不干净，停止拉取" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>git remote -v
+<span class="prompt" aria-hidden="true">$ </span>git branch -vv
+<span class="prompt" aria-hidden="true">$ </span>local_head="$(git rev-parse HEAD)"
+<span class="prompt" aria-hidden="true">$ </span>git fetch --prune origin "$branch"
+<span class="prompt" aria-hidden="true">$ </span>remote_head="$(git rev-parse "refs/remotes/origin/$branch")"
+<span class="prompt" aria-hidden="true">$ </span>base="$(git merge-base "$local_head" "$remote_head")"
+<span class="prompt" aria-hidden="true">$ </span>if test "$local_head" = "$remote_head"; then
+<span class="prompt" aria-hidden="true">$ </span>  echo "already up to date"
+<span class="prompt" aria-hidden="true">$ </span>elif test "$remote_head" = "$base"; then
+<span class="prompt" aria-hidden="true">$ </span>  echo "local is ahead: push after review"
+<span class="prompt" aria-hidden="true">$ </span>elif test "$local_head" = "$base"; then
+<span class="prompt" aria-hidden="true">$ </span>  git pull --ff-only origin "$branch"
+<span class="prompt" aria-hidden="true">$ </span>else
+<span class="prompt" aria-hidden="true">$ </span>  echo " histories diverged: stop and choose merge or rebase with the team" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>fi</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="callout ok">无分叉时脚本使用 pull --ff-only；远端在前则快进，本地在前只提示审查后 push，出现分叉立即停止并要求选择 merge 或 rebase 策略.</div>
+  <p>先运行 git status --short --branch、git branch -vv 与 git remote -v 看清状态.命令输出里出现 detached HEAD、没有 upstream 或不同的 merge base 时，不继续自动同步.</p>
+
+  <h3 id="daily-push">显式推送与写后回验</h3>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 显式推送与回验</span><button type="button" class="copy-button" data-copy-target="commit-push-input" aria-label="复制终端输入 · 显式推送与回验">复制</button></div><pre class="code-pre" id="commit-push-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="把当前命名分支显式推到 origin 并比较两边 HEAD" data-authenticity="复制可执行完整写后验证脚本" data-copy-text="branch=&quot;$(git symbolic-ref --short HEAD)&quot; || exit 1
+upstream=&quot;$(git rev-parse --abbrev-ref --symbolic-full-name &#x27;@{u}&#x27;)&quot; || exit 1
+test &quot;$upstream&quot; = &quot;origin/$branch&quot; || {
+  echo &quot;upstream 不匹配，停止推送&quot; &gt;&amp;2
+  exit 1
+}
+test -z &quot;$(git diff --cached --name-only)&quot; || {
+  echo &quot;还有已暂存未提交内容，停止推送&quot; &gt;&amp;2
+  exit 1
+}
+git push origin &quot;$branch&quot;
+local_head=&quot;$(git rev-parse HEAD)&quot;
+remote_raw=&quot;$(git ls-remote --exit-code origin &quot;refs/heads/$branch&quot;)&quot; || exit 1
+remote_head=&quot;$(printf &#x27;%s\n&#x27; &quot;$remote_raw&quot; | awk &#x27;NR == 1 {print $1}&#x27;)&quot;
+test &quot;$local_head&quot; = &quot;$remote_head&quot; || {
+  echo &quot;本地与远端 HEAD 不同，停止&quot; &gt;&amp;2
+  exit 1
+}
+printf &#x27;local_and_remote_head=%s\n&#x27; &quot;$local_head&quot;" data-original-pre-index="9"><span class="prompt" aria-hidden="true">$ </span>branch="$(git symbolic-ref --short HEAD)" || exit 1
+<span class="prompt" aria-hidden="true">$ </span>upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}')" || exit 1
+<span class="prompt" aria-hidden="true">$ </span>test "$upstream" = "origin/$branch" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "upstream 不匹配，停止推送" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>test -z "$(git diff --cached --name-only)" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "还有已暂存未提交内容，停止推送" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>git push origin "$branch"
+<span class="prompt" aria-hidden="true">$ </span>local_head="$(git rev-parse HEAD)"
+<span class="prompt" aria-hidden="true">$ </span>remote_raw="$(git ls-remote --exit-code origin "refs/heads/$branch")" || exit 1
+<span class="prompt" aria-hidden="true">$ </span>remote_head="$(printf '%s\n' "$remote_raw" | awk 'NR == 1 {print $1}')"
+<span class="prompt" aria-hidden="true">$ </span>test "$local_head" = "$remote_head" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "本地与远端 HEAD 不同，停止" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>printf 'local_and_remote_head=%s\n' "$local_head"</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>push 是远端写操作.本脚本先验证 upstream 等于 origin/当前分支，再确认没有已暂存未提交内容，最后用远端 refs 与本地 HEAD 相同作为完成判据.网络查询失败、认证失败或 SHA 不同都不能写成成功.</p>
+
+  <h3 id="daily-python-check">完整 Python 仓库检查器</h3>
+  <p>下面是一个完整文件，可复制到仓库根作为 git_safe_check.py.它只读取仓库根、命名分支、upstream、HEAD 和干净状态，不执行 push、pull、reset 或清理.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>完整文件 · git_safe_check.py</span><button type="button" class="copy-button" data-copy-target="safe-python-file-input" aria-label="复制完整文件 · git_safe_check.py">复制</button></div><pre class="code-pre" id="safe-python-file-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="python" data-purpose="完整只读 Git 状态检查文件，可用 py_compile 和直接执行验证" data-authenticity="复制可执行完整 Python 文件" data-copy-text="#!/usr/bin/env python3
+&quot;&quot;&quot;Read-only Git repository state snapshot.&quot;&quot;&quot;
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+
+def git(root: Path, *args: str) -&gt; str:
+    result = subprocess.run(
+        [&quot;git&quot;, *args],
+        cwd=root,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        message = result.stderr.strip() or result.stdout.strip()
+        raise RuntimeError(f&quot;git {&#x27; &#x27;.join(args)} failed: {message}&quot;)
+    return result.stdout.strip()
+
+
+def repository_snapshot(root: Path) -&gt; dict[str, object]:
+    top = Path(git(root, &quot;rev-parse&quot;, &quot;--show-toplevel&quot;)).resolve()
+    branch = git(root, &quot;symbolic-ref&quot;, &quot;--short&quot;, &quot;HEAD&quot;)
+    upstream = git(
+        root,
+        &quot;rev-parse&quot;,
+        &quot;--abbrev-ref&quot;,
+        &quot;--symbolic-full-name&quot;,
+        &quot;@{u}&quot;,
+    )
+    head = git(root, &quot;rev-parse&quot;, &quot;HEAD&quot;)
+    status = git(root, &quot;status&quot;, &quot;--porcelain&quot;)
+    return {
+        &quot;root&quot;: str(top),
+        &quot;branch&quot;: branch,
+        &quot;upstream&quot;: upstream,
+        &quot;head&quot;: head,
+        &quot;clean&quot;: not bool(status),
+    }
+
+
+if __name__ == &quot;__main__&quot;:
+    print(json.dumps(repository_snapshot(Path.cwd()), ensure_ascii=False, indent=2))">#!/usr/bin/env python3
+"""Read-only Git repository state snapshot."""
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+
+def git(root: Path, *args: str) -&gt; str:
+    result = subprocess.run(
+        ["git", *args],
+        cwd=root,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        message = result.stderr.strip() or result.stdout.strip()
+        raise RuntimeError(f"git {' '.join(args)} failed: {message}")
+    return result.stdout.strip()
+
+
+def repository_snapshot(root: Path) -&gt; dict[str, object]:
+    top = Path(git(root, "rev-parse", "--show-toplevel")).resolve()
+    branch = git(root, "symbolic-ref", "--short", "HEAD")
+    upstream = git(
+        root,
+        "rev-parse",
+        "--abbrev-ref",
+        "--symbolic-full-name",
+        "@{u}",
+    )
+    head = git(root, "rev-parse", "HEAD")
+    status = git(root, "status", "--porcelain")
+    return {
+        "root": str(top),
+        "branch": branch,
+        "upstream": upstream,
+        "head": head,
+        "clean": not bool(status),
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(repository_snapshot(Path.cwd()), ensure_ascii=False, indent=2))</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>用 Vim 保存后先运行 python3 -m py_compile git_safe_check.py，再运行 python3 git_safe_check.py.输出字段应与当前仓库一致.</p>
+  <div class="code-card output-card" tabindex="0"><div class="code-card-head"><span>预期输出 · JSON 形状</span></div><pre class="code-pre" id="safe-python-output" role="code" data-code-role="output" data-source="本册 v1.1 修订正文" data-language="json" data-purpose="展示完整 Python 检查器的输出形状" data-authenticity="字段样例，路径与 SHA 为占位值">{
+  "root": "/home/student/lab/learning-journey",
+  "branch": "main",
+  "upstream": "origin/main",
+  "head": "40_HEX_DIGIT_SHA",
+  "clean": true
+}</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<section class="content-section" data-content-group="undo">
+  <h2 class="chapter-start" id="sec-undo">查看、撤销与恢复</h2>
+  <h3 id="undo-state-table">按“改到哪一层”选择撤销</h3>
+  <div class="state-line"><b>工作区</b><span>先 diff；只对精确文件恢复工作区，明确该动作可能丢弃尚未保存的改动</span></div>
+  <div class="state-line"><b>索引</b><span>restore --staged 只把路径移出索引，工作区内容保留</span></div>
+  <div class="state-line"><b>本地提交</b><span>先记录 SHA 或建 rescue 分支，再评估 amend 或新提交</span></div>
+  <div class="state-line"><b>已推送提交</b><span>优先 revert 新提交，不改写共享历史</span></div>
+  <div class="state-line"><b>引用丢失</b><span>从 reflog 找 SHA，再新建 rescue 分支</span></div>
+  <div class="callout danger">本书主路径不执行硬重置或强制清理未跟踪文件.需要这些动作时，必须先把可恢复出口、备份和负责人证据交给人工审查.</div>
+
+  <h3 id="undo-restore-staged">撤出暂存区，保留工作区</h3>
+  <p>Git 2.23 起提供 restore 与 switch.旧版本要先升级，或使用同义的 checkout 形态；不能把新命令当成所有环境都可用.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 撤出暂存区</span><button type="button" class="copy-button" data-copy-target="restore-staged-input" aria-label="复制终端输入 · 撤出暂存区">复制</button></div><pre class="code-pre" id="restore-staged-input" role="code" data-code-role="complete-script" data-source="Git restore 官方文档与隔离测试" data-language="shell" data-purpose="撤出 README 的暂存状态并回读两边差异" data-authenticity="复制可执行完整脚本，要求 Git 2.23 起" data-copy-text="git --version
+git status --short
+git diff -- README.md
+git restore --staged -- README.md
+git diff --cached -- README.md
+git diff -- README.md"><span class="prompt" aria-hidden="true">$ </span>git --version
+<span class="prompt" aria-hidden="true">$ </span>git status --short
+<span class="prompt" aria-hidden="true">$ </span>git diff -- README.md
+<span class="prompt" aria-hidden="true">$ </span>git restore --staged -- README.md
+<span class="prompt" aria-hidden="true">$ </span>git diff --cached -- README.md
+<span class="prompt" aria-hidden="true">$ </span>git diff -- README.md</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>完成判据：cached diff 为空；普通 diff 仍能看到 README.md 的改动.若仓库还没有任何提交，restore --staged 可能没有可依赖的 HEAD，先按错误信息停止并核对版本与历史.</p>
+
+  <h3 id="undo-restore-worktree">精确恢复工作区</h3>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 精确工作区恢复</span><button type="button" class="copy-button" data-copy-target="restore-worktree-input" aria-label="复制终端输入 · 精确工作区恢复">复制</button></div><pre class="code-pre" id="restore-worktree-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="先看差异，再只恢复一个明确路径的工作区内容" data-authenticity="复制可执行但可能丢弃未保存改动的命令" data-copy-text="git --version
+git diff -- README.md
+git restore --worktree -- README.md
+git status --short"><span class="prompt" aria-hidden="true">$ </span>git --version
+<span class="prompt" aria-hidden="true">$ </span>git diff -- README.md
+<span class="prompt" aria-hidden="true">$ </span>git restore --worktree -- README.md
+<span class="prompt" aria-hidden="true">$ </span>git status --short</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="callout warn">这条动作不会替你确认文件是否仍有价值.先读 diff，确认路径与责任边界；需要保留时先复制到仓库外备份.没有把握时停止，不用硬重置扩大影响.</div>
+
+  <h3 id="undo-revert">已推送提交：用新提交反向抵消</h3>
+  <p>revert 不删除旧历史，它生成一个反向提交作为新 HEAD.目标 SHA 必须来自已审阅的 log 或 show；遇到冲突时按三方标记处理，不能把已有历史当成可随意改写.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 已推送提交恢复</span><button type="button" class="copy-button" data-copy-target="revert-input" aria-label="复制终端输入 · 已推送提交恢复">复制</button></div><pre class="code-pre" id="revert-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="审阅并反向抵消一个明确提交，再检查新历史" data-authenticity="复制可执行完整脚本，运行时输入并验证完整 SHA" data-copy-text="git log --oneline -n 8
+read -r -p &quot;完整提交 SHA: &quot; commit_sha
+case &quot;$commit_sha&quot; in
+  &#x27;&#x27;|*[!0-9a-fA-F]*)
+    echo &quot;SHA 必须是完整十六进制值，停止&quot; &gt;&amp;2
+    exit 1
+    ;;
+esac
+test -z &quot;$(git status --porcelain)&quot; || {
+  echo &quot;工作区不干净，停止&quot; &gt;&amp;2
+  exit 1
+}
+resolved_sha=&quot;$(git rev-parse --verify &quot;$commit_sha^{commit}&quot;)&quot; || {
+  echo &quot;提交对象无效，停止&quot; &gt;&amp;2
+  exit 1
+}
+test &quot;$resolved_sha&quot; = &quot;$commit_sha&quot; || {
+  echo &quot;请输入完整 SHA，停止&quot; &gt;&amp;2
+  exit 1
+}
+git show --stat --oneline &quot;$resolved_sha&quot; || exit 1
+git revert &quot;$resolved_sha&quot; || {
+  echo &quot;revert 未完成，检查 status 与冲突&quot; &gt;&amp;2
+  exit 1
+}
+git log --oneline -n 3
+git status --short --branch"><span class="prompt" aria-hidden="true">$ </span>git log --oneline -n 8
+<span class="prompt" aria-hidden="true">$ </span>read -r -p "完整提交 SHA: " commit_sha
+<span class="prompt" aria-hidden="true">$ </span>case "$commit_sha" in
+<span class="prompt" aria-hidden="true">$ </span>  ''|*[!0-9a-fA-F]*)
+<span class="prompt" aria-hidden="true">$ </span>    echo "SHA 必须是完整十六进制值，停止" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>    exit 1
+<span class="prompt" aria-hidden="true">$ </span>    ;;
+<span class="prompt" aria-hidden="true">$ </span>esac
+<span class="prompt" aria-hidden="true">$ </span>test -z "$(git status --porcelain)" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "工作区不干净，停止" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>resolved_sha="$(git rev-parse --verify "$commit_sha^{commit}")" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "提交对象无效，停止" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>test "$resolved_sha" = "$commit_sha" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "请输入完整 SHA，停止" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>git show --stat --oneline "$resolved_sha" || exit 1
+<span class="prompt" aria-hidden="true">$ </span>git revert "$resolved_sha" || {
+<span class="prompt" aria-hidden="true">$ </span>  echo "revert 未完成，检查 status 与冲突" &gt;&amp;2
+<span class="prompt" aria-hidden="true">$ </span>  exit 1
+<span class="prompt" aria-hidden="true">$ </span>}
+<span class="prompt" aria-hidden="true">$ </span>git log --oneline -n 3
+<span class="prompt" aria-hidden="true">$ </span>git status --short --branch</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+
+  <h3 id="undo-reflog">从 reflog 建 rescue 分支</h3>
+  <p>误操作后先找引用移动记录，把目标完整 SHA 写入变量并创建新分支.rescue 分支是可恢复出口，不覆盖当前分支，也不执行硬重置.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · reflog 恢复</span><button type="button" class="copy-button" data-copy-target="rescue-branch-input" aria-label="复制终端输入 · reflog 恢复">复制</button></div><pre class="code-pre" id="rescue-branch-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="从 reflog 选择 SHA 并创建本地 rescue 分支" data-authenticity="复制可执行恢复脚本，SHA 需人工确认" data-copy-text="git reflog --date=iso -n 20
+read -r -p &quot;完整提交 SHA: &quot; RESCUE_SHA
+git show --stat &quot;$RESCUE_SHA&quot;
+git branch rescue/20261103 &quot;$RESCUE_SHA&quot;
+git branch -vv"><span class="prompt" aria-hidden="true">$ </span>git reflog --date=iso -n 20
+<span class="prompt" aria-hidden="true">$ </span>read -r -p "完整提交 SHA: " RESCUE_SHA
+<span class="prompt" aria-hidden="true">$ </span>git show --stat "$RESCUE_SHA"
+<span class="prompt" aria-hidden="true">$ </span>git branch rescue/20261103 "$RESCUE_SHA"
+<span class="prompt" aria-hidden="true">$ </span>git branch -vv</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>完成判据：git branch -vv 出现 rescue 分支；git show --stat 能重新查看目标提交；当前分支仍保留原现场.之后再由负责人决定是否 cherry-pick 或合并恢复内容.</p>
+
+  <h3 id="undo-amend-boundary">amend：仅限未共享的最近一次提交</h3>
+  <div class="code-card danger-card" tabindex="0"><div class="code-card-head"><span>高风险边界 · amend</span></div><pre class="code-pre" id="amend-danger" role="code" data-code-role="danger-static" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="列出 amend 前必须人工确认的五个停止条件" data-authenticity="高风险边界，不提供可执行复制载荷" data-original-pre-index="10">STOP CONDITIONS
+  1. status must be clean
+  2. current branch must not be detached
+  3. remote HEAD must still equal the parent commit
+  4. a rescue branch or exact SHA must exist
+  5. the commit must not be shared
+
+If any condition is unknown: stop and ask the owner</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>先核对远端 HEAD 是否仍等于父提交，工作区是否干净，当前是否为命名分支，是否已有 rescue 引用.任何一个条件未知都停止.已经共享的提交优先追加修正提交或按团队批准流程处理.</p>
+
+  <h3 id="undo-danger-boundaries">硬重置与未跟踪清理</h3>
+  <div class="code-card danger-card" tabindex="0"><div class="code-card-head"><span>高风险边界 · 硬重置</span></div><pre class="code-pre" id="reset-danger" role="code" data-code-role="danger-static" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="说明硬重置可能覆盖未提交内容" data-authenticity="高风险静态边界，无复制按钮">本书主路径不执行硬重置
+工作区未提交内容可能被覆盖
+先保存 status、diff 和备份分支
+没有可恢复出口时停止</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card danger-card" tabindex="0"><div class="code-card-head"><span>高风险边界 · 强制清理</span></div><pre class="code-pre" id="clean-danger" role="code" data-code-role="danger-static" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="说明强制清理未跟踪文件可能删除唯一副本" data-authenticity="高风险静态边界，无复制按钮">本书主路径不执行强制清理未跟踪文件
+未进入版本库的新文件仍可能是唯一副本
+先列出路径、人工审查并备份
+没有明确批准时停止</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>工作区未提交内容、未跟踪文件和本地引用都属于恢复现场的一部分.处理前先保存 status、diff、路径清单与可验证备份；无法证明目标范围时不做批量删除.</p>
+
+  <h3 id="undo-version-compatibility">Git 2.23 版本边界</h3>
+  <div class="table-scroll" tabindex="0" aria-label="switch 与 restore 的版本兼容"><table id="table-version-fallback" style="min-width:760px"><thead><tr><th>场景</th><th>Git 2.23 起</th><th>更早版本</th></tr></thead><tbody><tr><td>新建并切换分支</td><td>git switch -c 新分支</td><td>升级 Git，或确认 checkout -b 的兼容行为</td></tr><tr><td>切换已有分支</td><td>git switch 分支</td><td>升级 Git，或确认 checkout 分支的兼容行为</td></tr><tr><td>撤出暂存区</td><td>git restore --staged</td><td>升级 Git，或由负责人确认旧版等价流程</td></tr><tr><td>恢复工作区文件</td><td>git restore --worktree</td><td>升级 Git，或由负责人确认旧版等价流程</td></tr></tbody></table></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>版本来源：<a href="https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.23.0.adoc">Git 2.23 release notes</a> 与 <a href="https://git-scm.com/docs/git-restore">git restore</a>.先运行 git --version，再决定命令.</p>
+</section>
+
+<section class="content-section" data-content-group="branch">
+  <h2 class="chapter-start" id="sec-branch">分支、冲突与远端</h2>
+  <h3 id="branch-create-switch">分支创建、切换与合并</h3>
+  <p>先在命名分支上做小步提交，再回到明确目标分支合并.当前分支名字存入变量，避免手工切换时把主线写死为 main 或 master.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 分支基本动作</span><button type="button" class="copy-button" data-copy-target="branch-input" aria-label="复制终端输入 · 分支基本动作">复制</button></div><pre class="code-pre" id="branch-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="读取当前分支、创建试验分支并安全切回" data-authenticity="复制可执行完整分支脚本，要求 Git 2.23 起" data-copy-text="branch=&quot;$(git symbolic-ref --short HEAD)&quot; || exit 1
+git branch -vv
+git switch -c feature/safe-log
+git switch &quot;$branch&quot;
+git switch feature/safe-log
+git status --short --branch" data-original-pre-index="13"><span class="prompt" aria-hidden="true">$ </span>branch="$(git symbolic-ref --short HEAD)" || exit 1
+<span class="prompt" aria-hidden="true">$ </span>git branch -vv
+<span class="prompt" aria-hidden="true">$ </span>git switch -c feature/safe-log
+<span class="prompt" aria-hidden="true">$ </span>git switch "$branch"
+<span class="prompt" aria-hidden="true">$ </span>git switch feature/safe-log
+<span class="prompt" aria-hidden="true">$ </span>git status --short --branch</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 本地合并</span><button type="button" class="copy-button" data-copy-target="branch-merge-input" aria-label="复制终端输入 · 本地合并">复制</button></div><pre class="code-pre" id="branch-merge-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="切回原目标分支并进行一次可核验合并" data-authenticity="复制可执行完整合并脚本" data-copy-text="target_branch=&quot;$(git symbolic-ref --short HEAD)&quot; || exit 1
+git status --short --branch
+git branch -vv
+git switch -c feature/safe-log
+git switch &quot;$target_branch&quot;
+git merge --no-ff feature/safe-log
+git status --short --branch"><span class="prompt" aria-hidden="true">$ </span>target_branch="$(git symbolic-ref --short HEAD)" || exit 1
+<span class="prompt" aria-hidden="true">$ </span>git status --short --branch
+<span class="prompt" aria-hidden="true">$ </span>git branch -vv
+<span class="prompt" aria-hidden="true">$ </span>git switch -c feature/safe-log
+<span class="prompt" aria-hidden="true">$ </span>git switch "$target_branch"
+<span class="prompt" aria-hidden="true">$ </span>git merge --no-ff feature/safe-log
+<span class="prompt" aria-hidden="true">$ </span>git status --short --branch</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="callout warn">合并前先在该分支测试.合并后看 status 与 log；出现冲突时进入下一张卡，不用“人工留一份”这种没有终止条件的说法.</div>
+
+  <h3 id="branch-conflict">merge 冲突完整闭环</h3>
+  <p>冲突不是错误结论，而是一个需要完成的人工状态.流程固定为 status → 编辑三标记 → 测试 → 精确 add → cached diff → commit；没有准备完成时中止并恢复现场.</p>
+  <div class="flow"><span>status</span><i>→</i><span>edit</span><i>→</i><span>test</span><i>→</i><span>add path</span><i>→</i><span>cached diff</span><i>→</i><span>commit</span></div>
+  <div class="code-card output-card" tabindex="0"><div class="code-card-head"><span>错误原文 · 三组冲突标记</span></div><pre class="code-pre" id="conflict-marker-output" role="code" data-code-role="output" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="展示冲突文件中的左右双方边界标记" data-authenticity="隔离测试示意输出，不可复制">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+main-branch text
+=======
+feature-branch text
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/safe-log</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 完成 merge 冲突</span><button type="button" class="copy-button" data-copy-target="merge-resolve-input" aria-label="复制终端输入 · 完成 merge 冲突">复制</button></div><pre class="code-pre" id="merge-resolve-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="确认状态、精确暂存已解决文件并提交 merge" data-authenticity="复制可执行脚本，要求冲突文件已人工处理" data-copy-text="git status --short --branch
+git diff --cached --check
+git add -- conflict.txt
+git diff --cached
+git commit -m &quot;merge: resolve learning log conflict&quot;"><span class="prompt" aria-hidden="true">$ </span>git status --short --branch
+<span class="prompt" aria-hidden="true">$ </span>git diff --cached --check
+<span class="prompt" aria-hidden="true">$ </span>git add -- conflict.txt
+<span class="prompt" aria-hidden="true">$ </span>git diff --cached
+<span class="prompt" aria-hidden="true">$ </span>git commit -m "merge: resolve learning log conflict"</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 中止 merge</span><button type="button" class="copy-button" data-copy-target="merge-abort-input" aria-label="复制终端输入 · 中止 merge">复制</button></div><pre class="code-pre" id="merge-abort-input" role="code" data-code-role="command-input" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="退出未完成合并并回到合并前现场" data-authenticity="复制可执行中止命令" data-copy-text="git merge --abort"><span class="prompt" aria-hidden="true">$ </span>git merge --abort</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>处理三组标记时保留正确内容并删除全部标记行.测试通过后才 exact add；cached diff 必须只显示已解决的冲突路径.merge --abort 与 rebase --abort 不可互换.</p>
+
+  <h3 id="branch-remote-model">remote、clone、fetch、pull、push</h3>
+  <div class="table-scroll" tabindex="0" aria-label="远端读写边界"><table id="table-remote-commands" style="min-width:820px"><thead><tr><th>动作</th><th>证据</th><th>停止条件</th></tr></thead><tbody><tr><td>git remote -v</td><td>fetch 与 push 分别指向预期 URL</td><td>出现 token userinfo 或未知主机</td></tr><tr><td>git clone</td><td>origin 正确、仓库根正确、README 可见</td><td>目标已存在或当前凭证不明</td></tr><tr><td>git fetch --prune</td><td>远端跟踪引用与远端 HEAD 同时记录</td><td>网络、认证或默认分支查询失败</td></tr><tr><td>git pull --ff-only</td><td>status 干净且本地是远端祖先</td><td>detached HEAD、无 upstream 或存在分叉</td></tr><tr><td>git push origin 分支</td><td>远端显式分支与本地 HEAD 相同</td><td>upstream 不匹配、认证失败或远端拒绝</td></tr></tbody></table></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>开工前先拉取不等于无脑 pull；收工前推送也不等于无参数 push.每次都保存当前命名分支、origin、upstream 与 HEAD 证据.没有远端写证据时不能宣称同步完成.</p>
+</section>
+
+<section class="content-section" data-content-group="advanced">
+  <h2 class="chapter-start" id="sec-advanced">PR 与历史安全边界</h2>
+  <h3 id="advanced-pr-lifecycle">Pull Request 完整生命周期</h3>
+  <ol>
+    <li><b>命名分支</b>：从目标分支创建短生命周期分支，每项变更保持可审查范围</li>
+    <li><b>明确 base</b>：PR 的目标分支必须与团队默认分支和当前仓库状态一致</li>
+    <li><b>写清摘要</b>：说明问题、改法、风险、测试方式与回滚办法</li>
+    <li><b>检查与审查</b>：CI、静态检查、测试和人工审查都通过后处理反馈</li>
+    <li><b>团队合并策略</b>：按团队选择 merge、squash 或 rebase 政策，不在本地命令里模拟线上合并</li>
+    <li><b>合并后同步</b>：切回目标分支，只更新远端引用，再在有 upstream 且无分叉时 ff-only 拉取</li>
+  </ol>
+  <p>PR 是远端协作对象；本地提交完成后由 GitHub 平台记录审查与合并.强推已审查分支会改变提交标识，可能让审查证据与 CI 结果失效，因此默认禁止.</p>
+  <p>官方入口：<a href="https://docs.github.com/en/pull-requests">GitHub pull requests</a></p>
+
+  <h3 id="advanced-rebase-boundary">rebase：未共享历史与团队策略</h3>
+  <p>rebase 会重建提交，共享分支优先 merge 或 PR 流程.只对明确属于个人且尚未共享的历史使用.发生冲突时先看 status，再决定继续或中止；不要用硬重置掩盖现场.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · rebase 状态与中止</span><button type="button" class="copy-button" data-copy-target="rebase-status-abort-input" aria-label="复制终端输入 · rebase 状态与中止">复制</button></div><pre class="code-pre" id="rebase-status-abort-input" role="code" data-code-role="command-input" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="读取 rebase 状态并安全中止未完成操作" data-authenticity="复制可执行状态检查与中止入口" data-copy-text="git rebase --status
+git rebase --abort"><span class="prompt" aria-hidden="true">$ </span>git rebase --status
+<span class="prompt" aria-hidden="true">$ </span>git rebase --abort</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card danger-card" tabindex="0"><div class="code-card-head"><span>高风险边界 · rebase</span></div><pre class="code-pre" id="rebase-danger" role="code" data-code-role="danger-static" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="说明 rebase 对共享历史的撤销与中止边界" data-authenticity="高风险边界，不提供改写历史的载荷">共享分支优先 merge／PR
+未共享历史才按团队策略 rebase
+冲突时先 status，再 continue 或 abort
+禁止用硬重置掩盖未完成状态</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+
+  <h3 id="advanced-amend-reflog">amend 与 reflog 的安全组合</h3>
+  <p>amend 只适合尚未共享的最近一次提交.先 status、branch、HEAD、remote HEAD 与父提交五个证据；建 rescue 分支保存原 SHA，再由负责人决定是否 amend.已经共享时优先新增修正提交，避免重写公共历史.</p>
+  <div class="code-card context-card" tabindex="0"><div class="code-card-head"><span>安全检查字段 · amend 前证据</span></div><pre class="code-pre" id="amend-reflog-output" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="展示 amend 前应保存的引用证据" data-authenticity="字段样例，不可复制为真实命令">parent_sha=&lt;SHA&gt;
+old_head=&lt;SHA&gt;
+remote_head=&lt;SHA&gt;
+rescue_ref=rescue/amend-before</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+
+  <h3 id="advanced-force-boundary">强推：默认禁止</h3>
+  <div class="code-card danger-card" tabindex="0"><div class="code-card-head"><span>高风险边界 · 强推</span></div><pre class="code-pre" id="force-danger" role="code" data-code-role="danger-static" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="说明共享远端强推的四项硬条件" data-authenticity="高风险边界，不提供可执行载荷">默认禁止强推
+共享远端历史可能被其他协作者依赖
+必须先协调、备份并使用租约保护
+没有团队明确批准时停止</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="callout danger">只有在仓库所有者明确协调、引用已备份、允许改写且使用租约保护时，才进入人工审查.无法证明其他协作者已停止基于旧历史工作时，流程结束在停止页.</div>
+
+  <h3 id="advanced-clean-reset">reset 与 clean 的安全替代</h3>
+  <div class="table-scroll" tabindex="0" aria-label="高风险动作与安全替代"><table id="table-danger-alternatives" style="min-width:800px"><thead><tr><th>意图</th><th>安全替代</th><th>先保存证据</th></tr></thead><tbody><tr><td>撤出暂存</td><td>restore --staged 精确路径</td><td>status 与 cached diff</td></tr><tr><td>撤销工作区单文件</td><td>先 diff、备份，再 restore --worktree 精确路径</td><td>文件副本或补丁</td></tr><tr><td>撤销已推送提交</td><td>用 revert 生成新提交</td><td>目标 SHA 与审查记录</td></tr><tr><td>找回丢失提交</td><td>reflog 后新建 rescue 分支</td><td>完整 SHA 与分支清单</td></tr><tr><td>处理未跟踪文件</td><td>列路径、人工审查、单独备份后删除</td><td>路径清单与哈希</td></tr></tbody></table></div><div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<section class="content-section" data-content-group="special">
+  <h2 class="chapter-start" id="sec-special">忽略、子模块与大文件</h2>
+  <h3 id="special-ignore">忽略规则与已跟踪文件</h3>
+  <p>.gitignore 只影响尚未跟踪文件.已跟踪文件加入规则后仍在索引中，需要精确执行 git rm --cached 并提交索引变更.若文件曾含真实凭据，先撤销或轮换凭据，再处理跟踪与历史.</p>
+  <div class="flow"><span>.gitignore 文件内容</span><i>→</i><span>check-ignore 规则命中</span><i>→</i><span>status 人工核对</span><i>→</i><span>精确暂存</span></div>
+  <p>忽略规则正文见首次配置组.检查单一路径时运行 git check-ignore -v -- 路径，输出会显示规则文件、行号与匹配规则.</p>
+
+  <h3 id="special-daily-log">每日日志：文件内容与终端命令分开</h3>
+  <p>示例日期仅用于说明文件名与标题格式，不代表正式出版信息.日志固定放在 logs/YYYY/MM/YYYY-MM-DD.md；先建目录，再用 Vim 写入三行结构，cat 回读后只暂存当天日志.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>文件内容 · 当天日志</span><button type="button" class="copy-button" data-copy-target="daily-log-content" aria-label="复制文件内容 · 当天日志">复制</button></div><pre class="code-pre" id="daily-log-content" role="code" data-code-role="file-input" data-source="本册 v1.1 修订正文" data-language="markdown" data-purpose="提供每日日志三行文件内容模板" data-authenticity="格式样例，可复制为日志文件内容" data-copy-text="# 2026-10-13（周二）
+- 做了什么：把 df / du 的示范各敲了一遍，日志里留 3 行复述
+- 卡在哪：fuser 输出没看懂 → 查 man，看懂“占用进程”那列
+- 明天第一件事：第 7 章挂载示范" data-original-pre-index="15"># 2026-10-13（周二）
+- 做了什么：把 df / du 的示范各敲了一遍，日志里留 3 行复述
+- 卡在哪：fuser 输出没看懂 → 查 man，看懂“占用进程”那列
+- 明天第一件事：第 7 章挂载示范</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 日志保存与提交</span><button type="button" class="copy-button" data-copy-target="daily-log-command-input" aria-label="复制终端输入 · 日志保存与提交">复制</button></div><pre class="code-pre" id="daily-log-command-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="创建当天日志路径、Vim 编辑、回读、精确暂存并提交" data-authenticity="复制可执行脚本，需先写入日志内容" data-copy-text="year=&quot;$(date +%Y)&quot;
+month=&quot;$(date +%m)&quot;
+day=&quot;$(date +%F)&quot;
+logfile=&quot;logs/$year/$month/$day.md&quot;
+mkdir -p -- &quot;$(dirname &quot;$logfile&quot;)&quot;
+vim &quot;$logfile&quot;
+cat &quot;$logfile&quot;
+git status --short
+git add -- &quot;$logfile&quot;
+git diff --cached
+git commit -m &quot;docs: $day learning log&quot;" data-original-pre-index="16"><span class="prompt" aria-hidden="true">$ </span>year="$(date +%Y)"
+<span class="prompt" aria-hidden="true">$ </span>month="$(date +%m)"
+<span class="prompt" aria-hidden="true">$ </span>day="$(date +%F)"
+<span class="prompt" aria-hidden="true">$ </span>logfile="logs/$year/$month/$day.md"
+<span class="prompt" aria-hidden="true">$ </span>mkdir -p -- "$(dirname "$logfile")"
+<span class="prompt" aria-hidden="true">$ </span>vim "$logfile"
+<span class="prompt" aria-hidden="true">$ </span>cat "$logfile"
+<span class="prompt" aria-hidden="true">$ </span>git status --short
+<span class="prompt" aria-hidden="true">$ </span>git add -- "$logfile"
+<span class="prompt" aria-hidden="true">$ </span>git diff --cached
+<span class="prompt" aria-hidden="true">$ </span>git commit -m "docs: $day learning log"</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card context-card" tabindex="0"><div class="code-card-head"><span>只读说明 · 日志流程拆分</span></div><pre class="code-pre" id="daily-log-manual-context" role="code" data-code-role="readonly-context" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="拆分原混合块中的终端、文件、人工检查与预期输出边界" data-authenticity="操作说明，不作为终端载荷">TERMINAL INPUT
+  mkdir -p 创建当月目录
+  vim 打开当天日志
+
+FILE CONTENT
+  只粘贴当天三行结构
+
+MANUAL CHECK
+  cat 回读非空
+  status 只出现当天日志
+
+EXPECTED OUTPUT
+  已暂存路径与远端 HEAD 证据一致</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card output-card" tabindex="0"><div class="code-card-head"><span>预期输出 · 日志提交与回验</span></div><pre class="code-pre" id="daily-verification-output" role="code" data-code-role="output" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="展示暂存与远端 HEAD 的预期证据形状" data-authenticity="示例输出，不可复制">## main...origin/main
+A  logs/2026/10/2026-10-13.md
+local_and_remote_head=40_HEX_DIGIT_SHA</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>连续三天验收看远端历史，不靠同一天重复提交凑数.每天先完成本地提交，再显式 push，最后比较本地与远端 HEAD 相等.</p>
+
+  <h3 id="special-submodule">submodule：独立仓库指针</h3>
+  <p>submodule 保存另一个仓库的提交指针，不是普通目录拷贝.父仓库记录的是子仓库某个 SHA；团队成员需要初始化与更新，不能把嵌套 .git 内容当成父仓库普通文件随意暂存.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · 子模块初始化</span><button type="button" class="copy-button" data-copy-target="submodule-input" aria-label="复制终端输入 · 子模块初始化">复制</button></div><pre class="code-pre" id="submodule-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="读取子模块并递归初始化，再回看父仓库状态" data-authenticity="复制可执行只读状态与更新脚本" data-copy-text="git submodule status
+git submodule update --init --recursive
+git status --short --branch"><span class="prompt" aria-hidden="true">$ </span>git submodule status
+<span class="prompt" aria-hidden="true">$ </span>git submodule update --init --recursive
+<span class="prompt" aria-hidden="true">$ </span>git status --short --branch</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>若子目录本身是另一个 Git 仓库且没有 submodule 配置，父仓库会把它当作嵌入仓库边界.先停止，确认设计意图，再决定 submodule 或移出父仓库.</p>
+
+  <h3 id="special-lfs">Git LFS：大二进制指针</h3>
+  <p>Git LFS 把大文件内容放到 LFS 存储，Git 仓库提交指针与属性.团队必须安装客户端，并检查平台配额、传输与克隆成本.并非所有二进制都自动适合 LFS.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>文件内容 · .gitattributes</span><button type="button" class="copy-button" data-copy-target="gitattributes-file-input" aria-label="复制文件内容 · .gitattributes">复制</button></div><pre class="code-pre" id="gitattributes-file-input" role="code" data-code-role="config-input" data-source="本册 v1.1 修订正文" data-language="gitattributes" data-purpose="声明 PSD 与 ZIP 使用 Git LFS" data-authenticity="复制可写入 .gitattributes 的规则" data-copy-text="*.psd filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text">*.psd filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>终端输入 · Git LFS 边界</span><button type="button" class="copy-button" data-copy-target="lfs-input" aria-label="复制终端输入 · Git LFS 边界">复制</button></div><pre class="code-pre" id="lfs-input" role="code" data-code-role="complete-script" data-source="本册 v1.1 修订正文" data-language="shell" data-purpose="检查 LFS、登记模式、审阅暂存并列出大文件" data-authenticity="复制可执行 LFS 操作脚本" data-copy-text="git lfs version
+git lfs track &quot;*.psd&quot;
+git status --short
+git add -- .gitattributes
+git diff --cached
+git lfs ls-files"><span class="prompt" aria-hidden="true">$ </span>git lfs version
+<span class="prompt" aria-hidden="true">$ </span>git lfs track "*.psd"
+<span class="prompt" aria-hidden="true">$ </span>git status --short
+<span class="prompt" aria-hidden="true">$ </span>git add -- .gitattributes
+<span class="prompt" aria-hidden="true">$ </span>git diff --cached
+<span class="prompt" aria-hidden="true">$ </span>git lfs ls-files</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>官方说明：<a href="https://git-lfs.com/">Git LFS</a> 与 <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">About large files on GitHub</a>.仓库管理员需单独确认配额和保留策略.</p>
+
+  <h3 id="special-readme">README 五段骨架</h3>
+  <p>README 让陌生人快速判断用途、运行方式、环境、效果和踩坑.示例输出是格式样例，真实值与时间戳以实际机器为准.写完后关闭并重新打开文件，再用 cat 回读.</p>
+  <div class="code-card" tabindex="0"><div class="code-card-head"><span>完整文件 · README.md</span><button type="button" class="copy-button" data-copy-target="readme-template-input" aria-label="复制完整文件 · README.md">复制</button></div><pre class="code-pre" id="readme-template-input" role="code" data-code-role="file-input" data-source="本册 v1.1 修订正文" data-language="markdown" data-purpose="提供用途、用法、环境、效果与踩坑五段 README 模板" data-authenticity="复制可写入 README.md 的完整模板" data-copy-text="# shell-scripts
+
+三个日常运维脚本：备份、磁盘告警、服务自愈.
+
+## 怎么用
+    git clone https://github.com/你的用户名/shell-scripts.git
+    cd shell-scripts
+    chmod +x ./*.sh
+    ./disk_alert.sh
+    THRESHOLD=90 ./disk_alert.sh
+
+## 环境
+Ubuntu 26.04、bash 5.3、Docker 29.x，以实际机器为准
+需要 df、tar、systemctl 和 Git
+
+## 效果
+    ./disk_alert.sh
+    [2026-10-24 02:37:24] [disk] 磁盘正常：根分区使用率 42%
+
+## 踩坑记录
+- 定时任务的用户、HOME、SHELL、工作目录和 PATH 可能与终端不同
+- 文件名带空格时循环失控，统一使用 IFS 与引号" data-original-pre-index="17"># shell-scripts
+
+三个日常运维脚本：备份、磁盘告警、服务自愈.
+
+## 怎么用
+    git clone https://github.com/你的用户名/shell-scripts.git
+    cd shell-scripts
+    chmod +x ./*.sh
+    ./disk_alert.sh
+    THRESHOLD=90 ./disk_alert.sh
+
+## 环境
+Ubuntu 26.04、bash 5.3、Docker 29.x，以实际机器为准
+需要 df、tar、systemctl 和 Git
+
+## 效果
+    ./disk_alert.sh
+    [2026-10-24 02:37:24] [disk] 磁盘正常：根分区使用率 42%
+
+## 踩坑记录
+- 定时任务的用户、HOME、SHELL、工作目录和 PATH 可能与终端不同
+- 文件名带空格时循环失控，统一使用 IFS 与引号</pre></div><div class="scroll-hint" aria-hidden="true"></div>
+  <div class="callout ok">完成判据：另一个人只看 README 就能知道仓库做什么、需要什么、如何运行、预期看到什么，以及遇到问题从哪里查.</div>
+</section>
+
+<section class="content-section" data-content-group="errors">
+  <h2 class="chapter-start" id="sec-errors">错误速查</h2>
+  <h3 id="errors-table-title">先按错误保留现场</h3>
+  <p>错误发生后先停止可能扩大影响的下一步，记录完整错误、当前目录、status、分支和远端.只读检查失败时不要把“查询失败”写成“HEAD 不同”；两者含义不同.</p>
+  <div class="table-scroll" tabindex="0" aria-label="Git 与 GitHub 常见错误"><table id="table-errors" style="min-width:820px"><thead><tr><th>错误原文</th><th>含义</th><th>怎么办</th></tr></thead><tbody><tr><td><code class="term" id="term-086" role="code" data-code-role="readonly-error" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="错误原文" data-authenticity="原文术语或安全示例">fatal: not a git repository</code></td><td>当前目录不在仓库工作树中</td><td>进入仓库目录或用 git init 新建仓库</td></tr><tr><td><code class="term" id="term-087" role="code" data-code-role="readonly-error" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="错误原文" data-authenticity="原文术语或安全示例">nothing to commit, working tree clean</code></td><td>没有新的可提交变化，或变化已经提交</td><td>用 status 与 diff 确认，不需要制造无用提交</td></tr><tr><td><code class="term" id="term-088" role="code" data-code-role="readonly-error" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="错误原文" data-authenticity="原文术语或安全示例">failed to push some refs</code></td><td>远端拒绝后的汇总，原因不唯一</td><td>看前一行 rejected 类型；先 fetch 并判断分支与权限，不盲拉</td></tr><tr><td><code class="term" id="term-089" role="code" data-code-role="readonly-error" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="错误原文" data-authenticity="原文术语或安全示例">Permission denied (publickey)</code></td><td>SSH 没有找到匹配账户的公钥</td><td>核对 ssh -T 与 GitHub 当前账户公钥，不覆盖已有私钥</td></tr><tr><td><code class="term" id="term-090" role="code" data-code-role="readonly-error" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="错误原文" data-authenticity="原文术语或安全示例">CONFLICT (content): Merge conflict</code></td><td>两边修改同一内容，需要人工解决</td><td>status、三标记、测试、exact add、cached diff、commit 或正确 abort</td></tr><tr><td><code class="term" id="term-091" role="code" data-code-role="readonly-error" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="错误原文" data-authenticity="原文术语或安全示例">Repository not found</code></td><td>地址、网页状态或当前身份权限不匹配</td><td>核对 URL、账号、私有权限与当前认证，不反复重建远端</td></tr><tr><td><code class="term" id="term-092" role="code" data-code-role="readonly-error" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="错误原文" data-authenticity="原文术语或安全示例">You are in 'detached HEAD' state</code></td><td>当前 HEAD 不依附命名分支</td><td>先看 SHA 与 reflog，创建 rescue 分支后再继续</td></tr><tr><td><code class="term" id="term-093" role="code" data-code-role="readonly-error" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="错误原文" data-authenticity="原文术语或安全示例">fatal: The current branch has no upstream branch</code></td><td>当前命名分支没有跟踪目标</td><td>先记录 origin 与分支，由负责人确认显式 upstream，不盲推</td></tr><tr><td><code class="term" id="term-094" role="code" data-code-role="readonly-error" data-source="本册 v1.1 修订正文" data-language="text" data-purpose="错误原文" data-authenticity="原文术语或安全示例">fatal: Not possible to fast-forward, aborting</code></td><td>本地与远端已经分叉，ff-only 拒绝集成</td><td>停止自动流程，保存两边 HEAD 与 merge base，再选择团队策略</td></tr></tbody></table></div><div class="scroll-hint" aria-hidden="true"></div>
+  <h3 id="errors-push-rejected">push 被拒绝的分支判断</h3>
+  <div class="state-line"><b>fetch first</b><span>远端有本地未包含的提交；先 fetch、检查工作区与 merge base，再决定 ff-only 或停止</span></div>
+  <div class="state-line"><b>non-fast-forward</b><span>目标远端分支不能无冲突快进；不要用强推绕过协作者历史</span></div>
+  <div class="state-line"><b>protected branch</b><span>分支保护或服务端规则拒绝；按平台流程走 PR 与审查，pull 不会绕过保护</span></div>
+  <div class="state-line"><b>pre-receive hook declined</b><span>服务端钩子拒绝；查看仓库规则、文件大小、权限或策略</span></div>
+  <div class="state-line"><b>authentication failed</b><span>凭据、token 权限或账号入口失效；先撤销或轮换再重试</span></div>
+  <h3 id="errors-detached">detached HEAD 与无 upstream</h3>
+  <p>detached HEAD 下可以先看 git status 与 git reflog，再从完整 SHA 建 rescue 分支.无 upstream 时不要直接盲推；先核对 origin 的默认分支、当前命名分支和团队要求，再显式指定目标.</p>
+</section>
+
+<section class="content-section" data-content-group="sources">
+  <h2 class="chapter-start" id="sec-sources">来源与版本</h2>
+  <h3 id="sources-version-baseline">版本与平台边界</h3>
+  <div class="table-scroll" tabindex="0" aria-label="Git 版本与命令边界"><table id="table-version-baseline" style="min-width:720px"><thead><tr><th>对象</th><th>版本</th><th>边界</th></tr></thead><tbody><tr><td>Windows Git</td><td>2.55.0.windows.5</td><td>本任务初审测试基线</td></tr><tr><td>Ubuntu WSL Git</td><td>2.53.0</td><td>Ubuntu 26.04.1 LTS 隔离测试基线</td></tr><tr><td>OpenSSH</td><td>10.2p1</td><td>SSH 探测与隔离测试</td></tr><tr><td>switch／restore</td><td>Git 2.23 起</td><td>更早版本升级或使用经确认的 checkout 等价流程</td></tr></tbody></table></div><div class="scroll-hint" aria-hidden="true"></div>
+  <p>本书命令在以上测试环境中验证.GitHub UI、认证策略、分支保护和平台配额会变化，执行前以链接中的当前官方说明为准.Git 2.23 的 release notes 明确引入 switch 与 restore；旧版本不能把它们当作通用命令.</p>
+  <div class="callout warn">主机指纹、token 权限、PR 界面和 LFS 配额都是动态信息.2026-11-03 的只读来源核对仅证明当时的链接状态，不构成永久承诺.</div>
+  <h3 id="sources-official">官方与权威来源</h3>
+  <ol class="source-list"><li><a href="https://git-scm.com/docs/git-status" target="_blank" rel="noopener noreferrer">Git status</a></li><li><a href="https://git-scm.com/docs/git-add" target="_blank" rel="noopener noreferrer">Git add</a></li><li><a href="https://git-scm.com/docs/git-commit" target="_blank" rel="noopener noreferrer">Git commit</a></li><li><a href="https://git-scm.com/docs/git-restore" target="_blank" rel="noopener noreferrer">Git restore</a></li><li><a href="https://git-scm.com/docs/git-reset" target="_blank" rel="noopener noreferrer">Git reset</a></li><li><a href="https://git-scm.com/docs/git-clean" target="_blank" rel="noopener noreferrer">Git clean</a></li><li><a href="https://git-scm.com/docs/git-rebase" target="_blank" rel="noopener noreferrer">Git rebase</a></li><li><a href="https://git-scm.com/docs/git-reflog" target="_blank" rel="noopener noreferrer">Git reflog</a></li><li><a href="https://git-scm.com/docs/git-push" target="_blank" rel="noopener noreferrer">Git push</a></li><li><a href="https://git-scm.com/docs/gitignore" target="_blank" rel="noopener noreferrer">Git ignore</a></li><li><a href="https://git-scm.com/docs/git-submodule" target="_blank" rel="noopener noreferrer">Git submodule</a></li><li><a href="https://git-lfs.com/" target="_blank" rel="noopener noreferrer">Git LFS</a></li><li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh" target="_blank" rel="noopener noreferrer">GitHub SSH</a></li><li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints" target="_blank" rel="noopener noreferrer">GitHub SSH key fingerprints</a></li><li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener noreferrer">GitHub personal access tokens</a></li><li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener noreferrer">GitHub sensitive data removal</a></li><li><a href="https://docs.github.com/en/pull-requests" target="_blank" rel="noopener noreferrer">GitHub pull requests</a></li><li><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener noreferrer">GitHub large files</a></li><li><a href="https://github.com/git-ecosystem/git-credential-manager" target="_blank" rel="noopener noreferrer">Git Credential Manager</a></li><li><a href="https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.23.0.adoc" target="_blank" rel="noopener noreferrer">Git 2.23 release notes</a></li></ol>
+  <h3 id="sources-cross-book">跨册入口</h3>
+  <ul>
+    <li><a href="01-Linux入门(初版).html#editor-004">01《Linux 入门（初版）》0-04 · 编辑器首次设置</a></li>
+    <li><a href="04-Python入门(初版).html#sec-h3-011">04《Python 入门》1.5 · 变量命名规则</a></li>
+    <li><a href="07-Docker入门(初版).html#sec-h2-003">07《Docker 入门》4-01 · 镜像与容器是什么</a></li>
+    <li><a href="17-关卡总表(初版).html#sec-stage-3">17《关卡总表》阶段 3 · Python 脚本</a></li>
+    <li><a href="01-Linux入门(初版).html#editor-004">0-04 保存、退出与回读完整步骤</a></li>
+  </ul>
+  <h3 id="sources-version-note">文档版本</h3>
+  <p class="note">文档 v1.3 · 输入 v1.2 · input SHA 3EB495C6A49F048A39AA0B9AA2A9B8241E5E06E4DBC986C5DD98269B01E9D596</p>
+</section>
+
+  <aside id="original-inline-map" hidden aria-hidden="true"><span id="original-code-001" data-original-code-index="1" data-original-code-sha256="DE5FD08B933F2B5D626F8667D83B2F0EC7D082A8D064938B1F07DA92FE0A4231"></span><span id="original-code-002" data-original-code-index="2" data-original-code-sha256="1927F72FDCD208F3AEB088F3BF8C9F4FC94BE31494032D28A534356BA942CB0D"></span><span id="original-code-003" data-original-code-index="3" data-original-code-sha256="0E3151390F8442D76064CE103FAD4B85563AF18E1511CC2432948FA84E035134"></span><span id="original-code-004" data-original-code-index="4" data-original-code-sha256="379BC1254CE0412DE4388596CBCD35E5FA17673098F108852DFEE6F74CCAFFC8"></span><span id="original-code-005" data-original-code-index="5" data-original-code-sha256="993C9EB42F6EFA07B7501BE8A0378748D2BB74A61A071F06E7DF25C8951506F2"></span><span id="original-code-006" data-original-code-index="6" data-original-code-sha256="C32F2B1A66F8A79DEADB74F533F3075C60A629DF343B89E8C4477D40FA960BA8"></span><span id="original-code-007" data-original-code-index="7" data-original-code-sha256="B3244C57F1833C0048CF97F0625769390A1EDDA5807F6997734427646D10812C"></span><span id="original-code-008" data-original-code-index="8" data-original-code-sha256="1927F72FDCD208F3AEB088F3BF8C9F4FC94BE31494032D28A534356BA942CB0D"></span><span id="original-code-009" data-original-code-index="9" data-original-code-sha256="09A8B930C8B79E7C313E5E741E1D59C39AE91BC1F10CDEFA68B47BF77519BE57"></span><span id="original-code-010" data-original-code-index="10" data-original-code-sha256="1927F72FDCD208F3AEB088F3BF8C9F4FC94BE31494032D28A534356BA942CB0D"></span><span id="original-code-011" data-original-code-index="11" data-original-code-sha256="1927F72FDCD208F3AEB088F3BF8C9F4FC94BE31494032D28A534356BA942CB0D"></span><span id="original-code-012" data-original-code-index="12" data-original-code-sha256="CA4986D1F7AD6A3D07DB90DFDBE2746D565D818E6BE32654BA103FD62575D87A"></span><span id="original-code-013" data-original-code-index="13" data-original-code-sha256="CA4986D1F7AD6A3D07DB90DFDBE2746D565D818E6BE32654BA103FD62575D87A"></span><span id="original-code-014" data-original-code-index="14" data-original-code-sha256="09FC96082D34C2DFC1295D92073B5EA1DC8EF8DA95F14DFDED011FFB96D3E54B"></span><span id="original-code-015" data-original-code-index="15" data-original-code-sha256="FC0A79798E7D1D03EF2387B9D616DDF4CF8C1A8BEB361372DDEF21EA4C6818F5"></span><span id="original-code-016" data-original-code-index="16" data-original-code-sha256="F7A5936C485E5B92DF267D9C20243B07A7AA2BA25ADE3B0BCAE88EEC83168762"></span><span id="original-code-017" data-original-code-index="17" data-original-code-sha256="77AF778B51ABD4A3C51C5DDD97204A9C3AE614EBCCB75A606C3B6865AED6744E"></span><span id="original-code-018" data-original-code-index="18" data-original-code-sha256="DDD8FA2597FFD76D10567643144728A6780BA897A5289B8B3B3910B72F96B8A4"></span><span id="original-code-019" data-original-code-index="19" data-original-code-sha256="CECE92FB48AADCD9D8367F2D59F45DFD8C94D5CB8A9243213F8C6052720C2B00"></span><span id="original-code-020" data-original-code-index="20" data-original-code-sha256="8A798890FE93817163B10B5F7BD2CA4D25D84C52739A645A889C173EEE7D9D3D"></span><span id="original-code-021" data-original-code-index="21" data-original-code-sha256="0738AF62AD674475BC409C786967E5C4645F60AA2225A436E1D2255212B0E53B"></span><span id="original-code-022" data-original-code-index="22" data-original-code-sha256="6B1912999076D5CE2265E3B711E1706C15B223088B78CEAF9F713F56A8605A6E"></span><span id="original-code-023" data-original-code-index="23" data-original-code-sha256="999F93B75AE54C7E9316C83D0A4218DD326EAA375F527C01657C4482DB927E3E"></span><span id="original-code-024" data-original-code-index="24" data-original-code-sha256="DDD8FA2597FFD76D10567643144728A6780BA897A5289B8B3B3910B72F96B8A4"></span><span id="original-code-025" data-original-code-index="25" data-original-code-sha256="A24F7BF3C615AD233A251863A4ED0DB7F5F286205EA837DADDC21BDCCE35B907"></span><span id="original-code-026" data-original-code-index="26" data-original-code-sha256="C69F268FB43E3B0BD46436177505F548FE105CE296445B5BA5A428F122453429"></span><span id="original-code-027" data-original-code-index="27" data-original-code-sha256="61F51870656028552E7E9168D8A8E598E0322F554B73B23BC4F106868155562A"></span><span id="original-code-028" data-original-code-index="28" data-original-code-sha256="9F0E72F4BD26CA5A954CF99834365FF6F9923456A0E799A13C541FCD0FE28E04"></span><span id="original-code-029" data-original-code-index="29" data-original-code-sha256="06B248749F09855CD7DFA9B1DB6A4D13969E160EA1E5685620250489610D5378"></span><span id="original-code-030" data-original-code-index="30" data-original-code-sha256="3EDE3B7ED745FA650D9BF684E84C49F9F00435BD3CF28981A621BF6BD1630E94"></span><span id="original-code-031" data-original-code-index="31" data-original-code-sha256="81CCA007E115CC298C37AD1A2133E6A2808249FC2F56FEADFF4F45D242F62C79"></span><span id="original-code-032" data-original-code-index="32" data-original-code-sha256="BC37D034BAD564583790A46F19D807ABFE519C5671395FD494D8CCE506C42947"></span><span id="original-code-033" data-original-code-index="33" data-original-code-sha256="DDD8FA2597FFD76D10567643144728A6780BA897A5289B8B3B3910B72F96B8A4"></span><span id="original-code-034" data-original-code-index="34" data-original-code-sha256="7E6ABBE3A4F34D3CE53DE59430F1C85E2E69E4CAD5882E9D9165CC438E6C08C5"></span><span id="original-code-035" data-original-code-index="35" data-original-code-sha256="BC37D034BAD564583790A46F19D807ABFE519C5671395FD494D8CCE506C42947"></span><span id="original-code-036" data-original-code-index="36" data-original-code-sha256="C96885F0A85F64C61B0D76510CA80E4A19BE674E163A73B68A0A3D57F4DC15B6"></span><span id="original-code-037" data-original-code-index="37" data-original-code-sha256="BC37D034BAD564583790A46F19D807ABFE519C5671395FD494D8CCE506C42947"></span><span id="original-code-038" data-original-code-index="38" data-original-code-sha256="21F1884CCDB4D5720ED42E396CFD8AFEF28B74120DC3317984A53B70B46060E2"></span><span id="original-code-039" data-original-code-index="39" data-original-code-sha256="1927F72FDCD208F3AEB088F3BF8C9F4FC94BE31494032D28A534356BA942CB0D"></span><span id="original-code-040" data-original-code-index="40" data-original-code-sha256="BC37D034BAD564583790A46F19D807ABFE519C5671395FD494D8CCE506C42947"></span><span id="original-code-041" data-original-code-index="41" data-original-code-sha256="C96885F0A85F64C61B0D76510CA80E4A19BE674E163A73B68A0A3D57F4DC15B6"></span><span id="original-code-042" data-original-code-index="42" data-original-code-sha256="C32F2B1A66F8A79DEADB74F533F3075C60A629DF343B89E8C4477D40FA960BA8"></span><span id="original-code-043" data-original-code-index="43" data-original-code-sha256="FC320CDF5F3746A63739E20B8ED1060EBCFD83FE0FD349ED0CA6DA00D3648B45"></span><span id="original-code-044" data-original-code-index="44" data-original-code-sha256="BC37D034BAD564583790A46F19D807ABFE519C5671395FD494D8CCE506C42947"></span><span id="original-code-045" data-original-code-index="45" data-original-code-sha256="E9CBB0224C4A3D23A6019BA557E0CD568C1AD5E1582FF1E335FB7D99B7A1055D"></span><span id="original-code-046" data-original-code-index="46" data-original-code-sha256="C96885F0A85F64C61B0D76510CA80E4A19BE674E163A73B68A0A3D57F4DC15B6"></span><span id="original-code-047" data-original-code-index="47" data-original-code-sha256="3C9A1E250F595356A56318CBD201DBA39B1566EA137FD479A98419C2481FC63A"></span><span id="original-code-048" data-original-code-index="48" data-original-code-sha256="942F51AA427BF497A1022688B95B34BCEEB71B00DAA2D2E253315CC2763CCDAF"></span><span id="original-code-049" data-original-code-index="49" data-original-code-sha256="B514C0072FAD8BF9BD626A22247DE932B934DBFCCEAADE5AC111BF6EC5049006"></span><span id="original-code-050" data-original-code-index="50" data-original-code-sha256="8AF54AEDB9B27614DD63A82C8A7A37F29253ECEDA97F1C8E7EFBFB78944BF952"></span><span id="original-code-051" data-original-code-index="51" data-original-code-sha256="B84A8EBC0850C5BE53336A0AEB7CC179B44C1E839DB9B4C5D9489A25523AD598"></span><span id="original-code-052" data-original-code-index="52" data-original-code-sha256="BC37D034BAD564583790A46F19D807ABFE519C5671395FD494D8CCE506C42947"></span><span id="original-code-053" data-original-code-index="53" data-original-code-sha256="9A76B440A0DB5FFD45F655871FE955A3F7A2DE2506333E71709D0667CF697865"></span><span id="original-code-054" data-original-code-index="54" data-original-code-sha256="DDD8FA2597FFD76D10567643144728A6780BA897A5289B8B3B3910B72F96B8A4"></span><span id="original-code-055" data-original-code-index="55" data-original-code-sha256="ED15A485DA70A255CDB81170DD1C38884DA4D98630E3ADAA1B7899B5F027F49D"></span><span id="original-code-056" data-original-code-index="56" data-original-code-sha256="4A0813B52F35E9039B8B269F4E35FC6A4FD480AE2F19107F756A25404DCEDF30"></span><span id="original-code-057" data-original-code-index="57" data-original-code-sha256="B8E0F0F731A72D6B0B7B15234AFCB4EFDEB1B677DC571D195BED7203E1D5ACE5"></span><span id="original-code-058" data-original-code-index="58" data-original-code-sha256="30598955B289FFE725D5A23B9D1E60BEB0B4F7BE0AD3B257261495E95AF9D364"></span><span id="original-code-059" data-original-code-index="59" data-original-code-sha256="E0F940B14C807E2F102F4123CBD937F8B82E86C9AADDBCBEB0882D94756B03CA"></span><span id="original-code-060" data-original-code-index="60" data-original-code-sha256="AF2D947C0B1CB925D8C5864AFE86F519D442580C3BAEA631508E46D69D232A84"></span><span id="original-code-061" data-original-code-index="61" data-original-code-sha256="C687721B107F8DA3D8A1494D1E1F659E60BAF3326F62472CABF2835F69D3F263"></span><span id="original-code-062" data-original-code-index="62" data-original-code-sha256="15100A204D8602D08B81BEB1E60F2615F0EF440D0E52EE7F489F1E38AA37F25C"></span><span id="original-code-063" data-original-code-index="63" data-original-code-sha256="1927F72FDCD208F3AEB088F3BF8C9F4FC94BE31494032D28A534356BA942CB0D"></span><span id="original-code-064" data-original-code-index="64" data-original-code-sha256="F9CB6A309DAF19167F05DCD4FAB720FAD1CD397C0E75481C4AE278DD8A83D9C7"></span><span id="original-code-065" data-original-code-index="65" data-original-code-sha256="E846100BB55D58AE88ABBFDFFBAF5092E144C10AA512DA38D1E60215F6BB46AC"></span><span id="original-code-066" data-original-code-index="66" data-original-code-sha256="F464E280F0040CF09841F0091E0F993AAE9610D8C9E9C56BCED762C7AC93A6F8"></span><span id="original-code-067" data-original-code-index="67" data-original-code-sha256="08DE70FA88050693696D82CE0988FC901E87EA935A28E2054A722C97E8C85D16"></span><span id="original-code-068" data-original-code-index="68" data-original-code-sha256="FAB5E69AFF4CC0F3366A863A62DE3774EBFA1EC4618C80C5612E2FD63AB637B2"></span><span id="original-code-069" data-original-code-index="69" data-original-code-sha256="C82E933D7B3C0037C6E3E93B48E1C50DAAB6AA9829E1F9C1FDB3A8DADA119F71"></span><span id="original-code-070" data-original-code-index="70" data-original-code-sha256="C5768F3FC1750F2B9073CC385F079388C8FA26106906024F1130E9E491FF7D51"></span><span id="original-code-071" data-original-code-index="71" data-original-code-sha256="AF6AD7FCCF0729138757FF7639C3EA8BAE793FE5A4113C478D4C99A880F60475"></span><span id="original-code-072" data-original-code-index="72" data-original-code-sha256="4D5136CE648D45DD2F32CDD81C1A43BA8D37F8E90C0045E6A9E6F3DD5B438E53"></span><span id="original-code-073" data-original-code-index="73" data-original-code-sha256="E62B04AADF39DF1A47B771265E4AE5C452DF3F1903D5C263AB00F088E86102F6"></span><span id="original-code-074" data-original-code-index="74" data-original-code-sha256="C96885F0A85F64C61B0D76510CA80E4A19BE674E163A73B68A0A3D57F4DC15B6"></span><span id="original-code-075" data-original-code-index="75" data-original-code-sha256="581ACD16E1CB63260CBF7AC481486247C9F40FE85E50AB1817D4EEC1026739FE"></span><span id="original-code-076" data-original-code-index="76" data-original-code-sha256="0E3151390F8442D76064CE103FAD4B85563AF18E1511CC2432948FA84E035134"></span><span id="original-code-077" data-original-code-index="77" data-original-code-sha256="D88061C3D8B494E631A6B68EC38F5189070DD80C04476D93D1F4CC29F0EED847"></span><span id="original-code-078" data-original-code-index="78" data-original-code-sha256="2851BC53EE4349974D8B6F4457EEFBC48FBAB2A6741826C60D73E9C40CD16EBA"></span><span id="original-code-079" data-original-code-index="79" data-original-code-sha256="39CA44753AA6C2239B2C54CCDC227E9976E504FDB94A38D726D34BDD9CE159B6"></span><span id="original-code-080" data-original-code-index="80" data-original-code-sha256="B3244C57F1833C0048CF97F0625769390A1EDDA5807F6997734427646D10812C"></span><span id="original-code-081" data-original-code-index="81" data-original-code-sha256="819204CD65A2FC8964029EE072D4D54F522598932C8DCE89A492D9DD8FA3E612"></span><span id="original-code-082" data-original-code-index="82" data-original-code-sha256="3EF0C7010C86231FB9DB4E63B4DF56FD95990B0D0159CBE0B2FDFCC2074FC63F"></span><span id="original-code-083" data-original-code-index="83" data-original-code-sha256="DDD8FA2597FFD76D10567643144728A6780BA897A5289B8B3B3910B72F96B8A4"></span><span id="original-code-084" data-original-code-index="84" data-original-code-sha256="144ADAB91B9761942951128ADE9F352162CFBA3D267A85770D0259A0C4EE04D6"></span><span id="original-code-085" data-original-code-index="85" data-original-code-sha256="7E5F6D24EEA282D0B832634F98F8ED6FFEC849C7CEA8183E289624379F5BEBA0"></span><span id="original-code-086" data-original-code-index="86" data-original-code-sha256="AC7FA455A233C063AE3F559494C4932F97E5F6EEED71CD94EB7202BF03865679"></span><span id="original-code-087" data-original-code-index="87" data-original-code-sha256="DDD8FA2597FFD76D10567643144728A6780BA897A5289B8B3B3910B72F96B8A4"></span><span id="original-code-088" data-original-code-index="88" data-original-code-sha256="39C50BC0E7A53429FD6DF187787901DF4C0C05E37DA574BB5F4097AD89E91AA4"></span><span id="original-code-089" data-original-code-index="89" data-original-code-sha256="344B095EA6C05F5AC47D76F8F6E00331822BE698118E0798E125B81E1D8E9337"></span><span id="original-code-090" data-original-code-index="90" data-original-code-sha256="C1EEC3AA09DBB56AA3D54B470C277F937DDF26D943FED9B59AF355AB3EBFEDD8"></span><span id="original-code-091" data-original-code-index="91" data-original-code-sha256="1927F72FDCD208F3AEB088F3BF8C9F4FC94BE31494032D28A534356BA942CB0D"></span><span id="original-code-092" data-original-code-index="92" data-original-code-sha256="BC37D034BAD564583790A46F19D807ABFE519C5671395FD494D8CCE506C42947"></span><span id="original-code-093" data-original-code-index="93" data-original-code-sha256="ABF416FAACD4D78540A8DD6179B8EE4C638A8C9A0EFA35303072BB34DA7A8435"></span><span id="original-code-094" data-original-code-index="94" data-original-code-sha256="131C7A076F56BB1CCAFE223E878B0F61C948BE6193C50456CAD70AE1D019E143"></span><span id="original-code-095" data-original-code-index="95" data-original-code-sha256="C32F2B1A66F8A79DEADB74F533F3075C60A629DF343B89E8C4477D40FA960BA8"></span><span id="original-code-096" data-original-code-index="96" data-original-code-sha256="FA49F27A361B25F9C5004A5BDD465912EE1CA6F9B075F7390857361A3411FBA3"></span><span id="original-code-097" data-original-code-index="97" data-original-code-sha256="70724B362D2434EA933467D75CD0C79672307B8378F7499AC8D928ADAF721EB2"></span><span id="original-code-098" data-original-code-index="98" data-original-code-sha256="FA7B080F3E54DEA088785FCBAAFA358E199E4AE018CC2C559CDBBBDB5B7B4900"></span><span id="original-code-099" data-original-code-index="99" data-original-code-sha256="A9FBC0572E99A6A16533CAB45A97F0F57B73228B54FF6C80DE11A8F6C970A6BC"></span></aside>
+</main>
+<script>
+(() => {
+  "use strict";
+  const input = document.getElementById("git-search");
+  const clear = document.getElementById("git-search-clear");
+  const status = document.getElementById("git-search-status");
+  const results = document.getElementById("git-search-results");
+  const alphaButtons = [...document.querySelectorAll(".alpha-filter")];
+  const categoryButtons = [...document.querySelectorAll("[data-category-filter]")];
+  const entries = [...document.querySelectorAll("[data-search-entry]")];
+  let activeLetter = "ALL";
+  let activeCategory = "ALL";
+
+  function normalize(value) {
+    return (value || "").normalize("NFKC").toLocaleLowerCase("zh-CN");
+  }
+
+  function render() {
+    const query = normalize(input.value.trim());
+    const matches = entries.filter((entry) => {
+      const letterOk = activeLetter === "ALL" || entry.dataset.letter === activeLetter;
+      const categoryOk = activeCategory === "ALL"
+        || entry.dataset.category === activeCategory;
+      const queryOk = !query || normalize(entry.dataset.search).includes(query);
+      return letterOk && categoryOk && queryOk;
+    });
+    results.replaceChildren();
+    for (const entry of matches) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `#${entry.id}`;
+      link.textContent = entry.dataset.label || entry.id;
+      item.append(link);
+      results.append(item);
+    }
+    if (matches.length) {
+      status.textContent = `显示 ${matches.length} / ${entries.length} 条本地条目`;
+    } else {
+      status.textContent = "没有匹配项，请清除条件或换一个关键词";
+    }
+  }
+
+  input.addEventListener("input", render);
+  clear.addEventListener("click", () => {
+    input.value = "";
+    activeLetter = "ALL";
+    activeCategory = "ALL";
+    alphaButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", button.dataset.alphaLetter === "ALL" ? "true" : "false");
+    });
+    categoryButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", button.dataset.categoryFilter === "ALL" ? "true" : "false");
+    });
+    render();
+    input.focus();
+  });
+  alphaButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeLetter = button.dataset.alphaLetter;
+      alphaButtons.forEach((item) => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+      render();
+    });
+  });
+  categoryButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.categoryFilter;
+      categoryButtons.forEach((item) => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+      render();
+    });
+  });
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".copy-button[data-copy-target]");
+    if (!button) return;
+    const target = document.getElementById(button.dataset.copyTarget);
+    if (!target) return;
+    const payload = target.dataset.copyText || "";
+    if (!payload) return;
+    try {
+      await navigator.clipboard.writeText(payload);
+      button.textContent = "已复制";
+      button.classList.add("is-copied");
+      window.setTimeout(() => {
+        button.textContent = "复制";
+        button.classList.remove("is-copied");
+      }, 1200);
+    } catch (error) {
+      button.textContent = "复制失败";
+    }
+  });
+
+  function updateHint(element, textElement) {
+    const horizontal = element.scrollWidth > element.clientWidth + 1;
+    const vertical = element.scrollHeight > element.clientHeight + 1;
+    const visible = horizontal || vertical;
+    const words = [];
+    if (horizontal) words.push("横向");
+    if (vertical) words.push("纵向");
+    textElement.textContent = visible ? `内容可${words.join("、")}滚动` : "";
+    textElement.classList.toggle("is-visible", visible);
+    textElement.setAttribute("aria-hidden", visible ? "false" : "true");
+  }
+
+  function updateScrollHints() {
+    document.querySelectorAll(".table-scroll").forEach((scroller) => {
+      updateHint(scroller, scroller.nextElementSibling);
+    });
+    document.querySelectorAll(".code-card").forEach((card) => {
+      const pre = card.querySelector("pre");
+      if (pre) updateHint(pre, card.nextElementSibling);
+    });
+  }
+
+  window.addEventListener("load", updateScrollHints);
+  window.addEventListener("resize", updateScrollHints);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateScrollHints);
+  requestAnimationFrame(updateScrollHints);
+  render();
+})();
+</script>
+</body>
+</html>

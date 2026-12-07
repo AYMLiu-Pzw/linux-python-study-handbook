@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-document-version="v1.2">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="document-version" content="v1.2">
+<meta name="input-sha256" content="28899874D38A560E78FAC3F6641A5E9F6719339F2AB2F8185F20AA03A87F9E94">
+<meta name="description" content="K8s 入门教科书：Pod、Deployment、Service、排错、自愈与资源调度.">
+<title>K8s 入门·教科书版 v1.2</title>
+<style>
+:root{--red:#b4161b;--ink:#1f2a35;--muted:#5d6b78;--line:#d8dde3;--paper:#fff;--soft:#f7f8fa}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f2;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:11pt;line-height:1.55}
+h1,h2,h3,p,ol,ul,table,pre{margin-top:0}
+p{margin:5px 0;overflow-wrap:anywhere}
+h1{color:var(--red);font-size:22pt;margin:0 0 8px}
+h2{background:var(--red);color:#fff;font-size:15pt;padding:6px 11px;border-radius:4px;margin:18px 0 9px}
+h3{color:var(--red);font-size:12pt;border-left:4px solid var(--red);padding-left:7px;margin:14px 0 6px}
+.code{font-family:Consolas,"Courier New",monospace;font-size:10pt;background:#eef1f4;padding:0 3px;border-radius:2px}
+.note{color:var(--muted);font-size:9.5pt}
+.box{border:1.5px solid var(--red);border-radius:5px;padding:8px 11px;margin:9px 0;background:#fffafa}
+.rule{border-left:4px solid #b45309;background:#fffbe6;padding:7px 10px;margin:8px 0}
+.network-note{border-left:4px solid #28608d;background:#eef6fb;padding:7px 10px;margin:8px 0}
+.stage-card{border:2px solid var(--red);background:#fffafa;border-radius:5px;padding:9px 11px;margin:10px 0}
+.book-front{max-width:210mm;margin:0 auto 10mm;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.12);padding:20mm 16mm;min-height:240mm;page-break-after:always;break-after:page}
+.book-cover{border-top:9mm solid var(--red);background:linear-gradient(135deg,rgba(180,22,27,.08),transparent 48%),#fff}
+.cover-series{color:#7a0e12;font-weight:bold;letter-spacing:.08em}
+.cover-rule{width:34mm;height:2.2mm;background:var(--red);margin:10mm 0 17mm}
+.cover-number{font-family:Georgia,serif;font-size:88pt;font-weight:bold;line-height:.9;color:rgba(180,22,27,.18)}
+.cover-title,.front-title{font-size:34pt;font-weight:bold;color:#17222d;margin-top:8mm}
+.cover-subtitle,.front-subtitle{font-size:15pt;color:#5d6b78;margin-top:5mm}
+.cover-bottom,.front-foot{display:flex;justify-content:space-between;margin-top:45mm;color:#7a0e12;font-weight:bold}
+.contents-title{font-size:24pt;color:var(--red);font-weight:bold;margin-bottom:8mm}
+.front-toc-list{list-style:none;padding:0}
+.front-toc-list li{border-bottom:1px dotted #ccd2d8;padding:4px 0;overflow-wrap:anywhere}
+.front-toc-list a{color:var(--ink);text-decoration:none}
+main{max-width:1120px;margin:0 auto;background:#fff;padding:12mm 15mm 18mm;box-shadow:0 2px 18px rgba(0,0,0,.10)}
+.input-guide{border:1px solid #b9c4ce;background:var(--soft);padding:9px 11px;border-radius:5px;margin:10px 0}
+.table-scroll{overflow-x:auto;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}
+th{background:var(--red);color:#fff;text-align:left;padding:4px 6px}
+td{border:1px solid #ccd2d8;padding:3px 6px;vertical-align:top}
+.code-card{border:1px solid #ccd2d8;border-radius:5px;margin:9px 0;overflow:hidden;background:#fff}
+.code-toolbar{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#edf0f3;padding:5px 7px;overflow-wrap:anywhere}
+.code-label{font-size:9.3pt;font-weight:bold}
+.read-only{font-size:8.5pt;color:var(--muted)}
+.copy-button{border:1px solid #9da8b3;background:#fff;border-radius:3px;padding:2px 7px;white-space:nowrap;cursor:pointer}
+.copy-button:focus-visible,pre:focus-visible{outline:2px solid #28608d;outline-offset:2px}
+pre{margin:0;padding:8px 9px;overflow-x:auto;background:#f7f8fa;font-family:Consolas,"Courier New",monospace;font-size:9.3pt;line-height:1.38;white-space:pre}
+.output-card pre{background:#fffef7}
+.mobile-scroll-hint{display:none;color:#8a4b08;font-size:9pt;margin:-2px 0 8px}
+.mobile-scroll-hint.is-visible{display:block}
+@media(max-width:600px){
+  body{font-size:10.5pt}
+  .book-front{min-height:0;padding:22mm 12mm 18mm;margin-bottom:0}
+  .cover-number{font-size:70pt}
+  .cover-title,.front-title{font-size:27pt}
+  .cover-bottom,.front-foot{display:none}
+  main{padding:8mm 5mm}
+  pre{font-size:9pt}
+}
+@media print{
+  @page{size:A4 portrait;margin:7mm}
+  body{background:#fff;font-size:9.35pt;line-height:1.25}
+  .book-front{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+  main{max-width:none;padding:0;margin:0;box-shadow:none}
+  h2.chapter-start{break-before:page!important;page-break-before:always!important}
+  h2,h3,.code-toolbar{break-after:avoid;page-break-after:avoid}
+  h3{break-before:auto!important;page-break-before:auto!important}
+  .box,.rule,.network-note,.input-guide,.table-scroll table,.stage-card{break-inside:avoid;page-break-inside:avoid}
+  .code-card{break-inside:auto!important;page-break-inside:auto!important}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+  .copy-button,.mobile-scroll-hint{display:none!important}
+  .table-scroll{display:block;overflow:visible}
+  .table-scroll table{display:table;width:100%;min-width:0}
+  thead{display:table-header-group}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<section class="book-front book-cover" data-frontmatter="cover" aria-label="封面">
+  <div class="cover-series">九阶 · Linux 与 Python 自学资料</div>
+  <div class="cover-rule"></div>
+  <div class="cover-number">09</div>
+  <div class="cover-title">K8s 入门</div>
+  <div class="cover-subtitle">从 Pod 到可观察、可恢复的部署</div>
+  <div class="cover-bottom"><span>教科书</span><span>v1.2</span></div>
+</section>
+<section class="book-front" data-frontmatter="title" aria-label="书名页">
+  <div class="cover-series">九阶 · Linux 与 Python 自学资料</div>
+  <div class="front-title">K8s 入门</div>
+  <div class="front-subtitle">从 Pod 到可观察、可恢复的部署</div>
+  <table class="front-meta"><tbody>
+    <tr><th>资料类型</th><td>教科书</td></tr>
+    <tr><th>适用路线</th><td>完成《08-监控入门》阶段 5 后继续</td></tr>
+    <tr><th>正文范围</th><td>6-01～6-08 与阶段 6 学习总结</td></tr>
+    <tr><th>实验环境</th><td>Kubernetes 沙箱或已有 k3s 集群，固定客户端与镜像版本在环境卡记录</td></tr>
+  </tbody></table>
+</section>
+<section class="book-front" data-frontmatter="contents" aria-labelledby="book-contents-title">
+  <div class="contents-title" id="book-contents-title">阅读导航</div>
+  <ol class="front-toc-list">
+    <li><a href="#sec-h2-001">6-01 安全进入 Kubernetes 与 kubectl</a></li>
+    <li><a href="#sec-h2-002">6-02 部署第一个应用：Deployment + Service</a></li>
+    <li><a href="#sec-h2-003">6-03 三只眼：get / describe / logs</a></li>
+    <li><a href="#sec-h2-004">6-04 进入容器与存储边界</a></li>
+    <li><a href="#sec-h2-005">6-05 自愈：删掉 Pod 看控制器重建</a></li>
+    <li><a href="#sec-h2-006">6-06 镜像拉取失败与四类状态证据</a></li>
+    <li><a href="#sec-h2-007">6-07 requests、limits 与调度</a></li>
+    <li><a href="#sec-h2-008">6-08 阶段 6 学习总结与精确清理</a></li>
+  </ol>
+</section>
+<main>
+<h1>09 · K8s 入门</h1>
+<p class="note">本册保持 6-01～6-08 教科书主线.先完成《08-监控入门》阶段 5 的“采集→查询→看板→告警→自动化”闭环.</p>
+<div class="box"><b>能力目标</b>：在唯一 context 与唯一 namespace 内运行 Deployment、Service、Pod 排错、自愈、镜像失败、调度失败与精确清理；所有修改命令保存 rc、stdout 和 stderr.</div>
+<div class="input-guide" id="input-guide" data-input-guide="v1.2">
+<p><b>唯一输入约定</b>：终端输入不含 <span class="code">$</span>、<span class="code">&gt;</span>、示例输出和旁白.浏览器操作不在终端执行；YAML 与脚本使用独立文件块.输出块只读，样例值不要求逐字一致.</p>
+</div>
+<div class="network-note"><b>环境卡</b>：必需 Kubernetes 集群、<span class="code">kubectl</span>、<span class="code">curl</span>、<span class="code">python3</span>、终端与浏览器；路线 B 另需 <span class="code">vim</span>.Killercoda 页面、镜像 registry 和终端网络是外部依赖.<span class="code">kind</span>／<span class="code">minikube</span>／<span class="code">Helm</span> 在本册路线中为 <span class="code">N/A</span>.固定镜像为本册实际验证的 <span class="code">nginx:1.31.6-alpine</span> 与 <span class="code">busybox:1.36.1</span>.</div>
+<div class="rule"><b>安全边界</b>：只操作本轮新建且带 <span class="code">course=k8s09</span> 标签的 namespace.无法证明 context、权限或对象归属时记录 <span class="code">ENV_BLOCKED</span>，不把示例写进共享集群的 <span class="code">default</span>.</div>
+<h2 id="sec-h2-001" class="chapter-start">6-01 安全进入 Kubernetes 与 kubectl</h2>
+<p><b>先认清操作对象</b>：context 决定连接哪个集群，namespace 决定同一集群里的隔离边界.kubectl 默认 namespace 常是 <span class="code">default</span>，但 context 名为 <span class="code">default</span> 并不等于 namespace 也是 default.本册先只读记录环境，再创建唯一 namespace.</p>
+<h3 id="sec-h3-001">浏览器入口与外部依赖</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">浏览器操作 · 打开 Kubernetes 沙箱</span><button class="copy-button" type="button" data-copy-target="code-sandbox-open">复制输入</button></div>
+  <pre id="code-sandbox-open" data-code-role="browser" data-code-language="text" data-code-label="浏览器操作 · 打开 Kubernetes 沙箱" data-code-file="killercoda-entry.steps" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox">打开 https://killercoda.com/playgrounds
+选择 Kubernetes 场景，不要选择 Docker 场景
+打开终端后，先运行下一块“只读环境检查”
+
+如果使用已有 k3s：仍然先只读检查 context、权限和 namespace
+如果浏览器、沙箱或集群不可达：记录 ENV_BLOCKED，不把示例贴进其他集群的 default</pre>
+</div>
+<p class="note"><b>外部依赖</b>：Killercoda 页面依赖外部站点和沙箱网络.已有 k3s 读者可以跳过页面，但必须完成同一组只读检查.</p>
+<h3 id="sec-h3-002">只读环境检查</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · context／服务端／节点／权限只读检查</span><button class="copy-button" type="button" data-copy-target="code-cluster-preflight">复制输入</button></div>
+  <pre id="code-cluster-preflight" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · context／服务端／节点／权限只读检查" data-code-file="k8s-preflight.sh" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox">set -euo pipefail
+for tool in kubectl curl python3; do
+  command -v "$tool" &gt;/dev/null 2&gt;&amp;1 || { echo "缺少命令：$tool" &gt;&amp;2; exit 1; }
+done
+CONTEXT="$(kubectl config current-context)" || exit 1
+SERVER="$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" || exit 1
+[ -n "$CONTEXT" ] &amp;&amp; [ -n "$SERVER" ] || { echo "context 或 server 为空" &gt;&amp;2; exit 1; }
+KC=(kubectl --context "$CONTEXT")
+"${KC[@]}" version --client -o yaml || exit 1
+"${KC[@]}" cluster-info || exit 1
+"${KC[@]}" get nodes -o wide || exit 1
+namespace_auth="$("${KC[@]}" auth can-i create namespaces)" || exit 1
+deploy_auth="$("${KC[@]}" auth can-i create deployments)" || exit 1
+service_auth="$("${KC[@]}" auth can-i create services)" || exit 1
+echo "NAMESPACE_CREATE=$namespace_auth DEPLOYMENT_CREATE=$deploy_auth SERVICE_CREATE=$service_auth"
+[ "$namespace_auth" = yes ] &amp;&amp; [ "$deploy_auth" = yes ] &amp;&amp; [ "$service_auth" = yes ] \
+  || { echo "权限不足：记录 ENV_BLOCKED" &gt;&amp;2; exit 1; }
+"${KC[@]}" get namespace || exit 1
+printf 'CONTEXT=%s\nSERVER=%s\n' "$CONTEXT" "$SERVER"</pre>
+</div>
+<h3 id="sec-h3-003">命名空间与实际版本</h3>
+<p>沙箱示例版本可能变化.环境卡以本块现场输出为准；本册实测为 <span class="code">kubectl v1.31.0+k3s1</span>、单节点 Ready、context <span class="code">default</span>.这是测试快照，不承诺未来沙箱仍相同.</p>
+<p><b>namespace 的位置</b>：集群里可有 namespace，namespace 里再放 Deployment、Service、Pod.不同 namespace 中可存在同名对象，因此命令必须带 <span class="code">-n "$NS"</span>.</p>
+<h3 id="sec-h3-004">创建唯一 namespace 与 course state</h3>
+<p class="note">下面的脚本先采样其他 namespace、默认 namespace、CRD 和固定集群级资源，再创建本次唯一 namespace.所有采样失败都会在任何对象修改前停止.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 唯一 RUN_ID、namespace、基线与 state</span><button class="copy-button" type="button" data-copy-target="code-state-create">复制输入</button></div>
+  <pre id="code-state-create" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 唯一 RUN_ID、namespace、基线与 state" data-code-file="create-k8s-state.sh" tabindex="0">set -euo pipefail
+K8S_ROOT="$HOME/lab/k8s09"
+ACTIVE_STATE="$K8S_ROOT/active.state"
+for managed_dir in "$HOME/lab" "$K8S_ROOT" "$K8S_ROOT/runs"; do
+  mkdir -p -- "$managed_dir" || exit 1
+  test -d "$managed_dir" &amp;&amp; test ! -L "$managed_dir" \
+    || { echo "受管目录类型异常：$managed_dir" &gt;&amp;2; exit 1; }
+  [ "$(realpath -e "$managed_dir")" = "$managed_dir" ] \
+    || { echo "受管目录 realpath 不符：$managed_dir" &gt;&amp;2; exit 1; }
+done
+if [ -L "$ACTIVE_STATE" ] || { [ -e "$ACTIVE_STATE" ] &amp;&amp; [ ! -f "$ACTIVE_STATE" ]; }; then
+  echo "active.state 类型异常：停止，不修改集群" &gt;&amp;2
+  exit 1
+fi
+[ ! -f "$ACTIVE_STATE" ] || { echo "已有 09 state：先恢复或清理" &gt;&amp;2; exit 1; }
+CONTEXT="$(kubectl config current-context)" || exit 1
+KC=(kubectl --context "$CONTEXT")
+existing_course_ns="$("${KC[@]}" get ns -l course=k8s09 -o name)" \
+  || { echo "course namespace 查询失败" &gt;&amp;2; exit 1; }
+[ -z "$existing_course_ns" ] || {
+  echo "发现旧 course namespace：$existing_course_ns" &gt;&amp;2
+  echo "先人工核对并完成旧实验清理" &gt;&amp;2
+  exit 1
+}
+SERVER="$(kubectl --context "$CONTEXT" config view --minify -o jsonpath='{.clusters[0].cluster.server}')" || exit 1
+namespace_auth="$("${KC[@]}" auth can-i create namespaces)" || exit 1
+[ "$namespace_auth" = yes ] || { echo "无 namespace 创建权限：ENV_BLOCKED" &gt;&amp;2; exit 1; }
+run_stamp="$(date +%Y%m%d%H%M%S%N)-$$"
+RUN_ID="$run_stamp"
+NS="k8s09-$RUN_ID"
+WORK_DIR="$K8S_ROOT/runs/k8s09-$RUN_ID"
+mkdir -- "$WORK_DIR" || exit 1
+printf '# textbook-course-dir: k8s09\nPATH=%s\n' "$WORK_DIR" &gt; "$WORK_DIR/.course-owner"
+"${KC[@]}" get ns -o name | sort &gt; "$WORK_DIR/baseline.namespaces.txt" \
+  || { echo "namespace 基线失败" &gt;&amp;2; exit 1; }
+"${KC[@]}" get all -n default -o name | sort &gt; "$WORK_DIR/baseline.default.txt" \
+  || { echo "default 对象基线失败" &gt;&amp;2; exit 1; }
+"${KC[@]}" get crd -o name | sort &gt; "$WORK_DIR/baseline.crds.txt" \
+  || { echo "CRD 基线失败" &gt;&amp;2; exit 1; }
+{
+  "${KC[@]}" get nodes -o name
+  "${KC[@]}" get clusterroles -o name
+  "${KC[@]}" get clusterrolebindings -o name
+  "${KC[@]}" get storageclasses -o name
+  "${KC[@]}" get priorityclasses -o name
+  "${KC[@]}" get ingressclasses -o name
+  "${KC[@]}" get apiservices -o name
+} | sort &gt; "$WORK_DIR/baseline.cluster.txt" || {
+  echo "集群级对象基线失败" &gt;&amp;2
+  exit 1
+}
+if "${KC[@]}" get ns "$NS" &gt;/dev/null 2&gt;&amp;1; then
+  echo "随机 namespace 已存在：停止" &gt;&amp;2
+  exit 1
+else
+  ns_rc=$?
+  [ "$ns_rc" -eq 1 ] || { echo "namespace 冲突查询异常 rc=$ns_rc" &gt;&amp;2; exit 1; }
+fi
+"${KC[@]}" create namespace "$NS" &gt; "$WORK_DIR/namespace-create.stdout" \
+  2&gt; "$WORK_DIR/namespace-create.stderr" || {
+  cat "$WORK_DIR/namespace-create.stderr" &gt;&amp;2
+  echo "namespace 创建失败" &gt;&amp;2
+  exit 1
+}
+"${KC[@]}" label namespace "$NS" course=k8s09 run-id="$RUN_ID" \
+  app.kubernetes.io/part-of=linux-python-course --overwrite=false &gt;/dev/null || {
+  echo "namespace 标签失败：检查 $NS" &gt;&amp;2
+  exit 1
+}
+NS_UID="$("${KC[@]}" get ns "$NS" -o jsonpath='{.metadata.uid}')" || exit 1
+[ -n "$NS_UID" ] || { echo "namespace UID 为空" &gt;&amp;2; exit 1; }
+cat &gt; "$WORK_DIR/project.env" &lt;&lt;EOF
+K8S_CONTEXT=$CONTEXT
+K8S_SERVER=$SERVER
+RUN_ID=$RUN_ID
+NS=$NS
+WORK_DIR=$WORK_DIR
+NAMESPACE_UID=$NS_UID
+EOF
+active_tmp="$(mktemp "$K8S_ROOT/.active.XXXXXX")"
+cat &gt; "$active_tmp" &lt;&lt;EOF
+MARKER=k8s09-active-v11
+CONTEXT=$CONTEXT
+SERVER=$SERVER
+RUN_ID=$RUN_ID
+NS=$NS
+WORK_DIR=$WORK_DIR
+NAMESPACE_UID=$NS_UID
+EOF
+chmod 0600 "$active_tmp"
+mv -- "$active_tmp" "$ACTIVE_STATE"
+printf 'CONTEXT=%s\nNS=%s\nRUN_ID=%s\nNAMESPACE_UID=%s\n' "$CONTEXT" "$NS" "$RUN_ID" "$NS_UID"
+printf 'k8s state created\n'</pre>
+</div>
+<h2 id="sec-h2-002" class="chapter-start">6-02 部署第一个应用：Deployment + Service</h2>
+<p><b>两条路线只选一条</b>：路线 A 运行自包含脚本，适合快速复现；路线 B 先用 Vim 保存 <span class="code">web.yaml</span>，再运行 apply 块.两条路线都只操作本轮的 <span class="code">NS</span>.</p>
+<div class="network-note">网络依赖：首次运行可能从 registry 拉取 <span class="code">nginx:1.31.6-alpine</span>.拉取失败时记录 <span class="code">Failed to pull image</span>、registry 原文与 rc，不用旧缓存冒充本次外部拉取.</div>
+<h3 id="sec-h3-005">路线 A：自包含脚本</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 自包含创建并验证 web（无需拼块）</span><button class="copy-button" type="button" data-copy-target="code-self-contained-setup">复制输入</button></div>
+  <pre id="code-self-contained-setup" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 自包含创建并验证 web（无需拼块）" data-code-file="setup-web-self-contained.sh" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox">set -euo pipefail
+K8S_ROOT="$HOME/lab/k8s09"
+ACTIVE_STATE="$K8S_ROOT/active.state"
+test -f "$ACTIVE_STATE" &amp;&amp; test ! -L "$ACTIVE_STATE" || { echo "缺少有效 state" &gt;&amp;2; exit 1; }
+RUN_ID="$(sed -n 's/^RUN_ID=//p' "$ACTIVE_STATE")"
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+SERVER="$(sed -n 's/^SERVER=//p' "$ACTIVE_STATE")"
+WORK_DIR="$(sed -n 's/^WORK_DIR=//p' "$ACTIVE_STATE")"
+NS_UID="$(sed -n 's/^NAMESPACE_UID=//p' "$ACTIVE_STATE")"
+[ -n "$RUN_ID$NS$CONTEXT$WORK_DIR$NS_UID" ] || { echo "state 字段缺失" &gt;&amp;2; exit 1; }
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || { echo "context 已变化" &gt;&amp;2; exit 1; }
+current_server="$(kubectl --context "$CONTEXT" config view --minify -o jsonpath='{.clusters[0].cluster.server}')"
+[ "$current_server" = "$SERVER" ] || { echo "API Server 已变化" &gt;&amp;2; exit 1; }
+KC=(kubectl --context "$CONTEXT")
+actual_ns_uid="$("${KC[@]}" get ns "$NS" -o jsonpath='{.metadata.uid}')" || exit 1
+[ "$actual_ns_uid" = "$NS_UID" ] || { echo "namespace UID 不符" &gt;&amp;2; exit 1; }
+cd -- "$WORK_DIR" || exit 1
+if [ ! -e web.yaml ]; then
+  cat &gt; web.yaml &lt;&lt;'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    app: web
+    course: k8s09
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+        course: k8s09
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.31.6-alpine
+          ports:
+            - containerPort: 80
+EOF
+else
+  test -f web.yaml &amp;&amp; test ! -L web.yaml || { echo "web.yaml 类型异常" &gt;&amp;2; exit 1; }
+fi
+if "${KC[@]}" get deploy web -n "$NS" &gt;/dev/null 2&gt;&amp;1; then
+  echo "deploy/web 已存在：本条自包含路线要求从空 namespace 开始" &gt;&amp;2
+  exit 1
+fi
+"${KC[@]}" apply -f web.yaml -n "$NS" &gt; apply-web.stdout 2&gt; apply-web.stderr || {
+  cat apply-web.stderr &gt;&amp;2
+  exit 1
+}
+"${KC[@]}" expose deployment web --name=web-svc --port=80 --target-port=80 \
+  --labels=course=k8s09 -n "$NS" &gt; expose-web.stdout 2&gt; expose-web.stderr || {
+  cat expose-web.stderr &gt;&amp;2
+  exit 1
+}
+"${KC[@]}" rollout status deployment/web -n "$NS" --timeout=180s || exit 1
+ready="$("${KC[@]}" get deployment web -n "$NS" -o jsonpath='{.status.readyReplicas}')"
+[ "$ready" = 2 ] || { echo "web ready=$ready，期望 2" &gt;&amp;2; exit 1; }
+endpoints="$("${KC[@]}" get endpoints web-svc -n "$NS" -o jsonpath='{.subsets[*].addresses[*].ip}')"
+[ -n "$endpoints" ] || { echo "web-svc 没有 Endpoints" &gt;&amp;2; exit 1; }
+deploy_uid="$("${KC[@]}" get deployment web -n "$NS" -o jsonpath='{.metadata.uid}')"
+svc_uid="$("${KC[@]}" get service web-svc -n "$NS" -o jsonpath='{.metadata.uid}')"
+printf 'deployment\tweb\t%s\nservice\tweb-svc\t%s\n' "$deploy_uid" "$svc_uid" &gt; objects.tsv
+printf 'WEB_READY=%s ENDPOINTS=%s DEPLOY_UID=%s SVC_UID=%s\n' "$ready" "$endpoints" "$deploy_uid" "$svc_uid"
+printf 'self-contained web setup completed\n'</pre>
+</div>
+<h3 id="sec-h3-006">路线 B：Vim 保存 Deployment 文件</h3>
+<p>先在 <span class="code">$HOME/lab/k8s09/runs/k8s09-&lt;RUN_ID&gt;/web.yaml</span> 中保存下面的完整文件.复制内容后运行 Vim 块，按 <span class="code">i → 粘贴 → Esc → :wq</span>.Vim 退出后脚本会回读、校验并应用.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · web.yaml（Deployment 2 副本）</span><button class="copy-button" type="button" data-copy-target="code-web-yaml">复制输入</button></div>
+  <pre id="code-web-yaml" data-code-role="file-content" data-code-language="yaml" data-code-label="文件内容 · web.yaml（Deployment 2 副本）" data-code-file="web.yaml" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    app: web
+    course: k8s09
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+        course: k8s09
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.31.6-alpine
+          ports:
+            - containerPort: 80</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · Vim 回读、dry-run、apply 与 expose</span><button class="copy-button" type="button" data-copy-target="code-web-apply">复制输入</button></div>
+  <pre id="code-web-apply" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · Vim 回读、dry-run、apply 与 expose" data-code-file="apply-web-vim.sh" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox" data-interactive="true">set -euo pipefail
+K8S_ROOT="$HOME/lab/k8s09"
+ACTIVE_STATE="$K8S_ROOT/active.state"
+test -f "$ACTIVE_STATE" &amp;&amp; test ! -L "$ACTIVE_STATE" || exit 1
+RUN_ID="$(sed -n 's/^RUN_ID=//p' "$ACTIVE_STATE")"
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+WORK_DIR="$(sed -n 's/^WORK_DIR=//p' "$ACTIVE_STATE")"
+NS_UID="$(sed -n 's/^NAMESPACE_UID=//p' "$ACTIVE_STATE")"
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || exit 1
+KC=(kubectl --context "$CONTEXT")
+[ "$("${KC[@]}" get ns "$NS" -o jsonpath='{.metadata.uid}')" = "$NS_UID" ] || exit 1
+cd -- "$WORK_DIR" || exit 1
+WEB_FILE="$WORK_DIR/web.yaml"
+if [ ! -e "$WEB_FILE" ]; then
+  command -v vim &gt;/dev/null 2&gt;&amp;1 || {
+    echo "ENV_BLOCKED：路线 B 需要 vim；请改用路线 A 的自包含脚本" &gt;&amp;2
+    exit 1
+  }
+  vim "$WEB_FILE"
+fi
+test -f "$WEB_FILE" &amp;&amp; test ! -L "$WEB_FILE" || { echo "web.yaml 未保存为普通文件" &gt;&amp;2; exit 1; }
+printf '%s\n' '--- Vim 回读前 20 行 ---'
+sed -n '1,20p' "$WEB_FILE"
+grep -q '^kind: Deployment$' "$WEB_FILE" || { echo "缺少 Deployment" &gt;&amp;2; exit 1; }
+grep -q 'image: nginx:1.31.6-alpine' "$WEB_FILE" || { echo "固定镜像不匹配" &gt;&amp;2; exit 1; }
+"${KC[@]}" apply --dry-run=client --validate=false -f "$WEB_FILE" -n "$NS" &gt;/dev/null || exit 1
+"${KC[@]}" apply -f "$WEB_FILE" -n "$NS" &gt; apply-web.stdout 2&gt; apply-web.stderr || {
+  cat apply-web.stderr &gt;&amp;2
+  exit 1
+}
+if ! "${KC[@]}" get service web-svc -n "$NS" &gt;/dev/null 2&gt;&amp;1; then
+  "${KC[@]}" expose deployment web --name=web-svc --port=80 --target-port=80 \
+    --labels=course=k8s09 -n "$NS" &gt; expose-web.stdout 2&gt; expose-web.stderr || {
+    cat expose-web.stderr &gt;&amp;2
+    exit 1
+  }
+fi
+"${KC[@]}" rollout status deployment/web -n "$NS" --timeout=180s || exit 1
+ready="$("${KC[@]}" get deployment web -n "$NS" -o jsonpath='{.status.readyReplicas}')"
+[ "$ready" = 2 ] || { echo "ready=$ready" &gt;&amp;2; exit 1; }
+endpoints="$("${KC[@]}" get endpoints web-svc -n "$NS" -o jsonpath='{.subsets[*].addresses[*].ip}')"
+[ -n "$endpoints" ] || exit 1
+deploy_uid="$("${KC[@]}" get deployment web -n "$NS" -o jsonpath='{.metadata.uid}')"
+svc_uid="$("${KC[@]}" get service web-svc -n "$NS" -o jsonpath='{.metadata.uid}')"
+printf 'deployment\tweb\t%s\nservice\tweb-svc\t%s\n' "$deploy_uid" "$svc_uid" &gt; objects.tsv
+printf 'WEB_READY=%s ENDPOINTS=%s\n' "$ready" "$endpoints"
+printf 'VIM_SAVE_READBACK=PASS APPLY=PASS EXPOSE=PASS\n'</pre>
+</div>
+<h3 id="sec-h3-007">稳定入口与对象角色</h3>
+<p>Deployment 负责副本，ReplicaSet 由其管理，Pod 是实际运行的容器组，Service 通过 selector 持续找到符合标签的 Pod.不要假设 Pod 名永久不变.</p>
+<h2 id="sec-h2-003" class="chapter-start">6-03 三只眼：get / describe / logs</h2>
+<p><b>观察顺序</b>：<span class="code">get</span> 看对象是否存在和概览，<span class="code">describe</span> 看配置与 Events，<span class="code">logs</span> 看应用进程写了什么.三者回答的问题不同.</p>
+<h3 id="sec-h3-008">同一 namespace 的只读观察</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · get／describe／logs 三只眼</span><button class="copy-button" type="button" data-copy-target="code-observe">复制输入</button></div>
+  <pre id="code-observe" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · get／describe／logs 三只眼" data-code-file="observe-kubectl.sh" tabindex="0">set -euo pipefail
+ACTIVE_STATE="$HOME/lab/k8s09/active.state"
+test -f "$ACTIVE_STATE" &amp;&amp; test ! -L "$ACTIVE_STATE" || exit 1
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || exit 1
+KC=(kubectl --context "$CONTEXT")
+"${KC[@]}" get all -n "$NS" || exit 1
+"${KC[@]}" get pods -n "$NS" -o wide || exit 1
+"${KC[@]}" describe deployment web -n "$NS" || exit 1
+logs_out="$("${KC[@]}" logs deployment/web -n "$NS" --tail=20 2&gt;&amp;1)" || {
+  printf '%s\n' "$logs_out" &gt;&amp;2
+  echo "logs 查询失败" &gt;&amp;2
+  exit 1
+}
+printf '%s\n' "$logs_out"
+printf '%s\n' '--- 三只眼 ---' 'GET: 对象和状态' 'DESCRIBE: 配置与 Events' 'LOGS: 应用输出'
+printf 'observe=PASS\n'</pre>
+</div>
+<h3 id="sec-h3-009">示例输出与差异</h3>
+<p class="note">Pod 名、IP、节点、AGE 和日志时间随现场变化.只检查关键字段，不要求逐字匹配旧沙箱截图.</p>
+<h2 id="sec-h2-004" class="chapter-start">6-04 进入容器与存储边界</h2>
+<p><b>exec 进入的是容器进程空间</b>，不是节点 shell.先从一个 Ready Pod 读取版本，再用 <span class="code">port-forward</span> 验证 Service 的访问路径.</p>
+<h3 id="sec-h3-010">exec 与端口转发</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · exec 与有上限 port-forward</span><button class="copy-button" type="button" data-copy-target="code-exec">复制输入</button></div>
+  <pre id="code-exec" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · exec 与有上限 port-forward" data-code-file="exec-and-port-forward.sh" tabindex="0">set -euo pipefail
+ACTIVE_STATE="$HOME/lab/k8s09/active.state"
+test -f "$ACTIVE_STATE" &amp;&amp; test ! -L "$ACTIVE_STATE" || exit 1
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+WORK_DIR="$(sed -n 's/^WORK_DIR=//p' "$ACTIVE_STATE")"
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || exit 1
+KC=(kubectl --context "$CONTEXT")
+POD="$( "${KC[@]}" get pods -n "$NS" -l app=web --field-selector=status.phase=Running \
+  -o jsonpath='{.items[0].metadata.name}' )" || exit 1
+[ -n "$POD" ] || { echo "没有 Running Pod" &gt;&amp;2; exit 1; }
+version_out="$("${KC[@]}" exec "$POD" -n "$NS" -- nginx -v 2&gt;&amp;1)" || {
+  printf '%s\n' "$version_out" &gt;&amp;2
+  exit 1
+}
+printf '%s\n' "$version_out"
+printf '%s\n' "$version_out" | grep -q 'nginx/1.31.6' || { echo "nginx 版本不符" &gt;&amp;2; exit 1; }
+"${KC[@]}" exec deployment/web -n "$NS" -- ls /usr/share/nginx/html || exit 1
+PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')" || exit 1
+cd -- "$WORK_DIR" || exit 1
+recorded_svc_uid="$(awk -F '\t' '$1=="service" &amp;&amp; $2=="web-svc" {print $3}' objects.tsv)"
+[ -n "$recorded_svc_uid" ] || { echo "objects.tsv 缺少 web-svc UID" &gt;&amp;2; exit 1; }
+current_svc_uid="$("${KC[@]}" get service web-svc -n "$NS" -o jsonpath='{.metadata.uid}')" || exit 1
+[ "$current_svc_uid" = "$recorded_svc_uid" ] \
+  || { echo "当前 Service UID 与课程记录不符" &gt;&amp;2; exit 1; }
+"${KC[@]}" port-forward service/web-svc "$PORT:80" --address 127.0.0.1 \
+  -n "$NS" \
+  &gt; port-forward.stdout 2&gt; port-forward.stderr &amp;
+PF_PID=$!
+cleanup_pf() { kill "$PF_PID" &gt;/dev/null 2&gt;&amp;1 || true; wait "$PF_PID" &gt;/dev/null 2&gt;&amp;1 || true; }
+trap cleanup_pf EXIT INT TERM
+ready=false
+http_code=000
+for attempt in $(seq 1 30); do
+  if http_code="$(curl -sS --max-time 2 -o port-forward.response.txt \
+    -w '%{http_code}' "http://127.0.0.1:$PORT/" 2&gt; port-forward.curl.stderr)"; then
+    curl_rc=0
+  else
+    curl_rc=$?
+  fi
+  if [ "$curl_rc" -eq 0 ] &amp;&amp; [ "$http_code" = 200 ]; then
+    ready=true
+    break
+  fi
+  kill -0 "$PF_PID" &gt;/dev/null 2&gt;&amp;1 \
+    || { cat port-forward.stderr &gt;&amp;2 || true; echo "port-forward 进程提前退出" &gt;&amp;2; exit 1; }
+  sleep 1
+done
+[ "$ready" = true ] || {
+  cat port-forward.stderr port-forward.curl.stderr &gt;&amp;2 || true
+  echo "port-forward 未在等待时间内就绪" &gt;&amp;2
+  exit 1
+}
+grep -qi 'welcome to nginx' port-forward.response.txt || { echo "HTTP 响应不含 nginx 欢迎页" &gt;&amp;2; exit 1; }
+kill -0 "$PF_PID" &gt;/dev/null 2&gt;&amp;1 || { cat port-forward.stderr &gt;&amp;2 || true; echo "port-forward 进程未存活" &gt;&amp;2; exit 1; }
+[ "$("${KC[@]}" get service web-svc -n "$NS" -o jsonpath='{.metadata.uid}')" = "$recorded_svc_uid" ] \
+  || { echo "端口转发期间 Service UID 不符" &gt;&amp;2; exit 1; }
+cleanup_pf
+trap - EXIT INT TERM
+printf 'EXEC_POD=%s PORT_FORWARD=%s HTTP=%s SERVICE_UID=%s\n' "$POD" "$PORT" "$http_code" "$recorded_svc_uid"
+printf 'exec and port-forward completed\n'</pre>
+</div>
+<h3 id="sec-h3-011">Volume、PVC、PV 的边界</h3>
+<p>容器可写层随 Pod 消失；同一 Pod 内临时共享可用 <span class="code">emptyDir</span>；跨 Pod 重建仍需保留的数据应使用 PersistentVolume 与 PersistentVolumeClaim.本册不创建 PV／PVC 实验，只要求分清名称和责任边界.</p>
+<h3 id="sec-h3-012">改动可写层为什么只是临时实验</h3>
+<p>写入容器文件系统的内容只在该容器生命周期内可见.Pod 被替换后，新容器不会继承旧容器的可写层.</p>
+<h2 id="sec-h2-005" class="chapter-start">6-05 自愈：删掉 Pod 看控制器重建</h2>
+<p><b>Deployment 声明期望副本</b>，控制器持续把 status 拉回 spec.只删除一个 Pod，不删除 Deployment 或 Service.</p>
+<h3 id="sec-h3-013">删除一个已记录 UID 的 Pod</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 删除一个 Pod 并等待新 Ready Pod</span><button class="copy-button" type="button" data-copy-target="code-self-heal">复制输入</button></div>
+  <pre id="code-self-heal" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 删除一个 Pod 并等待新 Ready Pod" data-code-file="verify-self-healing.sh" tabindex="0">set -euo pipefail
+ACTIVE_STATE="$HOME/lab/k8s09/active.state"
+test -f "$ACTIVE_STATE" &amp;&amp; test ! -L "$ACTIVE_STATE" || exit 1
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || exit 1
+KC=(kubectl --context "$CONTEXT")
+old_pods="$("${KC[@]}" get pods -n "$NS" -l app=web \
+  -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.metadata.uid}{"\t"}{.status.phase}{"\t"}{.status.containerStatuses[0].ready}{"\n"}{end}')" || exit 1
+old_ready="$(printf '%s\n' "$old_pods" | awk '$3 == "Running" &amp;&amp; $4 == "true"')"
+old_count="$(printf '%s\n' "$old_ready" | grep -c . || true)"
+[ "$old_count" -ge 2 ] || { echo "Running Pod 少于 2：先恢复 web" &gt;&amp;2; exit 1; }
+printf '%s\n' "$old_ready" | awk '{print $1}' | sort &gt; self-heal-old-names.txt
+printf '%s\n' "$old_ready" | awk '{print $2}' | sort &gt; self-heal-old-uids.txt
+OLD_POD="$(printf '%s\n' "$old_ready" | awk '{print $1; exit}')"
+OLD_UID="$(printf '%s\n' "$old_ready" | awk -v pod="$OLD_POD" '$1==pod {print $2; exit}')"
+current_old_uid="$("${KC[@]}" get pod "$OLD_POD" -n "$NS" -o jsonpath='{.metadata.uid}')" || exit 1
+[ "$OLD_UID" = "$current_old_uid" ] || { echo "待删除 Pod UID 与现场不符" &gt;&amp;2; exit 1; }
+printf 'DELETE target context=%s ns=%s pod=%s uid=%s\n' "$CONTEXT" "$NS" "$OLD_POD" "$OLD_UID"
+"${KC[@]}" delete pod "$OLD_POD" -n "$NS" --wait=false &gt; self-heal-delete.stdout 2&gt; self-heal-delete.stderr || {
+  cat self-heal-delete.stderr &gt;&amp;2
+  exit 1
+}
+"${KC[@]}" wait --for=delete "pod/$OLD_POD" -n "$NS" --timeout=120s || exit 1
+new_ready=""
+new_uid=""
+for attempt in $(seq 1 60); do
+  current="$("${KC[@]}" get pods -n "$NS" -l app=web \
+    -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.metadata.uid}{"\t"}{.status.phase}{"\t"}{.status.containerStatuses[0].ready}{"\n"}{end}')" || exit 1
+  new_ready="$(printf '%s\n' "$current" | while IFS=$'\t' read -r name uid phase is_ready; do
+    grep -Fxq "$name" self-heal-old-names.txt &amp;&amp; continue
+    grep -Fxq "$uid" self-heal-old-uids.txt &amp;&amp; continue
+    if [ "$phase" = Running ] &amp;&amp; [ "$is_ready" = true ]; then
+      printf '%s\t%s\n' "$name" "$uid"
+      break
+    fi
+  done | awk 'NR==1 {print $1}')"
+  new_uid="$(printf '%s\n' "$current" | while IFS=$'\t' read -r name uid phase is_ready; do
+    grep -Fxq "$name" self-heal-old-names.txt &amp;&amp; continue
+    grep -Fxq "$uid" self-heal-old-uids.txt &amp;&amp; continue
+    if [ "$phase" = Running ] &amp;&amp; [ "$is_ready" = true ]; then
+      printf '%s\n' "$uid"
+      break
+    fi
+  done | head -n 1)"
+  ready="$("${KC[@]}" get deployment web -n "$NS" -o jsonpath='{.status.readyReplicas}')"
+  [ -n "$new_ready" ] &amp;&amp; [ -n "$new_uid" ] &amp;&amp; [ "$ready" = 2 ] &amp;&amp; break
+  sleep 2
+done
+[ -n "$new_ready" ] || { echo "等待新 Ready Pod 超时" &gt;&amp;2; exit 1; }
+[ -n "$new_uid" ] || { echo "新 Pod UID 为空" &gt;&amp;2; exit 1; }
+ready="$("${KC[@]}" get deployment web -n "$NS" -o jsonpath='{.status.readyReplicas}')"
+[ "$ready" = 2 ] || { echo "ready=$ready" &gt;&amp;2; exit 1; }
+! grep -Fxq "$new_ready" self-heal-old-names.txt || { echo "NEW_POD 名仍在旧集合" &gt;&amp;2; exit 1; }
+! grep -Fxq "$new_uid" self-heal-old-uids.txt || { echo "NEW_POD UID 仍在旧集合" &gt;&amp;2; exit 1; }
+printf 'OLD_PODS=%s OLD_POD=%s OLD_UID=%s NEW_POD=%s NEW_UID=%s READY=%s\n' \
+  "$old_count" "$OLD_POD" "$OLD_UID" "$new_ready" "$new_uid" "$ready"
+printf 'self-heal completed\n'</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 控制器重建</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="code-self-heal-output" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 控制器重建" data-code-file="self-heal.output" tabindex="0">DELETE target context=... ns=k8s09-... pod=web-... uid=...
+OLD_PODS=2 OLD_POD=web-6d8f7c9b4d-pp8mk OLD_UID=... NEW_POD=web-6d8f7c9b4d-x7v2p NEW_UID=... READY=2
+self-heal completed</pre>
+</div>
+<h3 id="sec-h3-014">声明式调谐</h3>
+<p><span class="code">spec</span> 是期望状态，<span class="code">status</span> 是观察状态.控制器持续让 status 追上 spec；网络、存储、调度等分别由不同控制器参与.</p>
+<h2 id="sec-h2-006" class="chapter-start">6-06 镜像拉取失败与四类状态证据</h2>
+<p><b>先看对象状态，再选证据</b>：Pending 与拉取失败阶段容器尚未启动，不应索要应用日志；只有容器曾启动的启动失败或 CrashLoop 才使用 <span class="code">logs</span>／<span class="code">--previous</span>.</p>
+<div class="network-note">网络依赖：错误 tag 需要经过 registry 才能得到真实失败响应.可能得到 <span class="code">not found</span>、<span class="code">manifest unknown</span>、<span class="code">403 Forbidden</span>、鉴权拒绝或超时；教材按完整错误链与 rc 判断，不硬编码单一文案.</div>
+<h3 id="sec-h3-015">制造错误 tag 并接受多类 registry 证据</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 错误 tag、Events 证据与现场保留</span><button class="copy-button" type="button" data-copy-target="code-image-failure">复制输入</button></div>
+  <pre id="code-image-failure" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 错误 tag、Events 证据与现场保留" data-code-file="induce-image-failure.sh" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox">set -euo pipefail
+ACTIVE_STATE="$HOME/lab/k8s09/active.state"
+test -f "$ACTIVE_STATE" &amp;&amp; test ! -L "$ACTIVE_STATE" || exit 1
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+WORK_DIR="$(sed -n 's/^WORK_DIR=//p' "$ACTIVE_STATE")"
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || exit 1
+KC=(kubectl --context "$CONTEXT")
+cd -- "$WORK_DIR" || exit 1
+recorded_deploy_uid="$(awk -F '\t' '$1=="deployment" &amp;&amp; $2=="web" {print $3}' objects.tsv)"
+current_deploy_uid="$("${KC[@]}" get deploy web -n "$NS" -o jsonpath='{.metadata.uid}')" || exit 1
+[ "$recorded_deploy_uid" = "$current_deploy_uid" ] || { echo "deployment UID 不符" &gt;&amp;2; exit 1; }
+BAD_IMAGE=nginx:1.31.6-alpne
+"${KC[@]}" set image deployment/web nginx="$BAD_IMAGE" -n "$NS" \
+  &gt; image-set-bad.stdout 2&gt; image-set-bad.stderr || {
+  cat image-set-bad.stderr &gt;&amp;2
+  exit 1
+}
+set +e
+"${KC[@]}" rollout status deployment/web -n "$NS" --timeout=45s \
+  &gt; image-bad-rollout.stdout 2&gt; image-bad-rollout.stderr
+BAD_ROLLOUT_RC=$?
+set -e
+[ "$BAD_ROLLOUT_RC" -ne 0 ] || { echo "错误镜像 rollout 意外成功" &gt;&amp;2; exit 1; }
+BAD_POD=""
+for attempt in $(seq 1 60); do
+  BAD_POD="$("${KC[@]}" get pods -n "$NS" -l app=web -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.status.containerStatuses[0].state.waiting.reason}{"\n"}{end}' \
+    | awk '$2 ~ /ImagePullBackOff|ErrImagePull/ {print $1; exit}')" || exit 1
+  [ -n "$BAD_POD" ] &amp;&amp; break
+  sleep 2
+done
+[ -n "$BAD_POD" ] || { echo "未观察到拉取失败 Pod" &gt;&amp;2; exit 1; }
+"${KC[@]}" describe pod "$BAD_POD" -n "$NS" &gt; image-failure.describe.txt 2&gt; image-failure.stderr || {
+  cat image-failure.stderr &gt;&amp;2
+  exit 1
+}
+grep -Fq "Failed to pull image \"$BAD_IMAGE\"" image-failure.describe.txt || {
+  echo "Events 未出现当前错误 tag" &gt;&amp;2
+  tail -40 image-failure.describe.txt &gt;&amp;2
+  exit 1
+}
+grep -Eqi 'not found|manifest unknown|pull access denied|403 Forbidden|i/o timeout|dial tcp.*(timeout|refused)' \
+  image-failure.describe.txt || {
+  echo "Events 缺少可辨认 registry 失败证据" &gt;&amp;2
+  tail -40 image-failure.describe.txt &gt;&amp;2
+  exit 1
+}
+printf 'BAD_IMAGE=%s BAD_POD=%s\n' "$BAD_IMAGE" "$BAD_POD"
+tail -n 12 image-failure.describe.txt
+printf 'IMAGE_FAILURE_OBSERVED=true evidence=%s\n' "$WORK_DIR/image-failure.describe.txt"</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 某次 registry 返回 403</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="code-image-failure-output" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 某次 registry 返回 403" data-code-file="image-failure.output" tabindex="0">BAD_IMAGE=nginx:1.31.6-alpne BAD_POD=web-...
+Events:
+  Warning  Failed  Failed to pull image "nginx:1.31.6-alpne": ... 403 Forbidden
+  Warning  Failed  Error: ErrImagePull
+  Normal   BackOff Back-off pulling image "nginx:1.31.6-alpne"
+IMAGE_FAILURE_OBSERVED=true evidence=.../image-failure.describe.txt</pre>
+</div>
+<h3 id="sec-h3-016">回滚错误 tag 并等待 2/2</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · set image 恢复与 rollout 数值断言</span><button class="copy-button" type="button" data-copy-target="code-image-restore">复制输入</button></div>
+  <pre id="code-image-restore" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · set image 恢复与 rollout 数值断言" data-code-file="restore-image-tag.sh" tabindex="0">set -euo pipefail
+ACTIVE_STATE="$HOME/lab/k8s09/active.state"
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || exit 1
+KC=(kubectl --context "$CONTEXT")
+"${KC[@]}" set image deployment/web nginx=nginx:1.31.6-alpine -n "$NS" \
+  &gt; image-set-good.stdout 2&gt; image-set-good.stderr || {
+  cat image-set-good.stderr &gt;&amp;2
+  exit 1
+}
+"${KC[@]}" rollout status deployment/web -n "$NS" --timeout=180s || exit 1
+ready="$("${KC[@]}" get deployment web -n "$NS" -o jsonpath='{.status.readyReplicas}')"
+[ "$ready" = 2 ] || { echo "恢复后 ready=$ready" &gt;&amp;2; exit 1; }
+endpoints="$("${KC[@]}" get endpoints web-svc -n "$NS" -o jsonpath='{.subsets[*].addresses[*].ip}')"
+[ -n "$endpoints" ] || { echo "恢复后 Endpoints 为空" &gt;&amp;2; exit 1; }
+bad_count=1
+for attempt in $(seq 1 60); do
+  bad_count="$("${KC[@]}" get pods -n "$NS" -l app=web \
+    -o jsonpath='{range .items[*]}{.status.containerStatuses[0].image}{"\n"}{end}' \
+    | grep -c 'alpne' || true)"
+  [ "$bad_count" -eq 0 ] &amp;&amp; break
+  sleep 2
+done
+[ "$bad_count" -eq 0 ] || { echo "仍有 $bad_count 个错误 tag Pod" &gt;&amp;2; exit 1; }
+printf 'IMAGE_RESTORED=nginx:1.31.6-alpine READY=%s ENDPOINTS=%s\n' "$ready" "$endpoints"
+printf 'image restore completed\n'</pre>
+</div>
+<h2 id="sec-h2-007" class="chapter-start">6-07 requests、limits 与调度</h2>
+<p><b>三类概念不要混写</b>：requests 是调度预留，limits 是容器运行时上限，ResourceQuota 是 namespace 级总量约束.本册实验只演示容器 requests／limits，不创建 ResourceQuota 对象.</p>
+<div class="table-scroll"><table class=""><thead><tr><th>概念</th><th>解决什么问题</th><th>本册边界</th></tr></thead><tbody><tr><td>requests</td><td>调度器判断节点是否装得下</td><td>本实验显式设置 CPU／内存 requests</td></tr><tr><td>limits</td><td>运行时限制 CPU／内存</td><td>CPU 超限通常被限速；内存超限可能 OOM 并重启，结果受运行时和节点策略影响</td></tr><tr><td>ResourceQuota</td><td>限制 namespace 的总量</td><td>本册只解释名词，不声称已运行配额实验</td></tr></tbody></table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<p><b>教学值不是生产标准</b>：本课要求显式写 requests 便于观察调度；limits 是否设置、数量和比例应由负载、延迟目标与团队策略决定.</p>
+<h3 id="sec-h3-017">不可调度 Pod 文件</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · quota-pending.yaml（请求必然超出节点）</span><button class="copy-button" type="button" data-copy-target="code-quota-pending-yaml">复制输入</button></div>
+  <pre id="code-quota-pending-yaml" data-code-role="file-content" data-code-language="yaml" data-code-label="文件内容 · quota-pending.yaml（请求必然超出节点）" data-code-file="quota-pending.yaml" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox">apiVersion: v1
+kind: Pod
+metadata:
+  name: hungry
+  labels:
+    course: k8s09
+spec:
+  restartPolicy: Never
+  containers:
+    - name: app
+      image: busybox:1.36.1
+      command: ["sh", "-c", "sleep 3600"]
+      resources:
+        requests:
+          cpu: "100"
+          memory: "64Gi"
+        limits:
+          cpu: "100"
+          memory: "64Gi"</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · Pending、FailedScheduling 与 Insufficient</span><button class="copy-button" type="button" data-copy-target="code-pending">复制输入</button></div>
+  <pre id="code-pending" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · Pending、FailedScheduling 与 Insufficient" data-code-file="verify-pending.sh" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox">set -euo pipefail
+ACTIVE_STATE="$HOME/lab/k8s09/active.state"
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+WORK_DIR="$(sed -n 's/^WORK_DIR=//p' "$ACTIVE_STATE")"
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || exit 1
+KC=(kubectl --context "$CONTEXT")
+cd -- "$WORK_DIR" || exit 1
+if "${KC[@]}" get pod hungry -n "$NS" &gt;/dev/null 2&gt;&amp;1; then
+  echo "pod/hungry 已存在：先删除或恢复" &gt;&amp;2
+  exit 1
+fi
+"${KC[@]}" apply -f quota-pending.yaml -n "$NS" &gt; pending-apply.stdout 2&gt; pending-apply.stderr || {
+  cat pending-apply.stderr &gt;&amp;2
+  exit 1
+}
+phase=""
+for attempt in $(seq 1 60); do
+  phase="$("${KC[@]}" get pod hungry -n "$NS" -o jsonpath='{.status.phase}')" || exit 1
+  [ "$phase" = Pending ] &amp;&amp; break
+  sleep 2
+done
+[ "$phase" = Pending ] || { echo "hungry phase=$phase，期望 Pending" &gt;&amp;2; exit 1; }
+"${KC[@]}" describe pod hungry -n "$NS" &gt; pending.describe.txt 2&gt; pending.describe.stderr || exit 1
+grep -Fq 'FailedScheduling' pending.describe.txt || { echo "缺少 FailedScheduling" &gt;&amp;2; exit 1; }
+grep -Eqi 'Insufficient (cpu|memory)' pending.describe.txt || {
+  tail -30 pending.describe.txt &gt;&amp;2
+  echo "缺少 Insufficient cpu/memory" &gt;&amp;2
+  exit 1
+}
+hungry_uid="$("${KC[@]}" get pod hungry -n "$NS" -o jsonpath='{.metadata.uid}')"
+awk -F '\t' '!($1=="pod" &amp;&amp; $2=="hungry")' objects.tsv &gt; objects.tsv.refresh
+printf 'pod\thungry\t%s\n' "$hungry_uid" &gt;&gt; objects.tsv.refresh
+sort -o objects.tsv objects.tsv.refresh
+rm -f -- objects.tsv.refresh
+printf 'HUNGRY_PHASE=%s UID=%s\n' "$phase" "$hungry_uid"
+tail -n 10 pending.describe.txt
+printf 'pending evidence completed\n'</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 调度失败</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="code-pending-output" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 调度失败" data-code-file="pending.output" tabindex="0">HUNGRY_PHASE=Pending UID=...
+Events:
+  Warning  FailedScheduling  0/1 nodes are available:
+  1 Insufficient cpu, 1 Insufficient memory
+pending evidence completed</pre>
+</div>
+<h3 id="sec-h3-018">恢复为可调度的小请求</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · quota-ready.yaml（小请求）</span><button class="copy-button" type="button" data-copy-target="code-quota-ready-yaml">复制输入</button></div>
+  <pre id="code-quota-ready-yaml" data-code-role="file-content" data-code-language="yaml" data-code-label="文件内容 · quota-ready.yaml（小请求）" data-code-file="quota-ready.yaml" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox">apiVersion: v1
+kind: Pod
+metadata:
+  name: hungry
+  labels:
+    course: k8s09
+spec:
+  restartPolicy: Never
+  containers:
+    - name: app
+      image: busybox:1.36.1
+      command: ["sh", "-c", "sleep 3600"]
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "64Mi"
+        limits:
+          cpu: "100m"
+          memory: "64Mi"</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 删除 Pending 并恢复 Running</span><button class="copy-button" type="button" data-copy-target="code-pending-recover">复制输入</button></div>
+  <pre id="code-pending-recover" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 删除 Pending 并恢复 Running" data-code-file="recover-pending.sh" tabindex="0">set -euo pipefail
+ACTIVE_STATE="$HOME/lab/k8s09/active.state"
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+WORK_DIR="$(sed -n 's/^WORK_DIR=//p' "$ACTIVE_STATE")"
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || exit 1
+KC=(kubectl --context "$CONTEXT")
+cd -- "$WORK_DIR" || exit 1
+recorded_uid="$(awk -F '\t' '$1=="pod" &amp;&amp; $2=="hungry" {print $3}' objects.tsv)"
+current_uid="$("${KC[@]}" get pod hungry -n "$NS" -o jsonpath='{.metadata.uid}')" || exit 1
+[ "$recorded_uid" = "$current_uid" ] || { echo "hungry UID 不符" &gt;&amp;2; exit 1; }
+"${KC[@]}" delete pod hungry -n "$NS" --wait=false &gt; pending-delete.stdout 2&gt; pending-delete.stderr || {
+  cat pending-delete.stderr &gt;&amp;2
+  exit 1
+}
+"${KC[@]}" wait --for=delete pod/hungry -n "$NS" --timeout=120s || exit 1
+"${KC[@]}" apply -f quota-ready.yaml -n "$NS" &gt; pending-ready-apply.stdout 2&gt; pending-ready-apply.stderr || {
+  cat pending-ready-apply.stderr &gt;&amp;2
+  exit 1
+}
+"${KC[@]}" wait --for=condition=Ready pod/hungry -n "$NS" --timeout=120s || exit 1
+phase="$("${KC[@]}" get pod hungry -n "$NS" -o jsonpath='{.status.phase}')"
+[ "$phase" = Running ] || { echo "恢复后 phase=$phase" &gt;&amp;2; exit 1; }
+new_uid="$("${KC[@]}" get pod hungry -n "$NS" -o jsonpath='{.metadata.uid}')"
+awk -F '\t' '!($1=="pod" &amp;&amp; $2=="hungry")' objects.tsv &gt; objects.tsv.refresh
+printf 'pod\thungry\t%s\n' "$new_uid" &gt;&gt; objects.tsv.refresh
+sort -o objects.tsv objects.tsv.refresh
+rm -f -- objects.tsv.refresh
+printf 'PENDING_RECOVERED=%s OLD_UID=%s NEW_UID=%s\n' "$phase" "$recorded_uid" "$new_uid"
+printf 'pending recovery completed\n'</pre>
+</div>
+<h2 id="sec-h2-008" class="chapter-start">6-08 阶段 6 学习总结与精确清理</h2>
+<p><b>阶段 6 完成标准</b>：能用状态选择证据，而不是每类故障都盲看日志.下面完成 CrashLoopBackOff 与“Pod Running 但 Service 无访问”两类闭环，再做唯一 namespace 的精确清理.</p>
+<div class="table-scroll"><table class=""><thead><tr><th>状态</th><th>首要证据</th><th>不要先做什么</th><th>恢复判据</th></tr></thead><tbody><tr><td>Pending</td><td>Pod STATUS、FailedScheduling、Insufficient</td><td>不要要求应用日志</td><td>删除或改成可调度的 requests，Pod 进入 Running</td></tr><tr><td>ImagePullBackOff／ErrImagePull</td><td>Pulling、Failed、BackOff Events</td><td>不要只看最后的 BackOff</td><td>修正 tag／凭证／网络，rollout 到 2/2</td></tr><tr><td>CrashLoopBackOff</td><td>container state／lastState、Events、logs --previous</td><td>不要把 BackOff 当根因</td><td>修正启动命令或配置，容器持续 Ready</td></tr><tr><td>Running 但访问不到</td><td>Endpoints、selector／labels、targetPort</td><td>不要只重复重启 Pod</td><td>Endpoints 非空，port-forward 与 Service 访问成功</td></tr></tbody></table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<h3 id="sec-h3-019">CrashLoopBackOff 完整文件</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · crashloop.yaml（固定 busybox）</span><button class="copy-button" type="button" data-copy-target="code-crashloop-yaml">复制输入</button></div>
+  <pre id="code-crashloop-yaml" data-code-role="file-content" data-code-language="yaml" data-code-label="文件内容 · crashloop.yaml（固定 busybox）" data-code-file="crashloop.yaml" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox">apiVersion: v1
+kind: Pod
+metadata:
+  name: crashloop
+  labels:
+    course: k8s09
+spec:
+  restartPolicy: Always
+  containers:
+    - name: app
+      image: busybox:1.36.1
+      command: ["sh", "-c", "echo crash-start; sleep 2; exit 1"]</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · CrashLoopBackOff、lastState 与 previous 日志</span><button class="copy-button" type="button" data-copy-target="code-crashloop">复制输入</button></div>
+  <pre id="code-crashloop" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · CrashLoopBackOff、lastState 与 previous 日志" data-code-file="verify-crashloop.sh" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox">set -euo pipefail
+ACTIVE_STATE="$HOME/lab/k8s09/active.state"
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+WORK_DIR="$(sed -n 's/^WORK_DIR=//p' "$ACTIVE_STATE")"
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || exit 1
+KC=(kubectl --context "$CONTEXT")
+cd -- "$WORK_DIR" || exit 1
+if "${KC[@]}" get pod crashloop -n "$NS" &gt;/dev/null 2&gt;&amp;1; then
+  echo "pod/crashloop 已存在" &gt;&amp;2
+  exit 1
+fi
+"${KC[@]}" apply -f crashloop.yaml -n "$NS" &gt; crashloop-apply.stdout 2&gt; crashloop-apply.stderr || {
+  cat crashloop-apply.stderr &gt;&amp;2
+  exit 1
+}
+state=""
+restarts=0
+for attempt in $(seq 1 60); do
+  state="$("${KC[@]}" get pod crashloop -n "$NS" -o jsonpath='{.status.containerStatuses[0].state.waiting.reason}' 2&gt;/dev/null || true)"
+  restarts="$("${KC[@]}" get pod crashloop -n "$NS" -o jsonpath='{.status.containerStatuses[0].restartCount}' 2&gt;/dev/null || echo 0)"
+  if [ "$state" = CrashLoopBackOff ] &amp;&amp; [ "${restarts:-0}" -ge 1 ]; then
+    break
+  fi
+  sleep 2
+done
+[ "$state" = CrashLoopBackOff ] || { echo "未观察到 CrashLoopBackOff，state=$state restarts=$restarts" &gt;&amp;2; exit 1; }
+"${KC[@]}" describe pod crashloop -n "$NS" &gt; crashloop.describe.txt 2&gt; crashloop.describe.stderr || exit 1
+previous_log="$("${KC[@]}" logs crashloop -n "$NS" --previous 2&gt;&amp;1)" || {
+  printf '%s\n' "$previous_log" &gt; crashloop.previous.stderr
+  printf '%s\n' "$previous_log" &gt;&amp;2
+  echo "previous 日志不可得" &gt;&amp;2
+  exit 1
+}
+printf '%s\n' "$previous_log" &gt; crashloop.previous.log
+printf '%s\n' "$previous_log" | grep -q 'crash-start' || { echo "previous 日志缺少 crash-start" &gt;&amp;2; exit 1; }
+crash_uid="$("${KC[@]}" get pod crashloop -n "$NS" -o jsonpath='{.metadata.uid}')"
+awk -F '\t' '!($1=="pod" &amp;&amp; $2=="crashloop")' objects.tsv &gt; objects.tsv.refresh
+printf 'pod\tcrashloop\t%s\n' "$crash_uid" &gt;&gt; objects.tsv.refresh
+sort -o objects.tsv objects.tsv.refresh
+rm -f -- objects.tsv.refresh
+printf 'CRASH_STATE=%s RESTARTS=%s PREVIOUS_LOG=PASS\n' "$state" "$restarts"
+"${KC[@]}" delete pod crashloop -n "$NS" --wait=false || exit 1
+"${KC[@]}" wait --for=delete pod/crashloop -n "$NS" --timeout=120s || exit 1
+printf 'crashloop evidence completed and pod removed\n'</pre>
+</div>
+<h3 id="sec-h3-020">Running 但 Service 无访问：制造 selector 不匹配</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · selector 错配、Endpoints 为空</span><button class="copy-button" type="button" data-copy-target="code-service-mismatch">复制输入</button></div>
+  <pre id="code-service-mismatch" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · selector 错配、Endpoints 为空" data-code-file="break-service-selector.sh" tabindex="0">set -euo pipefail
+ACTIVE_STATE="$HOME/lab/k8s09/active.state"
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+WORK_DIR="$(sed -n 's/^WORK_DIR=//p' "$ACTIVE_STATE")"
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || exit 1
+KC=(kubectl --context "$CONTEXT")
+cd -- "$WORK_DIR" || exit 1
+recorded_svc_uid="$(awk -F '\t' '$1=="service" &amp;&amp; $2=="web-svc" {print $3}' objects.tsv)"
+current_svc_uid="$("${KC[@]}" get svc web-svc -n "$NS" -o jsonpath='{.metadata.uid}')" || exit 1
+[ "$recorded_svc_uid" = "$current_svc_uid" ] || { echo "service UID 不符" &gt;&amp;2; exit 1; }
+"${KC[@]}" patch service web-svc -n "$NS" \
+  --type=merge -p '{"spec":{"selector":{"app":"no-matching-pod"}}}' \
+  &gt; service-mismatch.patch.stdout 2&gt; service-mismatch.patch.stderr || {
+  cat service-mismatch.patch.stderr &gt;&amp;2
+  exit 1
+}
+empty=false
+for attempt in $(seq 1 30); do
+  endpoints="$("${KC[@]}" get endpoints web-svc -n "$NS" -o jsonpath='{.subsets[*].addresses[*].ip}' 2&gt;/dev/null || true)"
+  if [ -z "$endpoints" ]; then empty=true; break; fi
+  sleep 2
+done
+[ "$empty" = true ] || { echo "selector 错配后 Endpoints 仍非空" &gt;&amp;2; exit 1; }
+ready="$("${KC[@]}" get deploy web -n "$NS" -o jsonpath='{.status.readyReplicas}')"
+[ "$ready" = 2 ] || { echo "Pod 自身并非 2/2" &gt;&amp;2; exit 1; }
+printf 'SERVICE_SELECTOR=no-matching-pod ENDPOINTS=NONE APP_READY=%s\n' "$ready"
+printf 'service mismatch observed\n'</pre>
+</div>
+<h3 id="sec-h3-021">修复 selector 并验证 Service 访问</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 修复 selector、Endpoints 与集群内 HTTP</span><button class="copy-button" type="button" data-copy-target="code-service-restore">复制输入</button></div>
+  <pre id="code-service-restore" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 修复 selector、Endpoints 与集群内 HTTP" data-code-file="restore-service-selector.sh" tabindex="0" data-network-dependency="killercoda-registry-or-sandbox">set -euo pipefail
+ACTIVE_STATE="$HOME/lab/k8s09/active.state"
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+RUN_ID="$(sed -n 's/^RUN_ID=//p' "$ACTIVE_STATE")"
+WORK_DIR="$(sed -n 's/^WORK_DIR=//p' "$ACTIVE_STATE")"
+[ "$(kubectl config current-context)" = "$CONTEXT" ] || exit 1
+KC=(kubectl --context "$CONTEXT")
+cd -- "$WORK_DIR" || exit 1
+"${KC[@]}" patch service web-svc -n "$NS" \
+  --type=merge -p '{"spec":{"selector":{"app":"web"}}}' \
+  &gt; service-restore.patch.stdout 2&gt; service-restore.patch.stderr || {
+  cat service-restore.patch.stderr &gt;&amp;2
+  exit 1
+}
+endpoints=""
+for attempt in $(seq 1 30); do
+  endpoints="$("${KC[@]}" get endpoints web-svc -n "$NS" -o jsonpath='{.subsets[*].addresses[*].ip}' 2&gt;/dev/null || true)"
+  [ -n "$endpoints" ] &amp;&amp; break
+  sleep 2
+done
+[ -n "$endpoints" ] || { echo "修复 selector 后 Endpoints 仍为空" &gt;&amp;2; exit 1; }
+CHECK="http-check-$RUN_ID"
+"${KC[@]}" run "$CHECK" -n "$NS" --image=busybox:1.36.1 --restart=Never \
+  --labels=course=k8s09 --command -- wget -qO- http://web-svc \
+  &gt; http-check.run.stdout 2&gt; http-check.run.stderr || {
+  cat http-check.run.stderr &gt;&amp;2
+  exit 1
+}
+CHECK_UID="$("${KC[@]}" get pod "$CHECK" -n "$NS" -o jsonpath='{.metadata.uid}')" || exit 1
+awk -F '\t' -v name="$CHECK" '!($1=="pod" &amp;&amp; $2==name)' objects.tsv &gt; objects.tsv.refresh
+printf 'pod\t%s\t%s\n' "$CHECK" "$CHECK_UID" &gt;&gt; objects.tsv.refresh
+sort -o objects.tsv objects.tsv.refresh
+rm -f -- objects.tsv.refresh
+phase=""
+for attempt in $(seq 1 60); do
+  phase="$("${KC[@]}" get pod "$CHECK" -n "$NS" -o jsonpath='{.status.phase}' 2&gt;/dev/null || true)"
+  [ "$phase" = Succeeded ] &amp;&amp; break
+  [ "$phase" = Failed ] &amp;&amp; break
+  sleep 2
+done
+[ "$phase" = Succeeded ] || {
+  "${KC[@]}" describe pod "$CHECK" -n "$NS" &gt;&amp;2 || true
+  echo "HTTP 检查 Pod phase=$phase" &gt;&amp;2
+  exit 1
+}
+"${KC[@]}" logs "$CHECK" -n "$NS" &gt; http-check.log || exit 1
+grep -qi 'welcome to nginx' http-check.log || { cat http-check.log &gt;&amp;2; exit 1; }
+"${KC[@]}" delete pod "$CHECK" -n "$NS" --wait=false &gt;/dev/null || exit 1
+"${KC[@]}" wait --for=delete "pod/$CHECK" -n "$NS" --timeout=120s || exit 1
+printf 'SERVICE_ENDPOINTS=%s HTTP_CHECK=SUCCEEDED\n' "$endpoints"
+printf 'service restore completed\n'</pre>
+</div>
+<h3 id="sec-h3-022">Pod 起不来排查手册文件</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · troubleshooting.md（四类状态）</span><button class="copy-button" type="button" data-copy-target="code-troubleshooting">复制输入</button></div>
+  <pre id="code-troubleshooting" data-code-role="file-content" data-code-language="text" data-code-label="文件内容 · troubleshooting.md（四类状态）" data-code-file="troubleshooting.md" tabindex="0"># Kubernetes 工作负载排查手册
+
+## Pending
+- 先看：`kubectl get pod`, `kubectl describe pod`
+- 关键词：FailedScheduling, Insufficient cpu, Insufficient memory
+- 不要先看应用日志：容器可能尚未启动
+- 恢复：删除或修正 requests，等待 Running
+
+## ImagePullBackOff / ErrImagePull
+- 先看：Pulling, Failed, BackOff Events
+- 关键词：not found, manifest unknown, pull access denied, 403 Forbidden, i/o timeout
+- 排查：镜像名、tag、registry、imagePullSecret、节点网络
+- 恢复：修正镜像或访问条件，等待 2/2 Ready
+
+## CrashLoopBackOff
+- 先看：container state / lastState, Events, `kubectl logs POD --previous`
+- 不把 BackOff 当根因
+- 恢复：修正启动命令或配置，容器持续 Ready
+
+## Running 但访问不到
+- 先看：`kubectl get endpoints SERVICE`, selector / labels, targetPort
+- Endpoints 为空时先修正 selector，不要只重启 Pod
+- 恢复：Endpoints 非空，集群内 HTTP 请求成功</pre>
+</div>
+<h3 id="sec-h3-023">阶段完成判定</h3>
+<div class="stage-card"><b>阶段 6 · 完成证据</b><br>
+① Deployment 为 2/2 Ready；② Service Endpoints 至少 1 个；③ exec 与 port-forward 成功；④ 删 Pod 后出现不在旧名单中的 Ready Pod；⑤ 错误 tag 的原始 Events 被保存且恢复后回到 2/2；⑥ Pending、CrashLoopBackOff、selector 错配三路均有可执行证据和恢复判据；⑦ 排查手册覆盖四类状态；⑧ 最终只删除本轮 namespace，其他 namespace、CRD 与集群级摘要不变.</div>
+<p><b>跨册衔接</b>：Service 与容器网络参看《07-Docker入门》4-08｜Compose 的网络与依赖顺序；Volume 边界参看《07-Docker入门》4-03｜数据卷与端口映射；镜像 registry 行为参看《07-Docker入门》开始之前 · 先把镜像加速器配好（只做一次）与《08-监控入门》5-02 用 compose 起 Prometheus + Grafana + node_exporter；后续项目参看《10-综合项目》可选延伸｜把 server-health-check 部署到 K8s（不计公开关）；阶段任务回看《17-关卡总表》阶段 6 · Kubernetes（8 关）｜k8s-demo（含「Pod 起不来」踩坑记录）.</p>
+<p><b>本册范围外</b>：ConfigMap／Secret 解决配置拆分，Ingress 解决集群入口，StatefulSet 解决有状态编排，ResourceQuota 解决 namespace 总量约束.这些只作为后续入口，不进入本册实测完成判定.</p>
+<h3 id="sec-h3-024">精确清理与二次 already clean</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 课程对象、namespace 与基线精确清理</span><button class="copy-button" type="button" data-copy-target="code-final-cleanup">复制输入</button></div>
+  <pre id="code-final-cleanup" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 课程对象、namespace 与基线精确清理" data-code-file="final-k8s-cleanup.sh" tabindex="0">set -euo pipefail
+K8S_ROOT="$HOME/lab/k8s09"
+ACTIVE_STATE="$K8S_ROOT/active.state"
+fail_cleanup() {
+  echo "09 清理门禁失败：$1" &gt;&amp;2
+  [ -f "$ACTIVE_STATE" ] &amp;&amp; echo "state 保留：$ACTIVE_STATE" &gt;&amp;2
+  exit 1
+}
+if [ -L "$ACTIVE_STATE" ]; then
+  fail_cleanup "active.state 是符号链接"
+elif [ -e "$ACTIVE_STATE" ] &amp;&amp; [ ! -f "$ACTIVE_STATE" ]; then
+  fail_cleanup "active.state 不是普通文件"
+fi
+CONTEXT="$(kubectl config current-context)" || fail_cleanup "kubectl context 查询失败"
+KC=(kubectl --context "$CONTEXT")
+if [ ! -e "$ACTIVE_STATE" ]; then
+  course_ns="$("${KC[@]}" get ns -l course=k8s09 -o name)" \
+    || fail_cleanup "state 缺失时 course namespace 查询失败"
+  [ -z "$course_ns" ] || fail_cleanup "state 缺失但 course namespace 仍存在：$course_ns"
+  echo "already clean: no active state and no k8s09 namespace"
+  exit 0
+fi
+RUN_ID="$(sed -n 's/^RUN_ID=//p' "$ACTIVE_STATE")"
+NS="$(sed -n 's/^NS=//p' "$ACTIVE_STATE")"
+STATE_CONTEXT="$(sed -n 's/^CONTEXT=//p' "$ACTIVE_STATE")"
+SERVER="$(sed -n 's/^SERVER=//p' "$ACTIVE_STATE")"
+WORK_DIR="$(sed -n 's/^WORK_DIR=//p' "$ACTIVE_STATE")"
+NS_UID="$(sed -n 's/^NAMESPACE_UID=//p' "$ACTIVE_STATE")"
+MARKER="$(sed -n 's/^MARKER=//p' "$ACTIVE_STATE")"
+[ "$MARKER" = k8s09-active-v11 ] || fail_cleanup "state marker 不符"
+case "$RUN_ID" in ''|*[!A-Za-z0-9-]*) fail_cleanup "RUN_ID 格式异常" ;; esac
+[ "$NS" = "k8s09-$RUN_ID" ] || fail_cleanup "namespace 名与 RUN_ID 不符"
+[ "$CONTEXT" = "$STATE_CONTEXT" ] || fail_cleanup "context 已变化"
+current_server="$(kubectl --context "$CONTEXT" config view --minify -o jsonpath='{.clusters[0].cluster.server}')" \
+  || fail_cleanup "server 查询失败"
+[ "$current_server" = "$SERVER" ] || fail_cleanup "API Server 已变化"
+for managed_dir in "$K8S_ROOT" "$K8S_ROOT/runs"; do
+  test -d "$managed_dir" &amp;&amp; test ! -L "$managed_dir" \
+    || fail_cleanup "受管父目录类型异常：$managed_dir"
+  [ "$(realpath -e "$managed_dir")" = "$managed_dir" ] \
+    || fail_cleanup "受管父目录 realpath 不符：$managed_dir"
+done
+expected_work="$K8S_ROOT/runs/k8s09-$RUN_ID"
+[ "$WORK_DIR" = "$expected_work" ] || fail_cleanup "工作目录越界"
+test -d "$WORK_DIR" &amp;&amp; test ! -L "$WORK_DIR" || fail_cleanup "工作目录类型异常"
+[ "$(realpath -e "$WORK_DIR")" = "$WORK_DIR" ] || fail_cleanup "工作目录 realpath 不符"
+OWNER="$WORK_DIR/.course-owner"
+test -f "$OWNER" &amp;&amp; test ! -L "$OWNER" || fail_cleanup "工作目录归属文件缺失"
+grep -Fxq '# textbook-course-dir: k8s09' "$OWNER" || fail_cleanup "工作目录 marker 不符"
+grep -Fxq "PATH=$WORK_DIR" "$OWNER" || fail_cleanup "工作目录路径记录不符"
+for baseline in baseline.namespaces.txt baseline.default.txt baseline.crds.txt baseline.cluster.txt; do
+  test -f "$WORK_DIR/$baseline" &amp;&amp; test ! -L "$WORK_DIR/$baseline" \
+    || fail_cleanup "基线缺失：$baseline"
+done
+actual_uid="$("${KC[@]}" get namespace "$NS" -o jsonpath='{.metadata.uid}')" \
+  || fail_cleanup "namespace 不存在或查询失败"
+[ "$actual_uid" = "$NS_UID" ] || fail_cleanup "namespace UID 不符"
+[ "$("${KC[@]}" get ns "$NS" -o jsonpath='{.metadata.labels.course}')" = k8s09 ] \
+  || fail_cleanup "namespace course 标签不符"
+[ "$("${KC[@]}" get ns "$NS" -o jsonpath='{.metadata.labels.run-id}')" = "$RUN_ID" ] \
+  || fail_cleanup "namespace run-id 标签不符"
+objects_file="$WORK_DIR/objects.tsv"
+has_objects=false
+if [ -e "$objects_file" ] || [ -L "$objects_file" ]; then
+  test -f "$objects_file" &amp;&amp; test ! -L "$objects_file" || fail_cleanup "objects.tsv 类型异常"
+  has_objects=true
+fi
+recorded_uid() {
+  [ "$has_objects" = true ] || return 0
+  awk -F '\t' -v kind="$1" -v name="$2" '$1==kind &amp;&amp; $2==name {print $3; exit}' "$objects_file"
+}
+all_names="$("${KC[@]}" get all -n "$NS" -o name)" || fail_cleanup "namespace 对象清单失败"
+while IFS= read -r item; do
+  [ -n "$item" ] || continue
+  case "$item" in
+    deployment.apps/web|service/web-svc|replicaset.apps/web-*|pod/web-*|pod/hungry|pod/crashloop|"pod/http-check-$RUN_ID") ;;
+    *) fail_cleanup "发现未知对象，拒绝删除：$item" ;;
+  esac
+done &lt;&lt;&lt; "$all_names"
+if "${KC[@]}" get deployment web -n "$NS" &gt;/dev/null 2&gt;&amp;1; then
+  uid="$("${KC[@]}" get deployment web -n "$NS" -o jsonpath='{.metadata.uid}')"
+  [ "$(recorded_uid deployment web)" = "$uid" ] || fail_cleanup "deployment web UID 与记录不符"
+fi
+if "${KC[@]}" get service web-svc -n "$NS" &gt;/dev/null 2&gt;&amp;1; then
+  uid="$("${KC[@]}" get service web-svc -n "$NS" -o jsonpath='{.metadata.uid}')"
+  [ "$(recorded_uid service web-svc)" = "$uid" ] || fail_cleanup "service web-svc UID 与记录不符"
+fi
+for fixed_pod in hungry crashloop "http-check-$RUN_ID"; do
+  if "${KC[@]}" get pod "$fixed_pod" -n "$NS" &gt;/dev/null 2&gt;&amp;1; then
+    uid="$("${KC[@]}" get pod "$fixed_pod" -n "$NS" -o jsonpath='{.metadata.uid}')"
+    [ "$(recorded_uid pod "$fixed_pod")" = "$uid" ] || fail_cleanup "$fixed_pod UID 与记录不符"
+  fi
+done
+while IFS= read -r pod_name; do
+  [ -n "$pod_name" ] || continue
+  course="$("${KC[@]}" get "$pod_name" -n "$NS" -o jsonpath='{.metadata.labels.course}')"
+  [ "$course" = k8s09 ] || fail_cleanup "Pod 课程标签不符：$pod_name"
+done &lt; &lt;("${KC[@]}" get pods -n "$NS" -o name)
+"${KC[@]}" delete deployment web -n "$NS" --ignore-not-found --wait=false \
+  &gt; final-delete-deploy.stdout 2&gt; final-delete-deploy.stderr \
+  || fail_cleanup "deployment 删除失败"
+"${KC[@]}" delete service web-svc -n "$NS" --ignore-not-found --wait=false \
+  &gt; final-delete-service.stdout 2&gt; final-delete-service.stderr \
+  || fail_cleanup "service 删除失败"
+for fixed_pod in hungry crashloop "http-check-$RUN_ID"; do
+  "${KC[@]}" delete pod "$fixed_pod" -n "$NS" --ignore-not-found --wait=false \
+    &gt; "final-delete-$fixed_pod.stdout" 2&gt; "final-delete-$fixed_pod.stderr" \
+    || fail_cleanup "$fixed_pod 删除失败"
+done
+"${KC[@]}" delete pod -n "$NS" -l course=k8s09 --ignore-not-found --wait=false \
+  &gt; final-delete-labelled-pods.stdout 2&gt; final-delete-labelled-pods.stderr \
+  || fail_cleanup "带课程标签 Pod 删除失败"
+for attempt in $(seq 1 60); do
+  remaining="$("${KC[@]}" get all -n "$NS" -o name)" || fail_cleanup "清理后对象查询失败"
+  [ -z "$remaining" ] &amp;&amp; break
+  sleep 2
+done
+[ -z "${remaining:-}" ] || fail_cleanup "namespace 仍有课程对象：$remaining"
+"${KC[@]}" delete namespace "$NS" --wait=false &gt; final-delete-namespace.stdout 2&gt; final-delete-namespace.stderr \
+  || fail_cleanup "namespace 删除失败"
+namespace_gone=false
+for attempt in $(seq 1 90); do
+  if "${KC[@]}" get namespace "$NS" &gt;/dev/null 2&gt;&amp;1; then
+    sleep 2
+  else
+    rc=$?
+    [ "$rc" -eq 1 ] || fail_cleanup "namespace 消失查询 rc=$rc"
+    namespace_gone=true
+    break
+  fi
+done
+[ "$namespace_gone" = true ] || fail_cleanup "namespace 等待删除超时"
+"${KC[@]}" get ns -o name | sort &gt; "$WORK_DIR/final.namespaces.txt" || fail_cleanup "最终 namespace 查询失败"
+"${KC[@]}" get all -n default -o name | sort &gt; "$WORK_DIR/final.default.txt" || fail_cleanup "最终 default 查询失败"
+"${KC[@]}" get crd -o name | sort &gt; "$WORK_DIR/final.crds.txt" || fail_cleanup "最终 CRD 查询失败"
+{
+  "${KC[@]}" get nodes -o name
+  "${KC[@]}" get clusterroles -o name
+  "${KC[@]}" get clusterrolebindings -o name
+  "${KC[@]}" get storageclasses -o name
+  "${KC[@]}" get priorityclasses -o name
+  "${KC[@]}" get ingressclasses -o name
+  "${KC[@]}" get apiservices -o name
+} | sort &gt; "$WORK_DIR/final.cluster.txt" || fail_cleanup "最终集群级查询失败"
+cmp -s "$WORK_DIR/baseline.namespaces.txt" "$WORK_DIR/final.namespaces.txt" \
+  || fail_cleanup "namespace 集合未回基线"
+cmp -s "$WORK_DIR/baseline.default.txt" "$WORK_DIR/final.default.txt" \
+  || fail_cleanup "default 对象集合未回基线"
+cmp -s "$WORK_DIR/baseline.crds.txt" "$WORK_DIR/final.crds.txt" \
+  || fail_cleanup "CRD 集合未回基线"
+cmp -s "$WORK_DIR/baseline.cluster.txt" "$WORK_DIR/final.cluster.txt" \
+  || fail_cleanup "集群级对象集合未回基线"
+rm -rf -- "$WORK_DIR" || fail_cleanup "工作目录删除失败"
+rm -f -- "$ACTIVE_STATE" || fail_cleanup "state 删除失败"
+printf '09 cleanup=PASS namespace=deleted external_namespaces=unchanged crds=unchanged cluster_scope=unchanged\n'</pre>
+</div>
+<h3 id="sec-h3-025">清理后的复判</h3>
+<p>再执行同一清理块时，只要 state 不存在且没有 <span class="code">course=k8s09</span> namespace，就应输出 <span class="code">already clean</span>.若 state 缺失但仍有课程 namespace，脚本必须 rc=1 并要求人工恢复，不能删除未知资源.</p>
+<h3 id="sec-h3-026">阶段 6 学习总结</h3>
+<div class="stage-card"><b>阶段 6 · 把部署接成可恢复链路</b><br>
+本轮最终保留：唯一 context、唯一 namespace、对象 UID、失败响应、ready 数值、Endpoints 与集群级前后基线.成功不是“看起来有输出”，而是创建、损坏、观察、恢复、精确清理都能重复.</div>
+<p><b>产出口径</b>：把四类状态、实际命令、原始关键词、恢复判据与清理结果留在学习记录；Pod 名、IP、AGE 和 registry 文案只是环境快照.</p>
+<p class="note"><b>测试环境记录</b>：Ubuntu 26.04.1 LTS／WSL2；k3s kubectl v1.31.0+k3s1；单节点 Ready；测试日期 2026-11-02.实际 context、Server 与镜像由当次环境卡记录，不把本地 k3s 结果冒充 Killercoda 结果.</p>
+</main>
+<script id="nine-v1-2-interactions">
+(() => {
+  const copyText = async (text) => {
+    if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    if (!ok) throw new Error('copy failed');
+  };
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('.copy-button');
+    if (!button) return;
+    const target = document.getElementById(button.dataset.copyTarget);
+    if (!target) return;
+    try {
+      await copyText(target.textContent);
+      button.textContent = '已复制';
+      setTimeout(() => { button.textContent = '复制输入'; }, 1200);
+    } catch (error) {
+      button.textContent = '复制失败';
+    }
+  });
+  const refresh = () => {
+    document.querySelectorAll('pre[data-code-role]').forEach((pre) => {
+      const flowing = pre.scrollWidth > pre.clientWidth + 1;
+      const card = pre.closest('.code-card');
+      let hint = card?.nextElementSibling;
+      if (!hint || !hint.classList.contains('code-scroll-hint')) {
+        hint = document.createElement('p');
+        hint.className = 'mobile-scroll-hint code-scroll-hint';
+        hint.textContent = '可横向滑动查看完整代码';
+        card.insertAdjacentElement('afterend', hint);
+      }
+      hint.classList.toggle('is-visible', flowing);
+    });
+    document.querySelectorAll('.table-scroll').forEach((wrapper) => {
+      const flowing = wrapper.scrollWidth > wrapper.clientWidth + 1;
+      const hint = wrapper.nextElementSibling;
+      if (hint?.classList.contains('mobile-scroll-hint')) {
+        hint.classList.toggle('is-visible', flowing);
+      }
+    });
+  };
+  addEventListener('load', refresh);
+  addEventListener('resize', refresh);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-document-version="v1.4">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="document-version" content="v1.4">
+<meta name="input-sha256" content="C2E0C4ABA6D374DB0A6A151CDECBA314C0DE8E9EFFDA6225DB639806043C1956">
+<meta name="description" content="Docker 入门教科书版：主机终端、容器终端、镜像、卷、Compose 与排障.">
+<title>Docker入门·教科书版 v1.4</title>
+<style>
+:root{--red:#b4161b;--ink:#1f2a35;--muted:#5d6b78;--line:#d8dde3;--paper:#fff;--soft:#f7f8fa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eef0f2;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:11pt;line-height:1.55}
+h1,h2,h3,p,ol,ul,table,pre{margin-top:0}
+p{margin:5px 0;overflow-wrap:anywhere}
+h1{font-size:20pt;color:var(--red);margin:0 0 10px}
+h2{font-size:14pt;color:#fff;background:var(--red);padding:6px 11px;border-radius:3px;margin:20px 0 8px}
+h3{font-size:11.6pt;color:var(--red);border-left:4px solid var(--red);padding-left:7px;margin:14px 0 5px}
+.book-front{max-width:210mm;min-height:254mm;margin:0 auto 10mm;padding:20mm 17mm 16mm;background:var(--paper);box-shadow:0 2px 12px rgba(0,0,0,.08);position:relative;overflow:hidden}
+.book-cover{border-top:9mm solid var(--red);background:linear-gradient(135deg,rgba(180,22,27,.08),rgba(180,22,27,0) 45%),#fff}
+.cover-series,.front-kicker{color:#7a0e12;font-size:10.5pt;font-weight:700;letter-spacing:.08em}
+.cover-rule{width:36mm;height:2mm;background:var(--red);margin:10mm 0 15mm}
+.cover-number{font:700 92pt Georgia,serif;color:rgba(180,22,27,.16);text-align:right;line-height:.9;margin:-8mm 0 8mm}
+.cover-title,.front-title{font-size:32pt;line-height:1.22;color:var(--ink);font-weight:800}
+.cover-subtitle,.front-subtitle{margin-top:7mm;color:#53616e;font-size:15pt;line-height:1.6}
+.cover-bottom{position:absolute;left:17mm;right:17mm;bottom:16mm;padding-top:4mm;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted)}
+.front-volume{margin-top:10mm;color:var(--red);font:700 18pt Georgia,serif}
+.front-meta{width:100%;border-collapse:collapse;margin-top:18mm}
+.front-meta th,.front-meta td{border:0;border-bottom:1px solid var(--line);padding:3mm 0;text-align:left}
+.front-meta th{width:30mm;color:#7a0e12;background:none}
+.front-meta td{color:var(--ink)}
+.contents-title{font-size:24pt;border-bottom:3px solid var(--red);padding-bottom:4mm;margin-bottom:7mm}
+.front-toc-list{columns:2;column-gap:12mm;padding-left:7mm}
+.front-toc-list li{break-inside:avoid;margin-bottom:4mm;font-size:9.4pt}
+.front-toc-list a{color:var(--ink);text-decoration:none}
+.front-foot{position:absolute;right:17mm;bottom:12mm;color:var(--muted);font-size:8.8pt}
+main{max-width:190mm;margin:0 auto 14mm;padding:12mm;background:var(--paper);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.note{font-size:9.2pt;color:var(--muted)}
+.code{font-family:Consolas,"Courier New",monospace;font-size:.94em;background:#f1f4f7;padding:0 3px;border-radius:2px}
+.input-guide{border:2px solid var(--red);border-radius:5px;background:#fffafa;padding:10px 12px;margin:10px 0}
+.input-guide table{margin:8px 0}
+.rule,.box,.warn{border-radius:4px;padding:8px 10px;margin:8px 0}
+.rule{border-left:4px solid #b45309;background:#fffbea}
+.box{border:1px solid var(--red);background:#fffafa}
+.warn{border:1px solid #e0b3b3;border-left:4px solid var(--red);background:#fff}
+.network-note{border-left:4px solid #b45309;background:#fffbea;padding:5px 8px;margin:4px 0 10px;color:#7c3f05;font-weight:700}
+.code-card{margin:8px 0;border:1px solid var(--line);border-radius:4px;background:#f8fafb;overflow:hidden}
+.code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;background:#e8eef5;border-bottom:1px solid var(--line);font-size:8.8pt;color:#40556b}
+.code-label{font-weight:700}
+.read-only{color:var(--muted)}
+.copy-button{border:1px solid #9eabb8;background:#fff;color:#26384b;border-radius:3px;padding:2px 9px;cursor:pointer;font:inherit}
+.copy-button:hover,.copy-button:focus-visible{border-color:var(--red);outline:2px solid rgba(180,22,27,.2)}
+.copy-button[data-copied="yes"]{color:#0a6b1e;border-color:#6ca578}
+pre[data-code-role]{margin:0;padding:9px 10px;white-space:pre;overflow-x:auto;overflow-y:hidden;text-align:left;font:9.5pt/1.42 Consolas,"Courier New",monospace;background:#fbfcfe;tab-size:2}
+pre[data-code-role="output"]{background:#f1f3f5;color:#444}
+pre[data-code-role="container-command"]{background:#f2faf4}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;margin:7px 0}
+.table-scroll table{display:table;width:100%;min-width:max-content;border-collapse:collapse}
+th,td{border:1px solid #ccd4dc;padding:4px 6px;vertical-align:top}
+th{background:var(--red);color:#fff;text-align:left}
+.mobile-scroll-hint{display:none;color:#8a4b08;font-size:9pt;margin:-2px 0 8px}
+.mobile-scroll-hint.is-visible{display:block}
+.chapter-start{scroll-margin-top:10px}
+.tag{display:inline-block;border:1px solid #b45309;border-radius:3px;color:#8a4b08;padding:0 4px;font-size:8.5pt}
+@media(max-width:600px){
+  body{font-size:10.5pt}
+  .book-front{min-height:0;padding:22mm 12mm 18mm;margin-bottom:0}
+  .cover-number{font-size:70pt}
+  .cover-title,.front-title{font-size:27pt}
+  .cover-bottom,.front-foot{display:none}
+  .front-toc-list{columns:1}
+  main{padding:8mm 5mm}
+  pre[data-code-role]{font-size:9pt}
+}
+@media print{
+  @page{size:A4 portrait;margin:7mm}
+  body{background:#fff;font-size:9.35pt;line-height:1.25}
+  .book-front{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+  main{max-width:none;padding:0;margin:0;box-shadow:none}
+  h2.chapter-start{break-before:page!important;page-break-before:always!important}
+  h2,h3,.code-toolbar{break-after:avoid;page-break-after:avoid}
+  h3{break-before:auto!important;page-break-before:auto!important}
+  .box,.warn,.rule,.input-guide,.table-scroll table{break-inside:avoid;page-break-inside:avoid}
+  .code-card{break-inside:auto!important;page-break-inside:auto!important}
+  pre[data-code-role].pre-split{break-inside:auto;page-break-inside:auto}
+  pre[data-code-role]{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+  .copy-button,.mobile-scroll-hint{display:none!important}
+  .table-scroll{display:block;overflow:visible}
+  .table-scroll table{display:table;width:100%;min-width:0}
+  thead{display:table-header-group}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<section class="book-front book-cover" data-frontmatter="cover" aria-label="封面">
+  <div class="cover-series">九阶 · Linux 与 Python 自学资料</div>
+  <div class="cover-rule"></div>
+  <div class="cover-number">07</div>
+  <div class="cover-title">Docker 入门</div>
+  <div class="cover-subtitle">把脚本打包成可交付的容器</div>
+  <div class="cover-bottom"><span>教科书</span><span>教程版本由文件元数据管理</span></div>
+</section>
+<section class="book-front" data-frontmatter="title" aria-label="书名页">
+  <div class="front-kicker">九阶 · Linux 与 Python 自学资料</div>
+  <div class="front-volume">第 07 册</div>
+  <div class="front-title">Docker 入门</div>
+  <div class="front-subtitle">从 YAML、镜像与容器到 Dockerfile、Compose 和排障</div>
+  <table class="front-meta"><tbody>
+    <tr><th>资料类型</th><td>教科书</td></tr>
+    <tr><th>先用路线</th><td>《01-Linux入门》→《02-Linux练习册·基础篇》→《03-Linux练习册·进阶篇（初版）》</td></tr>
+    <tr><th>再衔接</th><td>《04-Python入门》→《05-Python练习册·基础篇》→《06-Python练习册·进阶篇》</td></tr>
+    <tr><th>正文范围</th><td>4-00～4-10；Docker 教科书主线，不改为逐题练习册</td></tr>
+  </tbody></table>
+  <div class="front-foot">Docker 入门</div>
+</section>
+<section class="book-front" data-frontmatter="contents" aria-labelledby="book-contents-title">
+  <div class="contents-title" id="book-contents-title">阅读导航</div>
+  <p class="note">按章定位正文.浏览器中的标题层级与阅读顺序一致.</p>
+  <ol class="front-toc-list">
+    <li><a href="#sec-h2-001">4-00 YAML 是什么</a></li>
+    <li><a href="#sec-h2-002">开始之前｜准备 Docker 环境与权限</a></li>
+    <li><a href="#sec-h2-003">4-01 镜像与容器</a></li>
+    <li><a href="#sec-h2-004">4-02 pull / run / ps / logs / exec / stop·rm</a></li>
+    <li><a href="#sec-h2-005">4-03 bind mount、named volume 与端口映射</a></li>
+    <li><a href="#sec-h2-006">4-04 写第一个 Dockerfile</a></li>
+    <li><a href="#sec-h2-007">4-05 打包自己的脚本</a></li>
+    <li><a href="#sec-h2-008">4-06 镜像瘦身与分层</a></li>
+    <li><a href="#sec-h2-009">4-07 Compose 起两个服务</a></li>
+    <li><a href="#sec-h2-010">4-08 Compose 网络与依赖顺序</a></li>
+    <li><a href="#sec-h2-011">4-09 容器排障</a></li>
+    <li><a href="#sec-h2-012">4-10 阶段 4 综合产出</a></li>
+  </ol>
+  <div class="front-foot">Docker 入门</div>
+</section>
+<main>
+<h1>07 · Docker 入门</h1>
+<p class="note">本册保持 Docker 教科书主线，按 4-00～4-10 学习.先完成《01-Linux入门》《02-Linux练习册·基础篇》《03-Linux练习册·进阶篇（初版）》与《04-Python入门》《05-Python练习册·基础篇》《06-Python练习册·进阶篇》的关键路线，再进入本册.</p>
+<div class="box"><b>本册能力目标</b>：分清镜像、容器、bind mount 和 named volume；看懂 Dockerfile 分层；用 Compose 管两个服务；遇到容器故障能按日志、退出码和端口建立排查链.</div>
+<div class="input-guide" id="input-guide" data-input-guide="v1.4">
+  <p><b>唯一输入约定</b>：本页不显示命令提示符.带“复制输入”的代码栏只包含可直接粘贴的载荷；页面说明和输出不会混入载荷.</p>
+  <div class="table-scroll"><table class=""><thead><tr><th>输入类型</th><th>位置</th><th>怎么用</th></tr></thead><tr><td>主机终端输入</td><td>标题写“主机终端输入”</td><td>复制后粘贴到 Ubuntu 主机终端，并在同一终端继续本章命令</td></tr><tr><td>容器内终端输入</td><td>标题写“容器内终端输入”</td><td>只有 Docker 已把提示符切到容器时才输入；不想切换时使用页面给出的主机命令代替</td></tr><tr><td>文件／Dockerfile 内容</td><td>标题写“文件内容”或“Dockerfile 内容”</td><td>整块保存为标题中的文件，不要直接粘进主机终端</td></tr><tr><td>输出／示意图</td><td>标题写“样例输出”或“结构示意”</td><td>只用于阅读和排错，不输入；样例值不要求逐字一致</td></tr></table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+  <p><b>复制规则</b>：多行块整块粘贴一次.长 heredoc、Dockerfile、YAML 和 4-08 的完整函数均由单个“复制输入”按钮承载.输出栏没有复制按钮.</p>
+</div>
+
+<h2 id="sec-h2-001" class="chapter-start">4-00 YAML 是什么</h2>
+<p><b>为什么先学它</b>：Compose 和 Kubernetes 的配置文件都大量使用 YAML.先会读缩进、键值和列表，后面才能判断“配置写错”还是“程序启动错”.</p>
+<p><b>三句话</b>：缩进表示层级；冒号表示键和值；一行以短横线开头表示列表的一项.空格不能省略，Tab 不能用于缩进.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · compose.yaml 最小样例</span><button class="copy-button" type="button" data-copy-target="code-yaml-sample" data-copyable="true">复制输入</button></div>
+  <pre id="code-yaml-sample" data-code-role="file-content" data-code-language="yaml" data-code-label="文件内容 · compose.yaml 最小样例" tabindex="0" data-code-file="compose.yaml" data-network-dependency="registry-or-apt">services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:8080:80"</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">结构示意 · 缩进与列表</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="out-yaml-reading" data-code-role="output" data-code-language="text" data-code-label="结构示意 · 缩进与列表" tabindex="0">services                   顶层键
+  web                      services 列表中的服务名
+    image: nginx:alpine    web 的键值
+    ports                   web 下的列表键
+      - "..."               ports 列表中的一项</pre>
+</div>
+<div class="warn"><b>三个坑</b>：用 Tab 会报错；冒号后需要空格；同一映射不要重复键.不要依赖某个解析器“后值覆盖前值”的容错.</div>
+<h3>完成判定</h3>
+<p>能指出 `services`、`web`、`image`、`ports` 的层级；能解释短横线为什么属于列表；能从缩进错误联想到 YAML 报错.实际仍以 YAML 解析器 stderr 为准.</p>
+
+<h2 id="sec-h2-002" class="chapter-start">开始之前｜准备 Docker 环境与权限</h2>
+<p><b>顺序不能倒</b>：先确认 Ubuntu 版本和 Docker 命令存在；再确认 daemon、`docker info`、权限与 Compose；全部通过后，镜像加速器才是可选优化.只看到 `docker --version` 只能证明客户端存在，不能证明 daemon 可连接.</p>
+<div class="warn"><b>共享机边界</b>：共享服务器不执行用户组修改，也不重启 daemon.本页所有 Docker 命令统一用变量 `$DOCKER`：个人实验机已加入 docker 组时设 `DOCKER=docker`；共享机没有组权限时设 `DOCKER='sudo docker'`.同一实验只选一条路线，不混用.</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · Docker／daemon／权限／Compose 顺序检查</span><button class="copy-button" type="button" data-copy-target="code-docker-preflight" data-copyable="true">复制输入</button></div>
+  <pre id="code-docker-preflight" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · Docker／daemon／权限／Compose 顺序检查" tabindex="0" data-code-file="docker-preflight.sh">set -u
+COURSE_ROOT="$HOME/lab/textbook07"
+mkdir -p -- "$COURSE_ROOT" || { echo "课程目录创建失败" &gt;&amp;2; exit 1; }
+DOCKER="${DOCKER:-docker}"
+printf 'DOCKER=%s\n' "$DOCKER"
+command -v docker || { echo "缺少 docker 命令：先按下方安装分支处理" &gt;&amp;2; exit 1; }
+docker --version || exit 1
+systemctl is-active docker || { echo "daemon 未 active：按下方停止分支处理" &gt;&amp;2; exit 1; }
+${DOCKER} info --format 'server={{.ServerVersion}} root={{.DockerRootDir}}' || {
+  echo "docker info 失败：检查 daemon 与 socket 权限" &gt;&amp;2
+  exit 1
+}
+${DOCKER} compose version || {
+  echo "缺少 Compose 插件：安装 docker-compose-v2" &gt;&amp;2
+  exit 1
+}
+printf 'preflight=PASS\n'</pre>
+</div>
+<p><b>三个故障分支</b>：命令不存在时，在 Ubuntu 专用机按下方 apt 分支安装；daemon 未 active 时先查看 unit 状态再启动；socket 权限不足时，共享机统一改用 `sudo docker`，个人实验机才考虑 docker 组.组路线等同于接近 root 的主机权限，必须重新登录后才生效.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · Ubuntu 安装分支（网络依赖）</span><button class="copy-button" type="button" data-copy-target="code-docker-install" data-copyable="true">复制输入</button></div>
+  <pre id="code-docker-install" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · Ubuntu 安装分支（网络依赖）" tabindex="0" data-code-file="install-docker-ubuntu.sh" data-network-dependency="registry-or-apt">set -u
+sudo apt-get update
+sudo apt-get install -y docker.io docker-compose-v2
+sudo systemctl enable --now docker
+sudo systemctl is-active docker
+DOCKER='sudo docker'
+${DOCKER} version
+${DOCKER} info --format 'server={{.ServerVersion}}'
+${DOCKER} compose version</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · socket 权限路线（只选一条）</span><button class="copy-button" type="button" data-copy-target="code-docker-permission" data-copyable="true">复制输入</button></div>
+  <pre id="code-docker-permission" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · socket 权限路线（只选一条）" tabindex="0" data-code-file="docker-permission-route.sh">set -u
+id -nG
+if docker info &gt;/dev/null 2&gt;&amp;1; then
+  DOCKER=docker
+  printf '当前路线：直接使用 docker\n'
+else
+  DOCKER='sudo docker'
+  printf '当前路线：共享机统一 sudo docker\n'
+fi
+printf 'DOCKER=%s\n' "$DOCKER"
+${DOCKER} info --format 'permission=ok'
+${DOCKER} compose version</pre>
+</div>
+<p class="note"><b>个人实验机可选组路线</b>：确认是一次性个人机器后执行 `sudo usermod -aG docker "$USER"`，注销并重新登录，再用 `docker info` 回读.共享机不执行这条命令.`/var/run/docker.sock` 是本机 Unix socket，不是 TCP 端口；`ss` 看不到它并不表示 daemon 没运行.</p>
+<p class="note"><b>Python socket 与端口 0</b>：后文用 `socket.bind(("127.0.0.1", 0))` 让操作系统分配一个当前空闲的本地 TCP 端口.0 是“请系统挑选”的请求值，不是最终端口；取到后马上关闭探测 socket，再交给 Docker 发布该端口.</p>
+<h3>可选步骤｜验证并配置镜像加速器</h3>
+<p><b>先验后写</b>：脚本在任何写入前检查 Docker 包、unit、当前运行容器、专用机显式标记和现有 `daemon.json`.当前有无关运行容器时立即停止，不写配置、不重启 daemon.共享机一律 `UNSAFE_NOT_RUN`.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · 07-daemon-mirror-guard.sh（先验后写，可选）</span><button class="copy-button" type="button" data-copy-target="code-docker-mirror-guard" data-copyable="true">复制输入</button></div>
+  <pre id="code-docker-mirror-guard" data-code-role="file-content" data-code-language="bash" data-code-label="文件内容 · 07-daemon-mirror-guard.sh（先验后写，可选）" tabindex="0" data-code-file="07-daemon-mirror-guard.sh">#!/bin/bash
+set -u
+DOCKER_PREFIX="${DOCKER:-docker}"
+DAEMON_DIR=/etc/docker
+DAEMON_FILE=/etc/docker/daemon.json
+
+dpkg-query -W -f='${Status}\n' docker.io | grep -Fq 'install ok installed' || {
+  echo "Docker 包未确认安装：停止" &gt;&amp;2
+  exit 1
+}
+systemctl cat docker.service &gt;/dev/null 2&gt;&amp;1 || {
+  echo "docker.service unit 未确认：停止" &gt;&amp;2
+  exit 1
+}
+test "${COURSE_DEDICATED_DOCKER_HOST:-NO}" = YES || {
+  echo "未显式确认专用实验机：停止，不写 daemon 配置" &gt;&amp;2
+  exit 1
+}
+running="$(${DOCKER_PREFIX} ps -q)"
+running_rc=$?
+if [ "$running_rc" -ne 0 ]; then
+  echo "无法读取运行中容器（rc=$running_rc）：停止" &gt;&amp;2
+  exit 1
+fi
+if [ -n "$running" ]; then
+  echo "存在运行中容器：停止，不写配置、不重启 daemon" &gt;&amp;2
+  exit 1
+fi
+if sudo test -L "$DAEMON_DIR" || sudo test -L "$DAEMON_FILE"; then
+  echo "daemon 路径含符号链接：停止" &gt;&amp;2
+  exit 1
+fi
+if sudo test -e "$DAEMON_FILE"; then
+  echo "已有 daemon.json：停止，请先只合并 registry-mirrors" &gt;&amp;2
+  exit 1
+fi
+if sudo test -e "$DAEMON_DIR" &amp;&amp; ! sudo test -d "$DAEMON_DIR"; then
+  echo "/etc/docker 不是普通目录：停止" &gt;&amp;2
+  exit 1
+fi
+sudo mkdir -p -- "$DAEMON_DIR" || exit 1
+sudo tee "$DAEMON_FILE" &gt;/dev/null &lt;&lt;'EOF'
+{
+  "registry-mirrors": [
+    "https://docker.m.daocloud.io",
+    "https://docker.1ms.run"
+  ]
+}
+EOF
+sudo systemctl restart docker || {
+  echo "Docker 重启失败：保留已写配置并查 journalctl" &gt;&amp;2
+  exit 1
+}
+${DOCKER_PREFIX} info | grep -A3 'Registry Mirrors' || {
+  echo "Registry Mirrors 未回读：停止" &gt;&amp;2
+  exit 1
+}</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 先运行门禁（不满足即停止）</span><button class="copy-button" type="button" data-copy-target="code-docker-mirror-run" data-copyable="true">复制输入</button></div>
+  <pre id="code-docker-mirror-run" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 先运行门禁（不满足即停止）" tabindex="0" data-code-file="run-mirror-guard.sh">set -u
+COURSE_ROOT="$HOME/lab/textbook07"
+test -f "$COURSE_ROOT/07-daemon-mirror-guard.sh" || {
+  echo "先把上一块保存为该文件" &gt;&amp;2
+  exit 1
+}
+chmod 700 "$COURSE_ROOT/07-daemon-mirror-guard.sh"
+sudo env DOCKER="${DOCKER:-docker}" COURSE_DEDICATED_DOCKER_HOST="${COURSE_DEDICATED_DOCKER_HOST:-NO}" \
+  bash "$COURSE_ROOT/07-daemon-mirror-guard.sh"
+guard_rc=$?
+[ "$guard_rc" -eq 0 ] || exit "$guard_rc"
+printf 'mirror guard completed\n'</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 当前安全环境应停止</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="out-mirror-guard-blocked" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 当前安全环境应停止" tabindex="0">未显式确认专用实验机：停止，不写 daemon 配置
+# 若当前有其他运行中容器，也会在写文件前停止</pre>
+</div>
+<p><b>网络边界</b>：registry mirror 只影响 Docker Hub 拉取，不覆盖 Dockerfile 内的 Ubuntu apt 源.registry 401／403、标签不存在和网络超时不能混为一谈.本页所有外部镜像与 apt 使用点都标了网络依赖；网络失败时保留 rc、stdout、stderr，不把本地缓存命中冒充新拉取成功.</p>
+
+<h2 id="sec-h2-003" class="chapter-start">4-01 镜像与容器是什么：跑起第一个容器</h2>
+<p><b>镜像</b>是只读模板，<b>容器</b>是按模板创建的运行实例.镜像像菜谱，容器像照着菜谱做出来的一盘菜；删掉容器，镜像仍在.</p>
+<p><b>本关用本地缓存的 hello-world 完成运行、日志、退出状态和精确清理.首次使用 hello-world 需要访问 registry.</b></p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 唯一 hello 容器（网络依赖首次拉取）</span><button class="copy-button" type="button" data-copy-target="code-hello-run" data-copyable="true">复制输入</button></div>
+  <pre id="code-hello-run" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 唯一 hello 容器（网络依赖首次拉取）" tabindex="0" data-code-file="run-hello.sh" data-network-dependency="registry-or-apt">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+mkdir -p -- "$COURSE_ROOT"
+HELLO_NAME="textbook07-hello-$(date +%s)-$$"
+HELLO_ID="$(${DOCKER} run -d --name "$HELLO_NAME" \
+  --label com.example.textbook=07-course \
+  --label com.example.lesson=4-01 hello-world)" || {
+  echo "hello-world 启动失败：保留 rc 与 stderr" &gt;&amp;2
+  exit 1
+}
+printf '%s\n' "$HELLO_ID" &gt; "$COURSE_ROOT/4-01-hello.id"
+${DOCKER} wait "$HELLO_ID" &gt;/dev/null
+printf 'HELLO_ID=%s\n' "$HELLO_ID"
+${DOCKER} logs "$HELLO_ID"
+printf 'hello logs displayed\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · hello-world 运行</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="out-hello-sample" data-code-role="output" data-code-language="text" data-code-label="样例输出 · hello-world 运行" tabindex="0">HELLO_ID=&lt;本次完整容器 ID&gt;
+Hello from Docker
+This message shows that your installation appears to be working correctly</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 按完整 ID 与双标签精确清理</span><button class="copy-button" type="button" data-copy-target="code-hello-inspect-cleanup" data-copyable="true">复制输入</button></div>
+  <pre id="code-hello-inspect-cleanup" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 按完整 ID 与双标签精确清理" tabindex="0" data-code-file="cleanup-hello.sh">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+HELLO_ID="$(cat "$COURSE_ROOT/4-01-hello.id")"
+evidence="$(${DOCKER} inspect --format \
+  '{{.Id}}|{{index .Config.Labels "com.example.textbook"}}|{{index .Config.Labels "com.example.lesson"}}|{{.Config.Image}}' \
+  "$HELLO_ID")" || { echo "inspect 失败：保留现场" &gt;&amp;2; exit 1; }
+printf '%s\n' "$evidence"
+[ "$evidence" = "$HELLO_ID|07-course|4-01|hello-world" ] || {
+  echo "归属不符：保留容器" &gt;&amp;2
+  exit 1
+}
+${DOCKER} rm "$HELLO_ID" || exit 1
+rm -f -- "$COURSE_ROOT/4-01-hello.id"
+printf 'hello container removed: %s\n' "$HELLO_ID"
+printf 'hello cleanup completed\n'</pre>
+</div>
+<div class="warn"><b>共享镜像默认保留</b>：`hello-world:latest` 是基础／公共镜像，不作为本章清理对象.课程只删除自己命名的容器和后续唯一构建标签.</div>
+<h3>完成判定</h3>
+<p>能用同一完整 ID 完成 wait、logs 与 rm；能说明 `Exited (0)` 表示容器正常结束；能说出镜像没有被容器删除动作删除；无关容器保持原状.</p>
+
+<h2 id="sec-h2-004" class="chapter-start">4-02 六件套：pull / run / ps / logs / exec / stop·rm</h2>
+<p><b>外部镜像首次使用需要 registry</b>：`nginx:alpine` 若本地不存在，必须先拉取.本页用一个带 rc 和日志的 pull 门禁；网络失败就保留证据，不进入运行步骤.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · pull 与本地缓存分支（网络依赖）</span><button class="copy-button" type="button" data-copy-target="code-nginx-pull" data-copyable="true">复制输入</button></div>
+  <pre id="code-nginx-pull" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · pull 与本地缓存分支（网络依赖）" tabindex="0" data-code-file="pull-nginx.sh" data-network-dependency="registry-or-apt">set -o pipefail
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+mkdir -p -- "$COURSE_ROOT"
+if ${DOCKER} image inspect nginx:alpine &gt;/dev/null 2&gt;&amp;1; then
+  echo "LOCAL_CACHE_HIT=nginx:alpine"
+else
+  ${DOCKER} pull nginx:alpine 2&gt;&amp;1 | tee "$COURSE_ROOT/4-02-nginx-pull.log"
+  pull_rc=${PIPESTATUS[0]}
+  if [ "$pull_rc" -ne 0 ]; then
+    echo "REGISTRY_BLOCKED rc=$pull_rc；保留 pull 日志" &gt;&amp;2
+    exit "$pull_rc"
+  fi
+fi
+${DOCKER} image inspect nginx:alpine --format 'id={{.Id}}'
+printf 'nginx pull gate completed\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 唯一回环端口容器</span><button class="copy-button" type="button" data-copy-target="code-nginx-run" data-copyable="true">复制输入</button></div>
+  <pre id="code-nginx-run" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 唯一回环端口容器" tabindex="0" data-code-file="run-nginx.sh">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+WEB_NAME="textbook07-web-$(date +%s)-$$"
+WEB_PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
+WEB_ID="$(${DOCKER} run -d --name "$WEB_NAME" \
+  --label com.example.textbook=07-course \
+  --label com.example.lesson=4-02 \
+  -p "127.0.0.1:$WEB_PORT:80" nginx:alpine)" || {
+  echo "nginx 创建失败：未按固定容器名清理任何对象" &gt;&amp;2
+  exit 1
+}
+printf '%s\n%s\n' "$WEB_ID" "$WEB_PORT" &gt; "$COURSE_ROOT/4-02-web.state"
+printf 'WEB_ID=%s\nWEB_PORT=%s\n' "$WEB_ID" "$WEB_PORT"
+${DOCKER} port "$WEB_ID" 80/tcp</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · ps、日志、exec 与 HTTP 检查</span><button class="copy-button" type="button" data-copy-target="code-nginx-observe" data-copyable="true">复制输入</button></div>
+  <pre id="code-nginx-observe" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · ps、日志、exec 与 HTTP 检查" tabindex="0" data-code-file="observe-nginx.sh">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+WEB_ID="$(sed -n '1p' "$COURSE_ROOT/4-02-web.state")"
+WEB_PORT="$(sed -n '2p' "$COURSE_ROOT/4-02-web.state")"
+${DOCKER} ps --filter "id=$WEB_ID" --format 'table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}\t{{.Names}}'
+${DOCKER} logs "$WEB_ID" | tail -n 5
+${DOCKER} exec "$WEB_ID" nginx -t
+for i in $(seq 1 20); do
+  code="$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:$WEB_PORT" 2&gt;/dev/null || true)"
+  [ "$code" = 200 ] &amp;&amp; break
+  sleep 0.5
+done
+printf 'HTTP=%s\n' "${code:-000}"
+[ "${code:-000}" = 200 ]</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">容器内终端输入 · 只在容器提示符出现后输入</span><button class="copy-button" type="button" data-copy-target="code-nginx-console" data-copyable="true">复制输入</button></div>
+  <pre id="code-nginx-console" data-code-role="container-command" data-code-language="bash" data-code-label="容器内终端输入 · 只在容器提示符出现后输入" tabindex="0" data-code-file="nginx-container-session.txt">ls /etc/nginx
+cat /etc/nginx/nginx.conf | head
+exit</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 页面与日志形态</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="out-nginx-sample" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 页面与日志形态" tabindex="0">HTTP=200
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+start worker processes</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · stop／rm 与端口释放验证</span><button class="copy-button" type="button" data-copy-target="code-nginx-cleanup" data-copyable="true">复制输入</button></div>
+  <pre id="code-nginx-cleanup" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · stop／rm 与端口释放验证" tabindex="0" data-code-file="cleanup-nginx.sh">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+WEB_ID="$(sed -n '1p' "$COURSE_ROOT/4-02-web.state")"
+WEB_PORT="$(sed -n '2p' "$COURSE_ROOT/4-02-web.state")"
+owned="$(${DOCKER} inspect --format \
+  '{{.Id}}|{{index .Config.Labels "com.example.textbook"}}|{{index .Config.Labels "com.example.lesson"}}|{{.Config.Image}}' \
+  "$WEB_ID")" || { echo "容器身份查询失败：保留现场" &gt;&amp;2; exit 1; }
+[ "$owned" = "$WEB_ID|07-course|4-02|nginx:alpine" ] || {
+  echo "归属不符：保留容器" &gt;&amp;2
+  exit 1
+}
+${DOCKER} stop "$WEB_ID" || exit 1
+! curl -sS --max-time 1 "http://127.0.0.1:$WEB_PORT" &gt;/dev/null 2&gt;&amp;1 || {
+  echo "停止后端口仍可访问：保留容器" &gt;&amp;2
+  exit 1
+}
+${DOCKER} rm "$WEB_ID" || exit 1
+rm -f -- "$COURSE_ROOT/4-02-web.state"
+printf 'container removed and port released: %s\n' "$WEB_PORT"
+printf 'nginx cleanup completed\n'</pre>
+</div>
+<p class="note"><b>共享镜像</b>：`nginx:alpine` 保留，不执行全局 `docker rmi nginx:alpine`.只删除本次容器与端口发布.</p>
+
+<h2 id="sec-h2-005" class="chapter-start">4-03 bind mount、named volume 与端口映射</h2>
+<p><b>先分清两种存储</b>：bind mount 把宿主一个明确目录映射进容器，路径由宿主管理；named volume 由 Docker 管理，用唯一卷名引用.看到 `-v "$宿主目录:/data"` 应说 bind mount，不应叫 named volume.</p>
+<p><b>外部镜像</b>：本例的 `ubuntu:26.04`、`alpine:3.20` 与 `nginx:alpine` 若本地不存在都需要 registry.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 创建本次 bind mount 目录</span><button class="copy-button" type="button" data-copy-target="code-bind-before" data-copyable="true">复制输入</button></div>
+  <pre id="code-bind-before" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 创建本次 bind mount 目录" tabindex="0" data-code-file="create-bind-dir.sh">set -u
+COURSE_ROOT="$HOME/lab/textbook07"
+mkdir -p -- "$COURSE_ROOT"
+BIND_DIR="$(mktemp -d "$COURSE_ROOT/bind.XXXXXX")"
+BIND_INODE="$(stat -c '%d:%i' -- "$BIND_DIR")"
+printf '07-bind-owner\n' &gt; "$BIND_DIR/.owner"
+printf '宿主写入\n' &gt; "$BIND_DIR/note.txt"
+printf '%s\n%s\n' "$BIND_DIR" "$BIND_INODE" &gt; "$COURSE_ROOT/4-03-bind.state"
+printf 'BIND_DIR=%s\n' "$BIND_DIR"
+printf 'bind directory created\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 用 Ubuntu 容器读写 bind mount</span><button class="copy-button" type="button" data-copy-target="code-bind-run" data-copyable="true">复制输入</button></div>
+  <pre id="code-bind-run" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 用 Ubuntu 容器读写 bind mount" tabindex="0" data-code-file="run-bind-mount.sh" data-network-dependency="registry-or-apt">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+BIND_DIR="$(sed -n '1p' "$COURSE_ROOT/4-03-bind.state")"
+${DOCKER} run --rm --label com.example.textbook=07-course \
+  --label com.example.lesson=4-03-bind \
+  --mount "type=bind,src=$BIND_DIR,dst=/data" ubuntu:26.04 \
+  bash -lc 'cat /data/note.txt; printf "容器写入\n" &gt;&gt; /data/note.txt'
+printf '%s\n' '--- 宿主可见 ---'
+cat "$BIND_DIR/note.txt"
+printf 'bind mount check completed\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · cleanup-07-bind.sh（两阶段盘点）</span><button class="copy-button" type="button" data-copy-target="code-bind-cleanup" data-copyable="true">复制输入</button></div>
+  <pre id="code-bind-cleanup" data-code-role="cleanup-script" data-code-language="bash" data-code-label="文件内容 · cleanup-07-bind.sh（两阶段盘点）" tabindex="0" data-code-file="cleanup-07-bind.sh">#!/bin/bash
+set -u
+BIND_DIR="${1:-}"
+test -n "$BIND_DIR" || { echo "缺少本次目录" &gt;&amp;2; exit 1; }
+COURSE_ROOT="$HOME/lab/textbook07"
+case "$BIND_DIR" in
+  "$COURSE_ROOT"/bind.*) ;;
+  *) echo "路径越界：未删除任何对象" &gt;&amp;2; exit 1 ;;
+esac
+test -d "$BIND_DIR" &amp;&amp; test ! -L "$BIND_DIR" || {
+  echo "目标不是普通目录：未删除任何对象" &gt;&amp;2
+  exit 1
+}
+expected_inode="$(sed -n '2p' "$COURSE_ROOT/4-03-bind.state")"
+actual_inode="$(stat -c '%d:%i' -- "$BIND_DIR")" || exit 1
+[ "$actual_inode" = "$expected_inode" ] || {
+  echo "inode 已变化：未删除任何对象" &gt;&amp;2
+  exit 1
+}
+mapfile -d '' entries &lt; &lt;(find "$BIND_DIR" -mindepth 1 -maxdepth 1 -print0)
+[ "${#entries[@]}" -eq 2 ] || {
+  echo "直属对象不是 2：未删除任何对象" &gt;&amp;2
+  exit 1
+}
+for entry in "${entries[@]}"; do
+  [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] || {
+    echo "发现目录或符号链接：未删除任何对象" &gt;&amp;2
+    exit 1
+  }
+  case "$(basename -- "$entry")" in
+    .owner|note.txt) ;;
+    *) echo "发现未知对象：未删除任何对象" &gt;&amp;2; exit 1 ;;
+  esac
+done
+[ "$(cat "$BIND_DIR/.owner")" = "07-bind-owner" ] || {
+  echo "owner 不符：未删除任何对象" &gt;&amp;2
+  exit 1
+}
+printf '只读盘点通过：%s\n' "$BIND_DIR"
+rm -- "$BIND_DIR/note.txt" "$BIND_DIR/.owner"
+rmdir -- "$BIND_DIR"
+rm -f -- "$COURSE_ROOT/4-03-bind.state"
+printf 'bind mount cleanup=PASS\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 保存后执行本次 bind 目录清理</span><button class="copy-button" type="button" data-copy-target="code-bind-cleanup-run" data-copyable="true">复制输入</button></div>
+  <pre id="code-bind-cleanup-run" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 保存后执行本次 bind 目录清理" tabindex="0" data-code-file="run-bind-cleanup.sh">set -u
+COURSE_ROOT="$HOME/lab/textbook07"
+BIND_DIR="$(sed -n '1p' "$COURSE_ROOT/4-03-bind.state")"
+test -f "$COURSE_ROOT/cleanup-07-bind.sh" || {
+  echo "先把上一块完整保存为 cleanup-07-bind.sh" &gt;&amp;2
+  exit 1
+}
+bash "$COURSE_ROOT/cleanup-07-bind.sh" "$BIND_DIR"
+cleanup_rc=$?
+[ "$cleanup_rc" -eq 0 ] || exit "$cleanup_rc"
+printf 'bind cleanup completed\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · named volume 创建、读写、删除容器后复查</span><button class="copy-button" type="button" data-copy-target="code-volume-run" data-copyable="true">复制输入</button></div>
+  <pre id="code-volume-run" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · named volume 创建、读写、删除容器后复查" tabindex="0" data-code-file="named-volume-roundtrip.sh" data-network-dependency="registry-or-apt">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+STATE="$COURSE_ROOT/4-03-volume.state"
+VOL_NAME="textbook07-vol-$(date +%s)-$$"
+
+fail_volume() {
+  printf 'named volume 实验失败：%s\n' "$1" &gt;&amp;2
+  printf '保留卷=%s\n' "$VOL_NAME" &gt;&amp;2
+  if [ -f "$STATE" ] &amp;&amp; [ ! -L "$STATE" ]; then
+    printf '%s\n' '--- 保留状态 ---' &gt;&amp;2
+    cat "$STATE" &gt;&amp;2
+  fi
+  exit 1
+}
+
+test ! -e "$STATE" &amp;&amp; test ! -L "$STATE" || fail_volume "旧状态文件已存在"
+${DOCKER} image inspect alpine:3.20 &gt;/dev/null 2&gt;&amp;1 || fail_volume "缺少 alpine:3.20"
+${DOCKER} volume create --label com.example.textbook=07-course \
+  --label com.example.lesson=4-03-volume "$VOL_NAME" &gt;/dev/null \
+  || fail_volume "volume create 失败"
+printf 'VOL_NAME=%s\n' "$VOL_NAME" &gt; "$STATE"
+
+C1_NAME="textbook07-vol-writer-$(date +%s)-$$"
+C1_ID="$(${DOCKER} create --name "$C1_NAME" \
+  --label com.example.textbook=07-course \
+  --label com.example.lesson=4-03-volume \
+  --mount "type=volume,src=$VOL_NAME,dst=/data" alpine:3.20 \
+  sh -c 'printf "named-volume-data\n" &gt; /data/proof.txt')" \
+  || fail_volume "writer create 失败"
+printf 'C1_NAME=%s\nC1_ID=%s\n' "$C1_NAME" "$C1_ID" &gt;&gt; "$STATE"
+${DOCKER} start -a "$C1_ID" || fail_volume "writer run 失败"
+writer_tags="$(${DOCKER} inspect --format \
+  '{{index .Config.Labels "com.example.textbook"}}|{{index .Config.Labels "com.example.lesson"}}' \
+  "$C1_ID")" || fail_volume "writer inspect 失败"
+[ "$writer_tags" = '07-course|4-03-volume' ] || fail_volume "writer 标签不符"
+${DOCKER} rm "$C1_ID" || fail_volume "writer 容器删除失败"
+
+C2_NAME="textbook07-vol-reader-$(date +%s)-$$"
+C2_ID="$(${DOCKER} create --name "$C2_NAME" \
+  --label com.example.textbook=07-course \
+  --label com.example.lesson=4-03-volume \
+  --mount "type=volume,src=$VOL_NAME,dst=/data,readonly" alpine:3.20 \
+  cat /data/proof.txt)" || fail_volume "reader create 失败"
+printf 'C2_NAME=%s\nC2_ID=%s\n' "$C2_NAME" "$C2_ID" &gt;&gt; "$STATE"
+reader_output="$(${DOCKER} start -a "$C2_ID")" || fail_volume "reader run 失败"
+[ "$reader_output" = 'named-volume-data' ] || {
+  printf 'reader 实际输出：%s\n' "$reader_output" &gt;&amp;2
+  fail_volume "reader 内容不符"
+}
+${DOCKER} rm "$C2_ID" || fail_volume "reader 容器删除失败"
+
+volume_tags="$(${DOCKER} volume inspect "$VOL_NAME" --format \
+  '{{index .Labels "com.example.textbook"}}|{{index .Labels "com.example.lesson"}}')" \
+  || fail_volume "volume inspect 失败"
+[ "$volume_tags" = '07-course|4-03-volume' ] || fail_volume "volume 标签不符"
+
+${DOCKER} volume rm "$VOL_NAME" || fail_volume "volume rm 失败"
+if ${DOCKER} volume inspect "$VOL_NAME" &gt;/dev/null 2&gt;"$COURSE_ROOT/4-03-volume-post.err"; then
+  fail_volume "删除后 volume inspect 仍成功"
+else
+  post_rc=$?
+  [ "$post_rc" -eq 1 ] || fail_volume "删除后 inspect 查询异常（rc=$post_rc）"
+fi
+rm -f -- "$COURSE_ROOT/4-03-volume-post.err"
+rm -f -- "$STATE"
+printf 'named volume roundtrip=PASS\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · named volume 数据跨容器存活</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="out-volume-sample" data-code-role="output" data-code-language="text" data-code-label="样例输出 · named volume 数据跨容器存活" tabindex="0">named-volume-data
+name=textbook07-vol-&lt;本次值&gt; lesson=4-03-volume
+named volume cleanup=PASS</pre>
+</div>
+<p><b>差异与删除</b>：bind mount 在宿主上有明确目录，适合直接编辑配置和查看文件；named volume 由 Docker 管理，适合把数据留在容器生命周期之外.删除 named volume 只能按本次唯一卷名和课程标签核对后执行，不使用全局 `volume prune`.</p>
+<h3>端口映射</h3>
+<p>`-p 127.0.0.1:随机端口:80` 表示只发布到本机回环地址，再进入容器 80.宿主端口由前文的 `socket` 方法探测.不要误写成容器端口在前.</p>
+
+<h2 id="sec-h2-006" class="chapter-start">4-04 写第一个 Dockerfile</h2>
+<div class="warn"><b>网络点时</b>：`ubuntu:26.04` 需要 registry；`RUN apt-get update` 与安装 curl 还需要 apt 软件源.网络失败要保留构建 rc 与 stderr.</div>
+<p>Dockerfile 是构建镜像的说明书.本关只保留 FROM、RUN、COPY、CMD 四类核心指令（示例实际五行），并建立持久化镜像记录.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 记录共享基础镜像原 ID</span><button class="copy-button" type="button" data-copy-target="code-record-bases" data-copyable="true">复制输入</button></div>
+  <pre id="code-record-bases" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 记录共享基础镜像原 ID" tabindex="0" data-code-file="record-shared-base-images.sh">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+mkdir -p -- "$COURSE_ROOT"
+BASE_RECORD="$COURSE_ROOT/shared-base-images.tsv"
+test ! -e "$BASE_RECORD" &amp;&amp; test ! -L "$BASE_RECORD" || {
+  echo "共享镜像记录已存在：先人工核对" &gt;&amp;2
+  exit 1
+}
+for image in ubuntu:26.04 nginx:alpine redis:7-alpine alpine:3.20 hello-world:latest golang:1.23; do
+  id="$(${DOCKER} image inspect "$image" --format '{{.Id}}' 2&gt;/dev/null)" || {
+    echo "LOCAL_MISSING $image：需要 registry，不能记录为已缓存" &gt;&amp;2
+    continue
+  }
+  printf '%s\t%s\n' "$image" "$id" &gt;&gt; "$BASE_RECORD"
+done
+cat "$BASE_RECORD"
+printf 'base image record completed\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · Dockerfile（4-04）</span><button class="copy-button" type="button" data-copy-target="code-dockerfile-hello" data-copyable="true">复制输入</button></div>
+  <pre id="code-dockerfile-hello" data-code-role="file-content" data-code-language="dockerfile" data-code-label="文件内容 · Dockerfile（4-04）" tabindex="0" data-code-file="Dockerfile" data-network-dependency="registry-or-apt">FROM ubuntu:26.04
+RUN apt-get update &amp;&amp; apt-get install -y curl &amp;&amp; rm -rf /var/lib/apt/lists/*
+COPY hello.sh /hello.sh
+RUN chmod +x /hello.sh
+CMD ["/hello.sh"]</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · hello.sh</span><button class="copy-button" type="button" data-copy-target="code-hello-script-file" data-copyable="true">复制输入</button></div>
+  <pre id="code-hello-script-file" data-code-role="file-content" data-code-language="bash" data-code-label="文件内容 · hello.sh" tabindex="0" data-code-file="hello.sh">#!/bin/sh
+echo "容器里跑起来了"
+if command -v curl &gt;/dev/null 2&gt;&amp;1; then
+  curl --version | head -1
+else
+  wget --version | head -1
+fi</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 唯一构建标签并追加持久记录</span><button class="copy-button" type="button" data-copy-target="code-build-hello" data-copyable="true">复制输入</button></div>
+  <pre id="code-build-hello" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 唯一构建标签并追加持久记录" tabindex="0" data-code-file="build-hello-image.sh" data-network-dependency="registry-or-apt">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+BUILD_DIR="$COURSE_ROOT/myimage"
+mkdir -p -- "$BUILD_DIR"
+test -f "$BUILD_DIR/Dockerfile" &amp;&amp; test -f "$BUILD_DIR/hello.sh" || {
+  echo "先把两块文件内容保存到 myimage 目录" &gt;&amp;2
+  exit 1
+}
+HELLO_IMAGE="textbook-hello-$(date +%Y%m%d%H%M%S%N)-$$:1.0"
+${DOCKER} build --label com.example.textbook=07-course-build \
+  --label com.example.lesson=4-04 -t "$HELLO_IMAGE" "$BUILD_DIR" || {
+  echo "构建失败：保留 registry／apt 网络证据" &gt;&amp;2
+  exit 1
+}
+HELLO_ID="$(${DOCKER} image inspect "$HELLO_IMAGE" --format '{{.Id}}')" || exit 1
+printf '4-04\t%s\t%s\n' "$HELLO_IMAGE" "$HELLO_ID" &gt;&gt; "$COURSE_ROOT/image-records.tsv"
+${DOCKER} run --rm "$HELLO_IMAGE"
+printf 'HELLO_IMAGE=%s\nHELLO_ID=%s\n' "$HELLO_IMAGE" "$HELLO_ID"
+printf '4-04 image build completed\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 构建与运行（版本随环境）</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="out-build-hello-sample" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 构建与运行（版本随环境）" tabindex="0">容器里跑起来了
+curl &lt;本机版本&gt;
+HELLO_IMAGE=textbook-hello-&lt;本次值&gt;:1.0
+HELLO_ID=sha256:&lt;本次完整 ID&gt;</pre>
+</div>
+<p><b>分层</b>：变化少的依赖放前面，变化多的脚本放后面.`COPY` 放晚一些，改脚本时可复用安装依赖的层.</p>
+
+<h2 id="sec-h2-007" class="chapter-start">4-05 把自己的脚本打包成镜像跑起来</h2>
+<p><b>网络点</b>：基础镜像、apt update 与 apt 安装都依赖外部源.这里展示完整 Dockerfile，不把网络样例写成已复现.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · disk_alert.sh</span><button class="copy-button" type="button" data-copy-target="code-disk-script" data-copyable="true">复制输入</button></div>
+  <pre id="code-disk-script" data-code-role="file-content" data-code-language="bash" data-code-label="文件内容 · disk_alert.sh" tabindex="0" data-code-file="disk_alert.sh">#!/bin/bash
+THRESHOLD="${THRESHOLD:-80}"
+USE="$(df / | awk 'NR==2 {gsub(/%/,"",$5); print $5}')"
+if [ "$USE" -ge "$THRESHOLD" ]; then
+  printf '[告警] 磁盘使用率 %s%%，阈值 %s%%\n' "$USE" "$THRESHOLD"
+else
+  printf '[正常] 磁盘使用率 %s%%\n' "$USE"
+fi</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · Dockerfile（保存到 docker-scripts）</span><button class="copy-button" type="button" data-copy-target="code-disk-dockerfile" data-copyable="true">复制输入</button></div>
+  <pre id="code-disk-dockerfile" data-code-role="file-content" data-code-language="dockerfile" data-code-label="文件内容 · Dockerfile（保存到 docker-scripts）" tabindex="0" data-code-file="Dockerfile" data-network-dependency="registry-or-apt">FROM ubuntu:26.04
+RUN apt-get update &amp;&amp; apt-get install -y bash coreutils &amp;&amp; rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/scripts
+COPY disk_alert.sh ./disk_alert.sh
+RUN chmod +x disk_alert.sh
+CMD ["./disk_alert.sh"]</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 构建唯一标签并记录完整 ID</span><button class="copy-button" type="button" data-copy-target="code-build-disk" data-copyable="true">复制输入</button></div>
+  <pre id="code-build-disk" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 构建唯一标签并记录完整 ID" tabindex="0" data-code-file="build-disk-image.sh" data-network-dependency="registry-or-apt">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+BUILD_DIR="$COURSE_ROOT/docker-scripts"
+mkdir -p -- "$BUILD_DIR"
+test -f "$BUILD_DIR/Dockerfile" &amp;&amp; test -f "$BUILD_DIR/disk_alert.sh" || {
+  echo "先把两块文件内容保存到 docker-scripts" &gt;&amp;2
+  exit 1
+}
+DISK_IMAGE="textbook-disk-$(date +%Y%m%d%H%M%S%N)-$$:1.0"
+${DOCKER} build --label com.example.textbook=07-course-build \
+  --label com.example.lesson=4-05 -t "$DISK_IMAGE" "$BUILD_DIR" || {
+  echo "构建失败：保留 registry／apt 网络证据" &gt;&amp;2
+  exit 1
+}
+DISK_ID="$(${DOCKER} image inspect "$DISK_IMAGE" --format '{{.Id}}')" || exit 1
+printf '4-05\t%s\t%s\n' "$DISK_IMAGE" "$DISK_ID" &gt;&gt; "$COURSE_ROOT/image-records.tsv"
+${DOCKER} run --rm -e THRESHOLD=1 "$DISK_IMAGE"
+printf 'DISK_IMAGE=%s\nDISK_ID=%s\n' "$DISK_IMAGE" "$DISK_ID"
+printf '4-05 image build completed\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 阈值从环境变量传入</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="out-disk-alert" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 阈值从环境变量传入" tabindex="0">[告警] 磁盘使用率 &lt;本机值&gt;%，阈值 1%</pre>
+</div>
+<p class="note">`THRESHOLD=1` 是合法边界，用来证明 `-e` 真正传入容器.使用率数值随容器挂载视图变化.</p>
+
+<h2 id="sec-h2-008" class="chapter-start">4-06 镜像瘦身与分层</h2>
+<p><b>观察层</b>：`docker history` 记录构建指令，但记录条数不等于真实文件系统层数.真实层数用 `RootFS.Layers` 读取.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 读取 4-04 镜像记录并观察分层</span><button class="copy-button" type="button" data-copy-target="code-history" data-copyable="true">复制输入</button></div>
+  <pre id="code-history" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 读取 4-04 镜像记录并观察分层" tabindex="0" data-code-file="inspect-image-layers.sh">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+line="$(awk -F '\t' '$1=="4-04" {print; exit}' "$COURSE_ROOT/image-records.tsv")"
+test -n "$line" || { echo "缺少 4-04 记录" &gt;&amp;2; exit 1; }
+HELLO_IMAGE="$(printf '%s\n' "$line" | cut -f2)"
+HELLO_ID="$(printf '%s\n' "$line" | cut -f3)"
+actual="$(${DOCKER} image inspect "$HELLO_IMAGE" --format '{{.Id}}')" || exit 1
+[ "$actual" = "$HELLO_ID" ] || { echo "标签 ID 与记录不符" &gt;&amp;2; exit 1; }
+${DOCKER} history "$HELLO_IMAGE" --no-trunc
+${DOCKER} image inspect "$HELLO_IMAGE" --format 'rootfs_layers={{len .RootFS.Layers}}'
+printf 'image layer inspection completed\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · Dockerfile.4-06（保存后由 -f 指定）</span><button class="copy-button" type="button" data-copy-target="code-slim-dockerfile" data-copyable="true">复制输入</button></div>
+  <pre id="code-slim-dockerfile" data-code-role="file-content" data-code-language="dockerfile" data-code-label="文件内容 · Dockerfile.4-06（保存后由 -f 指定）" tabindex="0" data-code-file="Dockerfile.4-06" data-network-dependency="registry-or-apt">FROM alpine:3.20
+COPY hello.sh /hello.sh
+RUN chmod +x /hello.sh
+CMD ["/bin/sh", "/hello.sh"]</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 生成 slim／cache 两个标签并追加记录</span><button class="copy-button" type="button" data-copy-target="code-build-slims" data-copyable="true">复制输入</button></div>
+  <pre id="code-build-slims" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 生成 slim／cache 两个标签并追加记录" tabindex="0" data-code-file="build-slim-cache.sh" data-network-dependency="registry-or-apt">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+BUILD_DIR="$COURSE_ROOT/myimage"
+test -f "$BUILD_DIR/Dockerfile" &amp;&amp; test -f "$BUILD_DIR/hello.sh" || exit 1
+base="textbook-hello-$(date +%Y%m%d%H%M%S%N)-$$"
+test -f "$BUILD_DIR/Dockerfile.4-06" || {
+  echo "先保存 Dockerfile.4-06" &gt;&amp;2
+  exit 1
+}
+for kind in slim cache; do
+  tag="${base}:${kind}"
+  ${DOCKER} build --label com.example.textbook=07-course-build \
+    --label com.example.lesson=4-06 -f "$BUILD_DIR/Dockerfile.4-06" \
+    -t "$tag" "$BUILD_DIR" || exit 1
+  id="$(${DOCKER} image inspect "$tag" --format '{{.Id}}')" || exit 1
+  printf '4-06\t%s\t%s\n' "$tag" "$id" &gt;&gt; "$COURSE_ROOT/image-records.tsv"
+done
+printf '瘦身标签记录完成\n'
+cat "$COURSE_ROOT/image-records.tsv"
+printf '4-06 image record completed\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · cleanup-07-images.sh（共享基础镜像保护）</span><button class="copy-button" type="button" data-copy-target="code-image-cleanup" data-copyable="true">复制输入</button></div>
+  <pre id="code-image-cleanup" data-code-role="cleanup-script" data-code-language="bash" data-code-label="文件内容 · cleanup-07-images.sh（共享基础镜像保护）" tabindex="0" data-code-file="cleanup-07-images.sh">#!/bin/bash
+set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+RECORD="$COURSE_ROOT/image-records.tsv"
+TESTED="$COURSE_ROOT/image-records.tested"
+test -f "$RECORD" &amp;&amp; test ! -L "$RECORD" || {
+  echo "缺少唯一镜像记录：不删除任何镜像" &gt;&amp;2
+  exit 1
+}
+cp -- "$RECORD" "$TESTED" || exit 1
+while IFS=$'\t' read -r lesson tag expected; do
+  case "$lesson" in 4-04|4-05|4-06) ;; *) echo "记录 lesson 非法：$lesson" &gt;&amp;2; exit 1 ;; esac
+  actual="$(${DOCKER} image inspect "$tag" --format '{{.Id}}' 2&gt;/dev/null)" || {
+    echo "标签已不存在或查询失败：$tag" &gt;&amp;2
+    exit 1
+  }
+  [ "$actual" = "$expected" ] || {
+    echo "标签 ID 与记录不符：$tag" &gt;&amp;2
+    exit 1
+  }
+done &lt; "$TESTED"
+while IFS=$'\t' read -r lesson tag expected; do
+  ${DOCKER} rmi "$tag" || { echo "删除本次唯一标签失败：$tag" &gt;&amp;2; exit 1; }
+  if ${DOCKER} image inspect "$tag" &gt;/dev/null 2&gt;&amp;1; then
+    echo "删除后标签仍存在：$tag" &gt;&amp;2
+    exit 1
+  fi
+done &lt; "$TESTED"
+while IFS=$'\t' read -r image expected; do
+  actual="$(${DOCKER} image inspect "$image" --format '{{.Id}}' 2&gt;/dev/null)" || {
+    echo "共享基础镜像消失：$image" &gt;&amp;2
+    exit 1
+  }
+  [ "$actual" = "$expected" ] || {
+    echo "共享基础镜像 ID 变化：$image" &gt;&amp;2
+    exit 1
+  }
+done &lt; "$COURSE_ROOT/shared-base-images.tsv"
+rm -f -- "$TESTED" "$RECORD"
+printf '本次唯一镜像标签已删除，共享基础镜像保持原 ID\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 核对后执行镜像清理（共享基础镜像不删）</span><button class="copy-button" type="button" data-copy-target="code-image-cleanup-run" data-copyable="true">复制输入</button></div>
+  <pre id="code-image-cleanup-run" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 核对后执行镜像清理（共享基础镜像不删）" tabindex="0" data-code-file="run-image-cleanup.sh">set -u
+COURSE_ROOT="$HOME/lab/textbook07"
+test -f "$COURSE_ROOT/cleanup-07-images.sh" || {
+  echo "先保存完整清理器" &gt;&amp;2
+  exit 1
+}
+bash "$COURSE_ROOT/cleanup-07-images.sh"
+cleanup_rc=$?
+[ "$cleanup_rc" -eq 0 ] || exit "$cleanup_rc"
+printf 'image cleanup completed\n'</pre>
+</div>
+<div class="box"><b>镜像清理口径</b>：共享 `ubuntu:26.04`、`nginx:alpine`、`redis:7-alpine`、`alpine:3.20`、`hello-world:latest` 与 `golang:1.23` 只在清理前后核对原 ID，不删除.4-04、4-05、4-06 创建的每个唯一标签都写入同一份记录，标签解析出的完整 ID 不符时立即停止.</div>
+<p><b>多阶段构建</b>：编译阶段可以保留工具链，最终阶段只复制成品.示例中的 `golang:1.23` 与 `alpine:3.20` 是教学快照，不表示 2026 年的最新版本.</p>
+
+<h2 id="sec-h2-009" class="chapter-start">4-07 docker compose 起两个服务</h2>
+<p><b>Compose</b>把多个 `docker run` 写成一份 YAML.本例用本机回环端口，优先命中本地缓存；首次拉取 `nginx:alpine` 与 `redis:7-alpine` 都需要 registry.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 写 4-07 compose 与环境文件（整块 heredoc）</span><button class="copy-button" type="button" data-copy-target="code-compose-two-files" data-copyable="true">复制输入</button></div>
+  <pre id="code-compose-two-files" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 写 4-07 compose 与环境文件（整块 heredoc）" tabindex="0" data-code-file="create-compose-four-seven.sh" data-network-dependency="registry-or-apt">set -u
+COURSE_ROOT="$HOME/lab/textbook07"
+RUN_DIR="$(mktemp -d "$COURSE_ROOT/compose-four-seven.XXXXXX")"
+PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
+PROJECT_NAME="textbook07-four-seven-$(date +%Y%m%d%H%M%S%N)-$$"
+cat &gt; "$RUN_DIR/project.env" &lt;&lt;EOF
+WEB_HOST_PORT=$PORT
+COMPOSE_PROJECT_NAME=$PROJECT_NAME
+EOF
+cat &gt; "$RUN_DIR/docker-compose.yml" &lt;&lt;'EOF'
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:${WEB_HOST_PORT}:80"
+    depends_on:
+      - cache
+    restart: unless-stopped
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+EOF
+printf '%s\n' "$RUN_DIR" &gt; "$COURSE_ROOT/4-07-compose.state"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+${DOCKER:-docker} compose --env-file project.env config --quiet
+printf 'RUN_DIR=%s\nPORT=%s\nPROJECT=%s\n' "$RUN_DIR" "$PORT" "$PROJECT_NAME"
+printf 'compose 4-07 files created\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 启动、HTTP 与 Redis 验证</span><button class="copy-button" type="button" data-copy-target="code-compose-two-up" data-copyable="true">复制输入</button></div>
+  <pre id="code-compose-two-up" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 启动、HTTP 与 Redis 验证" tabindex="0" data-code-file="up-compose-four-seven.sh">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+RUN_DIR="$(cat "$COURSE_ROOT/4-07-compose.state")"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+${DOCKER} compose --env-file project.env up -d || exit 1
+code=000
+for i in $(seq 1 20); do
+  code="$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:$WEB_HOST_PORT" 2&gt;/dev/null || true)"
+  [ "$code" = 200 ] &amp;&amp; break
+  sleep 0.5
+done
+${DOCKER} compose --env-file project.env ps
+${DOCKER} compose --env-file project.env exec cache redis-cli ping
+printf 'HTTP=%s\n' "$code"
+[ "$code" = 200 ]</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 两个服务均正常</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="out-compose-two" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 两个服务均正常" tabindex="0">HTTP=200
+PONG
+web    nginx:alpine    Up    127.0.0.1:&lt;本次端口&gt;-&gt;80/tcp
+cache  redis:7-alpine  Up    6379/tcp</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · down 后按项目标签复核为空</span><button class="copy-button" type="button" data-copy-target="code-compose-two-down" data-copyable="true">复制输入</button></div>
+  <pre id="code-compose-two-down" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · down 后按项目标签复核为空" tabindex="0" data-code-file="down-compose-four-seven.sh">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+STATE="$COURSE_ROOT/4-07-compose.state"
+
+fail_down() {
+  printf '4-07 down 门禁失败：%s\n' "$1" &gt;&amp;2
+  printf 'state 与运行目录完整保留：%s\n' "${RUN_DIR:-未读取}" &gt;&amp;2
+  exit 1
+}
+
+test -f "$STATE" &amp;&amp; test ! -L "$STATE" || fail_down "state 不是普通文件"
+RUN_DIR="$(cat "$STATE")" || fail_down "state 读取失败"
+test -n "$RUN_DIR" || fail_down "state 为空"
+case "$RUN_DIR" in
+  "$COURSE_ROOT"/compose-four-seven.*) ;;
+  *) fail_down "运行目录越界" ;;
+esac
+test -d "$RUN_DIR" &amp;&amp; test ! -L "$RUN_DIR" || fail_down "运行目录不是普通目录"
+
+mapfile -d '' entries &lt; &lt;(find "$RUN_DIR" -mindepth 1 -maxdepth 1 -print0)
+for entry in "${entries[@]}"; do
+  [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+    || fail_down "运行目录发现非普通文件：$entry"
+  case "$(basename -- "$entry")" in
+    project.env|docker-compose.yml|project-containers-before.txt|project-volumes-before.txt) ;;
+    *) fail_down "运行目录发现未知对象：$entry" ;;
+  esac
+done
+test -f "$RUN_DIR/project.env" &amp;&amp; test ! -L "$RUN_DIR/project.env" \
+  || fail_down "缺少普通 project.env"
+test -f "$RUN_DIR/docker-compose.yml" &amp;&amp; test ! -L "$RUN_DIR/docker-compose.yml" \
+  || fail_down "缺少普通 docker-compose.yml"
+
+cd -- "$RUN_DIR" || fail_down "无法进入运行目录"
+set -a
+. ./project.env || fail_down "project.env 装载失败"
+set +a
+case "${COMPOSE_PROJECT_NAME:-}" in
+  textbook07-four-seven-*) ;;
+  *) fail_down "Compose 项目名不属于 4-07" ;;
+esac
+
+collect_mount_volumes() {
+  destination="$1"
+  shift
+  : &gt; "$destination" || return 1
+  for container_id in "$@"; do
+    ${DOCKER} inspect --format \
+      '{{range .Mounts}}{{if .Name}}{{println .Name}}{{end}}{{end}}' \
+      "$container_id" &gt;&gt; "$destination" || return 1
+  done
+  sort -u -o "$destination" "$destination"
+}
+
+project_containers="$(${DOCKER} ps -aq \
+  --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+  || fail_down "清理前容器查询失败"
+networks_now="$(${DOCKER} network ls -q \
+  --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+  || fail_down "网络标签查询失败"
+volumes_now="$(${DOCKER} volume ls -q \
+  --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+  || fail_down "项目标签卷查询失败"
+
+if [ -z "$project_containers" ]; then
+  test -f "$RUN_DIR/project-containers-before.txt" \
+    &amp;&amp; test ! -L "$RUN_DIR/project-containers-before.txt" \
+    || fail_down "容器已不存在，但恢复记录缺失"
+  test -f "$RUN_DIR/project-volumes-before.txt" \
+    &amp;&amp; test ! -L "$RUN_DIR/project-volumes-before.txt" \
+    || fail_down "容器已不存在，但卷恢复记录缺失"
+  [ -z "$networks_now$volumes_now" ] \
+    || fail_down "容器已不存在，但项目标签网络或卷仍在"
+  while IFS= read -r recorded_id; do
+    [ -n "$recorded_id" ] || continue
+    if ${DOCKER} container inspect "$recorded_id" &gt;/dev/null 2&gt;&amp;1; then
+      fail_down "记录的旧容器仍存在：$recorded_id"
+    else
+      inspect_rc=$?
+      [ "$inspect_rc" -eq 1 ] \
+        || fail_down "旧容器查询异常：$recorded_id rc=$inspect_rc"
+    fi
+  done &lt; "$RUN_DIR/project-containers-before.txt"
+  while IFS= read -r volume_name; do
+    [ -n "$volume_name" ] || continue
+    if ${DOCKER} volume inspect "$volume_name" &gt;/dev/null 2&gt;&amp;1; then
+      fail_down "记录的挂载卷仍存在：$volume_name"
+    else
+      inspect_rc=$?
+      [ "$inspect_rc" -eq 1 ] \
+        || fail_down "记录卷查询异常：$volume_name rc=$inspect_rc"
+    fi
+  done &lt; "$RUN_DIR/project-volumes-before.txt"
+  rm -f -- "${entries[@]}"
+  rmdir -- "$RUN_DIR" || fail_down "恢复后目录移除失败"
+  rm -f -- "$STATE"
+  printf '4-07 previous down recovered=%s\n' "$COMPOSE_PROJECT_NAME"
+  exit 0
+fi
+
+current_ids="$(printf '%s\n' "$project_containers" | sort)"
+if [ -f "$RUN_DIR/project-containers-before.txt" ]; then
+  recorded_ids="$(sort "$RUN_DIR/project-containers-before.txt")"
+  [ "$current_ids" = "$recorded_ids" ] \
+    || fail_down "已有容器记录与当前项目容器不一致"
+else
+  printf '%s\n' "$current_ids" &gt; "$RUN_DIR/project-containers-before.txt" \
+    || fail_down "容器记录写入失败"
+fi
+collect_mount_volumes "$RUN_DIR/project-volumes-current.txt" $project_containers \
+  || fail_down "容器挂载卷查询失败"
+if [ -f "$RUN_DIR/project-volumes-before.txt" ]; then
+  cmp -s "$RUN_DIR/project-volumes-current.txt" "$RUN_DIR/project-volumes-before.txt" \
+    || fail_down "已有卷记录与当前挂载不一致"
+  rm -f -- "$RUN_DIR/project-volumes-current.txt"
+else
+  mv -- "$RUN_DIR/project-volumes-current.txt" "$RUN_DIR/project-volumes-before.txt" \
+    || fail_down "卷记录保存失败"
+fi
+
+declared_volumes="$(${DOCKER} compose --env-file project.env config --volumes)" \
+  || fail_down "Compose 命名卷清单查询失败"
+[ -z "$declared_volumes" ] \
+  || fail_down "项目声明了需保留的命名卷，停止 --volumes"
+
+${DOCKER} compose --env-file project.env down --volumes \
+  || fail_down "compose down --volumes 失败"
+containers_after="$(${DOCKER} ps -aq \
+  --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+  || fail_down "清理后容器查询失败"
+networks_after="$(${DOCKER} network ls -q \
+  --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+  || fail_down "清理后网络查询失败"
+project_volumes_after="$(${DOCKER} volume ls -q \
+  --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+  || fail_down "清理后项目标签卷查询失败"
+[ -z "$containers_after$networks_after$project_volumes_after" ] \
+  || fail_down "项目标签对象仍存在"
+while IFS= read -r volume_name; do
+  [ -n "$volume_name" ] || continue
+  if ${DOCKER} volume inspect "$volume_name" &gt;/dev/null 2&gt;&amp;1; then
+    fail_down "记录中的挂载卷仍存在：$volume_name"
+  else
+    inspect_rc=$?
+    [ "$inspect_rc" -eq 1 ] \
+      || fail_down "删除后卷查询异常：$volume_name rc=$inspect_rc"
+  fi
+done &lt; "$RUN_DIR/project-volumes-before.txt"
+
+mapfile -d '' final_entries &lt; &lt;(find "$RUN_DIR" -mindepth 1 -maxdepth 1 -print0)
+for entry in "${final_entries[@]}"; do
+  [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+    || fail_down "清理后目录发现非普通文件：$entry"
+  case "$(basename -- "$entry")" in
+    project.env|docker-compose.yml|project-containers-before.txt|project-volumes-before.txt) ;;
+    *) fail_down "清理后目录发现未知对象：$entry" ;;
+  esac
+done
+rm -f -- "${final_entries[@]}"
+rmdir -- "$RUN_DIR" || fail_down "目录移除失败"
+rm -f -- "$STATE"
+printf 'compose project clean=%s\n' "$COMPOSE_PROJECT_NAME"
+printf '4-07 containers/networks/volumes=clean\n'</pre>
+</div>
+<p class="note">`down` 删除本项目的容器和默认网络.具名卷是否删除取决于 Compose 文件和显式选项；教学不得用“练习环境随便清”替代归属核对.</p>
+
+<h2 id="sec-h2-010" class="chapter-start">4-08 Compose 的网络与依赖顺序</h2>
+<p><b>服务名就是同一 Compose 网络里的 DNS 名</b>：web 容器访问 Redis 应写 `cache:6379`，不能写 `localhost:6379`，因为 localhost 指向 web 自己.</p>
+<p><b>depends_on 只保证启动先后</b>，不保证被依赖服务已经可用.应用仍要自己实现超时、重试和错误处理.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 创建 4-08 重试实验文件（完整）</span><button class="copy-button" type="button" data-copy-target="code-compose-retry-create" data-copyable="true">复制输入</button></div>
+  <pre id="code-compose-retry-create" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 创建 4-08 重试实验文件（完整）" tabindex="0" data-code-file="create-compose-four-eight.sh" data-network-dependency="registry-or-apt">set -u
+COURSE_ROOT="$HOME/lab/textbook07"
+RUN_DIR="$(mktemp -d "$COURSE_ROOT/compose-four-eight.XXXXXX")"
+PROJECT_NAME="textbook07-four-eight-$(date +%Y%m%d%H%M%S%N)-$$"
+printf 'COMPOSE_PROJECT_NAME=%s\n' "$PROJECT_NAME" &gt; "$RUN_DIR/project.env"
+cat &gt; "$RUN_DIR/docker-compose.yml" &lt;&lt;'EOF'
+services:
+  cache:
+    image: redis:7-alpine
+    command: ["sh", "-c", "sleep 3; exec redis-server"]
+  web:
+    image: redis:7-alpine
+    depends_on:
+      - cache
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        i=1
+        while [ $$i -le 10 ]; do
+          if redis-cli -h cache -p 6379 ping; then
+            echo "redis ready after $$((i - 1)) retries"
+            exit 0
+          fi
+          echo "cache not ready; retry $$i/10"
+          i=$$((i + 1))
+          sleep 1
+        done
+        exit 1
+EOF
+printf '%s\n' "$RUN_DIR" &gt; "$COURSE_ROOT/4-08-compose.state"
+printf 'RUN_DIR=%s\nPROJECT=%s\n' "$RUN_DIR" "$PROJECT_NAME"
+printf 'compose 4-08 files created\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 观察重试并保留同一轮日志</span><button class="copy-button" type="button" data-copy-target="code-compose-retry-run" data-copyable="true">复制输入</button></div>
+  <pre id="code-compose-retry-run" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 观察重试并保留同一轮日志" tabindex="0" data-code-file="run-compose-retry.sh">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+RUN_DIR="$(cat "$COURSE_ROOT/4-08-compose.state")"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+${DOCKER} compose --env-file project.env up -d cache || exit 1
+set -o pipefail
+${DOCKER} compose --env-file project.env run --rm web 2&gt;&amp;1 | tee retry-run.log
+test "${PIPESTATUS[0]}" -eq 0
+${DOCKER} network inspect "${COMPOSE_PROJECT_NAME}_default" --format \
+  '{{range .Containers}}{{.Name}} {{end}}'</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 前几次失败后成功</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="out-compose-retry" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 前几次失败后成功" tabindex="0">cache not ready; retry 1/10
+PONG
+redis ready after &lt;本次重试次数&gt; retries</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · cleanup-07-compose.sh（完整函数，一次复制）</span><button class="copy-button" type="button" data-copy-target="code-compose-full-cleanup" data-copyable="true">复制输入</button></div>
+  <pre id="code-compose-full-cleanup" data-code-role="cleanup-script" data-code-language="bash" data-code-label="文件内容 · cleanup-07-compose.sh（完整函数，一次复制）" tabindex="0" data-code-file="cleanup-07-compose.sh">#!/bin/bash
+set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+
+fail_cleanup() {
+  printf 'Compose 清理门禁失败：%s\n' "$1" &gt;&amp;2
+  printf 'state／运行目录完整保留：%s\n' "${run_dir:-未读取}" &gt;&amp;2
+  exit 1
+}
+
+validate_run_dir() {
+  state_file="$1"
+  expected_pattern="$2"
+  test -f "$state_file" &amp;&amp; test ! -L "$state_file" \
+    || fail_cleanup "state 不是普通文件"
+  run_dir="$(cat "$state_file")" || fail_cleanup "state 读取失败"
+  test -n "$run_dir" || fail_cleanup "state 为空"
+  case "$run_dir" in
+    "$COURSE_ROOT"/$expected_pattern) ;;
+    *) fail_cleanup "运行目录越界" ;;
+  esac
+  test -d "$run_dir" &amp;&amp; test ! -L "$run_dir" \
+    || fail_cleanup "运行目录不是普通目录"
+  mapfile -d '' entries &lt; &lt;(find "$run_dir" -mindepth 1 -maxdepth 1 -print0)
+  for entry in "${entries[@]}"; do
+    [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+      || fail_cleanup "运行目录发现非普通文件：$entry"
+    case "$(basename -- "$entry")" in
+      project.env|docker-compose.yml|retry-run.log|project-containers-before.txt|project-volumes-before.txt) ;;
+      *) fail_cleanup "运行目录发现未知对象：$entry" ;;
+    esac
+  done
+  test -f "$run_dir/project.env" &amp;&amp; test ! -L "$run_dir/project.env" \
+    || fail_cleanup "缺少普通 project.env"
+  test -f "$run_dir/docker-compose.yml" &amp;&amp; test ! -L "$run_dir/docker-compose.yml" \
+    || fail_cleanup "缺少普通 docker-compose.yml"
+}
+
+collect_mount_volumes() {
+  destination="$1"
+  shift
+  : &gt; "$destination" || return 1
+  for container_id in "$@"; do
+    ${DOCKER} inspect --format \
+      '{{range .Mounts}}{{if .Name}}{{println .Name}}{{end}}{{end}}' \
+      "$container_id" &gt;&gt; "$destination" || return 1
+  done
+  sort -u -o "$destination" "$destination"
+}
+
+clean_project() {
+  state_file="$1"
+  expected_pattern="$2"
+  if [ ! -e "$state_file" ] &amp;&amp; [ ! -L "$state_file" ]; then
+    printf 'already clean: %s\n' "$state_file"
+    return 0
+  fi
+  validate_run_dir "$state_file" "$expected_pattern"
+  (
+    cd -- "$run_dir" || fail_cleanup "无法进入运行目录"
+    set -a
+    . ./project.env || fail_cleanup "project.env 装载失败"
+    set +a
+    case "${COMPOSE_PROJECT_NAME:-}" in
+      textbook07-four-seven-*|textbook07-four-eight-*) ;;
+      *) fail_cleanup "Compose 项目名不属于 4-07／4-08" ;;
+    esac
+    project_containers="$(${DOCKER} ps -aq \
+      --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+      || fail_cleanup "清理前容器查询失败"
+    networks_now="$(${DOCKER} network ls -q \
+      --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+      || fail_cleanup "网络标签查询失败"
+    volumes_now="$(${DOCKER} volume ls -q \
+      --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+      || fail_cleanup "项目标签卷查询失败"
+
+    if [ -z "$project_containers" ]; then
+      test -f project-containers-before.txt &amp;&amp; test ! -L project-containers-before.txt \
+        || fail_cleanup "容器已不存在，但恢复记录缺失"
+      test -f project-volumes-before.txt &amp;&amp; test ! -L project-volumes-before.txt \
+        || fail_cleanup "容器已不存在，但卷恢复记录缺失"
+      [ -z "$networks_now$volumes_now" ] \
+        || fail_cleanup "容器已不存在，但项目标签网络或卷仍在"
+      while IFS= read -r recorded_id; do
+        [ -n "$recorded_id" ] || continue
+        if ${DOCKER} container inspect "$recorded_id" &gt;/dev/null 2&gt;&amp;1; then
+          fail_cleanup "记录的旧容器仍存在：$recorded_id"
+        else
+          inspect_rc=$?
+          [ "$inspect_rc" -eq 1 ] \
+            || fail_cleanup "旧容器查询异常：$recorded_id rc=$inspect_rc"
+        fi
+      done &lt; project-containers-before.txt
+      while IFS= read -r volume_name; do
+        [ -n "$volume_name" ] || continue
+        if ${DOCKER} volume inspect "$volume_name" &gt;/dev/null 2&gt;&amp;1; then
+          fail_cleanup "记录的挂载卷仍存在：$volume_name"
+        else
+          inspect_rc=$?
+          [ "$inspect_rc" -eq 1 ] \
+            || fail_cleanup "记录卷查询异常：$volume_name rc=$inspect_rc"
+        fi
+      done &lt; project-volumes-before.txt
+      rm -f -- "${entries[@]}"
+      rmdir -- "$run_dir" || fail_cleanup "恢复后目录移除失败"
+      rm -f -- "$state_file"
+      printf 'previous down recovered=%s\n' "$COMPOSE_PROJECT_NAME"
+      return 0
+    fi
+
+    current_ids="$(printf '%s\n' "$project_containers" | sort)"
+    if [ -f project-containers-before.txt ]; then
+      recorded_ids="$(sort project-containers-before.txt)"
+      [ "$current_ids" = "$recorded_ids" ] \
+        || fail_cleanup "已有容器记录与当前项目容器不一致"
+    else
+      printf '%s\n' "$current_ids" &gt; project-containers-before.txt \
+        || fail_cleanup "容器记录写入失败"
+    fi
+    collect_mount_volumes project-volumes-current.txt $project_containers \
+      || fail_cleanup "容器挂载卷查询失败"
+    if [ -f project-volumes-before.txt ]; then
+      cmp -s project-volumes-current.txt project-volumes-before.txt \
+        || fail_cleanup "已有卷记录与当前挂载不一致"
+      rm -f -- project-volumes-current.txt
+    else
+      mv -- project-volumes-current.txt project-volumes-before.txt \
+        || fail_cleanup "卷记录保存失败"
+    fi
+
+    declared_volumes="$(${DOCKER} compose --env-file project.env config --volumes)" \
+      || fail_cleanup "Compose 命名卷清单查询失败"
+    [ -z "$declared_volumes" ] \
+      || fail_cleanup "项目声明了需保留的命名卷，停止 --volumes"
+    ${DOCKER} compose --env-file project.env down --volumes \
+      || fail_cleanup "compose down --volumes 失败"
+    containers_after="$(${DOCKER} ps -aq \
+      --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+      || fail_cleanup "清理后容器查询失败"
+    networks_after="$(${DOCKER} network ls -q \
+      --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+      || fail_cleanup "清理后网络查询失败"
+    project_volumes_after="$(${DOCKER} volume ls -q \
+      --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+      || fail_cleanup "清理后项目标签卷查询失败"
+    [ -z "$containers_after$networks_after$project_volumes_after" ] \
+      || fail_cleanup "项目标签对象仍存在"
+    while IFS= read -r volume_name; do
+      [ -n "$volume_name" ] || continue
+      if ${DOCKER} volume inspect "$volume_name" &gt;/dev/null 2&gt;&amp;1; then
+        fail_cleanup "记录中的挂载卷仍存在：$volume_name"
+      else
+        inspect_rc=$?
+        [ "$inspect_rc" -eq 1 ] \
+          || fail_cleanup "删除后卷查询异常：$volume_name rc=$inspect_rc"
+      fi
+    done &lt; project-volumes-before.txt
+    mapfile -d '' final_entries &lt; &lt;(find "$run_dir" -mindepth 1 -maxdepth 1 -print0)
+    for entry in "${final_entries[@]}"; do
+      [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+        || fail_cleanup "最终目录发现非普通文件：$entry"
+      case "$(basename -- "$entry")" in
+        project.env|docker-compose.yml|retry-run.log|project-containers-before.txt|project-volumes-before.txt) ;;
+        *) fail_cleanup "最终目录发现未知对象：$entry" ;;
+      esac
+    done
+    rm -f -- "${final_entries[@]}"
+    rmdir -- "$run_dir" || fail_cleanup "运行目录移除失败"
+    rm -f -- "$state_file"
+    printf 'project clean=%s\n' "$COMPOSE_PROJECT_NAME"
+  )
+}
+
+clean_project "$COURSE_ROOT/4-07-compose.state" "compose-four-seven.*" || exit 1
+clean_project "$COURSE_ROOT/4-08-compose.state" "compose-four-eight.*" || exit 1
+printf '4-07 / 4-08 containers/networks/volumes=clean\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 执行整组 Compose 清理</span><button class="copy-button" type="button" data-copy-target="code-compose-full-cleanup-run" data-copyable="true">复制输入</button></div>
+  <pre id="code-compose-full-cleanup-run" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 执行整组 Compose 清理" tabindex="0" data-code-file="run-compose-cleanup.sh">set -u
+COURSE_ROOT="$HOME/lab/textbook07"
+test -f "$COURSE_ROOT/cleanup-07-compose.sh" || {
+  echo "先保存完整函数" &gt;&amp;2
+  exit 1
+}
+bash "$COURSE_ROOT/cleanup-07-compose.sh"
+cleanup_rc=$?
+[ "$cleanup_rc" -eq 0 ] || exit "$cleanup_rc"
+printf 'compose cleanup completed\n'</pre>
+</div>
+<h3>完成判定</h3>
+<p>能解释服务名 DNS；能说明 `depends_on` 没保证就绪；能按唯一项目名复核容器、网络和卷.查询失败或仍有本批对象时不得宣告完成.</p>
+
+<h2 id="sec-h2-011" class="chapter-start">4-09 容器排障：日志 / 退出码 / 端口被占</h2>
+<p><b>三条链</b>：起不来先看 `compose logs`；没有日志就看 `ps -a` 与退出码；容器 Up 但访问失败就检查端口映射和宿主监听.`Connection refused` 与 `Address already in use` 可配合《14-日志报错解读手册》A 组第 ⑤、⑧ 条阅读.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 注入可恢复配置错误并读取日志</span><button class="copy-button" type="button" data-copy-target="code-bad-nginx-log" data-copyable="true">复制输入</button></div>
+  <pre id="code-bad-nginx-log" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 注入可恢复配置错误并读取日志" tabindex="0" data-code-file="diagnose-bad-nginx.sh" data-network-dependency="registry-or-apt">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+TEST_DIR="$(mktemp -d "$COURSE_ROOT/trouble.XXXXXX")"
+cat &gt; "$TEST_DIR/bad.conf" &lt;&lt;'EOF'
+server {
+    listen;
+}
+EOF
+NAME="textbook07-bad-nginx-$(date +%s)-$$"
+${DOCKER} run -d --name "$NAME" --label com.example.textbook=07-course \
+  --label com.example.lesson=4-09-bad \
+  --mount "type=bind,src=$TEST_DIR/bad.conf,dst=/etc/nginx/conf.d/default.conf,readonly" nginx:alpine &gt;/dev/null || exit 1
+sleep 1
+${DOCKER} ps -a --filter "name=$NAME" --format '{{.Status}}'
+${DOCKER} logs "$NAME" 2&gt;&amp;1 | tail -n 5 || true
+ID="$(${DOCKER} inspect --format '{{.Id}}' "$NAME")" || exit 1
+labels="$(${DOCKER} inspect --format '{{index .Config.Labels "com.example.textbook"}}|{{index .Config.Labels "com.example.lesson"}}' "$ID")"
+[ "$labels" = "07-course|4-09-bad" ] || exit 1
+${DOCKER} rm -f "$ID"
+rm -f -- "$TEST_DIR/bad.conf"
+rmdir -- "$TEST_DIR"
+printf 'bad-config cleanup=PASS\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 停止 alpine 并读取退出码</span><button class="copy-button" type="button" data-copy-target="code-exit-code" data-copyable="true">复制输入</button></div>
+  <pre id="code-exit-code" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 停止 alpine 并读取退出码" tabindex="0" data-code-file="diagnose-exit-code.sh" data-network-dependency="registry-or-apt">set -u
+DOCKER="${DOCKER:-docker}"
+NAME="textbook07-exit-$(date +%s)-$$"
+ID="$(${DOCKER} run -d --name "$NAME" --label com.example.textbook=07-course \
+  --label com.example.lesson=4-09-exit alpine:3.20 sleep 300)" || exit 1
+${DOCKER} stop "$ID" &gt;/dev/null || exit 1
+${DOCKER} inspect "$ID" --format 'exit={{.State.ExitCode}} oom={{.State.OOMKilled}}'
+${DOCKER} rm "$ID"
+printf 'exit-code experiment=PASS\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 默认宽限期后被 SIGKILL</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="out-exit-code" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 默认宽限期后被 SIGKILL" tabindex="0">exit=137 oom=false
+exit-code experiment=PASS</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 唯一占位容器复现端口冲突并精确清理</span><button class="copy-button" type="button" data-copy-target="code-port-conflict" data-copyable="true">复制输入</button></div>
+  <pre id="code-port-conflict" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 唯一占位容器复现端口冲突并精确清理" tabindex="0" data-code-file="diagnose-port-conflict.sh" data-network-dependency="registry-or-apt">set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
+HOLDER="textbook07-holder-$(date +%s)-$$"
+HOLDER_ID="$(${DOCKER} run -d --name "$HOLDER" --label com.example.textbook=07-course \
+  --label com.example.lesson=4-09-holder -p "127.0.0.1:$PORT:80" nginx:alpine)" || exit 1
+printf '%s\n%s\n' "$HOLDER_ID" "$PORT" &gt; "$COURSE_ROOT/4-09-holder.state"
+set +e
+${DOCKER} run --rm --name "textbook07-conflict-$(date +%s)-$$" \
+  -p "127.0.0.1:$PORT:80" nginx:alpine &gt;/dev/null 2&gt; "$COURSE_ROOT/4-09-port-conflict.stderr"
+conflict_rc=$?
+set -e
+cat "$COURSE_ROOT/4-09-port-conflict.stderr"
+[ "$conflict_rc" -eq 125 ] || { echo "预期 rc=125，实际 $conflict_rc" &gt;&amp;2; exit 1; }
+owned="$(${DOCKER} inspect --format \
+  '{{.Id}}|{{index .Config.Labels "com.example.textbook"}}|{{index .Config.Labels "com.example.lesson"}}' "$HOLDER_ID")"
+[ "$owned" = "$HOLDER_ID|07-course|4-09-holder" ] || exit 1
+${DOCKER} stop "$HOLDER_ID" &gt;/dev/null || exit 1
+${DOCKER} rm "$HOLDER_ID"
+rm -f -- "$COURSE_ROOT/4-09-holder.state" "$COURSE_ROOT/4-09-port-conflict.stderr"
+printf 'port conflict rc=125 cleanup=PASS\n'</pre>
+</div><p class="network-note">网络依赖：本块需要访问外部镜像仓库或 apt 软件源.超时会保留 rc 与 stderr，不按教程样例判成功.</p>
+<p class="note"><b>退出码</b>：137 常见为 128＋9，表示最终被 SIGKILL；`OOMKilled=true` 只是常见原因之一.`docker stop`、`docker kill`、运行时环境都可能产生相同数字，必须结合 events、日志和 OOM 字段.</p>
+<div class="box"><b>4-09 完成判定</b>：能按日志、退出码、端口映射三步定位；能让占位容器与冲突端口落在同一具体端口；只清理保存了完整 ID 和双标签的本次对象.</div>
+
+<h2 id="sec-h2-012" class="chapter-start">4-10 阶段 4 · 学习总结练习：两个脚本容器化＋宿主服务保活＋README</h2>
+<h3>业务场景</h3>
+<p>把 `backup.sh` 与 `disk_alert.sh` 做成可分发镜像；把巡检结果写到宿主可见目录；`service_guard.sh` 保留在专用 Ubuntu 实验机的 systemd 场景.普通容器没有宿主 systemd 控制面，不用 `--privileged` 或挂载宿主 PID 规避边界.</p>
+<h3>综合要求</h3>
+<ol>
+  <li>两个脚本各写一个 Dockerfile，安装依赖和清缓存在同一 RUN 层.</li>
+  <li>阈值从环境变量读取.</li>
+  <li>用 Compose 管“巡检脚本 + nginx”，说明容器内 `df` 看到的是容器挂载视图.</li>
+  <li>巡检结果写入 bind mount，容器删除后文件仍在.</li>
+  <li>在专用虚拟机按自包含现场创建 `textbook07-guard.service`；当前有无关运行容器时，系统 unit 测试记 `UNSAFE_NOT_RUN`.</li>
+  <li>README 写明用途、运行方式、环境、效果输出和三个脚本的运行边界.</li>
+</ol>
+<p class="note">README 结构照《16-Git与GitHub速查》附录｜一个合格的 README 长什么样（4-10 要用）.SQL 遇到连接问题时，可按《14-日志报错解读手册》A 组第 ⑤ 条 Connection refused 先分清拒绝与超时.</p>
+<h3>宿主 unit 自包含安装与验证（只用于专用实验机）</h3>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · install-textbook07-guard.sh（含驻留入口与 unit）</span><button class="copy-button" type="button" data-copy-target="code-service-unit" data-copyable="true">复制输入</button></div>
+  <pre id="code-service-unit" data-code-role="file-content" data-code-language="bash" data-code-label="文件内容 · install-textbook07-guard.sh（含驻留入口与 unit）" tabindex="0" data-code-file="install-textbook07-guard.sh">#!/bin/bash
+set -u
+DOCKER="${DOCKER:-docker}"
+COURSE_ROOT="$HOME/lab/textbook07"
+UNIT_NAME=textbook07-guard.service
+UNIT_PATH=/etc/systemd/system/textbook07-guard.service
+SYSTEMD_DIR=/etc/systemd/system
+OPT_PARENT=/opt
+INSTALL_DIR=/opt/textbook07
+GUARD_SCRIPT="$INSTALL_DIR/textbook07-guard.sh"
+STATE="$COURSE_ROOT/4-10-unit.state"
+STATE_MARKER=07-4-10-resident-guard-v13
+COURSE_MARKER='# textbook-course-object: 07-4-10-resident-guard-v13'
+
+fail_unit() {
+  printf '4-10 unit 门禁失败：%s\n' "$1" &gt;&amp;2
+  exit 1
+}
+
+dir_identity() {
+  directory="$1"
+  expected="$2"
+  sudo test -d "$directory" &amp;&amp; sudo test ! -L "$directory" \
+    || fail_unit "受管父目录不存在、非普通目录或是链接：$directory"
+  resolved="$(sudo realpath -e -- "$directory")" \
+    || fail_unit "父目录 realpath 查询失败：$directory"
+  [ "$resolved" = "$expected" ] \
+    || fail_unit "父目录 realpath 不在预期位置：$directory =&gt; $resolved"
+  sudo stat -c '%d:%i' -- "$directory" \
+    || fail_unit "父目录身份查询失败：$directory"
+}
+
+validate_parent_chain() {
+  dir_identity /etc /etc &gt;/dev/null || return 1
+  dir_identity /etc/systemd /etc/systemd &gt;/dev/null || return 1
+  dir_identity "$SYSTEMD_DIR" "$SYSTEMD_DIR" &gt;/dev/null || return 1
+  dir_identity "$OPT_PARENT" "$OPT_PARENT" &gt;/dev/null || return 1
+}
+
+state_value() {
+  key="$1"
+  count="$(grep -Ec "^${key}=" "$STATE" 2&gt;/dev/null || true)"
+  [ "$count" -eq 1 ] || fail_unit "state 键数量异常：$key"
+  sed -n "s/^${key}=//p" "$STATE"
+}
+
+test "${COURSE_DEDICATED_DOCKER_HOST:-NO}" = YES \
+  || fail_unit "未显式确认专用实验机"
+running="$(${DOCKER} ps -q)" || fail_unit "运行容器查询失败"
+[ -z "$running" ] || fail_unit "存在运行中容器：不在共享环境写 systemd unit"
+for command_name in systemctl systemd-analyze install sha256sum stat grep sed realpath; do
+  command -v "$command_name" &gt;/dev/null 2&gt;&amp;1 \
+    || fail_unit "缺少命令：$command_name"
+done
+
+if [ "${COURSE_07_UNIT_CLEANUP:-NO}" = YES ]; then
+  test -f "$STATE" &amp;&amp; test ! -L "$STATE" \
+    || fail_unit "清理必须提供本课普通 state 文件"
+  [ "$(state_value STATE_MARKER)" = "$STATE_MARKER" ] \
+    || fail_unit "state 课程标记不符"
+  [ "$(state_value UNIT_NAME)" = "$UNIT_NAME" ] \
+    || fail_unit "state unit 名不符"
+  [ "$(state_value UNIT_PATH)" = "$UNIT_PATH" ] \
+    || fail_unit "state unit 路径不符"
+  [ "$(state_value SCRIPT_PATH)" = "$GUARD_SCRIPT" ] \
+    || fail_unit "state 驻留入口路径不符"
+  [ "$(state_value SYSTEMD_DIR_PATH)" = "$SYSTEMD_DIR" ] \
+    || fail_unit "state systemd 父目录路径不符"
+  [ "$(state_value OPT_PARENT_PATH)" = "$OPT_PARENT" ] \
+    || fail_unit "state /opt 父目录路径不符"
+  [ "$(state_value INSTALL_DIR_PATH)" = "$INSTALL_DIR" ] \
+    || fail_unit "state 安装父目录路径不符"
+  validate_parent_chain || fail_unit "受管父目录链校验失败"
+  current_systemd_identity="$(dir_identity "$SYSTEMD_DIR" "$SYSTEMD_DIR")" \
+    || fail_unit "systemd 父目录身份查询失败"
+  current_opt_identity="$(dir_identity "$OPT_PARENT" "$OPT_PARENT")" \
+    || fail_unit "/opt 父目录身份查询失败"
+  current_install_identity="$(dir_identity "$INSTALL_DIR" "$INSTALL_DIR")" \
+    || fail_unit "安装父目录身份查询失败"
+  [ "$current_systemd_identity" = "$(state_value SYSTEMD_DIR_DEV_INODE)" ] \
+    || fail_unit "systemd 父目录 inode 变化"
+  [ "$current_opt_identity" = "$(state_value OPT_PARENT_DEV_INODE)" ] \
+    || fail_unit "/opt 父目录 inode 变化"
+  [ "$current_install_identity" = "$(state_value INSTALL_DIR_DEV_INODE)" ] \
+    || fail_unit "安装父目录 inode 变化"
+  expected_unit_hash="$(state_value UNIT_SHA256)"
+  expected_script_hash="$(state_value SCRIPT_SHA256)"
+  expected_unit_inode="$(state_value UNIT_INODE)"
+  expected_script_inode="$(state_value SCRIPT_INODE)"
+  recorded_pid="$(state_value MAIN_PID)"
+  case "$recorded_pid" in ''|*[!0-9]*) fail_unit "state MainPID 非法" ;; esac
+  [ "$recorded_pid" -gt 0 ] || fail_unit "state MainPID 不是运行进程"
+
+  sudo test -f "$UNIT_PATH" &amp;&amp; sudo test ! -L "$UNIT_PATH" \
+    || fail_unit "unit 不是普通文件"
+  sudo test -f "$GUARD_SCRIPT" &amp;&amp; sudo test ! -L "$GUARD_SCRIPT" \
+    || fail_unit "驻留入口不是普通文件"
+  unit_real="$(sudo realpath -e -- "$UNIT_PATH")" \
+    || fail_unit "unit realpath 查询失败"
+  script_real="$(sudo realpath -e -- "$GUARD_SCRIPT")" \
+    || fail_unit "驻留入口 realpath 查询失败"
+  [ "$unit_real" = "$UNIT_PATH" ] \
+    || fail_unit "unit realpath 不在已验证父目录"
+  [ "$script_real" = "$GUARD_SCRIPT" ] \
+    || fail_unit "驻留入口 realpath 不在已验证父目录"
+  sudo grep -Fxq "$COURSE_MARKER" "$UNIT_PATH" \
+    || fail_unit "unit 课程标记不符"
+  sudo grep -Fxq "$COURSE_MARKER" "$GUARD_SCRIPT" \
+    || fail_unit "驻留入口课程标记不符"
+  actual_unit_hash="$(sudo sha256sum "$UNIT_PATH" | awk '{print $1}')" \
+    || fail_unit "unit 哈希查询失败"
+  actual_script_hash="$(sudo sha256sum "$GUARD_SCRIPT" | awk '{print $1}')" \
+    || fail_unit "驻留入口哈希查询失败"
+  [ "$actual_unit_hash" = "$expected_unit_hash" ] \
+    || fail_unit "unit 哈希不符"
+  [ "$actual_script_hash" = "$expected_script_hash" ] \
+    || fail_unit "驻留入口哈希不符"
+  actual_unit_inode="$(sudo stat -c '%i' "$UNIT_PATH")" \
+    || fail_unit "unit inode 查询失败"
+  actual_script_inode="$(sudo stat -c '%i' "$GUARD_SCRIPT")" \
+    || fail_unit "驻留入口 inode 查询失败"
+  [ "$actual_unit_inode" = "$expected_unit_inode" ] \
+    || fail_unit "unit inode 不符"
+  [ "$actual_script_inode" = "$expected_script_inode" ] \
+    || fail_unit "驻留入口 inode 不符"
+
+  load_state="$(systemctl show -p LoadState --value "$UNIT_NAME")" \
+    || fail_unit "unit LoadState 查询失败"
+  fragment_path="$(systemctl show -p FragmentPath --value "$UNIT_NAME")" \
+    || fail_unit "unit FragmentPath 查询失败"
+  active_state="$(systemctl show -p ActiveState --value "$UNIT_NAME")" \
+    || fail_unit "unit ActiveState 查询失败"
+  current_pid="$(systemctl show -p MainPID --value "$UNIT_NAME")" \
+    || fail_unit "unit MainPID 查询失败"
+  [ "$load_state" = loaded ] || fail_unit "unit LoadState 不是 loaded"
+  [ "$fragment_path" = "$UNIT_PATH" ] || fail_unit "systemd fragment 路径不符"
+  case "$active_state" in active|inactive|failed) ;; *) fail_unit "unit 状态无法判读" ;; esac
+  if [ "$active_state" = active ]; then
+    [ "$current_pid" = "$recorded_pid" ] || fail_unit "当前 MainPID 与 state 不符"
+  fi
+
+  sudo systemctl stop "$UNIT_NAME" || fail_unit "unit 停止失败"
+  sudo systemctl disable "$UNIT_NAME" || fail_unit "unit 禁用失败"
+  sudo rm -f -- "$UNIT_PATH" || fail_unit "unit 删除失败"
+  sudo systemctl daemon-reload || fail_unit "daemon-reload 失败"
+  ! systemctl cat "$UNIT_NAME" &gt;/dev/null 2&gt;&amp;1 \
+    || fail_unit "删除后 unit 仍可查询"
+  [ ! -e "$UNIT_PATH" ] &amp;&amp; [ ! -L "$UNIT_PATH" ] \
+    || fail_unit "删除后 unit 路径仍存在"
+  sudo rm -f -- "$GUARD_SCRIPT" || fail_unit "驻留入口删除失败"
+  sudo rmdir -- "$INSTALL_DIR" &gt;/dev/null 2&gt;&amp;1 || true
+  [ ! -e "$GUARD_SCRIPT" ] &amp;&amp; [ ! -L "$GUARD_SCRIPT" ] \
+    || fail_unit "删除后驻留入口仍存在"
+  rm -f -- "$STATE" || fail_unit "state 删除失败"
+  [ ! -e "$STATE" ] &amp;&amp; [ ! -L "$STATE" ] || fail_unit "state 仍存在"
+  printf '4-10 unit cleanup=PASS\n'
+  exit 0
+fi
+
+if [ -e "$STATE" ] || [ -L "$STATE" ]; then
+  fail_unit "state 已存在：先按记录清理或人工核对"
+fi
+validate_parent_chain || fail_unit "安装前受管父目录链校验失败"
+systemd_parent_identity="$(dir_identity "$SYSTEMD_DIR" "$SYSTEMD_DIR")" \
+  || fail_unit "安装前 systemd 父目录身份查询失败"
+opt_parent_identity="$(dir_identity "$OPT_PARENT" "$OPT_PARENT")" \
+  || fail_unit "安装前 /opt 父目录身份查询失败"
+if sudo test -e "$UNIT_PATH" || sudo test -L "$UNIT_PATH"; then
+  fail_unit "同名 unit 已存在，停止且不覆盖"
+fi
+if sudo test -e "$INSTALL_DIR" &amp;&amp; { sudo test -L "$INSTALL_DIR" || sudo test ! -d "$INSTALL_DIR"; }; then
+  fail_unit "$INSTALL_DIR 不是普通目录"
+fi
+if sudo test -e "$GUARD_SCRIPT" || sudo test -L "$GUARD_SCRIPT"; then
+  fail_unit "驻留入口已存在，停止且不覆盖"
+fi
+
+install_tmp="$(mktemp -d "$COURSE_ROOT/unit-install.XXXXXX")" \
+  || fail_unit "临时目录创建失败"
+clean_tmp() {
+  rm -f -- "$install_tmp/textbook07-guard.sh" "$install_tmp/textbook07-guard.service"
+  rmdir -- "$install_tmp" &gt;/dev/null 2&gt;&amp;1 || true
+}
+trap clean_tmp EXIT HUP INT TERM
+
+cat &gt; "$install_tmp/textbook07-guard.sh" &lt;&lt;'SH'
+#!/bin/bash
+# textbook-course-object: 07-4-10-resident-guard-v13
+set -u
+trap 'exit 0' TERM INT HUP
+while :; do
+  sleep 30
+done
+SH
+chmod 0755 "$install_tmp/textbook07-guard.sh"
+
+cat &gt; "$install_tmp/textbook07-guard.service" &lt;&lt;'UNIT'
+# textbook-course-object: 07-4-10-resident-guard-v13
+[Unit]
+Description=Textbook 07 self-contained resident guard exercise
+
+[Service]
+Type=simple
+DynamicUser=yes
+ExecStart=/opt/textbook07/textbook07-guard.sh
+Restart=no
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+chmod 0644 "$install_tmp/textbook07-guard.service"
+
+sudo install -d -m 0755 "$INSTALL_DIR" || fail_unit "安装目录创建失败"
+install_parent_identity="$(dir_identity "$INSTALL_DIR" "$INSTALL_DIR")" \
+  || fail_unit "安装父目录身份查询失败"
+sudo install -m 0755 "$install_tmp/textbook07-guard.sh" "$GUARD_SCRIPT" \
+  || fail_unit "驻留入口安装失败"
+sudo install -m 0644 "$install_tmp/textbook07-guard.service" "$UNIT_PATH" \
+  || fail_unit "unit 安装失败"
+sudo systemd-analyze verify "$UNIT_PATH" || fail_unit "systemd-analyze verify 失败"
+sudo systemctl daemon-reload || fail_unit "daemon-reload 失败"
+sudo systemctl enable --now "$UNIT_NAME" \
+  || fail_unit "unit 启动失败：保留文件并查 journalctl"
+sudo systemctl is-active --quiet "$UNIT_NAME" || fail_unit "unit 未 active"
+load_state="$(systemctl show -p LoadState --value "$UNIT_NAME")" \
+  || fail_unit "LoadState 查询失败"
+active_state="$(systemctl show -p ActiveState --value "$UNIT_NAME")" \
+  || fail_unit "ActiveState 查询失败"
+fragment_path="$(systemctl show -p FragmentPath --value "$UNIT_NAME")" \
+  || fail_unit "FragmentPath 查询失败"
+main_pid="$(systemctl show -p MainPID --value "$UNIT_NAME")" \
+  || fail_unit "MainPID 查询失败"
+[ "$load_state" = loaded ] || fail_unit "LoadState 不是 loaded"
+[ "$active_state" = active ] || fail_unit "ActiveState 不是 active"
+[ "$fragment_path" = "$UNIT_PATH" ] || fail_unit "FragmentPath 不符"
+[ -n "$main_pid" ] &amp;&amp; [ "$main_pid" != 0 ] || fail_unit "MainPID 无效"
+unit_hash="$(sudo sha256sum "$UNIT_PATH" | awk '{print $1}')" \
+  || fail_unit "unit 哈希查询失败"
+script_hash="$(sudo sha256sum "$GUARD_SCRIPT" | awk '{print $1}')" \
+  || fail_unit "驻留入口哈希查询失败"
+unit_inode="$(sudo stat -c '%i' "$UNIT_PATH")" \
+  || fail_unit "unit inode 查询失败"
+script_inode="$(sudo stat -c '%i' "$GUARD_SCRIPT")" \
+  || fail_unit "驻留入口 inode 查询失败"
+state_tmp="$(mktemp "$COURSE_ROOT/4-10-unit.state.XXXXXX")" \
+  || fail_unit "state 临时文件创建失败"
+printf '%s\n' \
+  "STATE_MARKER=$STATE_MARKER" \
+  "UNIT_NAME=$UNIT_NAME" \
+  "UNIT_PATH=$UNIT_PATH" \
+  "SCRIPT_PATH=$GUARD_SCRIPT" \
+  "UNIT_SHA256=$unit_hash" \
+  "SCRIPT_SHA256=$script_hash" \
+  "UNIT_INODE=$unit_inode" \
+  "SCRIPT_INODE=$script_inode" \
+  "SYSTEMD_DIR_PATH=$SYSTEMD_DIR" \
+  "SYSTEMD_DIR_DEV_INODE=$systemd_parent_identity" \
+  "OPT_PARENT_PATH=$OPT_PARENT" \
+  "OPT_PARENT_DEV_INODE=$opt_parent_identity" \
+  "INSTALL_DIR_PATH=$INSTALL_DIR" \
+  "INSTALL_DIR_DEV_INODE=$install_parent_identity" \
+  "MAIN_PID=$main_pid" &gt; "$state_tmp" || fail_unit "state 写入失败"
+chmod 0600 "$state_tmp"
+mv -- "$state_tmp" "$STATE" || fail_unit "state 保存失败"
+systemctl show -p LoadState,ActiveState,SubState,MainPID --no-pager "$UNIT_NAME"
+printf '4-10 resident unit verification=PASS\n'</pre>
+</div>
+<div class="warn"><b>执行边界</b>：上面的安装器同时提供驻留入口 `textbook07-guard.sh` 和 unit.`Type=simple`、`WantedBy=multi-user.target` 与长期驻留行为一致；`ExecStart` 指向已安装的绝对路径且不需要位置参数.先设 `COURSE_DEDICATED_DOCKER_HOST=YES`，安装器还会检查运行中容器、同名 unit／入口，并执行 `systemd-analyze verify`.共享机、生产机或已有无关运行容器的环境记 `UNSAFE_NOT_RUN`，不盲启 unit.</div>
+<p><b>阶段 2、03 册衔接</b>：可复用的 `service_guard.sh` 来自《03-Linux练习册进阶篇（初版）》场景 1｜labservice 启动与日志排障及阶段的五件套产出.它需要目标服务名参数；如果改成直接运行它，必须在 `ExecStart` 中同时写绝对脚本路径和明确目标 unit.本页的 unit 使用另一个自包含驻留入口，专门验证“系统 unit 能启动、可查 MainPID、可精确清理”，不冒充调用了 `service_guard.sh`.</p>
+<h3>产出与完成判定</h3>
+<p>交付两个 Dockerfile、一份 Compose、README 和运行证据.每个镜像都先写记录再构建，清理时按标签与完整 ID 复核；共享基础镜像保留.宿主 unit 未安全执行时如实写 `UNSAFE_NOT_RUN`.</p>
+<div class="box"><b>本册复习卡</b><br>
+① 镜像＝只读模板；容器＝运行实例；bind mount＝宿主路径映射；named volume＝Docker 管理的持久卷.<br>
+② 起不来先看日志和退出码；Up 但连不上再看端口映射、宿主监听与防火墙.<br>
+③ 所有清理按唯一 ID／名称＋课程标签，先盘点后删除；共享镜像不删.<br>
+④ 下一步可衔接《08-监控入门》第 5 章 5-02｜用 compose 起 Prometheus + Grafana + node_exporter 与《17-关卡总表》阶段 4.</div>
+<p class="note"><b>测试环境记录</b>：Ubuntu 26.04.1 LTS／WSL2；Docker Engine 29.1.3；Docker Compose 2.40.3；Linux amd64；测试日期 2026-11-01.外部 registry 与 apt 网络状态在修改记录中单独记录，样例输出不表示当前网络已成功拉取.</p>
+</main>
+<script id="seven-v1-4-interactions">
+(() => {
+  const copyText = async (text) => {
+    if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    if (!ok) throw new Error('copy failed');
+  };
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('.copy-button');
+    if (!button) return;
+    const target = document.getElementById(button.dataset.copyTarget);
+    if (!target) return;
+    try {
+      await copyText(target.textContent);
+      button.textContent = '已复制';
+      button.dataset.copied = 'yes';
+      setTimeout(() => { button.textContent = '复制输入'; }, 1200);
+    } catch (error) {
+      button.textContent = '复制失败';
+    }
+  });
+  const refresh = () => {
+    document.querySelectorAll('pre[data-code-role]').forEach((pre) => {
+      const flowing = pre.scrollWidth > pre.clientWidth + 1;
+      const card = pre.closest('.code-card');
+      let hint = card?.nextElementSibling;
+      if (!hint || !hint.classList.contains('code-scroll-hint')) {
+        hint = document.createElement('p');
+        hint.className = 'mobile-scroll-hint code-scroll-hint';
+        hint.textContent = '可横向滑动查看完整代码';
+        card.insertAdjacentElement('afterend', hint);
+      }
+      hint.classList.toggle('is-visible', flowing);
+    });
+    document.querySelectorAll('.table-scroll').forEach((wrapper) => {
+      const flowing = wrapper.scrollWidth > wrapper.clientWidth + 1;
+      const hint = wrapper.nextElementSibling;
+      if (hint?.classList.contains('mobile-scroll-hint')) {
+        hint.classList.toggle('is-visible', flowing);
+      }
+    });
+  };
+  addEventListener('load', refresh);
+  addEventListener('resize', refresh);
+})();
+</script>
+</body>
+</html>

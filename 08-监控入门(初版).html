@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-document-version="v1.4">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="document-version" content="v1.4">
+<meta name="input-sha256" content="E477C821B43AF89671E6B251259482DAF92058DDFCA3B67D8EB078C4E4BD390B">
+<meta name="description" content="监控入门教科书：指标、日志、Prometheus、Grafana、PromQL、告警与 Python 检查.">
+<title>监控入门·教科书版 v1.4</title>
+<style>
+:root{--red:#b4161b;--ink:#1f2a35;--muted:#5d6b78;--line:#d8dde3;--paper:#fff;--soft:#f7f8fa}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f2;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:11pt;line-height:1.55}
+h1,h2,h3,p,ol,ul,table,pre{margin-top:0}
+p{margin:5px 0;overflow-wrap:anywhere}
+h1{font-size:20pt;color:var(--red);margin-bottom:10px}
+h2{font-size:14pt;color:#fff;background:var(--red);padding:6px 11px;border-radius:3px;margin:20px 0 8px;scroll-margin-top:10px}
+h3{font-size:11.6pt;color:var(--red);border-left:4px solid var(--red);padding-left:7px;margin:14px 0 5px}
+.book-front{max-width:210mm;min-height:254mm;margin:0 auto 10mm;padding:20mm 17mm 16mm;background:var(--paper);box-shadow:0 2px 12px rgba(0,0,0,.08);position:relative;overflow:hidden}
+.book-cover{border-top:9mm solid var(--red);background:linear-gradient(135deg,rgba(180,22,27,.08),transparent 45%),#fff}
+.cover-series,.front-kicker{color:#7a0e12;font-size:10.5pt;font-weight:700;letter-spacing:.08em}
+.cover-rule{width:36mm;height:2mm;background:var(--red);margin:10mm 0 15mm}
+.cover-number{font:700 92pt Georgia,serif;color:rgba(180,22,27,.16);text-align:right;line-height:.9;margin:-8mm 0 8mm}
+.cover-title,.front-title{font-size:32pt;line-height:1.22;font-weight:800}
+.cover-subtitle,.front-subtitle{margin-top:7mm;color:#53616e;font-size:15pt;line-height:1.6}
+.cover-bottom{position:absolute;left:17mm;right:17mm;bottom:16mm;padding-top:4mm;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted)}
+.front-volume{margin-top:10mm;color:var(--red);font:700 18pt Georgia,serif}
+.front-meta{width:100%;border-collapse:collapse;margin-top:18mm}
+.front-meta th,.front-meta td{border:0;border-bottom:1px solid var(--line);padding:3mm 0;text-align:left}
+.front-meta th{width:31mm;color:#7a0e12;background:none}
+.contents-title{font-size:24pt;border-bottom:3px solid var(--red);padding-bottom:4mm;margin-bottom:7mm}
+.front-toc-list{columns:2;column-gap:12mm;padding-left:7mm}
+.front-toc-list li{break-inside:avoid;margin-bottom:4mm;font-size:9.4pt}
+.front-toc-list a{color:var(--ink);text-decoration:none}
+.front-foot{position:absolute;right:17mm;bottom:12mm;color:var(--muted);font-size:8.8pt}
+main{max-width:190mm;margin:0 auto 14mm;padding:12mm;background:var(--paper);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.note{font-size:9.2pt;color:var(--muted)}
+.code{font-family:Consolas,"Courier New",monospace;font-size:.94em;background:#f1f4f7;padding:0 3px;border-radius:2px}
+.input-guide{border:2px solid var(--red);border-radius:5px;background:#fffafa;padding:10px 12px;margin:10px 0}
+.rule,.box,.warn{border-radius:4px;padding:8px 10px;margin:8px 0}
+.rule{border-left:4px solid #b45309;background:#fffbea}
+.box{border:1px solid var(--red);background:#fffafa}
+.warn{border:1px solid #e0b3b3;border-left:4px solid var(--red);background:#fff}
+.network-note{border-left:4px solid #b45309;background:#fffbea;padding:5px 8px;margin:4px 0 10px;color:#7c3f05;font-weight:700}
+.code-card{margin:8px 0;border:1px solid var(--line);border-radius:4px;background:#f8fafb;overflow:hidden}
+.code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;background:#e8eef5;border-bottom:1px solid var(--line);font-size:8.8pt;color:#40556b}
+.code-label{font-weight:700}
+.read-only{color:var(--muted)}
+.copy-button{border:1px solid #9eabb8;background:#fff;color:#26384b;border-radius:3px;padding:2px 9px;cursor:pointer;font:inherit}
+.copy-button:hover,.copy-button:focus-visible{border-color:var(--red);outline:2px solid rgba(180,22,27,.2)}
+pre[data-code-role]{margin:0;padding:9px 10px;white-space:pre;overflow-x:auto;overflow-y:hidden;text-align:left;font:9.5pt/1.42 Consolas,"Courier New",monospace;background:#fbfcfe;tab-size:2}
+pre[data-code-role="output"]{background:#f1f3f5;color:#444}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;margin:7px 0}
+.table-scroll table{display:table;width:100%;min-width:max-content;border-collapse:collapse}
+th,td{border:1px solid #ccd4dc;padding:4px 6px;vertical-align:top}
+th{background:var(--red);color:#fff;text-align:left}
+.mobile-scroll-hint{display:none;color:#8a4b08;font-size:9pt;margin:-2px 0 8px}
+.mobile-scroll-hint.is-visible{display:block}
+.stage-card{border:2px solid var(--red);background:#fffafa;border-radius:5px;padding:9px 11px;margin:10px 0}
+@media(max-width:600px){
+  body{font-size:10.5pt}
+  .book-front{min-height:0;padding:22mm 12mm 18mm;margin-bottom:0}
+  .cover-number{font-size:70pt}
+  .cover-title,.front-title{font-size:27pt}
+  .cover-bottom,.front-foot{display:none}
+  .front-toc-list{columns:1}
+  main{padding:8mm 5mm}
+  pre[data-code-role]{font-size:9pt}
+}
+@media print{
+  @page{size:A4 portrait;margin:7mm}
+  body{background:#fff;font-size:9.35pt;line-height:1.25}
+  .book-front{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+  main{max-width:none;padding:0;margin:0;box-shadow:none}
+  h2.chapter-start{break-before:page!important;page-break-before:always!important}
+  h2,h3,.code-toolbar{break-after:avoid;page-break-after:avoid}
+  h3{break-before:auto!important;page-break-before:auto!important}
+  .box,.warn,.rule,.input-guide,.table-scroll table,.stage-card{break-inside:avoid;page-break-inside:avoid}
+  .code-card{break-inside:auto!important;page-break-inside:auto!important}
+  pre[data-code-role]{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+  .copy-button,.mobile-scroll-hint{display:none!important}
+  .table-scroll{display:block;overflow:visible}
+  .table-scroll table{display:table;width:100%;min-width:0}
+  thead{display:table-header-group}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<section class="book-front book-cover" data-frontmatter="cover" aria-label="封面">
+  <div class="cover-series">九阶 · Linux 与 Python 自学资料</div>
+  <div class="cover-rule"></div>
+  <div class="cover-number">08</div>
+  <div class="cover-title">监控入门</div>
+  <div class="cover-subtitle">Prometheus、Grafana 与阈值告警</div>
+  <div class="cover-bottom"><span>教科书</span><span>v1.4</span></div>
+</section>
+<section class="book-front" data-frontmatter="title" aria-label="书名页">
+  <div class="front-kicker">九阶 · Linux 与 Python 自学资料</div>
+  <div class="front-volume">第 08 册</div>
+  <div class="front-title">监控入门</div>
+  <div class="front-subtitle">指标、日志、看板与告警的最小闭环</div>
+  <table class="front-meta"><tbody>
+    <tr><th>资料类型</th><td>教科书</td></tr>
+    <tr><th>适用路线</th><td>《01-Linux入门》～《03-Linux练习册·进阶篇（初版）》＋《04-Python入门》～《07-Docker入门》</td></tr>
+    <tr><th>正文范围</th><td>5-01～5-06＋阶段 5 学习总结</td></tr>
+    <tr><th>实验环境</th><td>Ubuntu 26.04、Docker Engine 29.x、Docker Compose 2.x</td></tr>
+  </tbody></table>
+  <div class="front-foot">监控入门</div>
+</section>
+<section class="book-front" data-frontmatter="contents" aria-labelledby="book-contents-title">
+  <div class="contents-title" id="book-contents-title">阅读导航</div>
+  <p class="note">按章定位正文.浏览器标题层级与阅读顺序一致.</p>
+  <ol class="front-toc-list">
+    <li><a href="#sec-h2-001">5-01 监控地图：指标、日志与告警</a></li>
+    <li><a href="#sec-h2-002">5-02 用 Compose 启动监控栈</a></li>
+    <li><a href="#sec-h2-003">5-03 Grafana 面板与三条曲线</a></li>
+    <li><a href="#sec-h2-004">5-04 手写 PromQL：磁盘使用率</a></li>
+    <li><a href="#sec-h2-005">5-05 阈值告警规则</a></li>
+    <li><a href="#sec-h2-006">5-06 Python 拉指标与 crontab</a></li>
+    <li><a href="#sec-h2-stage5">阶段 5 学习总结</a></li>
+  </ol>
+  <div class="front-foot">监控入门</div>
+</section>
+<main>
+<h1>08 · 监控入门</h1>
+<p class="note">本册是阶段 5 的监控入门，保持 5-01～5-06 和阶段总结的教科书主线.先完成《01-Linux入门》～《07-Docker入门》的关键路线.</p>
+<div class="box"><b>能力目标</b>：分清指标、日志、看板和告警；看懂 Targets、PromQL 与规则状态；能用 Python 从 Prometheus HTTP API 取数，并把结果交给可恢复的 cron 任务.</div>
+<div class="input-guide" id="input-guide" data-input-guide="v1.4">
+  <p><b>唯一输入约定</b>：代码栏不会混入终端提示符.带“复制输入”的代码栏只含可粘贴载荷；输出独立显示.</p>
+  <div class="table-scroll"><table class=""><thead><tr><th>输入类型</th><th>页面位置</th><th>怎么用</th></tr></thead><tr><td>主机终端输入</td><td>标题写“主机终端输入”</td><td>复制后粘贴到 Ubuntu 主机终端</td></tr><tr><td>浏览器操作</td><td>标题写“浏览器操作”</td><td>在页面地址栏或 Grafana UI 中操作，不粘进终端</td></tr><tr><td>PromQL 输入</td><td>标题写“PromQL 输入”</td><td>粘贴到 Prometheus Query 或 Grafana 查询框</td></tr><tr><td>文件／Dockerfile／Python</td><td>标题写“文件内容”或“Python 脚本”</td><td>整块保存为标题中的文件名</td></tr><tr><td>输出</td><td>标题写“样例输出”</td><td>只读，不输入；样例值不要求逐字一致</td></tr></table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+  <p><b>复制规则</b>：多行块整块粘贴一次.heredoc、YAML 和完整 Python 文件都由同一个复制按钮承载.</p>
+</div>
+
+<h2 id="sec-h2-001" class="chapter-start">5-01 监控地图：指标、日志与告警</h2>
+<p><b>先分清四件事</b>：指标是随时间变化的数值；日志是带时间与上下文的离散事件；看板把趋势画出来；告警是条件持续满足后的判断.本实验的主链是指标，日志用于解释服务和容器失败.</p>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">结构示意 · 从指标到告警</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="code-concept-map" data-code-role="output" data-code-language="text" data-code-label="结构示意 · 从指标到告警" data-code-file="concept-map.txt" tabindex="0">node-exporter（采集指标）
+        ↓ scrape 15s
+Prometheus（存储、PromQL、规则评估）
+        ↓ HTTP API                 ↓ rule expr + for
+Grafana（看板）                 PENDING → FIRING
+                                      ↓
+                              通知通道（本册不配置）
+日志：容器/服务事件，用于解释失败上下文</pre>
+</div>
+<div class="rule"><b>因果顺序</b>：先采集并验证样本，再做看板，最后配置告警.没有可查询的数据就画不出图，没有稳定序列就无法定义持续条件.</div>
+<p><b>阈值的业务理由</b>：本册 80% 是观察／排查提醒，85% 是告警示例.生产阈值要结合磁盘总量、增长速度、可接受剩余空间和业务不可用风险；85% 不是通用生产值.测试时临时改成 1% 只是制造教学证据.</p>
+<p><b>三个状态要分清</b>：条件未满足是 inactive；条件已满足但未满 <span class="code">for</span> 是 PENDING；持续满足后是 FIRING.FIRING 不等于通知已送达，因为没有 Alertmanager／contact point.</p>
+<h3>准备 Ubuntu、Docker 与访问方式</h3>
+<p>默认验证环境是 Ubuntu 26.04.远程主机、WSL 和浏览器必须分清入口.个人机使用 <span class="code">DOCKER=docker</span>，共享机使用 <span class="code">DOCKER='sudo docker'</span>；各块用内部 <span class="code">DOCKER_CMD</span> 数组分派，不把整段字符串当单一命令.usermod 和 daemon 重启均不执行.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · Docker／Compose／Python／网络工具前置</span><button class="copy-button" type="button" data-copy-target="code-env-preflight">复制输入</button></div>
+  <pre id="code-env-preflight" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · Docker／Compose／Python／网络工具前置" data-code-file="monitor-preflight.sh" tabindex="0">set -uo pipefail
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+mkdir -p -- "$MONITOR_ROOT"
+for command_name in docker python3 curl ss vim; do
+  command -v "$command_name" &gt;/dev/null 2&gt;&amp;1 \
+    || { echo "缺少命令：$command_name" &gt;&amp;2; exit 1; }
+done
+docker --version || exit 1
+systemctl is-active docker || { echo "Docker daemon 未 active" &gt;&amp;2; exit 1; }
+"${DOCKER_CMD[@]}" info --format 'server={{.ServerVersion}}' || {
+  echo "docker info 失败：检查 daemon 或 socket 权限" &gt;&amp;2
+  exit 1
+}
+"${DOCKER_CMD[@]}" compose version || exit 1
+python3 --version || exit 1
+if python3 -c 'import requests' &gt;/dev/null 2&gt;&amp;1; then
+  python3 -c 'import requests; print("requests=" + requests.__version__)'
+else
+  echo "requests=MISSING：先运行安装块" &gt;&amp;2
+fi
+printf 'host=%s DOCKER=%s\n' "$(hostname)" "$DOCKER"
+printf 'monitor preflight=PASS\n'</pre>
+</div>
+<div class="network-note">网络依赖：下面的 apt 软件包和 Python requests 安装需要 Ubuntu 软件源或 PyPI.</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 安装 Compose／requests（网络依赖）</span><button class="copy-button" type="button" data-copy-target="code-install-deps">复制输入</button></div>
+  <pre id="code-install-deps" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 安装 Compose／requests（网络依赖）" data-code-file="install-monitor-deps.sh" tabindex="0" data-network-dependency="registry-apt-pip-or-panel">set -uo pipefail
+MONITOR_ROOT="$HOME/lab/monitor"
+mkdir -p -- "$MONITOR_ROOT"
+apt_update_stdout="$MONITOR_ROOT/apt-update.stdout"
+apt_update_stderr="$MONITOR_ROOT/apt-update.stderr"
+apt_install_stdout="$MONITOR_ROOT/apt-install.stdout"
+apt_install_stderr="$MONITOR_ROOT/apt-install.stderr"
+sudo apt-get update &gt; "$apt_update_stdout" 2&gt; "$apt_update_stderr"
+apt_update_rc=$?
+if [ "$apt_update_rc" -ne 0 ]; then
+  if grep -Eqi 'temporary failure|network is unreachable|connection failed|timed out|TLS' "$apt_update_stderr"; then
+    apt_update_kind=NETWORK
+  else
+    apt_update_kind=APT
+  fi
+  cat "$apt_update_stderr" &gt;&amp;2
+  printf 'APT_UPDATE=FAIL rc=%s kind=%s stderr=%s\n' \
+    "$apt_update_rc" "$apt_update_kind" "$apt_update_stderr"
+  exit "$apt_update_rc"
+fi
+sudo apt-get install -y docker-compose-v2 python3-requests curl iproute2 vim \
+  &gt; "$apt_install_stdout" 2&gt; "$apt_install_stderr"
+apt_install_rc=$?
+if [ "$apt_install_rc" -ne 0 ]; then
+  if grep -Eqi 'temporary failure|network is unreachable|connection failed|timed out|TLS' "$apt_install_stderr"; then
+    apt_install_kind=NETWORK
+  else
+    apt_install_kind=APT
+  fi
+  cat "$apt_install_stderr" &gt;&amp;2
+  printf 'APT_INSTALL=FAIL rc=%s kind=%s stderr=%s\n' \
+    "$apt_install_rc" "$apt_install_kind" "$apt_install_stderr"
+  exit "$apt_install_rc"
+fi
+DOCKER='sudo docker'
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+"${DOCKER_CMD[@]}" compose version || exit 1
+python3 -c 'import requests; print("requests=" + requests.__version__)' || exit 1
+rm -f -- "$apt_update_stdout" "$apt_update_stderr" "$apt_install_stdout" "$apt_install_stderr"
+printf 'APT_UPDATE=PASS APT_INSTALL=PASS\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · requests 回读或唯一 venv 安装</span><button class="copy-button" type="button" data-copy-target="code-requests-setup">复制输入</button></div>
+  <pre id="code-requests-setup" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · requests 回读或唯一 venv 安装" data-code-file="prepare-requests.sh" tabindex="0" data-network-dependency="registry-apt-pip-or-panel">set -uo pipefail
+MONITOR_ROOT="$HOME/lab/monitor"
+mkdir -p -- "$MONITOR_ROOT"
+if python3 -c 'import requests' &gt;/dev/null 2&gt;&amp;1; then
+  REQUESTS_PYTHON="$(command -v python3)"
+  VENV_DIR=""
+else
+  VENV_DIR="$MONITOR_ROOT/.venv"
+  if [ -e "$VENV_DIR" ] || [ -L "$VENV_DIR" ]; then
+    test -d "$VENV_DIR" &amp;&amp; test ! -L "$VENV_DIR" \
+      &amp;&amp; test -f "$VENV_DIR/.textbook-08-owner" \
+      &amp;&amp; test ! -L "$VENV_DIR/.textbook-08-owner" \
+      || { echo "已有非课程或缺归属的 .venv：停止且不覆盖" &gt;&amp;2; exit 1; }
+    grep -Fxq '# textbook-course-file: monitor-venv-v14' "$VENV_DIR/.textbook-08-owner" \
+      || { echo "现有 .venv 课程归属不符" &gt;&amp;2; exit 1; }
+  else
+    python3 -m venv "$VENV_DIR" || exit 1
+    printf '# textbook-course-file: monitor-venv-v14\nPATH=%s\n' \
+      "$(realpath -e "$VENV_DIR")" &gt; "$VENV_DIR/.textbook-08-owner"
+  fi
+  "$VENV_DIR/bin/python" -m pip install --retries 5 --timeout 30 requests || {
+    echo "requests 安装失败：保留 venv，记录 rc 与 stderr" &gt;&amp;2
+    exit 1
+  }
+  REQUESTS_PYTHON="$VENV_DIR/bin/python"
+fi
+"$REQUESTS_PYTHON" -c 'import requests; print("requests=" + requests.__version__)' || exit 1
+printf '# textbook-course-file: monitor-python-env\nREQUESTS_PYTHON=%s\nVENV_DIR=%s\n' \
+  "$REQUESTS_PYTHON" "$VENV_DIR" &gt; "$MONITOR_ROOT/python.env"
+cat "$MONITOR_ROOT/python.env"
+printf 'requests setup completed\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">文件内容 · access-guide.txt（三种访问路线）</span><button class="copy-button" type="button" data-copy-target="code-access-guide">复制输入</button></div>
+  <pre id="code-access-guide" data-code-role="file-content" data-code-language="text" data-code-label="文件内容 · access-guide.txt（三种访问路线）" data-code-file="access-guide.txt" tabindex="0">路线 A：浏览器与 Ubuntu 同机
+打开 http://127.0.0.1:&lt;项目 env 中的实际端口&gt;
+
+路线 B：浏览器在另一台电脑，Ubuntu 可通过 SSH 登录
+ssh -N -L 19090:127.0.0.1:&lt;PROM_HOST_PORT&gt;        -L 19100:127.0.0.1:&lt;NODE_HOST_PORT&gt;        -L 13000:127.0.0.1:&lt;GRAFANA_HOST_PORT&gt; 用户@Ubuntu地址
+然后在本地浏览器打开 127.0.0.1:19090 / 19100 / 13000
+
+路线 C：WSL
+先试 Windows 浏览器的 localhost 转发.
+若不可用，必须通过 SSH 本地转发或管理员批准的端口转发恢复；不修改防火墙或其他服务.
+把实际命令、rc 和 stderr 写入 evidence，不把失败写成 PASS.</pre>
+</div>
+<p class="note"><b>失败分支</b>：命令缺失回到安装块；daemon 未 active 先看 <span class="code">systemctl status docker</span>；socket 无权限时共享机改用 sudo 路线；Compose 缺失安装 <span class="code">docker-compose-v2</span>；requests 缺失运行唯一 venv 块.镜像加速与 Docker 环境入口统一参见《07-Docker入门》开始之前｜准备 Docker 环境与权限.</p>
+
+<h2 id="sec-h2-002" class="chapter-start">5-02 用 Compose 启动监控栈</h2>
+<p><b>本关保持三组件主线</b>：node-exporter 采集、Prometheus 存储与规则评估、Grafana 展示.核心两容器必须实际启动；精确 Grafana 13.2.4 作为可选 profile，本地不存在时不得用旧版本冒充.</p>
+<div class="network-note">网络依赖：Prometheus、node-exporter、Grafana 镜像需要 registry；Grafana 精确 tag 不可取得时记录 <span class="code">ENV_BLOCKED</span>.</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 唯一项目、端口、目录和课程基态（heredoc 完整）</span><button class="copy-button" type="button" data-copy-target="code-monitor-state-create">复制输入</button></div>
+  <pre id="code-monitor-state-create" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 唯一项目、端口、目录和课程基态（heredoc 完整）" data-code-file="create-monitor-state.sh" tabindex="0">set -u
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+ACTIVE_STATE="$MONITOR_ROOT/active.state"
+mkdir -p -- "$MONITOR_ROOT/runs"
+test ! -e "$ACTIVE_STATE" &amp;&amp; test ! -L "$ACTIVE_STATE" || {
+  echo "已有活动监控实验 state：先运行最终清理或人工核对" &gt;&amp;2
+  exit 1
+}
+course_objects="$("${DOCKER_CMD[@]}" ps -aq --filter 'label=com.example.textbook=08-course')" \
+  || { echo "课程容器查询失败" &gt;&amp;2; exit 1; }
+course_networks="$("${DOCKER_CMD[@]}" network ls -q --filter 'label=com.example.textbook=08-course')" \
+  || { echo "课程网络查询失败" &gt;&amp;2; exit 1; }
+course_volumes="$("${DOCKER_CMD[@]}" volume ls -q --filter 'label=com.example.textbook=08-course')" \
+  || { echo "课程卷查询失败" &gt;&amp;2; exit 1; }
+[ -z "$course_objects$course_networks$course_volumes" ] || {
+  echo "发现仍存在的 08 课程对象：停止重复启动" &gt;&amp;2
+  exit 1
+}
+free_port() {
+  python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()'
+}
+run_id="$(date +%Y%m%d%H%M%S%N)-$$"
+RUN_ID="textbook08-$run_id"
+RUN_DIR="$MONITOR_ROOT/runs/$RUN_ID"
+mkdir -- "$RUN_DIR" || exit 1
+PROM_HOST_PORT="$(free_port)" || exit 1
+NODE_HOST_PORT="$(free_port)" || exit 1
+GRAFANA_HOST_PORT="$(free_port)" || exit 1
+[ "$(printf '%s\n' "$PROM_HOST_PORT" "$NODE_HOST_PORT" "$GRAFANA_HOST_PORT" | sort -u | wc -l)" -eq 3 ] || exit 1
+COMPOSE_PROJECT_NAME="textbook-monitor-$run_id"
+REQUESTS_PYTHON="$(sed -n 's/^REQUESTS_PYTHON=//p' "$MONITOR_ROOT/python.env" 2&gt;/dev/null | tail -1)"
+[ -n "$REQUESTS_PYTHON" ] || REQUESTS_PYTHON="$(command -v python3)"
+VENV_DIR=""
+if [ -e "$MONITOR_ROOT/.venv" ] || [ -L "$MONITOR_ROOT/.venv" ]; then
+  test -d "$MONITOR_ROOT/.venv" &amp;&amp; test ! -L "$MONITOR_ROOT/.venv" \
+    &amp;&amp; test -f "$MONITOR_ROOT/.venv/.textbook-08-owner" \
+    &amp;&amp; test ! -L "$MONITOR_ROOT/.venv/.textbook-08-owner" \
+    || { echo "课程 .venv 类型或归属文件异常" &gt;&amp;2; exit 1; }
+  grep -Fxq '# textbook-course-file: monitor-venv-v14' \
+    "$MONITOR_ROOT/.venv/.textbook-08-owner" \
+    || { echo "课程 .venv 标记不符" &gt;&amp;2; exit 1; }
+  VENV_DIR="$(realpath -e "$MONITOR_ROOT/.venv")" || exit 1
+  grep -Fxq "PATH=$VENV_DIR" "$MONITOR_ROOT/.venv/.textbook-08-owner" \
+    || { echo "课程 .venv 路径记录不符" &gt;&amp;2; exit 1; }
+fi
+cat &gt; "$RUN_DIR/project.env" &lt;&lt;EOF
+# textbook-course-file: monitor-project
+RUN_ID=$RUN_ID
+MONITOR_RUN_DIR=$RUN_DIR
+PROM_HOST_PORT=$PROM_HOST_PORT
+NODE_HOST_PORT=$NODE_HOST_PORT
+GRAFANA_HOST_PORT=$GRAFANA_HOST_PORT
+COMPOSE_PROJECT_NAME=$COMPOSE_PROJECT_NAME
+PROMETHEUS_URL=http://127.0.0.1:$PROM_HOST_PORT
+NODE_URL=http://127.0.0.1:$NODE_HOST_PORT
+GRAFANA_URL=http://127.0.0.1:$GRAFANA_HOST_PORT
+REQUESTS_PYTHON=$REQUESTS_PYTHON
+EOF
+"${DOCKER_CMD[@]}" ps -a --format '{{.ID}}\t{{.Image}}\t{{.Names}}' \
+  &gt; "$RUN_DIR/baseline.containers.tsv" \
+  || { echo "容器基线查询失败：active.state 未创建" &gt;&amp;2; exit 1; }
+"${DOCKER_CMD[@]}" volume ls --format '{{.Name}}' \
+  &gt; "$RUN_DIR/baseline.volumes.txt" \
+  || { echo "卷基线查询失败：active.state 未创建" &gt;&amp;2; exit 1; }
+"${DOCKER_CMD[@]}" network ls --format '{{.ID}}\t{{.Name}}\t{{.Driver}}' \
+  &gt; "$RUN_DIR/baseline.networks.tsv" \
+  || { echo "网络基线查询失败：active.state 未创建" &gt;&amp;2; exit 1; }
+EXPECTED_NETWORK="$COMPOSE_PROJECT_NAME-net"
+EXPECTED_VOLUMES="$COMPOSE_PROJECT_NAME-prom-data $COMPOSE_PROJECT_NAME-graf-data"
+EXPECTED_CONTAINERS="$COMPOSE_PROJECT_NAME-prometheus-1 $COMPOSE_PROJECT_NAME-node-exporter-1 $COMPOSE_PROJECT_NAME-grafana-1"
+active_tmp="$(mktemp "$MONITOR_ROOT/.active.XXXXXX")"
+printf 'MARKER=08-monitor-active-v14\nRUN_ID=%s\nRUN_DIR=%s\nCOMPOSE_PROJECT_NAME=%s\nVENV_DIR=%s\nEXPECTED_NETWORK=%s\nEXPECTED_VOLUMES=%s\nEXPECTED_CONTAINERS=%s\n' \
+  "$RUN_ID" "$RUN_DIR" "$COMPOSE_PROJECT_NAME" "$VENV_DIR" \
+  "$EXPECTED_NETWORK" "$EXPECTED_VOLUMES" "$EXPECTED_CONTAINERS" &gt; "$active_tmp"
+chmod 0600 "$active_tmp"
+mv -- "$active_tmp" "$ACTIVE_STATE"
+printf 'RUN_ID=%s\nRUN_DIR=%s\n' "$RUN_ID" "$RUN_DIR"
+printf 'Prometheus=http://127.0.0.1:%s\nnode-exporter=http://127.0.0.1:%s\nGrafana=http://127.0.0.1:%s\n' \
+  "$PROM_HOST_PORT" "$NODE_HOST_PORT" "$GRAFANA_HOST_PORT"
+printf 'monitor state created\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 写 docker-compose.yml（完整 heredoc）</span><button class="copy-button" type="button" data-copy-target="code-compose-write">复制输入</button></div>
+  <pre id="code-compose-write" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 写 docker-compose.yml（完整 heredoc）" data-code-file="write-compose.sh" tabindex="0">set -u
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+test -f "$RUN_DIR/project.env" || exit 1
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+test ! -e docker-compose.yml &amp;&amp; test ! -L docker-compose.yml || exit 1
+cat &gt; docker-compose.yml &lt;&lt;'EOF'
+services:
+  prometheus:
+    image: prom/prometheus:v3.15.0
+    labels:
+      com.example.textbook: "08-course"
+      com.example.run: "${RUN_ID}"
+    ports:
+      - "127.0.0.1:${PROM_HOST_PORT}:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prom-data:/prometheus
+    networks:
+      - monitor-net
+    restart: unless-stopped
+  node-exporter:
+    image: prom/node-exporter:v1.12.1
+    labels:
+      com.example.textbook: "08-course"
+      com.example.run: "${RUN_ID}"
+    ports:
+      - "127.0.0.1:${NODE_HOST_PORT}:9100"
+    volumes:
+      - /:/host:ro
+    command:
+      - "--path.rootfs=/host"
+      - "--path.procfs=/host/proc"
+      - "--path.sysfs=/host/sys"
+    networks:
+      - monitor-net
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:13.2.4
+    profiles: ["grafana"]
+    labels:
+      com.example.textbook: "08-course"
+      com.example.run: "${RUN_ID}"
+    ports:
+      - "127.0.0.1:${GRAFANA_HOST_PORT}:3000"
+    volumes:
+      - graf-data:/var/lib/grafana
+    networks:
+      - monitor-net
+    restart: unless-stopped
+volumes:
+  prom-data:
+    name: ${COMPOSE_PROJECT_NAME}-prom-data
+    labels:
+      com.example.textbook: "08-course"
+      com.example.run: "${RUN_ID}"
+  graf-data:
+    name: ${COMPOSE_PROJECT_NAME}-graf-data
+    labels:
+      com.example.textbook: "08-course"
+      com.example.run: "${RUN_ID}"
+networks:
+  monitor-net:
+    name: ${COMPOSE_PROJECT_NAME}-net
+    labels:
+      com.example.textbook: "08-course"
+      com.example.run: "${RUN_ID}"
+EOF
+printf 'compose file created\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 写 prometheus.yml（完整 heredoc）</span><button class="copy-button" type="button" data-copy-target="code-prometheus-write">复制输入</button></div>
+  <pre id="code-prometheus-write" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 写 prometheus.yml（完整 heredoc）" data-code-file="write-prometheus.sh" tabindex="0">set -u
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+test ! -e prometheus.yml &amp;&amp; test ! -L prometheus.yml || exit 1
+cat &gt; prometheus.yml &lt;&lt;'EOF'
+# textbook-course-file: monitor-prometheus
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+rule_files:
+  - /etc/prometheus/alerts.yml
+scrape_configs:
+  - job_name: "node"
+    static_configs:
+      - targets: ["node-exporter:9100"]
+EOF
+printf 'prometheus config created\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 写 alerts.yml（完整 heredoc）</span><button class="copy-button" type="button" data-copy-target="code-alerts-write">复制输入</button></div>
+  <pre id="code-alerts-write" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 写 alerts.yml（完整 heredoc）" data-code-file="write-alerts.sh" tabindex="0">set -u
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+test ! -e alerts.yml &amp;&amp; test ! -L alerts.yml || exit 1
+cat &gt; alerts.yml &lt;&lt;'EOF'
+# textbook-course-file: monitor-alerts
+groups:
+  - name: disk
+    rules:
+      - alert: DiskUsageHigh
+        expr: 100 - (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} * 100) &gt;= 85
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "根分区使用率达到或超过 85%"
+          description: "当前 {{ $value }}%，请结合容量与增长趋势排查"
+EOF
+printf 'alert rules created\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · Compose 配置解析</span><button class="copy-button" type="button" data-copy-target="code-compose-config">复制输入</button></div>
+  <pre id="code-compose-config" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · Compose 配置解析" data-code-file="validate-compose.sh" tabindex="0">set -u
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+"${DOCKER_CMD[@]}" compose --env-file project.env config --quiet || {
+  echo "Compose 配置解析失败：保留文件和 stderr" &gt;&amp;2
+  exit 1
+}
+printf 'compose config=PASS\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 三个精确镜像与网络门禁</span><button class="copy-button" type="button" data-copy-target="code-images-preflight">复制输入</button></div>
+  <pre id="code-images-preflight" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 三个精确镜像与网络门禁" data-code-file="preflight-monitor-images.sh" tabindex="0" data-network-dependency="registry-apt-pip-or-panel">set -uo pipefail
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+: &gt; "$RUN_DIR/images.record"
+classify_registry_error() {
+  error_file="$1"
+  if grep -Eqi 'unauthorized|denied|authentication required' "$error_file"; then
+    printf 'AUTH\n'
+  elif grep -Eqi 'manifest unknown|not found|no matching manifest|invalid reference' "$error_file"; then
+    printf 'TAG_OR_MANIFEST\n'
+  elif grep -Eqi 'deadline|timed out|timeout|temporary failure|network is unreachable|connection.*(refused|reset)|TLS handshake|lookup |dial tcp|no such host|i/o timeout' "$error_file"; then
+    printf 'NETWORK\n'
+  else
+    printf 'REGISTRY\n'
+  fi
+}
+pull_image() {
+  image="$1"
+  required="$2"
+  slug="${image//[:\/]/_}"
+  pull_stdout="$RUN_DIR/pull-$slug.stdout"
+  pull_stderr="$RUN_DIR/pull-$slug.stderr"
+  if "${DOCKER_CMD[@]}" image inspect "$image" &gt;/dev/null 2&gt;&amp;1; then
+    printf 'IMAGE=%s SOURCE=CACHED\n' "$image"
+    : &gt; "$pull_stdout"
+    : &gt; "$pull_stderr"
+  else
+    timeout 25 "${DOCKER_CMD[@]}" pull "$image" &gt; "$pull_stdout" 2&gt; "$pull_stderr"
+    pull_rc=$?
+    if [ "$pull_rc" -ne 0 ]; then
+      if [ "$pull_rc" -eq 124 ]; then
+        kind=NETWORK
+      else
+        kind="$(classify_registry_error "$pull_stderr")"
+      fi
+      cat "$pull_stderr" &gt;&amp;2
+      printf 'IMAGE=%s PULL=FAIL rc=%s kind=%s stderr=%s\n' \
+        "$image" "$pull_rc" "$kind" "$pull_stderr"
+      if [ "$required" = true ]; then
+        exit "$pull_rc"
+      fi
+      return "$pull_rc"
+    fi
+    printf 'IMAGE=%s SOURCE=PULLED\n' "$image"
+  fi
+  image_id="$("${DOCKER_CMD[@]}" image inspect "$image" --format '{{.Id}}')" || exit 1
+  printf '%s\t%s\n' "$image" "$image_id" &gt;&gt; "$RUN_DIR/images.record"
+}
+pull_image prom/prometheus:v3.15.0 true
+pull_image prom/node-exporter:v1.12.1 true
+pull_image grafana/grafana:13.2.4 false
+GRAFANA_PULL_RC=$?
+if [ "$GRAFANA_PULL_RC" -eq 0 ]; then
+  GRAFANA_STATUS=AVAILABLE
+else
+  GRAFANA_STATUS=ENV_BLOCKED
+fi
+"${DOCKER_CMD[@]}" images --format '{{.Repository}}:{{.Tag}}\t{{.ID}}' \
+  &gt; "$RUN_DIR/baseline.images.tsv" \
+  || exit 1
+printf 'GRAFANA_STATUS=%s\n' "$GRAFANA_STATUS" &gt;&gt; "$RUN_DIR/project.env"
+printf 'GRAFANA_PULL_RC=%s\n' "$GRAFANA_PULL_RC" &gt;&gt; "$RUN_DIR/project.env"
+printf 'GRAFANA_PULL_COMMAND="%s pull grafana/grafana:13.2.4"\n' "$DOCKER" &gt;&gt; "$RUN_DIR/project.env"
+printf 'GRAFANA_STATUS=%s pull_rc=%s\n' "$GRAFANA_STATUS" "$GRAFANA_PULL_RC"
+cat "$RUN_DIR/images.record"
+printf 'image preflight completed\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 启动核心栈并保留 rc／日志</span><button class="copy-button" type="button" data-copy-target="code-compose-up">复制输入</button></div>
+  <pre id="code-compose-up" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 启动核心栈并保留 rc／日志" data-code-file="start-monitor-stack.sh" tabindex="0" data-network-dependency="registry-apt-pip-or-panel">set -uo pipefail
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+if [ "${GRAFANA_STATUS:-ENV_BLOCKED}" = AVAILABLE ]; then
+  "${DOCKER_CMD[@]}" compose --env-file project.env --profile grafana up -d \
+    &gt; compose-up.stdout 2&gt; compose-up.stderr
+else
+  "${DOCKER_CMD[@]}" compose --env-file project.env up -d node-exporter prometheus \
+    &gt; compose-up.stdout 2&gt; compose-up.stderr
+fi
+up_rc=$?
+if [ "$up_rc" -ne 0 ]; then
+  cat compose-up.stdout compose-up.stderr &gt;&amp;2
+  "${DOCKER_CMD[@]}" compose --env-file project.env logs --no-color &gt; compose-failure.log 2&gt;&amp;1 || true
+  echo "compose up failed rc=$up_rc：现场保留" &gt;&amp;2
+  exit "$up_rc"
+fi
+running="$("${DOCKER_CMD[@]}" compose --env-file project.env ps --status running --format '{{.Service}}' | sort | tr '\n' ' ')"
+case "$running" in
+  "node-exporter prometheus "|"grafana node-exporter prometheus ") ;;
+  *) echo "服务未全部 Running：$running" &gt;&amp;2; exit 1 ;;
+esac
+"${DOCKER_CMD[@]}" compose --env-file project.env ps
+printf 'compose up rc=0 running=%s\n' "$running"
+printf 'monitor stack start completed\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 独立核验 Running 服务清单</span><button class="copy-button" type="button" data-copy-target="code-compose-status">复制输入</button></div>
+  <pre id="code-compose-status" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 独立核验 Running 服务清单" data-code-file="verify-compose-status.sh" tabindex="0">set -uo pipefail
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+running="$("${DOCKER_CMD[@]}" compose --env-file project.env ps --status running --format '{{.Service}}' | sort | tr '\n' ' ')"
+case "$running" in
+  "node-exporter prometheus "|"grafana node-exporter prometheus ") ;;
+  *) echo "running services mismatch: $running" &gt;&amp;2; exit 1 ;;
+esac
+"${DOCKER_CMD[@]}" compose --env-file project.env ps
+printf 'RUNNING_SERVICES=%s\n' "$running"
+printf 'compose status completed\n'</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 核心两服务</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="code-compose-status-output" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 核心两服务" data-code-file="compose-status.output" tabindex="0">NAME                         IMAGE                           STATUS
+textbook-monitor-…-node-exporter-1  prom/node-exporter:v1.12.1  Up
+textbook-monitor-…-prometheus-1     prom/prometheus:v3.15.0     Up
+compose up rc=0 running=node-exporter prometheus</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 记录本次项目、镜像、网络和卷清单</span><button class="copy-button" type="button" data-copy-target="code-object-record">复制输入</button></div>
+  <pre id="code-object-record" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 记录本次项目、镜像、网络和卷清单" data-code-file="record-monitor-objects.sh" tabindex="0">set -u
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+: &gt; objects.tsv
+"${DOCKER_CMD[@]}" ps -aq --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME" \
+  | while read -r id; do
+      full_id="$("${DOCKER_CMD[@]}" inspect "$id" --format '{{.Id}}')" || exit 1
+      name="$("${DOCKER_CMD[@]}" inspect "$id" --format '{{.Name}}')" || exit 1
+      name="${name#/}"
+      image="$("${DOCKER_CMD[@]}" inspect "$id" --format '{{.Config.Image}}')" || exit 1
+      course_label="$("${DOCKER_CMD[@]}" inspect "$id" --format '{{index .Config.Labels "com.example.textbook"}}')" || exit 1
+      run_label="$("${DOCKER_CMD[@]}" inspect "$id" --format '{{index .Config.Labels "com.example.run"}}')" || exit 1
+      project_label="$("${DOCKER_CMD[@]}" inspect "$id" --format '{{index .Config.Labels "com.docker.compose.project"}}')" || exit 1
+      [ "$course_label" = "08-course" ] \
+        &amp;&amp; [ "$run_label" = "$RUN_ID" ] \
+        &amp;&amp; [ "$project_label" = "$COMPOSE_PROJECT_NAME" ] || exit 1
+      printf 'container\t%s\t%s\t%s\n' "$name" "$full_id" "$image" &gt;&gt; objects.tsv
+    done || exit 1
+network_id="$("${DOCKER_CMD[@]}" network ls -q --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" \
+  || exit 1
+[ -n "$network_id" ] || exit 1
+network_full_id="$("${DOCKER_CMD[@]}" network inspect "$network_id" --format '{{.Id}}')" \
+  || exit 1
+printf 'network\t%s\n' "$network_full_id" &gt;&gt; objects.tsv
+"${DOCKER_CMD[@]}" volume ls -q --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME" \
+  &gt; volumes.before.txt || exit 1
+"${DOCKER_CMD[@]}" volume ls --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME" \
+  --format 'volume\t{{.Name}}' &gt;&gt; objects.tsv || exit 1
+sort -o objects.tsv objects.tsv
+cat objects.tsv</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 健康、metrics 与可选 Grafana 的失败闭合</span><button class="copy-button" type="button" data-copy-target="code-http-gates">复制输入</button></div>
+  <pre id="code-http-gates" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 健康、metrics 与可选 Grafana 的失败闭合" data-code-file="monitor-http-gates.sh" tabindex="0">set -uo pipefail
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+ready=false
+ready_attempt=0
+prom_code=000
+node_ok=false
+grafana_code=ENV_BLOCKED
+grafana_ok=false
+for ready_attempt in $(seq 1 30); do
+  prom_code="$(curl -fsS --max-time 3 -o prom-health.txt \
+    -w '%{http_code}' "$PROMETHEUS_URL/-/healthy" 2&gt; prom-ready.stderr)"
+  [ "$prom_code" = 200 ] || prom_code="${prom_code:-000}"
+  node_ok=false
+  if curl -fsS --max-time 3 "$NODE_URL/metrics" \
+    &gt; node-metrics.txt 2&gt; node-metrics.stderr \
+    &amp;&amp; grep -q '^node_' node-metrics.txt; then
+    node_ok=true
+  fi
+  grafana_ok=false
+  if [ "${GRAFANA_STATUS:-ENV_BLOCKED}" = AVAILABLE ]; then
+    grafana_code="$(curl -fsS --max-time 3 -o grafana-ready.json \
+      -w '%{http_code}' "$GRAFANA_URL/api/health" 2&gt; grafana-ready.stderr)"
+    [ "$grafana_code" = 200 ] || grafana_code="${grafana_code:-000}"
+    [ "$grafana_code" = 200 ] &amp;&amp; grafana_ok=true
+  else
+    grafana_code=ENV_BLOCKED
+    grafana_ok=true
+  fi
+  if [ "$prom_code" = 200 ] &amp;&amp; [ "$node_ok" = true ] &amp;&amp; [ "$grafana_ok" = true ]; then
+    ready=true
+    break
+  fi
+  printf 'READY_ATTEMPT=%s prom=%s node=%s grafana=%s\n' \
+    "$ready_attempt" "$prom_code" "$node_ok" "$grafana_code" &gt;&amp;2
+  sleep 2
+done
+if [ "$ready" != true ]; then
+  printf 'PROM_HEALTH=%s NODE_METRICS=%s GRAFANA=%s attempts=%s\n' \
+    "$prom_code" "$node_ok" "$grafana_code" "$ready_attempt" &gt; http-ready.status
+  cat http-ready.status &gt;&amp;2
+  cat prom-ready.stderr node-metrics.stderr 2&gt;/dev/null &gt;&amp;2 || true
+  [ -f grafana-ready.stderr ] &amp;&amp; cat grafana-ready.stderr &gt;&amp;2 || true
+  exit 1
+fi
+printf 'READY_ATTEMPT=%s\n' "$ready_attempt"
+printf 'PROM_HEALTH=%s NODE_METRICS=PRESENT GRAFANA=%s\n' "$prom_code" "$grafana_code"
+printf 'monitor http gates=PASS\n'</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 核心入口通过</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="code-http-gates-output" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 核心入口通过" data-code-file="monitor-http.output" tabindex="0">READY_ATTEMPT=1
+PROM_HEALTH=200 NODE_METRICS=PRESENT GRAFANA=ENV_BLOCKED
+monitor http gates=PASS</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · Targets 必须 UP</span><button class="copy-button" type="button" data-copy-target="code-targets-gate">复制输入</button></div>
+  <pre id="code-targets-gate" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · Targets 必须 UP" data-code-file="verify-targets.sh" tabindex="0">set -euo pipefail
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+for attempt in $(seq 1 20); do
+  curl -fsS --max-time 10 "$PROMETHEUS_URL/api/v1/targets" &gt; targets.json \
+    || { sleep 2; continue; }
+  if python3 - targets.json &lt;&lt;'PY'
+import json, sys
+data=json.load(open(sys.argv[1], encoding="utf-8"))
+raise SystemExit(0 if data.get("status")=="success" and any(
+    item.get("labels",{}).get("job")=="node" and item.get("health")=="up"
+    for item in data.get("data",{}).get("activeTargets",[])
+) else 1)
+PY
+  then
+    echo "TARGET_UP=true"
+    exit 0
+  fi
+  sleep 2
+done
+echo "Targets 未在等待时间内 UP：保留 targets.json 与 logs" &gt;&amp;2
+exit 1</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · node job UP</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="code-targets-output" data-code-role="output" data-code-language="text" data-code-label="样例输出 · node job UP" data-code-file="targets.output" tabindex="0">TARGET_UP=true
+job=node health=up</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · Grafana 精确版本与 1860 面板网络边界</span><button class="copy-button" type="button" data-copy-target="code-grafana-check">复制输入</button></div>
+  <pre id="code-grafana-check" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · Grafana 精确版本与 1860 面板网络边界" data-code-file="check-grafana-boundary.sh" tabindex="0" data-network-dependency="registry-apt-pip-or-panel">set -u
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+if [ "${GRAFANA_STATUS:-ENV_BLOCKED}" = AVAILABLE ]; then
+  curl -fsS --max-time 10 "$GRAFANA_URL/api/health" &gt; grafana-health.json \
+    || { echo "Grafana health 失败" &gt;&amp;2; exit 1; }
+  printf 'GRAFANA=AVAILABLE\n'
+else
+  printf 'GRAFANA=ENV_BLOCKED pull_rc=%s\n' "${GRAFANA_PULL_RC:-UNKNOWN}"
+  printf 'GRAFANA_PULL_COMMAND=%s pull grafana/grafana:13.2.4\n' "$DOCKER"
+  printf '1860_PANEL=ENV_BLOCKED\n'
+fi</pre>
+</div>
+<p><b>当前精确版本</b>：Prometheus v3.15.0、node-exporter v1.12.1、Grafana v13.2.4.不追 <span class="code">latest</span>.三镜像统一预检；缺失时执行精确 tag pull.网络、鉴权或 tag 失败保留 stderr.核心两镜像失败立即停止；Grafana 失败时核心链继续，UI／1860 面板记 <span class="code">ENV_BLOCKED</span>，恢复时按本项目 Docker 路线执行 <span class="code">pull grafana/grafana:13.2.4</span>.</p>
+
+<h2 id="sec-h2-003" class="chapter-start">5-03 Grafana 面板与三条曲线</h2>
+<p><b>前提</b>：只有 <span class="code">GRAFANA_STATUS=AVAILABLE</span> 时执行本关 UI；否则不拿旧版本冒充，保留核心监控证据并记录 <span class="code">ENV_BLOCKED</span>.</p>
+<div class="network-note">网络依赖：Grafana UI 本身来自已取得的精确镜像；1860 面板导入还需要访问 Grafana.com／在线目录.阻断时记录 rc、stderr 和 <span class="code">ENV_BLOCKED</span>.</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">浏览器操作 · Grafana 添加 Prometheus 数据源</span><button class="copy-button" type="button" data-copy-target="code-grafana-datasource">复制输入</button></div>
+  <pre id="code-grafana-datasource" data-code-role="browser" data-code-language="text" data-code-label="浏览器操作 · Grafana 添加 Prometheus 数据源" data-code-file="grafana-datasource.steps" tabindex="0" data-network-dependency="registry-apt-pip-or-panel">打开 http://127.0.0.1:&lt;GRAFANA_HOST_PORT&gt;
+Connections → Data sources → Add data source → Prometheus
+URL 填 http://prometheus:9090
+Save &amp; test
+必须看到 Data source is working；否则保留界面错误，不继续面板导入.</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">浏览器操作 · 导入 1860 面板</span><button class="copy-button" type="button" data-copy-target="code-grafana-import">复制输入</button></div>
+  <pre id="code-grafana-import" data-code-role="browser" data-code-language="text" data-code-label="浏览器操作 · 导入 1860 面板" data-code-file="grafana-panel.steps" tabindex="0" data-network-dependency="registry-apt-pip-or-panel">Dashboards → New → Import
+输入面板 ID：1860（Node Exporter Full）
+Load → 选择本次 Prometheus 数据源 → Import
+时间范围先选 Last 15 minutes
+若网络阻断，记录 1860_PANEL=ENV_BLOCKED，不改用未知来源 JSON.</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 制造可恢复 CPU 波动</span><button class="copy-button" type="button" data-copy-target="code-cpu-load">复制输入</button></div>
+  <pre id="code-cpu-load" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 制造可恢复 CPU 波动" data-code-file="cpu-load.sh" tabindex="0">set -u
+YES_PID=""
+cleanup_yes() {
+  if [ -n "$YES_PID" ] &amp;&amp; kill -0 "$YES_PID" 2&gt;/dev/null; then
+    kill "$YES_PID" 2&gt;/dev/null || true
+    wait "$YES_PID" 2&gt;/dev/null || true
+  fi
+}
+trap cleanup_yes EXIT INT TERM
+yes &gt; /dev/null &amp;
+YES_PID=$!
+sleep 20
+ps -o pid=,user=,args= -p "$YES_PID"
+cleanup_yes
+YES_PID=""
+printf 'cpu load sample completed\n'</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">结构说明 · No data 排查</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="code-no-data" data-code-role="output" data-code-language="text" data-code-label="结构说明 · No data 排查" data-code-file="no-data.txt" tabindex="0">No data 不是“监控肯定坏了”.
+依次检查：Targets 是否 UP → 是否已有两个抓取样本 → 时间范围是否覆盖当前
+→ 标签是否匹配 → Grafana 数据源 URL 是否为 http://prometheus:9090.</pre>
+</div>
+<p><b>三条曲线</b>：CPU 持续高位看是否有死循环或压力；内存持续下降且 Swap 使用上升要查泄漏；磁盘使用率持续上升要结合增长速度和剩余空间.单次尖峰不等于故障.</p>
+
+<h2 id="sec-h2-004" class="chapter-start">5-04 手写 PromQL：磁盘使用率</h2>
+<p>指标名说明“是什么”，花括号标签说明“哪一条”.先从原始 size／avail 序列开始，再计算使用率.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">PromQL 输入 · 查看 size／avail 指标</span><button class="copy-button" type="button" data-copy-target="code-promql-metrics">复制输入</button></div>
+  <pre id="code-promql-metrics" data-code-role="promql" data-code-language="text" data-code-label="PromQL 输入 · 查看 size／avail 指标" data-code-file="filesystem-metrics.promql" tabindex="0">{__name__=~"node_filesystem_(size|avail)_bytes"}</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">PromQL 输入 · 全文件系统使用率</span><button class="copy-button" type="button" data-copy-target="code-promql-usage">复制输入</button></div>
+  <pre id="code-promql-usage" data-code-role="promql" data-code-language="text" data-code-label="PromQL 输入 · 全文件系统使用率" data-code-file="filesystem-usage.promql" tabindex="0">100 - (node_filesystem_avail_bytes / node_filesystem_size_bytes * 100)</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">PromQL 输入 · 根分区使用率</span><button class="copy-button" type="button" data-copy-target="code-promql-root">复制输入</button></div>
+  <pre id="code-promql-root" data-code-role="promql" data-code-language="text" data-code-label="PromQL 输入 · 根分区使用率" data-code-file="root-usage.promql" tabindex="0">100 - (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} * 100)</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">浏览器操作 · 自写 PromQL 面板</span><button class="copy-button" type="button" data-copy-target="code-grafana-custom-panel">复制输入</button></div>
+  <pre id="code-grafana-custom-panel" data-code-role="browser" data-code-language="text" data-code-label="浏览器操作 · 自写 PromQL 面板" data-code-file="custom-panel.steps" tabindex="0">Grafana → Dashboards → New → New panel
+查询框粘贴上一块的根分区 PromQL
+标题：根分区使用率
+时间范围：Last 15 minutes
+Save
+若 Grafana 为 ENV_BLOCKED，保留 Prometheus API 查询结果作为本关核心证据.</pre>
+</div>
+<p><b>口径</b>：可用 ÷ 总量 × 100 是剩余百分比，100 减它才是已用百分比.ext4 root 预留空间会使该公式与 <span class="code">df</span> 略有差异，不是写反.</p>
+
+<h2 id="sec-h2-005" class="chapter-start">5-05 阈值告警规则</h2>
+<p>85% 是教学告警示例；实际生产阈值应按容量、增长速度和业务风险设定.规则持续 1 分钟才从 PENDING 进入 FIRING.FIRING 不代表通知已送达.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · promtool 校验配置和规则</span><button class="copy-button" type="button" data-copy-target="code-promtool-check">复制输入</button></div>
+  <pre id="code-promtool-check" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · promtool 校验配置和规则" data-code-file="check-prometheus-rules.sh" tabindex="0">set -u
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+test -d "$RUN_DIR" &amp;&amp; test ! -L "$RUN_DIR" || exit 1
+"${DOCKER_CMD[@]}" run --rm --entrypoint promtool \
+  -v "$RUN_DIR/prometheus.yml:/etc/prometheus/prometheus.yml:ro" \
+  -v "$RUN_DIR/alerts.yml:/etc/prometheus/alerts.yml:ro" \
+  prom/prometheus:v3.15.0 check config /etc/prometheus/prometheus.yml \
+  || { echo "promtool config FAIL" &gt;&amp;2; exit 1; }
+"${DOCKER_CMD[@]}" run --rm --entrypoint promtool \
+  -v "$RUN_DIR/alerts.yml:/etc/prometheus/alerts.yml:ro" \
+  prom/prometheus:v3.15.0 check rules /etc/prometheus/alerts.yml \
+  || { echo "promtool rules FAIL" &gt;&amp;2; exit 1; }
+printf 'PROMPTOOL_CONFIG=PASS PROMPTOOL_RULES=PASS\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 重建 Prometheus 并确认规则加载</span><button class="copy-button" type="button" data-copy-target="code-rule-reload">复制输入</button></div>
+  <pre id="code-rule-reload" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 重建 Prometheus 并确认规则加载" data-code-file="reload-prometheus-rules.sh" tabindex="0">set -euo pipefail
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+refresh_prometheus_record() {
+  name="${COMPOSE_PROJECT_NAME}-prometheus-1"
+  id="$("${DOCKER_CMD[@]}" inspect "$name" --format '{{.Id}}')" || return 1
+  image="$("${DOCKER_CMD[@]}" inspect "$name" --format '{{.Config.Image}}')" || return 1
+  course="$("${DOCKER_CMD[@]}" inspect "$name" --format '{{index .Config.Labels "com.example.textbook"}}')" || return 1
+  run="$("${DOCKER_CMD[@]}" inspect "$name" --format '{{index .Config.Labels "com.example.run"}}')" || return 1
+  project="$("${DOCKER_CMD[@]}" inspect "$name" --format '{{index .Config.Labels "com.docker.compose.project"}}')" || return 1
+  [ "$course" = "08-course" ] &amp;&amp; [ "$run" = "$RUN_ID" ] &amp;&amp; [ "$project" = "$COMPOSE_PROJECT_NAME" ] || return 1
+  awk -F '\t' -v name="$name" '!($1=="container" &amp;&amp; $2==name)' objects.tsv &gt; objects.tsv.refresh
+  printf 'container\t%s\t%s\t%s\n' "$name" "$id" "$image" &gt;&gt; objects.tsv.refresh
+  mv -- objects.tsv.refresh objects.tsv
+  sort -o objects.tsv objects.tsv
+}
+"${DOCKER_CMD[@]}" compose --env-file project.env up -d --force-recreate prometheus \
+  &gt; prometheus-reload.stdout 2&gt; prometheus-reload.stderr
+for attempt in $(seq 1 20); do
+  curl -fsS --max-time 5 "$PROMETHEUS_URL/-/healthy" &gt;/dev/null \
+    &amp;&amp; break
+  sleep 2
+done
+curl -fsS --max-time 5 "$PROMETHEUS_URL/-/healthy" &gt;/dev/null
+refresh_prometheus_record
+curl -fsS --max-time 5 "$PROMETHEUS_URL/api/v1/rules" &gt; rules.json
+python3 - rules.json &lt;&lt;'PY'
+import json, sys
+data=json.load(open(sys.argv[1], encoding="utf-8"))
+names=[rule.get("name") for group in data.get("data",{}).get("groups",[]) for rule in group.get("rules",[])]
+raise SystemExit(0 if "DiskUsageHigh" in names else 1)
+PY
+echo "RULE_LOADED=DiskUsageHigh"
+printf 'rule reload completed\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · PENDING→FIRING→恢复 INACTIVE</span><button class="copy-button" type="button" data-copy-target="code-alert-wait">复制输入</button></div>
+  <pre id="code-alert-wait" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · PENDING→FIRING→恢复 INACTIVE" data-code-file="verify-alert-lifecycle.sh" tabindex="0">set -euo pipefail
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+refresh_prometheus_record() {
+  name="${COMPOSE_PROJECT_NAME}-prometheus-1"
+  id="$("${DOCKER_CMD[@]}" inspect "$name" --format '{{.Id}}')" || return 1
+  image="$("${DOCKER_CMD[@]}" inspect "$name" --format '{{.Config.Image}}')" || return 1
+  course="$("${DOCKER_CMD[@]}" inspect "$name" --format '{{index .Config.Labels "com.example.textbook"}}')" || return 1
+  run="$("${DOCKER_CMD[@]}" inspect "$name" --format '{{index .Config.Labels "com.example.run"}}')" || return 1
+  project="$("${DOCKER_CMD[@]}" inspect "$name" --format '{{index .Config.Labels "com.docker.compose.project"}}')" || return 1
+  [ "$course" = "08-course" ] &amp;&amp; [ "$run" = "$RUN_ID" ] &amp;&amp; [ "$project" = "$COMPOSE_PROJECT_NAME" ] || return 1
+  awk -F '\t' -v name="$name" '!($1=="container" &amp;&amp; $2==name)' objects.tsv &gt; objects.tsv.refresh
+  printf 'container\t%s\t%s\t%s\n' "$name" "$id" "$image" &gt;&gt; objects.tsv.refresh
+  mv -- objects.tsv.refresh objects.tsv
+  sort -o objects.tsv objects.tsv
+}
+test ! -e alerts.yml.bak &amp;&amp; test ! -L alerts.yml.bak || exit 1
+cp --preserve=mode,timestamps -- alerts.yml alerts.yml.bak
+restore_alert_file() {
+  rc=$?
+  if [ -f alerts.yml.bak ] &amp;&amp; [ ! -L alerts.yml.bak ]; then
+    cp --preserve=mode,timestamps -- alerts.yml.bak alerts.yml || true
+    "${DOCKER_CMD[@]}" compose --env-file project.env up -d --force-recreate prometheus &gt;/dev/null 2&gt;&amp;1 || true
+    refresh_prometheus_record &gt;/dev/null 2&gt;&amp;1 || true
+  fi
+  exit "$rc"
+}
+trap restore_alert_file EXIT INT TERM
+sed -e 's/&gt;= 85/&gt;= 1/' -e 's/达到或超过 85%/达到或超过 1%/' \
+  alerts.yml &gt; alerts.test.tmp
+chmod 0644 alerts.test.tmp
+mv -- alerts.test.tmp alerts.yml
+"${DOCKER_CMD[@]}" run --rm --entrypoint promtool \
+  -v "$RUN_DIR/alerts.yml:/etc/prometheus/alerts.yml:ro" \
+  prom/prometheus:v3.15.0 check rules /etc/prometheus/alerts.yml \
+  || { echo "临时规则 promtool 校验失败" &gt;&amp;2; exit 1; }
+"${DOCKER_CMD[@]}" compose --env-file project.env up -d --force-recreate prometheus \
+  &gt; alert-reload.stdout 2&gt; alert-reload.stderr
+for attempt in $(seq 1 30); do
+  curl -fsS --max-time 5 "$PROMETHEUS_URL/-/healthy" &gt;/dev/null 2&gt;&amp;1 &amp;&amp; break
+  sleep 2
+done
+curl -fsS --max-time 5 "$PROMETHEUS_URL/-/healthy" &gt;/dev/null
+refresh_prometheus_record
+saw_pending=false
+saw_firing=false
+for attempt in $(seq 1 60); do
+  curl -fsS --max-time 5 "$PROMETHEUS_URL/api/v1/rules" &gt; alert-rules.json || exit 1
+  state="$(python3 - alert-rules.json &lt;&lt;'PY'
+import json, sys
+data=json.load(open(sys.argv[1], encoding="utf-8"))
+for group in data.get("data",{}).get("groups",[]):
+  for rule in group.get("rules",[]):
+    if rule.get("name") == "DiskUsageHigh":
+      print(rule.get("state",""))
+      raise SystemExit
+print("missing")
+PY
+)"
+  printf 'attempt=%s state=%s\n' "$attempt" "$state"
+  [ "$state" = pending ] &amp;&amp; saw_pending=true
+  if [ "$state" = firing ]; then
+    saw_firing=true
+    break
+  fi
+  sleep 2
+done
+[ "$saw_pending" = true ] || {
+  echo "未观察到 PENDING：不能证明持续条件进入 FIRING" &gt;&amp;2
+  exit 1
+}
+[ "$saw_firing" = true ] || {
+  echo "未观察到 FIRING" &gt;&amp;2
+  exit 1
+}
+cp --preserve=mode,timestamps -- alerts.yml.bak alerts.yml
+"${DOCKER_CMD[@]}" compose --env-file project.env up -d --force-recreate prometheus \
+  &gt; alert-restore.stdout 2&gt; alert-restore.stderr
+for attempt in $(seq 1 30); do
+  curl -fsS --max-time 5 "$PROMETHEUS_URL/-/healthy" &gt;/dev/null 2&gt;&amp;1 &amp;&amp; break
+  sleep 2
+done
+curl -fsS --max-time 5 "$PROMETHEUS_URL/-/healthy" &gt;/dev/null
+refresh_prometheus_record
+restored=false
+for attempt in $(seq 1 30); do
+  curl -fsS --max-time 5 "$PROMETHEUS_URL/api/v1/rules" &gt; alert-rules.restored.json || exit 1
+  state="$(python3 - alert-rules.restored.json &lt;&lt;'PY'
+import json, sys
+data=json.load(open(sys.argv[1], encoding="utf-8"))
+for group in data.get("data",{}).get("groups",[]):
+  for rule in group.get("rules",[]):
+    if rule.get("name") == "DiskUsageHigh":
+      print(rule.get("state",""))
+      raise SystemExit
+print("missing")
+PY
+)"
+  if [ "$state" = inactive ]; then restored=true; break; fi
+  sleep 2
+done
+[ "$restored" = true ] || exit 1
+rm -f -- alerts.yml.bak
+trap - EXIT INT TERM
+printf 'ALERT_PENDING_SEEN=%s ALERT_FIRING_SEEN=%s RESTORED_INACTIVE=%s\n' \
+  "$saw_pending" "$saw_firing" "$restored"
+printf 'alert lifecycle completed\n'</pre>
+</div>
+
+<div class="code-card output-card">
+  <div class="code-toolbar"><span class="code-label">样例输出 · 告警状态变化</span><span class="read-only">只读样例，不作为逐字验收</span></div>
+  <pre id="code-alert-output" data-code-role="output" data-code-language="text" data-code-label="样例输出 · 告警状态变化" data-code-file="alert-state.output" tabindex="0">attempt=1 state=pending
+attempt=... state=firing
+ALERT_PENDING_SEEN=true ALERT_FIRING_SEEN=true RESTORED_INACTIVE=true</pre>
+</div>
+<p><b>状态解释</b>：PENDING 是条件已满足但未满 <span class="code">for: 1m</span>；FIRING 是持续满足.恢复 85% 后再次重建并确认 inactive.本册没有通知通道，不能声称通知已送达.</p>
+
+<h2 id="sec-h2-006" class="chapter-start">5-06 Python 拉指标与 crontab</h2>
+<p><b>完整脚本是一个文件</b>：读取 Prometheus API，严格区分 rc=0 正常、2 达到告警阈值、1 参数／网络／结构错误.日志保留每次结果.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">Python 脚本 · disk_watch.py（单块完整）</span><button class="copy-button" type="button" data-copy-target="code-disk-watch-file">复制输入</button></div>
+  <pre id="code-disk-watch-file" data-code-role="file-content" data-code-language="python" data-code-label="Python 脚本 · disk_watch.py（单块完整）" data-code-file="disk_watch.py" tabindex="0">#!/usr/bin/env python3
+import argparse
+import logging
+import math
+import os
+import sys
+from pathlib import Path
+
+import requests
+
+QUERY = (
+    '100 - (node_filesystem_avail_bytes{mountpoint="/"} '
+    '/ node_filesystem_size_bytes{mountpoint="/"} * 100)'
+)
+
+
+class AlertParser(argparse.ArgumentParser):
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(1, f"{self.prog}: 参数错误：{message}\n")
+
+
+def get_usage(url):
+    response = requests.get(
+        f"{url}/api/v1/query", params={"query": QUERY}, timeout=5
+    )
+    response.raise_for_status()
+    payload = response.json()
+    if payload.get("status") != "success":
+        raise RuntimeError(payload.get("error", "查询失败"))
+    result = payload["data"]["result"]
+    if not result:
+        raise RuntimeError("查询没有返回任何数据")
+    usage = float(result[0]["value"][1])
+    if not math.isfinite(usage) or not 0 &lt;= usage &lt;= 100:
+        raise ValueError(f"磁盘使用率不是有限百分比：{usage!r}")
+    return usage, result[0].get("metric", {})
+
+
+def main():
+    parser = AlertParser(description="磁盘使用率报警")
+    parser.add_argument(
+        "--url",
+        default=os.environ.get("PROMETHEUS_URL", "http://127.0.0.1:9090"),
+    )
+    parser.add_argument("--threshold", type=float, default=85)
+    parser.add_argument(
+        "--log", default=str(Path.home() / "lab/monitor/disk_watch.log")
+    )
+    args = parser.parse_args()
+    if not math.isfinite(args.threshold) or not 0 &lt;= args.threshold &lt;= 100:
+        parser.error("--threshold 必须是 0～100 的有限数值")
+    Path(args.log).parent.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(
+        filename=args.log,
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+    )
+    try:
+        usage, labels = get_usage(args.url)
+    except Exception as exc:
+        logging.error("拉取指标失败：%s", exc)
+        print(f"[错误] 拉取指标失败：{exc}")
+        return 1
+    logging.info("阈值=%.1f 当前=%.2f 标签=%s", args.threshold, usage, labels)
+    if usage &gt;= args.threshold:
+        logging.warning("磁盘告警：%.2f%% 达到或超过阈值 %.1f%%", usage, args.threshold)
+        print(f"[告警] 磁盘使用率 {usage:.2f}%，达到或超过阈值 {args.threshold}%")
+        return 2
+    print(f"[正常] 磁盘使用率 {usage:.2f}%")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 5-06 Vim 保存、回读与编译</span><button class="copy-button" type="button" data-copy-target="code-disk-watch-vim">复制输入</button></div>
+  <pre id="code-disk-watch-vim" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 5-06 Vim 保存、回读与编译" data-code-file="save-disk-watch-vim.sh" tabindex="0" data-interactive="true">set -u
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+DISK_WATCH_SCRIPT="$RUN_DIR/disk_watch.py"
+test ! -e "$DISK_WATCH_SCRIPT" &amp;&amp; test ! -L "$DISK_WATCH_SCRIPT" \
+  || { echo "disk_watch.py 已存在：先核对归属" &gt;&amp;2; exit 1; }
+vim "$DISK_WATCH_SCRIPT"
+test -f "$DISK_WATCH_SCRIPT" &amp;&amp; test ! -L "$DISK_WATCH_SCRIPT" \
+  || { echo "Vim 未保存普通文件" &gt;&amp;2; exit 1; }
+printf '%s\n' '--- Vim 回读前 12 行 ---'
+sed -n '1,12p' "$DISK_WATCH_SCRIPT"
+python3 -c 'import py_compile, sys; py_compile.compile(sys.argv[1], cfile=sys.argv[2], doraise=True)' \
+  "$DISK_WATCH_SCRIPT" "$MONITOR_ROOT/disk_watch.compile.pyc" \
+  || { echo "py_compile FAIL" &gt;&amp;2; exit 1; }
+rm -f -- "$MONITOR_ROOT/disk_watch.compile.pyc"
+printf 'VIM_SAVE_READBACK=PASS PY_COMPILE=PASS\n'</pre>
+</div>
+<p><b>Vim 操作</b>：运行上一块后在空文件里按 <span class="code">i</span>，粘贴完整 <span class="code">disk_watch.py</span>，按 <span class="code">Esc</span>，输入 <span class="code">:wq</span> 保存退出.块退出 Vim 后会自动回读前 12 行并执行 py_compile.</p>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · 正常／告警／连接失败／非法参数四路证据</span><button class="copy-button" type="button" data-copy-target="code-disk-watch-runs">复制输入</button></div>
+  <pre id="code-disk-watch-runs" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · 正常／告警／连接失败／非法参数四路证据" data-code-file="run-disk-watch.sh" tabindex="0">set -u
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+PYTHON_BIN="${REQUESTS_PYTHON:-python3}"
+DISK_WATCH_LOG="$MONITOR_ROOT/disk_watch.log"
+printf '%s\n' '# textbook-course-file: monitor-disk-watch-log' &gt; "$DISK_WATCH_LOG"
+: &gt; disk-watch-evidence.txt
+run_case() {
+  name="$1"; expected="$2"; shift 2
+  "${PYTHON_BIN}" disk_watch.py --log "$DISK_WATCH_LOG" "$@" \
+    &gt; "disk-$name.stdout" 2&gt; "disk-$name.stderr"
+  rc=$?
+  printf '%s rc=%s expected=%s\n' "$name" "$rc" "$expected" &gt;&gt; disk-watch-evidence.txt
+  [ "$rc" -eq "$expected" ] || {
+    cat "disk-$name.stdout" "disk-$name.stderr" &gt;&amp;2
+    exit 1
+  }
+}
+run_case normal 0 --url "$PROMETHEUS_URL" --threshold 100
+run_case alert 2 --url "$PROMETHEUS_URL" --threshold 1
+run_case network 1 --url http://127.0.0.1:9 --threshold 85
+run_case invalid 1 --threshold nan
+cat disk-watch-evidence.txt
+tail -n 8 "$DISK_WATCH_LOG" </pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · crontab 备份、唯一标记和原子安装</span><button class="copy-button" type="button" data-copy-target="code-cron-install">复制输入</button></div>
+  <pre id="code-cron-install" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · crontab 备份、唯一标记和原子安装" data-code-file="install-cron.sh" tabindex="0">set -u
+MONITOR_ROOT="$HOME/lab/monitor"
+RUN_DIR="$(sed -n 's/^RUN_DIR=//p' "$MONITOR_ROOT/active.state")"
+cd -- "$RUN_DIR" || exit 1
+set -a
+. ./project.env
+set +a
+command -v crontab &gt;/dev/null 2&gt;&amp;1 || { echo "缺少 crontab" &gt;&amp;2; exit 1; }
+for cron_file in cron.state cron.original cron.new cron.installed; do
+  test ! -e "$RUN_DIR/$cron_file" &amp;&amp; test ! -L "$RUN_DIR/$cron_file" \
+    || { echo "已有 cron 实验记录：先清理或人工核对" &gt;&amp;2; exit 1; }
+done
+printf '%s\n' '# textbook-course-file: monitor-cron-log' &gt; "$MONITOR_ROOT/disk_watch.cron.log"
+CRON_BACKUP="$RUN_DIR/cron.original"
+CRON_MARKER="# textbook-08:$RUN_ID"
+cron_err="$RUN_DIR/cron.original.stderr"
+if crontab -l &gt; "$CRON_BACKUP" 2&gt; "$cron_err"; then
+  ORIGINAL_EMPTY=false
+else
+  rc=$?
+  if grep -Eqi 'no crontab' "$cron_err"; then
+    : &gt; "$CRON_BACKUP"
+    ORIGINAL_EMPTY=true
+  else
+    cat "$cron_err" &gt;&amp;2
+    exit "$rc"
+  fi
+fi
+if grep -Eq '^# textbook-08:' "$CRON_BACKUP"; then
+  echo "原 crontab 已含旧 08 课程 marker：停止安装，先逐条核查并恢复旧任务" &gt;&amp;2
+  grep -nE '^# textbook-08:' "$CRON_BACKUP" &gt;&amp;2 || true
+  exit 1
+fi
+! grep -Fq "$CRON_MARKER" "$CRON_BACKUP" || {
+  echo "原 crontab 已有相同课程标记：停止" &gt;&amp;2
+  exit 1
+}
+cron_line="*/5 * * * * ${REQUESTS_PYTHON} $RUN_DIR/disk_watch.py --url $PROMETHEUS_URL --log $MONITOR_ROOT/disk_watch.log &gt;&gt; $MONITOR_ROOT/disk_watch.cron.log 2&gt;&amp;1"
+cron_new="$RUN_DIR/cron.new"
+cp -- "$CRON_BACKUP" "$cron_new" || exit 1
+printf '%s\n%s\n' "$CRON_MARKER" "$cron_line" &gt;&gt; "$cron_new"
+expected_lines=$(( $(wc -l &lt; "$CRON_BACKUP") + 2 ))
+[ "$(wc -l &lt; "$cron_new")" -eq "$expected_lines" ] || exit 1
+crontab "$cron_new" || { echo "crontab 安装失败" &gt;&amp;2; exit 1; }
+crontab -l &gt; "$RUN_DIR/cron.installed"
+[ "$(grep -Fxc "$CRON_MARKER" "$RUN_DIR/cron.installed")" -eq 1 ] || exit 1
+cron_hash="$(sha256sum "$RUN_DIR/cron.installed" | awk '{print $1}')"
+printf 'MARKER=%s\nBACKUP=%s\nINSTALLED=%s\nORIGINAL_EMPTY=%s\nHASH=%s\n' \
+  "$CRON_MARKER" "$CRON_BACKUP" "$RUN_DIR/cron.installed" "$ORIGINAL_EMPTY" "$cron_hash" \
+  &gt; "$RUN_DIR/cron.state"
+printf 'CRON_INSTALLED=PASS marker=%s\n' "$CRON_MARKER"
+printf 'cron install completed\n'</pre>
+</div>
+
+<div class="code-card">
+  <div class="code-toolbar"><span class="code-label">主机终端输入 · cron 精确恢复＋监控栈精确清理</span><button class="copy-button" type="button" data-copy-target="code-final-cleanup">复制输入</button></div>
+  <pre id="code-final-cleanup" data-code-role="host-command" data-code-language="bash" data-code-label="主机终端输入 · cron 精确恢复＋监控栈精确清理" data-code-file="final-cleanup.sh" tabindex="0">set -u
+DOCKER="${DOCKER:-docker}"
+case "$DOCKER" in
+  docker) DOCKER_CMD=(docker) ;;
+  "sudo docker") DOCKER_CMD=(sudo docker) ;;
+  *) echo "DOCKER 只能是 docker 或 'sudo docker'" &gt;&amp;2; exit 64 ;;
+esac
+MONITOR_ROOT="$HOME/lab/monitor"
+ACTIVE_STATE="$MONITOR_ROOT/active.state"
+fail_cleanup() {
+  printf '08 清理门禁失败：%s\n' "$1" &gt;&amp;2
+  printf '现场保留；人工恢复入口：%s\n' "$ACTIVE_STATE" &gt;&amp;2
+  exit 1
+}
+if [ -L "$ACTIVE_STATE" ]; then
+  fail_cleanup "active.state 是符号链接，拒绝按干净状态处理"
+elif [ -e "$ACTIVE_STATE" ]; then
+  test -f "$ACTIVE_STATE" || fail_cleanup "active.state 不是普通文件"
+else
+  orphan_containers="$("${DOCKER_CMD[@]}" ps -aq \
+    --filter 'label=com.example.textbook=08-course')" \
+    || fail_cleanup "state 缺失时课程容器查询失败"
+  orphan_networks="$("${DOCKER_CMD[@]}" network ls -q \
+    --filter 'label=com.example.textbook=08-course')" \
+    || fail_cleanup "state 缺失时课程网络查询失败"
+  orphan_volumes="$("${DOCKER_CMD[@]}" volume ls -q \
+    --filter 'label=com.example.textbook=08-course')" \
+    || fail_cleanup "state 缺失时课程卷查询失败"
+  if [ -n "$orphan_containers$orphan_networks$orphan_volumes" ]; then
+    printf '课程对象仍存在：containers=%s networks=%s volumes=%s\n' \
+      "${orphan_containers:-0}" "${orphan_networks:-0}" "${orphan_volumes:-0}" &gt;&amp;2
+    fail_cleanup "state 缺失但课程对象仍在：按标签人工核对，不自动删除"
+  fi
+  echo "already clean: no active state and no 08-course objects"
+  exit 0
+fi
+run_dir="$(sed -n 's/^RUN_DIR=//p' "$ACTIVE_STATE")"
+project="$(sed -n 's/^COMPOSE_PROJECT_NAME=//p' "$ACTIVE_STATE")"
+marker="$(sed -n 's/^MARKER=//p' "$ACTIVE_STATE")"
+run_id="$(sed -n 's/^RUN_ID=//p' "$ACTIVE_STATE")"
+venv_dir="$(sed -n 's/^VENV_DIR=//p' "$ACTIVE_STATE")"
+expected_network="$(sed -n 's/^EXPECTED_NETWORK=//p' "$ACTIVE_STATE")"
+expected_volumes="$(sed -n 's/^EXPECTED_VOLUMES=//p' "$ACTIVE_STATE")"
+expected_containers="$(sed -n 's/^EXPECTED_CONTAINERS=//p' "$ACTIVE_STATE")"
+[ "$marker" = "08-monitor-active-v14" ] || fail_cleanup "active marker 不符"
+[ -n "$project" ] &amp;&amp; [ -n "$run_id" ] || fail_cleanup "state 缺少项目或运行标记"
+[ -n "$expected_network" ] &amp;&amp; [ -n "$expected_volumes" ] &amp;&amp; [ -n "$expected_containers" ] \
+  || fail_cleanup "state 缺少课程 container／network／volume 清单"
+[ "$expected_network" = "$project-net" ] || fail_cleanup "state 网络名不在课程范围"
+[ "$expected_volumes" = "$project-prom-data $project-graf-data" ] \
+  || fail_cleanup "state 卷清单不在课程范围"
+[ "$expected_containers" = "$project-prometheus-1 $project-node-exporter-1 $project-grafana-1" ] \
+  || fail_cleanup "state 容器名单不在课程范围"
+case "$run_dir" in "$MONITOR_ROOT"/runs/textbook08-*) ;; *) fail_cleanup "运行目录越界" ;; esac
+test -d "$run_dir" &amp;&amp; test ! -L "$run_dir" || fail_cleanup "运行目录不是普通目录"
+if [ -n "$venv_dir" ]; then
+  [ "$venv_dir" = "$MONITOR_ROOT/.venv" ] || fail_cleanup "课程 venv 路径越界"
+  test -d "$venv_dir" &amp;&amp; test ! -L "$venv_dir" || fail_cleanup "课程 venv 不是普通目录"
+  [ "$(realpath -e "$venv_dir")" = "$venv_dir" ] || fail_cleanup "课程 venv realpath 不符"
+  venv_marker="$venv_dir/.textbook-08-owner"
+  test -f "$venv_marker" &amp;&amp; test ! -L "$venv_marker" || fail_cleanup "课程 venv 归属文件异常"
+  grep -Fxq '# textbook-course-file: monitor-venv-v14' "$venv_marker" \
+    || fail_cleanup "课程 venv 标记不符"
+  grep -Fxq "PATH=$venv_dir" "$venv_marker" || fail_cleanup "课程 venv 路径记录不符"
+fi
+validate_run_entry() {
+  local entry="$1"
+  case "${entry##*/}" in
+    project.env|docker-compose.yml|prometheus.yml|alerts.yml|alerts.yml.bak|images.record|objects.tsv|objects.tsv.refresh|volumes.before.txt|baseline.containers.tsv|baseline.images.tsv|baseline.volumes.txt|baseline.networks.tsv|compose-up.stdout|compose-up.stderr|compose-failure.log|prom-health.txt|prom-ready.stderr|node-metrics.txt|node-metrics.stderr|grafana-ready.json|grafana-ready.stderr|http-ready.status|targets.json|grafana-health.json|grafana-manifest.stdout|grafana-manifest.stderr|rules.json|prometheus-reload.stdout|prometheus-reload.stderr|alert-rules.json|alert-reload.stdout|alert-reload.stderr|alert-restore.stdout|alert-restore.stderr|alert-rules.restored.json|disk_watch.py|disk-watch-evidence.txt|disk-normal.stdout|disk-normal.stderr|disk-alert.stdout|disk-alert.stderr|disk-network.stdout|disk-network.stderr|disk-invalid.stdout|disk-invalid.stderr|cron.state|cron.original|cron.original.stderr|cron.new|cron.installed|cron.current|cron.current.stderr|cron.restored|final-down.stdout|final-down.stderr|final.containers.tsv|final.images.tsv|final.volumes.txt|final.networks.tsv|unrelated-containers.diff|unrelated-images.diff|unrelated-volumes.diff|unrelated-networks.diff|pull-prom_prometheus_v3.15.0.stdout|pull-prom_prometheus_v3.15.0.stderr|pull-prom_node-exporter_v1.12.1.stdout|pull-prom_node-exporter_v1.12.1.stderr|pull-grafana_grafana_13.2.4.stdout|pull-grafana_grafana_13.2.4.stderr) ;;
+    *) fail_cleanup "未知对象：$entry" ;;
+  esac
+}
+mapfile -d '' entries &lt; &lt;(find "$run_dir" -mindepth 1 -maxdepth 1 -print0)
+for entry in "${entries[@]}"; do
+  [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] || fail_cleanup "发现非普通文件：$entry"
+  validate_run_entry "$entry"
+done
+contains_line() {
+  printf '%s\n' "$2" | grep -Fxq -- "$1"
+}
+objects_file="$run_dir/objects.tsv"
+volumes_before_file="$run_dir/volumes.before.txt"
+has_objects=false
+has_volumes_before=false
+if [ -e "$objects_file" ] || [ -L "$objects_file" ]; then
+  test -f "$objects_file" &amp;&amp; test ! -L "$objects_file" \
+    || fail_cleanup "objects.tsv 不是普通文件"
+  has_objects=true
+fi
+if [ -e "$volumes_before_file" ] || [ -L "$volumes_before_file" ]; then
+  test -f "$volumes_before_file" &amp;&amp; test ! -L "$volumes_before_file" \
+    || fail_cleanup "volumes.before.txt 不是普通文件"
+  has_volumes_before=true
+else
+  echo "VOLUMES_RECORD=NOT_CREATED_YET"
+fi
+recorded_container_id() {
+  [ "$has_objects" = true ] || return 0
+  awk -F '\t' -v name="$1" '$1=="container" &amp;&amp; $2==name {print $3; exit}' "$objects_file"
+}
+recorded_network_id() {
+  [ "$has_objects" = true ] || return 0
+  awk -F '\t' '$1=="network" {print $2; exit}' "$objects_file"
+}
+recorded_volume_name() {
+  [ "$has_objects" = true ] || return 0
+  awk -F '\t' -v name="$1" '$1=="volume" &amp;&amp; $2==name {print $2; exit}' "$objects_file"
+}
+for expected_container in $expected_containers; do
+  if container_id="$("${DOCKER_CMD[@]}" inspect "$expected_container" \
+    --format '{{.Id}}' 2&gt;/dev/null)"; then
+    container_course="$("${DOCKER_CMD[@]}" inspect "$expected_container" \
+      --format '{{index .Config.Labels "com.example.textbook"}}')" \
+      || fail_cleanup "预期容器课程标签查询失败：$expected_container"
+    container_run="$("${DOCKER_CMD[@]}" inspect "$expected_container" \
+      --format '{{index .Config.Labels "com.example.run"}}')" \
+      || fail_cleanup "预期容器运行标签查询失败：$expected_container"
+    container_project="$("${DOCKER_CMD[@]}" inspect "$expected_container" \
+      --format '{{index .Config.Labels "com.docker.compose.project"}}')" \
+      || fail_cleanup "预期容器项目标签查询失败：$expected_container"
+    [ "$container_course" = "08-course" ] \
+      &amp;&amp; [ "$container_run" = "$run_id" ] \
+      &amp;&amp; [ "$container_project" = "$project" ] \
+      || fail_cleanup "预期容器名称存在但 course／run／project 标签不符：$expected_container"
+    recorded_id="$(recorded_container_id "$expected_container")"
+    if [ "$has_objects" = true ]; then
+      [ "$recorded_id" = "$container_id" ] \
+        || fail_cleanup "预期容器 ID 与课程记录不符：$expected_container"
+    fi
+  else
+    inspect_rc=$?
+    [ "$inspect_rc" -eq 1 ] \
+      || fail_cleanup "预期容器 inspect 异常 rc=$inspect_rc：$expected_container"
+  fi
+done
+project_containers="$("${DOCKER_CMD[@]}" ps -aq \
+  --filter "label=com.docker.compose.project=$project")" \
+  || fail_cleanup "清理前项目容器查询失败"
+course_containers="$("${DOCKER_CMD[@]}" ps -aq \
+  --filter 'label=com.example.textbook=08-course')" \
+  || fail_cleanup "清理前课程容器查询失败"
+for container_id in $course_containers; do
+  contains_line "$container_id" "$project_containers" \
+    || fail_cleanup "课程容器不在当前项目：$container_id"
+done
+for container_id in $project_containers; do
+  container_course="$("${DOCKER_CMD[@]}" inspect "$container_id" \
+    --format '{{index .Config.Labels "com.example.textbook"}}')" \
+    || fail_cleanup "清理前容器课程标签查询失败：$container_id"
+  container_run="$("${DOCKER_CMD[@]}" inspect "$container_id" \
+    --format '{{index .Config.Labels "com.example.run"}}')" \
+    || fail_cleanup "清理前容器运行标签查询失败：$container_id"
+  [ "$container_course" = "08-course" ] &amp;&amp; [ "$container_run" = "$run_id" ] \
+    || fail_cleanup "同项目容器 course／run 标签不符：$container_id"
+done
+project_networks="$("${DOCKER_CMD[@]}" network ls -q \
+  --filter "label=com.docker.compose.project=$project")" \
+  || fail_cleanup "清理前项目网络查询失败"
+course_networks="$("${DOCKER_CMD[@]}" network ls -q \
+  --filter 'label=com.example.textbook=08-course')" \
+  || fail_cleanup "清理前课程网络查询失败"
+for network_id in $course_networks; do
+  contains_line "$network_id" "$project_networks" \
+    || fail_cleanup "课程网络不在当前项目：$network_id"
+done
+if expected_network_id="$("${DOCKER_CMD[@]}" network inspect "$expected_network" \
+  --format '{{.Id}}' 2&gt;/dev/null)"; then
+  expected_network_name="$("${DOCKER_CMD[@]}" network inspect "$expected_network" \
+    --format '{{.Name}}')" || fail_cleanup "预期网络名称查询失败"
+  expected_network_course="$("${DOCKER_CMD[@]}" network inspect "$expected_network" \
+    --format '{{index .Labels "com.example.textbook"}}')" \
+    || fail_cleanup "预期网络课程标签查询失败"
+  expected_network_run="$("${DOCKER_CMD[@]}" network inspect "$expected_network" \
+    --format '{{index .Labels "com.example.run"}}')" \
+    || fail_cleanup "预期网络运行标签查询失败"
+  expected_network_project="$("${DOCKER_CMD[@]}" network inspect "$expected_network" \
+    --format '{{index .Labels "com.docker.compose.project"}}')" \
+    || fail_cleanup "预期网络项目标签查询失败"
+  [ "$expected_network_name" = "$expected_network" ] \
+    &amp;&amp; [ "$expected_network_course" = "08-course" ] \
+    &amp;&amp; [ "$expected_network_run" = "$run_id" ] \
+    &amp;&amp; [ "$expected_network_project" = "$project" ] \
+    || fail_cleanup "预期网络名称存在但 course／run／project 标签不符"
+  recorded_network="$(recorded_network_id)"
+  if [ "$has_objects" = true ]; then
+    [ "$recorded_network" = "$expected_network_id" ] \
+      || fail_cleanup "预期网络 ID 与课程记录不符"
+  fi
+else
+  inspect_rc=$?
+  [ "$inspect_rc" -eq 1 ] || fail_cleanup "预期网络 inspect 异常 rc=$inspect_rc"
+fi
+network_count="$(printf '%s\n' "$project_networks" | grep -c . || true)"
+if [ "$network_count" -gt 0 ]; then
+  [ "$network_count" -eq 1 ] || fail_cleanup "当前项目网络不唯一"
+  network_id="$(printf '%s\n' "$project_networks" | head -n 1)"
+  network_name="$("${DOCKER_CMD[@]}" network inspect "$network_id" --format '{{.Name}}')" \
+    || fail_cleanup "清理前网络名称查询失败"
+  network_course="$("${DOCKER_CMD[@]}" network inspect "$network_id" \
+    --format '{{index .Labels "com.example.textbook"}}')" \
+    || fail_cleanup "清理前网络课程标签查询失败"
+  network_run="$("${DOCKER_CMD[@]}" network inspect "$network_id" \
+    --format '{{index .Labels "com.example.run"}}')" \
+    || fail_cleanup "清理前网络运行标签查询失败"
+  [ "$network_name" = "$expected_network" ] \
+    &amp;&amp; [ "$network_course" = "08-course" ] \
+    &amp;&amp; [ "$network_run" = "$run_id" ] \
+    || fail_cleanup "当前项目网络名称或标签不符"
+  if [ -f "$run_dir/objects.tsv" ]; then
+    recorded_network="$(awk -F '\t' '$1=="network" {print $2}' "$run_dir/objects.tsv")"
+    network_id_full="$("${DOCKER_CMD[@]}" network inspect "$network_id" --format '{{.Id}}')" \
+      || fail_cleanup "当前网络完整 ID 查询失败"
+    [ -z "$recorded_network" ] || [ "$recorded_network" = "$network_id_full" ] \
+      || fail_cleanup "当前网络 ID 与课程记录不符"
+  fi
+fi
+project_volumes="$("${DOCKER_CMD[@]}" volume ls --format '{{.Name}}' \
+  --filter "label=com.docker.compose.project=$project")" \
+  || fail_cleanup "清理前项目卷查询失败"
+course_volumes="$("${DOCKER_CMD[@]}" volume ls -q \
+  --filter 'label=com.example.textbook=08-course')" \
+  || fail_cleanup "清理前课程卷查询失败"
+for expected_volume in $expected_volumes; do
+  if "${DOCKER_CMD[@]}" volume inspect "$expected_volume" &gt;/dev/null 2&gt;&amp;1; then
+    expected_volume_course="$("${DOCKER_CMD[@]}" volume inspect "$expected_volume" \
+      --format '{{index .Labels "com.example.textbook"}}')" \
+      || fail_cleanup "预期卷课程标签查询失败：$expected_volume"
+    expected_volume_run="$("${DOCKER_CMD[@]}" volume inspect "$expected_volume" \
+      --format '{{index .Labels "com.example.run"}}')" \
+      || fail_cleanup "预期卷运行标签查询失败：$expected_volume"
+    expected_volume_project="$("${DOCKER_CMD[@]}" volume inspect "$expected_volume" \
+      --format '{{index .Labels "com.docker.compose.project"}}')" \
+      || fail_cleanup "预期卷项目标签查询失败：$expected_volume"
+    [ "$expected_volume_course" = "08-course" ] \
+      &amp;&amp; [ "$expected_volume_run" = "$run_id" ] \
+      &amp;&amp; [ "$expected_volume_project" = "$project" ] \
+      || fail_cleanup "预期卷名称存在但 course／run／project 标签不符：$expected_volume"
+    recorded_volume="$(recorded_volume_name "$expected_volume")"
+    if [ "$has_objects" = true ]; then
+      [ "$recorded_volume" = "$expected_volume" ] \
+        || fail_cleanup "预期卷未出现在课程对象记录中：$expected_volume"
+    fi
+  else
+    inspect_rc=$?
+    [ "$inspect_rc" -eq 1 ] || fail_cleanup "预期卷 inspect 异常 rc=$inspect_rc：$expected_volume"
+  fi
+done
+for volume_name in $course_volumes; do
+  contains_line "$volume_name" "$project_volumes" \
+    || fail_cleanup "课程卷不在当前项目：$volume_name"
+done
+for volume_name in $project_volumes; do
+  case " $expected_volumes " in
+    *" $volume_name "*) ;;
+    *) fail_cleanup "发现未知或外来项目卷：$volume_name" ;;
+  esac
+  volume_course="$("${DOCKER_CMD[@]}" volume inspect "$volume_name" \
+    --format '{{index .Labels "com.example.textbook"}}')" \
+    || fail_cleanup "清理前卷课程标签查询失败：$volume_name"
+  volume_run="$("${DOCKER_CMD[@]}" volume inspect "$volume_name" \
+    --format '{{index .Labels "com.example.run"}}')" \
+    || fail_cleanup "清理前卷运行标签查询失败：$volume_name"
+  [ "$volume_course" = "08-course" ] &amp;&amp; [ "$volume_run" = "$run_id" ] \
+    || fail_cleanup "项目卷 course／run 标签不符：$volume_name"
+  if [ "$has_volumes_before" = true ]; then
+    contains_line "$volume_name" "$(cat "$volumes_before_file")" \
+      || fail_cleanup "项目卷未在课程对象记录中：$volume_name"
+  fi
+done
+if [ -f "$run_dir/cron.state" ]; then
+  cron_state="$run_dir/cron.state"
+  test -f "$cron_state" &amp;&amp; test ! -L "$cron_state" || fail_cleanup "cron.state 异常"
+  cron_marker="$(sed -n 's/^MARKER=//p' "$cron_state")"
+  cron_backup="$(sed -n 's/^BACKUP=//p' "$cron_state")"
+  cron_hash="$(sed -n 's/^HASH=//p' "$cron_state")"
+  original_empty="$(sed -n 's/^ORIGINAL_EMPTY=//p' "$cron_state")"
+  crontab -l &gt; "$run_dir/cron.current" 2&gt; "$run_dir/cron.current.stderr"
+  current_hash="$(sha256sum "$run_dir/cron.current" | awk '{print $1}')"
+  [ "$current_hash" = "$cron_hash" ] || fail_cleanup "crontab 被外部修改"
+  [ "$(grep -Fxc "$cron_marker" "$run_dir/cron.current")" -eq 1 ] || fail_cleanup "marker 数量异常"
+  test -f "$cron_backup" &amp;&amp; test ! -L "$cron_backup" || fail_cleanup "cron 备份异常"
+  crontab "$cron_backup" || fail_cleanup "crontab 恢复命令失败"
+  if [ "$original_empty" = true ]; then
+    if crontab -l &gt; "$run_dir/cron.restored" 2&gt;/dev/null; then
+      [ ! -s "$run_dir/cron.restored" ] || fail_cleanup "空表恢复后仍有内容"
+    fi
+  else
+    crontab -l &gt; "$run_dir/cron.restored" 2&gt;/dev/null || fail_cleanup "恢复后 crontab 查询失败"
+    cmp -s "$cron_backup" "$run_dir/cron.restored" || fail_cleanup "crontab 未逐字恢复"
+  fi
+  rm -f -- "$cron_state" "$cron_backup" "$run_dir/cron.installed" "$run_dir/cron.new"
+fi
+test -f "$MONITOR_ROOT/python.env" &amp;&amp; test ! -L "$MONITOR_ROOT/python.env" \
+  || fail_cleanup "python.env 异常"
+grep -Fxq '# textbook-course-file: monitor-python-env' "$MONITOR_ROOT/python.env" \
+  || fail_cleanup "python.env 课程标记不符"
+if [ -e "$MONITOR_ROOT/disk_watch.log" ] || [ -L "$MONITOR_ROOT/disk_watch.log" ]; then
+  test -f "$MONITOR_ROOT/disk_watch.log" \
+    &amp;&amp; test ! -L "$MONITOR_ROOT/disk_watch.log" \
+    || fail_cleanup "disk_watch.log 异常"
+  grep -Fxq '# textbook-course-file: monitor-disk-watch-log' "$MONITOR_ROOT/disk_watch.log" \
+    || fail_cleanup "disk_watch.log 课程标记不符"
+fi
+if [ -e "$MONITOR_ROOT/disk_watch.cron.log" ] || [ -L "$MONITOR_ROOT/disk_watch.cron.log" ]; then
+  test -f "$MONITOR_ROOT/disk_watch.cron.log" \
+    &amp;&amp; test ! -L "$MONITOR_ROOT/disk_watch.cron.log" \
+    || fail_cleanup "disk_watch.cron.log 异常"
+  grep -Fxq '# textbook-course-file: monitor-cron-log' "$MONITOR_ROOT/disk_watch.cron.log" \
+    || fail_cleanup "disk_watch.cron.log 课程标记不符"
+fi
+cd -- "$run_dir" || fail_cleanup "无法进入运行目录"
+"${DOCKER_CMD[@]}" compose --project-name "$project" --env-file "$run_dir/project.env" down --volumes \
+  &gt; "$run_dir/final-down.stdout" 2&gt; "$run_dir/final-down.stderr" \
+  || fail_cleanup "compose down --volumes 失败"
+containers="$("${DOCKER_CMD[@]}" ps -aq --filter "label=com.docker.compose.project=$project")" \
+  || fail_cleanup "清理后容器查询失败"
+networks="$("${DOCKER_CMD[@]}" network ls -q --filter "label=com.docker.compose.project=$project")" \
+  || fail_cleanup "清理后网络查询失败"
+volumes="$("${DOCKER_CMD[@]}" volume ls -q --filter "label=com.docker.compose.project=$project")" \
+  || fail_cleanup "清理后卷查询失败"
+for container_id in $containers; do
+  container_run="$("${DOCKER_CMD[@]}" inspect "$container_id" \
+    --format '{{index .Config.Labels "com.example.run"}}')" \
+    || fail_cleanup "课程容器标签查询失败"
+  [ "$container_run" = "$run_id" ] \
+    || fail_cleanup "同项目容器不属于当前运行：$container_id"
+done
+[ -z "$containers" ] || fail_cleanup "项目仍有关联容器"
+[ -z "$networks" ] || fail_cleanup "项目仍有网络"
+[ -z "$volumes" ] || fail_cleanup "项目仍有卷"
+for expected_container in $expected_containers; do
+  if "${DOCKER_CMD[@]}" inspect "$expected_container" &gt;/dev/null 2&gt;&amp;1; then
+    fail_cleanup "清理后预期容器名仍存在：$expected_container"
+  else
+    inspect_rc=$?
+    [ "$inspect_rc" -eq 1 ] \
+      || fail_cleanup "清理后预期容器 inspect 异常 rc=$inspect_rc"
+  fi
+done
+if "${DOCKER_CMD[@]}" network inspect "$expected_network" &gt;/dev/null 2&gt;&amp;1; then
+  fail_cleanup "清理后预期网络名仍存在：$expected_network"
+else
+  inspect_rc=$?
+  [ "$inspect_rc" -eq 1 ] || fail_cleanup "清理后预期网络 inspect 异常 rc=$inspect_rc"
+fi
+for expected_volume in $expected_volumes; do
+  if "${DOCKER_CMD[@]}" volume inspect "$expected_volume" &gt;/dev/null 2&gt;&amp;1; then
+    fail_cleanup "清理后预期卷名仍存在：$expected_volume"
+  else
+    inspect_rc=$?
+    [ "$inspect_rc" -eq 1 ] || fail_cleanup "清理后预期卷 inspect 异常 rc=$inspect_rc"
+  fi
+done
+if [ "$has_volumes_before" = true ]; then
+  while IFS= read -r volume_name; do
+    [ -n "$volume_name" ] || continue
+    if "${DOCKER_CMD[@]}" volume inspect "$volume_name" &gt;/dev/null 2&gt;&amp;1; then
+      fail_cleanup "记录的具名卷仍存在：$volume_name"
+    else
+      rc=$?
+      [ "$rc" -eq 1 ] || fail_cleanup "卷查询异常 rc=$rc"
+    fi
+  done &lt; "$volumes_before_file"
+else
+  echo "VOLUME_OBJECTS=NOT_CREATED_YET"
+fi
+"${DOCKER_CMD[@]}" ps -a --format '{{.ID}}\t{{.Image}}\t{{.Names}}' \
+  &gt; "$run_dir/final.containers.tsv" || fail_cleanup "最终容器清单查询失败"
+"${DOCKER_CMD[@]}" images --format '{{.Repository}}:{{.Tag}}\t{{.ID}}' \
+  &gt; "$run_dir/final.images.tsv" || fail_cleanup "最终镜像清单查询失败"
+"${DOCKER_CMD[@]}" volume ls --format '{{.Name}}' \
+  &gt; "$run_dir/final.volumes.txt" || fail_cleanup "最终卷清单查询失败"
+"${DOCKER_CMD[@]}" network ls --format '{{.ID}}\t{{.Name}}\t{{.Driver}}' \
+  &gt; "$run_dir/final.networks.tsv" || fail_cleanup "最终网络清单查询失败"
+for expected_container in $expected_containers; do
+  awk -F '\t' '{print $3}' "$run_dir/final.containers.tsv" \
+    | grep -Fxq -- "$expected_container" \
+    &amp;&amp; fail_cleanup "最终容器清单新增当前预期名称：$expected_container"
+done
+if awk -F '\t' '{print $2}' "$run_dir/final.networks.tsv" \
+  | grep -Fxq -- "$expected_network"; then
+  fail_cleanup "最终网络清单新增当前预期名称：$expected_network"
+fi
+for expected_volume in $expected_volumes; do
+  grep -Fxq -- "$expected_volume" "$run_dir/final.volumes.txt" \
+    &amp;&amp; fail_cleanup "最终卷清单新增当前预期名称：$expected_volume"
+done
+record_inventory_diff() {
+  name="$1"
+  baseline="$2"
+  final="$3"
+  if [ ! -e "$baseline" ] &amp;&amp; [ ! -L "$baseline" ]; then
+    printf 'INVENTORY_%s=NOT_CREATED_YET\n' "$name"
+    return 0
+  fi
+  test -f "$baseline" &amp;&amp; test ! -L "$baseline" \
+    || fail_cleanup "可选基线不是普通文件：$baseline"
+  test -f "$final" &amp;&amp; test ! -L "$final" \
+    || fail_cleanup "最终清单不是普通文件：$final"
+  if cmp -s "$baseline" "$final"; then
+    printf 'INVENTORY_%s=UNCHANGED\n' "$name"
+  else
+    diff -u "$baseline" "$final" &gt; "$run_dir/unrelated-$name.diff" || true
+    printf 'INVENTORY_%s=UNRELATED_CHANGE_LISTED_ONLY\n' "$name"
+  fi
+}
+record_inventory_diff containers "$run_dir/baseline.containers.tsv" "$run_dir/final.containers.tsv"
+record_inventory_diff images "$run_dir/baseline.images.tsv" "$run_dir/final.images.tsv"
+record_inventory_diff volumes "$run_dir/baseline.volumes.txt" "$run_dir/final.volumes.txt"
+record_inventory_diff networks "$run_dir/baseline.networks.tsv" "$run_dir/final.networks.tsv"
+mapfile -d '' final_entries &lt; &lt;(find "$run_dir" -mindepth 1 -maxdepth 1 -print0)
+for entry in "${final_entries[@]}"; do
+  [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] || fail_cleanup "最终清单含非普通文件：$entry"
+  validate_run_entry "$entry"
+done
+rm -f -- "${final_entries[@]}"
+rmdir -- "$run_dir" || fail_cleanup "运行目录移除失败"
+rm -f -- "$MONITOR_ROOT/python.env" "$MONITOR_ROOT/disk_watch.log" "$MONITOR_ROOT/disk_watch.cron.log" \
+  || fail_cleanup "共享课程文件删除失败"
+if [ -n "$venv_dir" ]; then
+  rm -rf -- "$venv_dir" || fail_cleanup "课程 venv 删除失败"
+fi
+rm -f -- "$ACTIVE_STATE" || fail_cleanup "active state 删除失败"
+printf '08 cleanup=PASS cron=restored containers=0 networks=0 volumes=0 venv=clean\n'</pre>
+</div>
+<h2 id="sec-h2-stage5" class="chapter-start">阶段 5 · 学习总结：把监控接成一条可报警的链子</h2>
+<div class="stage-card"><b>阶段 5 · 学习总结</b><br>
+交付一条可验证链路：采集→Prometheus 查询→Grafana 面板→Prometheus 规则 PENDING／FIRING→Python API 检查→cron.保留点击、脚本输出、告警状态和核心 API 证据.精确 Grafana 13.2.4 不可取得时，面板与 1860 下载明确记 <span class="code">ENV_BLOCKED</span>，不伪造三容器截图.</div>
+<p><b>跨册衔接</b>：《07-Docker入门》4-02｜六件套：pull / run / ps / logs / exec / stop·rm；《11-AI与GPU入门》8-08｜把 GPU 指标接进监控面板；《17-关卡总表》阶段 5｜monitor-demo.</p>
+<p><b>Vim</b>：5-06 保存流程为 <span class="code">i → 粘贴 → Esc → :wq</span>，随后 <span class="code">sed</span> 回读与 <span class="code">py_compile</span>.本册编辑器统一使用 Vim.</p>
+<p class="note"><b>测试环境记录</b>：Ubuntu 26.04.1 LTS／WSL2；Docker 29.1.3；Compose 2.40.3；测试日期 2026-11-02.registry／apt／pip 的当次状态在修改记录中如实记录.</p>
+</main>
+<script id="eight-v1-4-interactions">
+(() => {{
+  const copyText = async (text) => {{
+    if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    if (!ok) throw new Error('copy failed');
+  }};
+  document.addEventListener('click', async (event) => {{
+    const button = event.target.closest('.copy-button');
+    if (!button) return;
+    const target = document.getElementById(button.dataset.copyTarget);
+    if (!target) return;
+    try {{
+      await copyText(target.textContent);
+      button.textContent = '已复制';
+      setTimeout(() => {{ button.textContent = '复制输入'; }}, 1200);
+    }} catch (error) {{
+      button.textContent = '复制失败';
+    }}
+  }});
+  const refresh = () => {{
+    document.querySelectorAll('pre[data-code-role]').forEach((pre) => {{
+      const flowing = pre.scrollWidth > pre.clientWidth + 1;
+      const card = pre.closest('.code-card');
+      let hint = card?.nextElementSibling;
+      if (!hint || !hint.classList.contains('code-scroll-hint')) {{
+        hint = document.createElement('p');
+        hint.className = 'mobile-scroll-hint code-scroll-hint';
+        hint.textContent = '可横向滑动查看完整代码';
+        card.insertAdjacentElement('afterend', hint);
+      }}
+      hint.classList.toggle('is-visible', flowing);
+    }});
+    document.querySelectorAll('.table-scroll').forEach((wrapper) => {{
+      const flowing = wrapper.scrollWidth > wrapper.clientWidth + 1;
+      const hint = wrapper.nextElementSibling;
+      if (hint?.classList.contains('mobile-scroll-hint')) {{
+        hint.classList.toggle('is-visible', flowing);
+      }}
+    }});
+  }};
+  addEventListener('load', refresh);
+  addEventListener('resize', refresh);
+}})();
+</script>
+</body>
+</html>

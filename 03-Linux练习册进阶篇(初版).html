@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-document-version="v1.5" data-input-version="v1.4" data-input-sha256="4386B83379C1DF1846C7B70DCA6D327E68187C2DB109B1E62FA45C2AD7EBADD0">
 <head>
 <meta charset="UTF-8">
-<meta name="document-version" content="v1.4"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="document-version" content="v1.5">
+<meta name="input-version" content="v1.4">
+<meta name="input-sha256" content="4386B83379C1DF1846C7B70DCA6D327E68187C2DB109B1E62FA45C2AD7EBADD0"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Linux指令练习册·进阶篇</title>
+<title>Linux指令练习册·进阶篇 v1.5</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-size: 11pt; line-height: 1.5; color: #222; }
@@ -392,8 +394,9 @@ h2 + p, h3 + p { break-after: avoid; page-break-after: avoid; }
   .pb { break-before: auto !important; page-break-before: auto !important; }
 }
 </style>
+<style id="integrated-print-safety-v1-5">@media print{#print-split-entry-5-4, #print-split-entry-5-4 > *{break-inside:auto!important;page-break-inside:auto!important}}}</style>
 </head>
-<body>
+<body data-document-version="v1.5" data-input-version="v1.4" data-input-sha256="4386B83379C1DF1846C7B70DCA6D327E68187C2DB109B1E62FA45C2AD7EBADD0">
 <!-- ELEVENTH-FRONTMATTER:START -->
 <section class="book-front book-cover" data-frontmatter="cover" aria-label="封面">
   <div class="cover-series">九阶 · Linux 与 Python 自学资料</div>
@@ -2467,7 +2470,7 @@ uptime || { echo "ERROR：uptime 查询失败" >&2; exit 1; }
 exit "$rc"</pre>
 <p><span class="step">④ 完成判据</span>：三种分支都要跑，<b>全程不碰真实的 labservice.pid</b>（真实服务保持运行、端口不被误停）：① 服务在跑（先 <span class="code">./labservice.sh start &amp;</span>）：应打印"进程：正常"且退出码 0；② 不存在的假路径：<span class="code">PID_FILE="$HOME/lab/not-exist.pid" ./health_check.sh</span> → 打印"PID 文件不存在"且退出码非 0；③ 写假 PID：<span class="code">printf '99999\n/fake/path\n/fake/dir\n' &gt; "$HOME/lab/fake.pid"</span>，再 <span class="code">PID_FILE="$HOME/lab/fake.pid" ./health_check.sh</span> → 打印"实例不符或已过期"且退出码非 0. 测完 <span class="code">rm -f "$HOME/lab/fake.pid"</span> 清理，并确认 <span class="code">cat ~/lab/labservice.pid</span> 内容未变、<span class="code">./labservice.sh status</span> 仍显示运行中. 可读性：让没学过脚本的人读一遍能说出"它在查什么".</p></div>
 
-<div class="ans"><p><b>【进5-4 <svg class="em" width="15" height="15"><use href="#ic-gl"/></svg>】验证 + 定时巡检</b></p>
+<div class="ans print-split-entry-5-4" id="print-split-entry-5-4"><p><b>【进5-4 <svg class="em" width="15" height="15"><use href="#ic-gl"/></svg>】验证 + 定时巡检</b></p>
 <p><span class="step">① 核心理解</span>：脚本要定期自动跑，用 crontab 定计划.</p>
 <p><span class="step">② 命令理由</span>：<span class="code">crontab -e</span> 编辑定时表，格式"分 时 日 月 周 命令"；<span class="code">0 9 * * *</span> 表示每天 9:00.</p>
 <p style="break-after: avoid; page-break-after: avoid;"><span class="step">③ 输入与操作</span>：</p>

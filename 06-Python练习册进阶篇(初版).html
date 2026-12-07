@@ -1,0 +1,2400 @@
+<!doctype html>
+<html lang="zh-CN" data-document-version="v1.7">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Python练习册·进阶篇 v1.7</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-size: 11pt; line-height: 1.5; color: #222; text-align: justify; }
+h1 { font-size: 18pt; color: #003a8c; margin: 6px 0 2px; }
+h2 { font-size: 13.5pt; color: #fff; background: #003a8c; padding: 4px 10px; margin: 14px 0 6px; border-radius: 3px; }
+h3 { font-size: 11.5pt; color: #003a8c; margin: 10px 0 4px; border-left: 4px solid #003a8c; padding-left: 6px; }
+p { margin: 2px 0; }
+.note { font-size: 9pt; color: #666; }
+  .code { font-family: Consolas,"Courier New",monospace; font-size: 10pt; }
+  @media screen {
+    html, body { max-width: 100%; }
+    a, p, li, td, th, .code { overflow-wrap: anywhere; word-break: break-word; }
+    table { display: block; max-width: 100%; overflow-x: auto; }
+  }
+.kw { color: #003a8c; font-weight: bold; }
+.fn { color: #0a6b1e; }
+.str { color: #a31515; }
+.cm { color: #6a737d; font-style: italic; }
+.num { color: #8a4b08; }
+.out { color: #444; }
+.param { color: #6b21a8; }
+.danger { color: #c00000; font-weight: bold; }
+.prompt { color: #0a6b1e; }
+.step { color: #003a8c; font-weight: bold; }
+.box { border: 1.5px solid #003a8c; border-radius: 4px; padding: 8px 10px; margin: 8px 0; background: #f5f8ff; }
+.box2 { border: 1.5px dashed #b45309; border-radius: 4px; padding: 8px 10px; margin: 8px 0; }
+.warn { border: 1.5px solid #c00000; border-radius: 4px; padding: 8px 10px; margin: 8px 0; background: #fff5f5; }
+.quiz { border: 1.5px solid #6b21a8; border-radius: 4px; padding: 8px 10px; margin: 8px 0; background: #faf5ff; }
+.ans { border: 1.5px solid #0a6b1e; border-radius: 4px; padding: 8px 10px; margin: 8px 0; background: #f5fdf5; }
+.answer { background: #fffbe6; border-left: 4px solid #b45309; padding: 4px 8px; margin: 5px 0; font-size: 11pt; }
+.newpage { page-break-before: always; }
+pre { font-family: Consolas,"Courier New",monospace; font-size: 10pt; line-height: 1.35; background: #f5f5f5; border: 1px solid #ddd; border-radius: 3px; padding: 6px 8px; margin: 5px 0; overflow-x: auto; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; margin: 3px 0; }
+th { background: #003a8c; color: #fff; font-size: 9.5pt; padding: 3px 6px; text-align: left; }
+td { border: 1px solid #ccc; padding: 1.5px 5px; vertical-align: top; font-size: 10pt; }
+.footer { font-size: 9pt; color: #888; text-align: center; margin-top: 10px; border-top: 1px dashed #ccc; padding-top: 4px; }
+a { color: #003a8c; }
+@media print { a { color: #222; text-decoration: none; } }
+
+/* ===== 打印优化增强 ===== */
+table, pre, .errblock, .box, .box2, .warn, .rule, .quiz, .hw, .ans, .toc, .ticket, .build, tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+h1, h2, h3, .section-head, .dtitle, .toc-title {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+p { orphans: 3; widows: 3; }
+.tight { line-height: 1.27; }
+.xtight { line-height: 1.2; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ===== 分页锚点与挤压辅助 ===== */
+.pb { page-break-before: always; break-before: page; }
+.tight td { padding: 1px 4px; }
+.tight2 { line-height: 1.35; padding: 4px 6px; }
+.xtight td { line-height: 1.27; padding: 1px 4px; }
+.section-head.xtight { padding: 1px 8px; margin: 4px 0 2px; }
+pre.pre-split { break-inside: auto; page-break-inside: auto; }
+
+/* ===== 打印优化 v2：长块自然跨页 + 打印换行 + 长表格重复表头 ===== */
+.ans-split { break-inside: auto; page-break-inside: auto; }
+.ans-split > p:first-child { break-after: avoid; page-break-after: avoid; }
+pre.pre-split { break-inside: auto; page-break-inside: auto; }
+.long-table { break-inside: auto; page-break-inside: auto; }
+.long-table thead { display: table-header-group; }
+.long-table tr { break-inside: avoid; page-break-inside: avoid; }
+@media print {
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; }
+}
+
+/* ===== 示范块完整性（2026-09-25）：demo 整块不拆 + 标题组粘连 ===== */
+.demo { break-inside: avoid; page-break-inside: avoid; }
+h2 + p, h3 + p { break-after: avoid; page-break-after: avoid; }
+.em{display:inline-block;vertical-align:-0.16em;margin:0 1px;}
+.opt { color: #b45309; }
+</style>
+
+
+
+<meta name="description" content="批量重命名、天气 API、本机巡检、日志分析与远程巡检练习。">
+<meta name="keywords" content="Python,自动化,API,日志分析,巡检,项目,练习册,中文教材">
+
+<!-- ELEVENTH-FRONTMATTER-CSS:START -->
+<style id="eleventh-frontmatter-style">
+/* 统一书型前置页；封面、书名页、阅读导航各占一页，正文从其后开始。 */
+.book-front {
+  width: 100%;
+  height: 254mm;
+  overflow: hidden;
+  position: relative;
+  page-break-after: always;
+  break-after: page;
+  background: #fff;
+  color: #222;
+}
+.book-cover {
+  padding: 20mm 16mm 16mm;
+  border-top: 9mm solid #b4161b;
+  background:
+    linear-gradient(135deg, rgba(180,22,27,.07), rgba(180,22,27,0) 45%),
+    linear-gradient(315deg, rgba(24,59,88,.08), rgba(24,59,88,0) 50%),
+    #fff;
+}
+.cover-series {
+  color: #7a0e12;
+  font-size: 11pt;
+  font-weight: bold;
+  letter-spacing: .08em;
+}
+.cover-rule {
+  width: 34mm;
+  height: 2.2mm;
+  margin: 9mm 0 15mm;
+  background: #b4161b;
+}
+.cover-number {
+  color: rgba(180,22,27,.17);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 92pt;
+  font-weight: bold;
+  line-height: .9;
+  text-align: right;
+  margin: -8mm 0 6mm;
+}
+.cover-title {
+  color: #1c2733;
+  font-size: 34pt;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: .01em;
+}
+.cover-subtitle {
+  margin-top: 8mm;
+  color: #4f5d6b;
+  font-size: 15pt;
+  line-height: 1.6;
+}
+.cover-bottom {
+  position: absolute;
+  left: 16mm;
+  right: 16mm;
+  bottom: 15mm;
+  padding-top: 4mm;
+  border-top: 1px solid #d7dbe0;
+  color: #4a5663;
+  font-size: 10pt;
+  display: flex;
+  justify-content: space-between;
+  gap: 8mm;
+}
+.book-title-page,
+.book-contents {
+  padding: 24mm 18mm 18mm;
+}
+.front-kicker {
+  color: #7a0e12;
+  font-size: 10.5pt;
+  font-weight: bold;
+  letter-spacing: .08em;
+}
+.front-volume {
+  margin-top: 9mm;
+  color: #b4161b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22pt;
+  font-weight: bold;
+}
+.front-title {
+  margin-top: 6mm;
+  color: #1c2733;
+  font-size: 28pt;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.front-subtitle {
+  margin-top: 5mm;
+  color: #4f5d6b;
+  font-size: 14pt;
+  line-height: 1.55;
+}
+.front-meta {
+  width: 100%;
+  margin-top: 18mm;
+  border-collapse: collapse;
+}
+.front-meta th,
+.front-meta td {
+  padding: 3.2mm 0;
+  border: 0;
+  border-bottom: 1px solid #e1e4e8;
+  vertical-align: top;
+  font-size: 10.5pt;
+}
+.front-meta th {
+  width: 29mm;
+  color: #7a0e12;
+  background: transparent;
+  font-weight: bold;
+}
+.front-meta td {
+  color: #263342;
+}
+.edition-badge {
+  display: inline-block;
+  margin-top: 8mm;
+  padding: 2.2mm 4.5mm;
+  border: 1.5px solid #b4161b;
+  border-radius: 2mm;
+  color: #8f1116;
+  font-size: 12pt;
+  font-weight: bold;
+}
+.edition-block {
+  margin-top: 13mm;
+  padding: 8mm 9mm;
+  border-left: 4px solid #b4161b;
+  background: #fbf7f7;
+}
+.edition-block p {
+  margin: 2.5mm 0;
+  font-size: 10.8pt;
+  line-height: 1.65;
+}
+.license-note {
+  margin-top: 11mm;
+  padding-top: 7mm;
+  border-top: 1px solid #d8dce1;
+  color: #263342;
+  font-size: 11.5pt;
+  font-weight: bold;
+}
+.front-small {
+  margin-top: 7mm;
+  color: #66717d;
+  font-size: 9.5pt;
+  line-height: 1.65;
+}
+.contents-title {
+  color: #1c2733;
+  font-size: 25pt;
+  font-weight: 800;
+  border-bottom: 3px solid #b4161b;
+  padding-bottom: 4mm;
+}
+.contents-note {
+  margin: 4mm 0 7mm;
+  color: #66717d;
+  font-size: 9.5pt;
+}
+.front-toc-list {
+  margin: 0;
+  padding-left: 7mm;
+  columns: 2;
+  column-gap: 12mm;
+}
+.front-toc-list li {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 3mm;
+  padding-bottom: 1.5mm;
+  border-bottom: 1px dotted #cfd4da;
+  font-size: 9.2pt;
+  line-height: 1.42;
+}
+.front-toc-list a {
+  color: #263342;
+  text-decoration: none;
+}
+.front-toc-list li::marker {
+  color: #b4161b;
+  font-weight: bold;
+}
+.front-foot {
+  position: absolute;
+  left: 18mm;
+  right: 18mm;
+  bottom: 11mm;
+  color: #777;
+  font-size: 8.8pt;
+  text-align: right;
+}
+@media screen {
+  .book-front {
+    max-width: 210mm;
+    margin: 0 auto 10mm;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  }
+}
+@media print {
+  .book-front {
+    box-shadow: none;
+    margin: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+</style>
+<!-- ELEVENTH-FRONTMATTER-CSS:END -->
+
+
+
+
+
+
+
+
+<style id="sixteenth-compact-style">
+@page { size: A4; margin: 7mm; }
+@media print {
+  body { font-size: 9.4pt; line-height: 1.23; }
+  p { margin: 1.2px 0; break-inside: avoid; page-break-inside: avoid; }
+  h1, h2, h3, h4, .section-head {
+    break-after: avoid-page !important;
+    page-break-after: avoid !important;
+    break-inside: avoid;
+  }
+  h2 { margin: 7px 0 3px; }
+  h3 { margin: 5px 0 2px; }
+  h2.chapter-start {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  .box, .box2, .warn, .rule, .ticket,
+  .ans:not(.ans-split):not(.split-ok),
+  .errblock, .quickview, .build, .stage {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  div.hw:not(.split-ok), div.quiz:not(.split-ok), div.demo:not(.split-ok) {
+    display: inline-block;
+    width: 100%;
+    vertical-align: top;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  pre:not(.pre-split) {
+    display: inline-block;
+    width: 100%;
+    vertical-align: top;
+    font-size: 8.8pt;
+    line-height: 1.16;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table:not(.long-table) {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  pre.pre-split, table.long-table, .split-ok, .ans-split {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  pre.keep-whole, pre.no-split,
+  .keep-whole, .no-split {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  tr, li { break-inside: avoid; page-break-inside: avoid; }
+  thead { display: table-header-group; break-after: avoid; page-break-after: avoid; }
+  h2 + p, h2 + table, h3 + p, h3 + table,
+  h2 + pre:not(.pre-split), h3 + pre:not(.pre-split), h4 + pre:not(.pre-split),
+  p + pre:not(.pre-split), p + .demo:not(.split-ok) {
+    break-before: avoid-page !important;
+    page-break-before: avoid !important;
+  }
+  td p, .note { break-inside: auto; }
+  .glossary-table th, .glossary-table td, .tail-table th, .tail-table td {
+    font-size: 8.3pt;
+    line-height: 1.1;
+    padding: 0.5px 3px;
+  }
+  .resource-table th, .resource-table td {
+    font-size: 8.2pt;
+    line-height: 1.08;
+    padding: 0.4px 2.5px;
+  }
+  .tail-note { font-size: 8pt; line-height: 1.1; margin-top: 1px; }
+  .force-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  ul.st { break-inside: auto !important; page-break-inside: auto !important; }
+  ul.st li { font-size: 9pt; line-height: 1.2; margin: 0; }
+  .pb { break-before: auto !important; page-break-before: auto !important; }
+}
+</style>
+<meta name="document-version" content="v1.7"><meta name="input-sha256" content="91902D054C3807A6558D4F10D730263702B6440A8B586D2293EB34277D6D8681"><style id="six-v1-7-revision-style">
+.answer-link,.answer-back{display:inline-block;margin:2px 8px 2px 0;color:#8f1116;font-weight:700;text-decoration:none;border-bottom:1px dotted #8f1116}
+.answer-link:focus,.answer-back:focus{outline:3px solid #f2c94c;outline-offset:2px}
+.task-card{border:1px solid #b7cbe2;border-left:4px solid #003a8c;border-radius:4px;background:#f7fbff;padding:7px 9px;margin:7px 0}
+.task-card .task-id{color:#003a8c;font-weight:700}
+.task-card .task-evidence{display:block;color:#334155;margin-top:3px}
+.task-card .answer-link{margin-top:4px}
+.input-guide{border:2px solid #b4161b;border-radius:5px;padding:8px 11px;margin:8px 0;background:#fffafa}
+.task-map th:nth-child(1){width:10%}.task-map th:nth-child(2){width:35%}.task-map th:nth-child(3){width:18%}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;margin:5px 0}
+.table-scroll>table{display:table;width:100%;min-width:max-content;margin:0}
+.table-scroll.is-overflowing{border-bottom:1px solid #b45309}
+.mobile-scroll-hint{display:none;margin:2px 0 8px;color:#8a4b08;font-size:9pt}
+.mobile-scroll-hint.is-visible{display:block}
+.optional-extension{border:1px dashed #b45309;border-radius:4px;padding:7px 9px;margin:8px 0;background:#fffaf2}
+.optional-extension .optional-title{color:#8a4b08;font-weight:700}
+.answer-map-link{font-weight:700}
+.shared-answer-note{border-left:4px solid #b45309;background:#fff8e8;padding:5px 8px;margin:6px 0}
+pre[data-code-role]{position:relative;text-align:left;white-space:pre;overflow-x:auto;overflow-y:hidden;padding-top:25px}
+pre[data-code-role]::before{content:attr(data-code-label);position:absolute;left:0;right:0;top:0;padding:2px 7px;background:#e8eef7;color:#40556b;border-bottom:1px solid #d3dbe5;font:600 8.5pt "Microsoft YaHei","PingFang SC",sans-serif;white-space:normal}
+pre[data-code-role].optional-code{background:#fffdf5}
+.cleanup-command{background:#f0f7f2}
+.forced-page-break{display:none}
+@media (max-width:600px){
+  .front-toc-list{columns:1!important;column-gap:0!important}
+  .front-foot{display:none!important}
+  pre[data-code-role]{font-size:8.5pt;line-height:1.35}
+  .table-scroll>table{min-width:42rem}
+  .task-map{min-width:52rem!important}
+}
+@media print{
+  @page{size:A4 portrait;margin:7mm}
+  body{font-size:9.35pt;line-height:1.23;text-align:justify}
+  .book-front{box-shadow:none!important;margin:0!important}
+  h2.chapter-start,.chapter-start{break-before:page!important;page-break-before:always!important}
+  h2,h3,.section-head{break-after:avoid-page!important;page-break-after:avoid!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  h3{break-before:auto!important;page-break-before:auto!important}
+  p,li{orphans:2;widows:2}
+  .table-scroll{display:block!important;overflow:visible!important}
+  .table-scroll>table{display:table!important;width:100%!important;min-width:0!important}
+  .mobile-scroll-hint{display:none!important}
+  .answer-link,.answer-back{display:none!important}
+  .task-card,.box,.box2,.warn,.rule,.quiz,.shared-answer-note{break-inside:avoid;page-break-inside:avoid}
+  .optional-extension,.optional-extension pre{break-inside:auto!important;page-break-inside:auto!important}
+  .ans.split-ok{break-inside:auto!important;page-break-inside:auto!important}
+  pre[data-code-role]{white-space:pre-wrap!important;overflow-wrap:anywhere!important;overflow:visible!important;max-width:100%!important;text-align:left!important}
+  pre[data-code-role].pre-split{break-inside:auto!important;page-break-inside:auto!important}
+  pre[data-code-file="server_check.py"]{font-size:8.4pt!important;line-height:1.16!important}
+  table{break-inside:avoid}
+  table.long-table{break-inside:auto}
+  thead{display:table-header-group}
+  .forced-page-break{display:block!important;height:0!important;margin:0!important;padding:0!important;break-after:page!important;page-break-after:always!important}
+}
+</style>
+</head>
+<body>
+<!-- ELEVENTH-FRONTMATTER:START -->
+<section class="book-front book-cover" data-frontmatter="cover" aria-label="封面">
+  <div class="cover-series">九阶 · Linux 与 Python 自学资料</div>
+  <div class="cover-rule" style="break-inside: avoid; page-break-inside: avoid;"></div>
+  <div class="cover-number">06</div>
+  <div class="cover-title">Python 练习册 · 进阶篇</div>
+  <div class="cover-subtitle">5 个自动化场景 · 从题目到可运行项目</div>
+  <div class="cover-bottom">
+    <span>练习册</span>
+    <span>v1.7</span>
+  </div>
+</section>
+<section class="book-front book-title-page" data-frontmatter="title" aria-label="书名页">
+  <div class="front-kicker">九阶 · Linux 与 Python 自学资料</div>
+  <div class="front-volume">第 06 册</div>
+  <div class="front-title">Python 练习册 · 进阶篇</div>
+  <div class="front-subtitle">5 个自动化场景 · 从题目到可运行项目</div>
+  <table class="front-meta" style="break-inside: avoid; page-break-inside: avoid;">
+    <thead><tr><th>资料类型</th><td>练习册</td></tr></thead>
+    <tr><th>适用读者</th><td>完成 04 册全册与 05 册全部阶段的读者（场景 3～4 还承接 requests、argparse、logging、subprocess）</td></tr>
+    <tr><th>版本</th><td>v1.7</td></tr>
+    <tr><th>内容范围</th><td>5 个自动化场景＋1 个独立示范</td></tr>
+  </table>
+  <div class="front-foot">第 06 册</div>
+</section>
+<section class="book-front book-contents" data-frontmatter="contents" aria-labelledby="book-contents-title">
+  <div class="contents-title" id="book-contents-title" role="heading" aria-level="2">阅读导航</div>
+  <div class="contents-note">按章级标题定位正文；PDF 阅读器中的书签同时提供章、节两级入口.</div>
+  <ol class="front-toc-list">
+        <li><a href="#toc-0">使用说明</a></li><li><a href="#toc-1">示范题｜锁定四步答案标准</a></li><li><a href="#sec-h2-course-prereq">前置速查｜十项安全接口</a></li><li><a href="#toc-2">场景 1｜批量文件重命名工具</a></li><li><a href="#toc-3">场景 2｜天气查询器</a></li><li><a href="#toc-4">场景 3｜本机巡检工具 v0</a></li><li><a href="#toc-5">场景 4｜Nginx 日志分析器</a></li><li><a href="#toc-6">场景 5｜paramiko 远程巡检</a></li><li><a href="#sec-h2-008">附录 A｜场景 1 测试目录</a></li><li><a href="#sec-h2-009">附录 B｜场景 4 样例日志</a></li><li><a href="#sec-h3-008">3-17｜阶段 3 累积验收卡</a></li><li><a href="#sec-h2-010">参考答案</a></li><li><a href="#sec-h2-011">附录 C｜场景、产出与保存位置</a></li></ol>
+  <div class="front-foot">Python 练习册 · 进阶篇</div>
+</section>
+<!-- ELEVENTH-FRONTMATTER:END -->
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="ic-wn" viewbox="0 0 72 72"><g id="wn_color">
+    <path fill="#fcea2b" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M32.5222,13.005c0.6977-1.2046,1.9862-2.0244,3.4778-2.0244c1.4916,0,2.7801,0.8198,3.4778,2.0244l20.9678,41.9351 C60.7889,55.5339,61,56.2136,61,56.9483c0,2.2272-1.8051,4.0323-4.0323,4.0323l-41.9354,0.0173 C12.8051,60.9979,11,59.192,11,56.9657c0-0.7356,0.211-1.4145,0.5544-2.0083L32.5222,13.005"></path>
+    <path fill="#FFFFFF" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.6129,47.2709c0,0.8907-0.7222,1.6129-1.6129,1.6129c-0.8907,0-1.6129-0.7222-1.6129-1.6129V23.8925 c0-0.8907,0.7222-1.6129,1.6129-1.6129c0.8907,0,1.6129,0.7222,1.6129,1.6129V47.2709z"></path>
+    <circle cx="36" cy="54.529" r="1.6129" fill="#FFFFFF" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></circle>
+  </g>
+  <g id="wn_hair"></g>
+  <g id="wn_skin"></g>
+  <g id="wn_skin-shadow"></g>
+  <g id="wn_line">
+    <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M32.5222,13.005c0.6977-1.2046,1.9862-2.0244,3.4778-2.0244c1.4916,0,2.7801,0.8198,3.4778,2.0244l20.9678,41.9351 C60.7889,55.5339,61,56.2136,61,56.9483c0,2.2272-1.8051,4.0323-4.0323,4.0323l-41.9354,0.0173 C12.8051,60.9979,11,59.192,11,56.9657c0-0.7356,0.211-1.4145,0.5544-2.0083L32.5222,13.005"></path>
+    <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.6129,47.2709c0,0.8907-0.7222,1.6129-1.6129,1.6129c-0.8907,0-1.6129-0.7222-1.6129-1.6129V23.8925 c0-0.8907,0.7222-1.6129,1.6129-1.6129c0.8907,0,1.6129,0.7222,1.6129,1.6129V47.2709z"></path>
+    <circle cx="36" cy="54.529" r="1.6129" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></circle>
+  </g></symbol><symbol id="ic-gl" viewbox="0 0 72 72"><g id="gl_color">
+    <circle cx="36" cy="36" r="28" fill="#92D3F5" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></circle>
+  </g>
+  <g id="gl_hair"></g>
+  <g id="gl_skin"></g>
+  <g id="gl_skin-shadow"></g>
+  <g id="gl_line">
+    <circle cx="36" cy="36" r="28" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></circle>
+    <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M36,8v56c-8.5604,0-15.5-12.536-15.5-28S27.4396,8,36,8c8.5604,0,15.5,12.536,15.5,28S44.5604,64,36,64"></path>
+    <line x1="64" x2="8" y1="36" y2="36" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></line>
+    <line x1="60" x2="12" y1="22" y2="22" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></line>
+    <line x1="60" x2="12" y1="50" y2="50" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></line>
+  </g></symbol><symbol id="ic-cl" viewbox="0 0 72 72"><g id="cl_color">
+    <path fill="#a57939" d="m19.4835,11.9519c-1.6223.0879-2.6548,1.3894-2.6446,3.0141l.3073,49.0067c0,1.1025,1.5713,3.0003,2.6738,3.0003h28.4129c3.5401,0,6.4365-2.8964,6.4365-6.4365V14.8499c0-1.6248-1.2817-2.8115-2.9042-2.898-.7359-.0392-31.6955-.0318-32.2816,0Z"></path>
+    <path fill="#d0cfce" d="m32.9574,11.2092l-4.0841.1491c-1.6251,0-3.3121,2.401-3.7826,3.8716l21.4716.3382c-.4705-1.4707-1.8325-4.3589-3.4576-4.3589l-3.8013-.3336c-.3697,0-.1859-3.8359-3.3445-3.6872s-2.6318,4.0208-3.0015,4.0208Z"></path>
+    <path fill="#fff" d="m51.7802,54.9399v-.1743c-.0021.0239-.0102.0456-.014.0689.0046.0353.0131.0696.014.1054Z"></path>
+    <path fill="#fff" d="m47.1379,14.8526c.008.1192-2.3273.5918-2.88.5918,0,0-20.1393-.4492-20.1313-.5685h-3.0741s.0002.0001.0004.0001c.236.0377-.1528,46.5465-.1528,46.5465h22.5355s7.3614-6.4365,7.3614-6.4623l-.1522-2.8562.1522-36.2586c0-.0543-.0221-.9928-.0221-.9928,0,0-3.637,0-3.637,0Z"></path>
+    <path fill="#fff" d="m42.7393,57.1041c.0184.0177.0435.0265.0633.0427-.0199-.0159-.0447-.0253-.0633-.0427Z"></path>
+    <path fill="#fff" d="m43.0405,57.301c.1157.0482.2423.076.3765.076-.1336,0-.2601-.0286-.3765-.076Z"></path>
+    <polygon fill="#d0cfce" points="50.5145 55.2072 45.8303 54.8528 43.6878 54.7656 42.4317 56.4499 42.4317 60.4229 43.4356 61.4225 50.5145 55.2072"></polygon>
+    <polyline fill="none" stroke="#6a462f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="50.6448 55.9269 43.2287 62.4038 20.9144 62.4038"></polyline>
+  </g>
+  <g id="cl_line">
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m49.6856,11.9519h4.9838v52.0211c0,1.6568-1.3431,3-3,3h-31.8494c-1.6569,0-3-1.3432-3-3V11.9519h4.6155"></path>
+    <line x1="50.797" x2="50.797" y1="15.8454" y2="54.9602" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></line>
+    <polyline fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="43.4175 56.3765 43.4175 54.9641 50.7959 54.9602 43.4356 61.4225 20.9001 61.4225 20.9001 15.8454"></polyline>
+    <line x1="24.5808" x2="37.3475" y1="22.6148" y2="22.6148" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></line>
+    <line x1="24.5808" x2="41.5632" y1="26.6148" y2="26.6148" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></line>
+    <line x1="24.5808" x2="44.781" y1="30.6148" y2="30.6148" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></line>
+    <line x1="24.5808" x2="38.1335" y1="34.6148" y2="34.6148" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></line>
+    <line x1="24.5808" x2="40.9916" y1="38.6148" y2="38.6148" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></line>
+    <line x1="24.5808" x2="31.7029" y1="42.6148" y2="42.6148" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></line>
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m42.2763,10.9439h-3.7961c.1302-.3182.2034-.666.2034-1.0311,0-1.5047-1.2199-2.7244-2.7247-2.7244s-2.7244,1.2197-2.7244,2.7244c0,.3651.0729.7129.2033,1.0311h-4.0611c-2.367,0-4.286,1.9189-4.286,4.286h21.4716c0-2.3671-1.919-4.286-4.286-4.286Z"></path>
+  </g></symbol><symbol id="ic-tg" viewbox="0 0 72 72"><g id="tg_color">
+    <circle cx="39.4882" cy="39.4552" r="29.85" fill="#EA5A47" stroke="none"></circle>
+    <circle cx="39.4882" cy="39.4552" r="23.85" fill="#FFFFFF" stroke="none"></circle>
+    <circle cx="39.4882" cy="39.4552" r="15.85" fill="#EA5A47" stroke="none"></circle>
+    <circle cx="39.4882" cy="39.4552" r="10.9" fill="#FFFFFF" stroke="none"></circle>
+    <circle cx="39.4882" cy="39.4552" r="5.9" fill="#EA5A47" stroke="none"></circle>
+  </g>
+  <g id="tg_hair"></g>
+  <g id="tg_skin"></g>
+  <g id="tg_skin-shadow"></g>
+  <g id="tg_line">
+    <line x1="11.4659" x2="2.5131" y1="11.4989" y2="11.4989" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></line>
+    <line x1="11.4662" x2="11.4663" y1="11.4989" y2="2.546" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></line>
+    <line x1="15.5067" x2="6.5538" y1="15.5473" y2="15.5473" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></line>
+    <line x1="15.5086" x2="15.5086" y1="15.5454" y2="6.5925" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></line>
+    <line x1="39.4865" x2="7.4778" y1="39.4644" y2="7.5188" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"></line>
+    <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M21.9689,16.3467c4.8593-3.674,10.9579-5.8915,17.5193-5.8915c16.0163,0,29,12.9837,29,29s-12.9837,29-29,29s-29-12.9837-29-29 c0-6.5467,2.1693-12.5867,5.8283-17.4404"></path>
+    <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M26.2567,20.6399c3.7421-2.6364,8.306-4.1847,13.2315-4.1847c12.7025,0,23,10.2975,23,23s-10.2975,23-23,23s-23-10.2975-23-23 c0-4.8704,1.5138-9.3872,4.0966-13.1056"></path>
+    <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M32.04,26.4321c2.1945-1.2578,4.7374-1.9769,7.4482-1.9769c8.2843,0,15,6.7157,15,15s-6.7157,15-15,15s-15-6.7157-15-15 c0-2.6162,0.7305-5.1268,1.9079-7.268"></path>
+    <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M40.0779,34.4744c2.4674,0.3067,4.3769,2.4111,4.3769,4.9616c0,2.7614-2.2386,5-5,5c-2.4824,0-4.5422-1.809-4.9332-4.1806"></path>
+    <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M35.7775,30.1663c1.1474-0.4587,2.3996-0.7111,3.7107-0.7111c5.5228,0,10,4.4772,10,10s-4.4772,10-10,10s-10-4.4771-10-10 c0-1.2548,0.252-2.4731,0.6858-3.5895"></path>
+  </g></symbol><symbol id="ic-pp" viewbox="0 0 72 72"><g id="pp_line">
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m27.1001,30.3606s11.8183,12.2773,16.0293,16.0846c2.0768,1.8777,3.811,1.4778,4.7703.4926,1.1251-1.1555,1.5673-2.9854.1144-4.4427-5.8084-5.8261-23.0688-23.0704-23.0688-23.0704-2.3431-2.3432-6.8921-2.0932-9.2353.25s-2.3431,6.1421,0,8.4852l25.1983,25.3054c3.9053,3.9052,10.2369,3.9052,14.1422,0,3.9053-3.9052,3.9052-10.2369,0-14.1421l-12.5032-12.5032"></path>
+  </g>
+  <g id="pp_color"></g></symbol></defs></svg>
+
+<h1><img src="data:image/jpeg;base64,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" alt="Python 图标" style="height:20pt; vertical-align:-5pt; margin-right:5px;">Python 练习册 · 进阶篇</h1>
+<main class="book-main">
+<p class="note">学习前提：完成《Python 入门》与《Python 练习册·基础篇》.本册保持五个自动化场景＋一个独立示范，不扩成 05 的逐知识点题表.</p>
+<div class="box2"><b>身份与数量</b>：4 个必做场景＋1 个选做场景；1 个独立示范；场景内共有 7 个编号任务，编号 <span class="code">3-11</span>～<span class="code">3-17</span> 暂不重排.任务编号是本册内部检查点，不表示新增了六个场景.</div>
+<div class="box2"><b>后续定位</b>：完成本册后，按《17-关卡总表》阶段 3｜Python 脚本｜python-scripts 分组核对结果.完整项目升级见《综合项目》7-02｜v1：把四个检查写进脚本（subprocess＋阈值告警）和《综合项目》7-06｜README 与设计决策记录.</div>
+<div class="table-scroll"><table class="long-table"><thead><tr><th>入口</th><th>能力</th><th>任务</th><th>保留证据</th></tr></thead>
+<tr><td>独立示范</td><td>subprocess 成功与失败分支</td><td>不计正题</td><td>用户名输出、rc 与 stderr</td></tr>
+<tr><td>场景 1</td><td>批量改名、冲突预检、幂等与回滚</td><td>3-11、3-12</td><td>计划、rc、journal、恢复命令</td></tr>
+<tr><td>场景 2</td><td>requests、JSON 结构、六路错误分支</td><td>3-13</td><td>六路 rc、两行报告、真实网络结果</td></tr>
+<tr><td>场景 3</td><td>df、free、负载与唯一运行目录</td><td>3-14、3-15、3-17</td><td>三项报告、日志、owner</td></tr>
+<tr><td>场景 4</td><td>IP、404、坏行与报告目录</td><td>3-16</td><td>Top IP、四个 404、坏行数</td></tr>
+<tr><td>场景 5</td><td>paramiko 自有主机巡检</td><td>选做</td><td>成功／失败边界或 UNSAFE_NOT_RUN</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="toc-0" class="chapter-start" data-main-section="true">使用说明</h2>
+<div class="input-guide" id="input-guide" data-input-guide="v1.7">
+<p><b>主验收环境</b>：Ubuntu 26.04／WSL、Python 3.14.x、Bash 与 Vim.场景 3、4 需要 Ubuntu 的 <span class="code">df</span>、<span class="code">free</span> 和 <span class="code">/proc/loadavg</span>；场景 5 只在自有 Ubuntu 或虚拟机测试.Windows 和 Termux 不作为本册四个必做场景的统一验收环境.</p>
+<p><b>输入类型</b>：灰色代码栏是 Python 源码，按标题文件名整块保存；终端栏是 Bash 命令.输出、日志和 JSON 只用于观察，不输入.页面中的蓝色解释不是命令，<span class="code">$</span>、<span class="code">&gt;</span>、<span class="code">&gt;&gt;&gt;</span> 只作提示符显示.</p>
+<p><b>保存后运行边界</b>：不设置父终端状态的纯命令块可以粘贴，也可保存后运行.标有“粘贴或 source”的准备块必须粘贴到当前终端，或保存后执行 <span class="code">source ./文件名.sh</span>.它们不能用 <span class="code">bash 文件名.sh</span> 执行，因为子进程创建的变量和 venv 激活状态不会返回父终端.这些准备块已用函数封装：失败时 source 只返回非 0 并保留当前 shell、实际路径和恢复命令；直接 <span class="code">bash</span> 独立执行时仍以同一状态退出.</p>
+<p><b>一次 Vim 流程</b>：<span class="code">vim 文件名.py -&gt; i -&gt; 粘贴整块源码 -&gt; Esc -&gt; :wq -&gt; cat 文件名.py -&gt; python3 文件名.py</span>.后续代码块只给文件名，不重复编辑器操作.</p>
+<p><b>同终端与换终端</b>：先粘贴路径协议或 <span class="code">source ./setup_paths.sh</span>，再粘贴 venv 准备块或 <span class="code">source ./setup_venv.sh</span>，并保留真实回读.换终端或重启 WSL 后按同样顺序恢复，禁止猜目录.</p>
+<pre class="course-natural" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 全册路径协议与目录创建（粘贴或 source）" aria-label="终端命令 · 全册路径协议与目录创建（粘贴或 source）" tabindex="0" data-code-file="setup_paths.sh" id="code-setup-paths" data-shell-route="source-or-paste"># 请粘贴到当前终端；若保存为文件，使用 source ./setup_paths.sh.
+# 不要使用 bash setup_paths.sh，否则变量不会保留在父终端.
+_six_setup_paths() {
+    SCRIPTS_DIR="$HOME/python-scripts"
+    PROJECT_DIR="$HOME/server-health-check"
+    EVIDENCE_DIR="$PROJECT_DIR/evidence"
+    export SCRIPTS_DIR PROJECT_DIR EVIDENCE_DIR
+    mkdir -p -- "$SCRIPTS_DIR" "$PROJECT_DIR" "$EVIDENCE_DIR" || {
+        printf '目录创建失败，当前 shell 保持打开\n' &gt;&amp;2
+        return 1
+    }
+    for required_dir in "$SCRIPTS_DIR" "$PROJECT_DIR" "$EVIDENCE_DIR"; do
+        if [ ! -d "$required_dir" ] || [ -L "$required_dir" ]; then
+            printf '目录缺失或是符号链接：%s\n' "$required_dir" &gt;&amp;2
+            printf '恢复命令：source ./setup_paths.sh\n' &gt;&amp;2
+            return 1
+        fi
+    done
+    printf 'SCRIPTS_DIR=%s\nPROJECT_DIR=%s\nEVIDENCE_DIR=%s\n' \
+        "$SCRIPTS_DIR" "$PROJECT_DIR" "$EVIDENCE_DIR"
+}
+_six_setup_paths
+_six_script_status=$?
+if [ -n "${BASH_SOURCE[0]:-}" ]; then
+    if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+        exit "$_six_script_status"
+    fi
+    return "$_six_script_status"
+fi
+if [ "$_six_script_status" -eq 0 ]; then true; else false; fi</pre>
+<p><b>Python 依赖准备</b>：下一块创建或复用 <span class="code">$PROJECT_DIR/.venv</span>，安装 <span class="code">requests</span> 并做真实导入回读.创建或安装失败时保留原 venv 和当前 shell，并打印 venv 实际路径与恢复命令，不删除项目或既有 venv.安装背景见《Python 入门》附录 E｜venv 与 pip.</p>
+<pre class="course-natural" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 创建／激活项目 venv 并安装 requests（粘贴或 source）" aria-label="终端命令 · 创建／激活项目 venv 并安装 requests（粘贴或 source）" tabindex="0" data-code-file="setup_venv.sh" id="code-setup-venv" data-shell-route="source-or-paste"># 请粘贴到当前终端；若保存为文件，使用 source ./setup_venv.sh.
+# 不要使用 bash setup_venv.sh，否则虚拟环境激活状态不会保留在父终端.
+_six_setup_venv() {
+    if [ -z "${PROJECT_DIR:-}" ]; then
+        printf '缺少 PROJECT_DIR，先 source ./setup_paths.sh\n' &gt;&amp;2
+        return 1
+    fi
+    VENV_DIR="$PROJECT_DIR/.venv"
+    if [ -L "$VENV_DIR" ]; then
+        printf '拒绝使用符号链接 venv，当前 shell 保持打开：%s\n' "$VENV_DIR" &gt;&amp;2
+        return 1
+    fi
+    if [ -e "$VENV_DIR" ] &amp;&amp; [ ! -d "$VENV_DIR" ]; then
+        printf 'venv 路径不是普通目录，原对象保留：%s\n' "$VENV_DIR" &gt;&amp;2
+        return 1
+    fi
+    if [ ! -x "$VENV_DIR/bin/python" ]; then
+        python3 -m venv "$VENV_DIR" || {
+            printf 'venv 创建失败，原对象保留：%s\n' "$VENV_DIR" &gt;&amp;2
+            printf '恢复命令：source ./setup_venv.sh\n' &gt;&amp;2
+            return 1
+        }
+    else
+        printf '复用已有 venv：%s\n' "$VENV_DIR"
+    fi
+    source "$VENV_DIR/bin/activate" || {
+        printf 'venv 激活失败，原 venv 保留：%s\n' "$VENV_DIR" &gt;&amp;2
+        printf '恢复命令：source ./setup_venv.sh\n' &gt;&amp;2
+        return 1
+    }
+    if [ "${VIRTUAL_ENV:-}" != "$VENV_DIR" ]; then
+        printf '激活后 VIRTUAL_ENV 不符，原 venv 保留：%s\n' "$VENV_DIR" &gt;&amp;2
+        return 1
+    fi
+    python -m pip install --retries 10 --timeout 60 requests || {
+        printf 'requests 安装失败，原 venv 保留：%s\n' "$VENV_DIR" &gt;&amp;2
+        printf '恢复命令：source ./setup_venv.sh\n' &gt;&amp;2
+        return 1
+    }
+    python -c 'import requests; print("requests=" + requests.__version__)' || {
+        printf 'requests 导入回读失败，原 venv 保留：%s\n' "$VENV_DIR" &gt;&amp;2
+        printf '恢复命令：source ./setup_venv.sh\n' &gt;&amp;2
+        return 1
+    }
+    printf 'VIRTUAL_ENV=%s\n' "$VIRTUAL_ENV"
+}
+_six_setup_venv
+_six_script_status=$?
+if [ -n "${BASH_SOURCE[0]:-}" ]; then
+    if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+        exit "$_six_script_status"
+    fi
+    return "$_six_script_status"
+fi
+if [ "$_six_script_status" -eq 0 ]; then true; else false; fi</pre>
+<p><b>工作目录变量丢失时</b>：从原终端输出复制完整绝对路径，按下表显式赋值并 <span class="code">export</span>.不要猜测随机后缀，也不要用通配符代替实际目录.</p>
+<div class="table-scroll"><table class="long-table"><thead><tr><th>变量</th><th>来源</th><th>恢复格式</th></tr></thead>
+<tr><td><span class="code">RENAMETEST_ROOT</span></td><td>附录 A 创建块最后一行</td><td><span class="code">RENAMETEST_ROOT='/实际路径/rename-tests.xxxxxx'; export RENAMETEST_ROOT</span></td></tr>
+<tr><td><span class="code">WEATHER_DIR</span></td><td>场景 2 测试块打印的实际路径</td><td><span class="code">WEATHER_DIR='/实际路径/weather-tests.xxxxxx'; export WEATHER_DIR</span></td></tr>
+<tr><td><span class="code">LOG_TEST_DIR</span></td><td>场景 4 测试块打印的实际路径</td><td><span class="code">LOG_TEST_DIR='/实际路径/nginx-tests.xxxxxx'; export LOG_TEST_DIR</span></td></tr>
+<tr><td><span class="code">REPORT_DIR</span></td><td>日志分析器“本次运行目录”</td><td><span class="code">REPORT_DIR='/实际路径/nginx-report-xxxxxx'; export REPORT_DIR</span></td></tr>
+<tr><td><span class="code">SERVER_RUN_DIR</span></td><td>巡检脚本“本次运行目录”</td><td><span class="code">SERVER_RUN_DIR='/实际路径/server-check-xxxxxx'; export SERVER_RUN_DIR</span></td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<p><b>答案规则</b>：先完成当前任务，再看书末答案；每个任务保留可复核文件、输出或 rc.脚本默认保存到 <span class="code">$SCRIPTS_DIR</span>，项目文件保存到 <span class="code">$PROJECT_DIR</span>.成功测试对象在证据读完后再按页面给出的精确命令清理；失败现场先保留.</p>
+<p><b>任务—答案—证据索引</b>：</p>
+<div class="table-scroll"><table class="task-map"><thead><tr><th>任务</th><th>内容</th><th>答案入口</th><th>最低完成证据</th></tr></thead>
+<tr><td><b>3-11</b></td><td>场景 1（上）｜写出改名计划</td><td><a class="answer-map-link answer-link" href="#a-scene-1">查看答案</a></td><td>dry-run 输出含 9 个旧名到新名的映射且 rc=0</td></tr><tr><td><b>3-12</b></td><td>场景 1（下）｜实现、冲突、幂等与回滚</td><td><a class="answer-map-link answer-link" href="#a-scene-1">查看答案</a></td><td>正常／冲突／幂等／回滚输出与 rc；运行必做故障验证器，保存双失败 journal 并完成精确清理</td></tr><tr><td><b>3-13</b></td><td>场景 2｜天气查询器</td><td><a class="answer-map-link answer-link" href="#a-scene-2">查看答案</a></td><td>本地六路 rc=0,1,1,1,1,1，报告追加两行，另记真实网络结果</td></tr><tr><td><b>3-14</b></td><td>场景 3（上）｜三个检查函数</td><td><a class="answer-map-link answer-link" href="#a-3-14">查看答案</a></td><td>磁盘、内存、负载三行输出</td></tr><tr><td><b>3-15</b></td><td>场景 3（下）｜报告、日志与 v0</td><td><a class="answer-map-link answer-link" href="#a-3-15">查看答案</a></td><td>唯一运行目录中的报告、日志开始／完成记录和 owner</td></tr><tr><td><b>3-16</b></td><td>场景 4｜Nginx 日志分析器</td><td><a class="answer-map-link answer-link" href="#a-scene-4">查看答案</a></td><td>Top 1 IP、Top 404、坏行数与唯一报告目录</td></tr><tr><td><b>3-17</b></td><td>阶段 3 累积验收卡</td><td><a class="answer-map-link answer-link" href="#a-3-17">查看答案</a></td><td>复用 3-14／3-15 的脚本、报告、日志和书面说明</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+</div>
+
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="toc-1" class="chapter-start" data-main-section="true">示范题｜锁定四步答案标准</h2>
+<div class="task-card" id="q-demo-1" data-question-id="q-demo-1" data-demo-id="demo-1" data-required="false">
+<span class="task-id">独立示范 · subprocess 最小调用</span> <span class="opt">不计正题</span>
+<span class="task-evidence"><b>题目</b>：用 <span class="code">subprocess.run</span> 执行 <span class="code">whoami</span>，输出“当前用户是：用户名”.</span>
+<a class="answer-link" href="#a-demo-1">查看示范答案</a>
+</div>
+<h3 id="sec-h3-001">示范题</h3>
+<div class="ans" id="a-demo-1" data-answer-id="demo-1" data-answer-key="demo-1">
+<p class="answer-nav"><a class="answer-back" href="#q-demo-1">返回 demo-1</a></p>
+<p><span class="step">① 先想什么</span>：命令参数要写成列表；<span class="code">capture_output=True</span> 把 stdout 和 stderr 抓回来；<span class="code">text=True</span> 让输出直接成为字符串.</p>
+<p><span class="step">② 为什么这么写</span>：<span class="code">subprocess.run</span> 返回对象，不会把返回值自动打印.先检查返回码，再读取 stdout，能避免把失败命令当作成功结果.</p>
+<p><span class="step">③ 完整代码（demo_whoami.py）</span>：</p>
+<pre class="course-natural" data-code-role="script" data-code-language="python" data-code-label="Python 脚本 · demo_whoami.py" aria-label="Python 脚本 · demo_whoami.py" tabindex="0" data-code-file="demo_whoami.py" id="pre-demo-whoami">import subprocess
+import sys
+
+
+def main():
+    try:
+        result = subprocess.run(
+            ["whoami"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError as exc:
+        print(f"命令无法执行：whoami，rc=未启动，stderr={exc}", file=sys.stderr)
+        return 1
+    if result.returncode != 0:
+        print(f"命令失败：whoami，rc={result.returncode}", file=sys.stderr)
+        if result.stderr.strip():
+            print(f"stderr={result.stderr.strip()}", file=sys.stderr)
+        return 1
+    print("当前用户是：" + result.stdout.strip())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())</pre>
+<p><span class="step">④ 怎么验证</span>：成功输出的完整形状是 <span class="code">当前用户是：用户名</span>，冒号后不额外加空格；其中的用户名应与终端直接执行 <span class="code">whoami</span> 的结果相同.把 <span class="code">PATH</span> 临时移走后重跑，脚本必须输出 rc 和失败原因并以非 0 退出，不能出现 Traceback 或继续打印假结果.</p>
+</div>
+
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="sec-h2-course-prereq" class="chapter-start" data-main-section="true">前置速查｜十项安全接口</h2>
+<p>这不是第二套十题，也不是新的场景.下面是场景 1、3、4 会按需用到的接口速查和最小可运行例；已在 04／05 讲过的内容先回到原课复习.</p>
+<div class="table-scroll"><table><thead><tr><th>能力</th><th>完整前置定位</th></tr></thead>
+<tr><td><span class="code">argparse</span></td><td>《Python 入门》第 9 章｜命令行参数：argparse｜9.1～9.2</td></tr>
+<tr><td><span class="code">requests</span>＋timeout</td><td>《Python 入门》第 8 章｜网络请求：requests｜8.0～8.2</td></tr>
+<tr><td><span class="code">logging</span></td><td>《Python 入门》第 10 章｜日志：logging｜10.1～10.2</td></tr>
+<tr><td><span class="code">subprocess</span></td><td>《Python 入门》第 11 章｜进程调用：subprocess｜11.1 为什么 Python 要调系统命令</td></tr>
+<tr><td><span class="code">TemporaryDirectory</span></td><td>《Python 入门》第 5 章｜模块与导入：import、os、time、random｜5.2</td></tr>
+<tr><td><span class="code">enumerate</span></td><td>《Python 练习册·基础篇》阶段 2｜控制流｜题 2-4｜enumerate</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<div class="table-scroll"><table><thead><tr><th>接口</th><th>白话：干什么</th><th>为什么要看返回结果</th></tr></thead>
+<tr><td><span class="code">tempfile.mkstemp</span></td><td>创建一个只在本次存在的文件，同时给出文件描述符和路径</td><td>写 journal 时必须拿到真实路径并关闭描述符</td></tr>
+<tr><td><span class="code">tempfile.mkdtemp</span></td><td>创建本次唯一的目录并返回它的真实路径</td><td>父目录必须存在且可写；后续证据只能写进这个目录</td></tr>
+<tr><td><span class="code">os.fdopen</span></td><td>把文件描述符变成可读写的文本文件</td><td>交给 <span class="code">with</span> 管理关闭，避免描述符泄漏</td></tr>
+<tr><td><span class="code">os.fsync</span></td><td>要求系统尽快把已写内容刷到存储</td><td>失败恢复记录写完后再继续，异常时停止</td></tr>
+<tr><td><span class="code">os.open(O_CREAT+O_EXCL)</span></td><td>只在目标名不存在时原子创建</td><td>目标已存在会得到 <span class="code">FileExistsError</span>，不能覆盖</td></tr>
+<tr><td><span class="code">os.path.commonpath</span></td><td>求几条路径共同的前缀</td><td>结果不等于输入目录时拒绝越界目标</td></tr>
+<tr><td><span class="code">os.path.lexists</span></td><td>检查目录项是否存在，包括悬空链接</td><td><span class="code">exists=False</span> 不代表名字空闲</td></tr>
+<tr><td><span class="code">re.fullmatch</span></td><td>要求整段文本完全符合格式</td><td>不匹配返回 <span class="code">None</span>，应转成明确错误</td></tr>
+<tr><td><span class="code">ipaddress.ip_address</span></td><td>判断文本是不是合法 IP</td><td>格式不对会抛 <span class="code">ValueError</span>，坏日志行不能中断整批分析</td></tr>
+<tr><td><span class="code">shlex.quote</span></td><td>把路径变成可直接放进终端的单个安全参数</td><td>打印清理／恢复命令时不能漏转义空格</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<p><b>场景 3 补充</b>：<span class="code">os.cpu_count()</span> 返回当前可见的逻辑 CPU 核数，调用时也可能返回 <span class="code">None</span>.本册脚本把缺失或非正整数当作明确错误，不用猜测值代替，再用它作为 1 分钟负载告警阈值.</p>
+<p><b>最小可运行例</b>：每个代码块都是一个独立 Python 文件，整块保存后直接运行.输出只用于核对“做什么、为什么、看什么结果”，不是第二套题目.</p>
+<pre class="course-natural" data-code-role="script" data-code-language="python" data-code-label="Python 前置示例 · prereq_mkstemp.py" aria-label="Python 前置示例 · prereq_mkstemp.py" tabindex="0" data-code-file="prereq_mkstemp.py">import os, tempfile
+with tempfile.TemporaryDirectory() as demo:
+    fd, path = tempfile.mkstemp(dir=demo)
+    os.write(fd, b'journal\n')
+    os.close(fd)
+    print(os.path.exists(path))</pre><pre class="course-natural" data-code-role="script" data-code-language="python" data-code-label="Python 前置示例 · prereq_mkdtemp.py" aria-label="Python 前置示例 · prereq_mkdtemp.py" tabindex="0" data-code-file="prereq_mkdtemp.py">import shutil, tempfile
+with tempfile.TemporaryDirectory() as demo:
+    root = tempfile.mkdtemp(prefix='run-', dir=demo)
+    print(root.startswith(demo))
+    shutil.rmtree(root)</pre><pre class="course-natural" data-code-role="script" data-code-language="python" data-code-label="Python 前置示例 · prereq_shlex.py" aria-label="Python 前置示例 · prereq_shlex.py" tabindex="0" data-code-file="prereq_shlex.py">import shlex, tempfile
+with tempfile.TemporaryDirectory() as demo:
+    name = demo + '/a b.txt'
+    print('mv --', shlex.quote(name), shlex.quote(demo + '/c.txt'))</pre><pre class="course-natural" data-code-role="script" data-code-language="python" data-code-label="Python 前置示例 · prereq_fsync.py" aria-label="Python 前置示例 · prereq_fsync.py" tabindex="0" data-code-file="prereq_fsync.py">import os, tempfile
+with tempfile.TemporaryDirectory() as demo:
+    fd, journal = tempfile.mkstemp(dir=demo)
+    with os.fdopen(fd, 'w', encoding='utf-8') as handle:
+        handle.write('PREPARED\n')
+        handle.flush()
+        os.fsync(handle.fileno())
+    print(journal)</pre><pre class="course-natural" data-code-role="script" data-code-language="python" data-code-label="Python 前置示例 · prereq_o_excl.py" aria-label="Python 前置示例 · prereq_o_excl.py" tabindex="0" data-code-file="prereq_o_excl.py">import os, tempfile
+with tempfile.TemporaryDirectory() as demo:
+    path = os.path.join(demo, 'photo_001.jpg')
+    fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    os.close(fd)
+    print(path)</pre><pre class="course-natural" data-code-role="script" data-code-language="python" data-code-label="Python 前置示例 · prereq_commonpath.py" aria-label="Python 前置示例 · prereq_commonpath.py" tabindex="0" data-code-file="prereq_commonpath.py">import os, tempfile
+with tempfile.TemporaryDirectory() as demo:
+    base = os.path.realpath(demo)
+    target = os.path.realpath(os.path.join(demo, 'new.txt'))
+    print(os.path.commonpath([base, target]) == base)</pre><pre class="course-natural" data-code-role="script" data-code-language="python" data-code-label="Python 前置示例 · prereq_enumerate.py" aria-label="Python 前置示例 · prereq_enumerate.py" tabindex="0" data-code-file="prereq_enumerate.py">import tempfile
+with tempfile.TemporaryDirectory() as demo:
+    names = ['a.jpg', 'b.jpg']
+    for number, old in enumerate(names, 1):
+        print(number, old, demo)</pre><pre class="course-natural" data-code-role="script" data-code-language="python" data-code-label="Python 前置示例 · prereq_link_checks.py" aria-label="Python 前置示例 · prereq_link_checks.py" tabindex="0" data-code-file="prereq_link_checks.py">import os, tempfile
+with tempfile.TemporaryDirectory() as demo:
+    link = os.path.join(demo, 'dangling')
+    os.symlink('missing-target', link)
+    print(os.path.islink(link), os.path.lexists(link), os.path.exists(link))</pre><pre class="course-natural" data-code-role="script" data-code-language="python" data-code-label="Python 前置示例 · prereq_fdopen.py" aria-label="Python 前置示例 · prereq_fdopen.py" tabindex="0" data-code-file="prereq_fdopen.py">import os, tempfile
+with tempfile.TemporaryDirectory() as demo:
+    fd, path = tempfile.mkstemp(dir=demo, text=True)
+    with os.fdopen(fd, 'w', encoding='utf-8') as handle:
+        handle.write('hello\n')
+    print(open(path, encoding='utf-8').read().strip())</pre><pre class="course-natural" data-code-role="script" data-code-language="python" data-code-label="Python 前置示例 · prereq_fullmatch.py" aria-label="Python 前置示例 · prereq_fullmatch.py" tabindex="0" data-code-file="prereq_fullmatch.py">import re, tempfile
+with tempfile.TemporaryDirectory() as demo:
+    for protocol in ['HTTP/1.1', 'HTTP/1.1 extra']:
+        print(protocol, re.fullmatch(r'HTTP/\d\.\d', protocol) is not None)</pre>
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="toc-2" class="chapter-start" data-main-section="true">场景 1｜批量文件重命名工具</h2>
+<div class="task-card" id="q-3-11" data-question-id="q-3-11" data-task-id="3-11" data-required="true"><span class="task-id">3-11 · 批量重命名：先写出计划</span> <span class="opt">★ 必做</span><span class="task-evidence"><b>完成证据</b>：dry-run 输出 9 个 .jpg 的旧名→新名，rc=0，且实际目录未改</span><a class="answer-link" href="#a-scene-1">查看答案</a></div><div class="task-card" id="q-3-12" data-question-id="q-3-12" data-task-id="3-12" data-required="true"><span class="task-id">3-12 · 实现、冲突、幂等与失败恢复</span> <span class="opt">★ 必做</span><span class="task-evidence"><b>完成证据</b>：正常改名、冲突拒绝、重复运行 rc=0、第二次改名失败回滚；运行必做故障验证器，核对双失败 journal 后精确清理</span><a class="answer-link" href="#a-scene-1">查看答案</a></div>
+<div class="box"><b>工单背景</b>：一个目录里的照片命名混乱.请做一个可重复使用的工具，按扩展名筛选普通文件，统一生成“前缀＋三位序号”，支持先看计划再执行.</div>
+<div class="table-scroll"><table><thead><tr><th>目标</th><th>要求</th></tr></thead>
+<tr><td>A</td><td>只处理指定扩展名的普通文件，不处理目录或链接</td></tr>
+<tr><td>B</td><td>新名为“前缀＋三位序号＋原扩展名”，例如 <span class="code">photo_001.jpg</span></td></tr>
+<tr><td>C</td><td>正式执行前检查目标重复、目标占用和路径越界；任何冲突整体拒绝且不覆盖</td></tr>
+<tr><td>D</td><td>支持 <span class="code">--dry-run</span>；全部旧名已经等于新名时幂等退出 0</td></tr>
+<tr><td>E</td><td>中途改名失败时按已完成项逆序恢复；回滚失败保留 journal 并非 0</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<p class="note">脚本保存为 <span class="code">$SCRIPTS_DIR/rename_tool.py</span>.测试文件和失败注入步骤见附录 A；不要对真实资料目录直接运行.</p>
+
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="toc-3" class="chapter-start" data-main-section="true">场景 2｜天气查询器</h2>
+<div class="task-card" id="q-3-13" data-question-id="q-3-13" data-task-id="3-13" data-required="true"><span class="task-id">3-13 · 天气查询器：API＋参数＋失败分支</span> <span class="opt">★ 必做</span><span class="task-evidence"><b>完成证据</b>：本地六路 rc=0,1,1,1,1,1；默认报告两行；另有一份真实 Open-Meteo 结果</span><a class="answer-link" href="#a-scene-2">查看答案</a></div>
+<div class="box"><b>工单背景</b>：做一个命令行小工具，输入城市名查询当前天气，并留下可重复查询的报告.</div>
+<div class="table-scroll"><table><thead><tr><th>接口</th><th>用途</th><th>可检查字段</th></tr></thead>
+<tr><td><span class="code">https://api.open-meteo.com/v1/forecast?latitude=…&amp;longitude=…&amp;current_weather=true</span></td><td>真实天气查询</td><td><span class="code">current_weather.temperature</span>、<span class="code">windspeed</span>、<span class="code">weathercode</span></td></tr>
+<tr><td><span class="code">http://127.0.0.1:18086/weather-ok</span></td><td>本册自包含成功样例</td><td>三个字段都是正确类型</td></tr>
+<tr><td><span class="code">/http-error</span></td><td>HTTP 503</td><td>rc=1</td></tr>
+<tr><td><span class="code">/bad-json</span></td><td>非 JSON 文本</td><td>rc=1</td></tr>
+<tr><td><span class="code">/weather-missing</span></td><td>缺少 weathercode、windspeed</td><td>rc=1</td></tr>
+<tr><td><span class="code">/weather-bool</span></td><td>温度是 bool</td><td>rc=1</td></tr>
+<tr><td><span class="code">/weather-string</span></td><td>温度是字符串</td><td>rc=1</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<p>城市表：北京、上海、杭州、广州、成都.运行后默认在当前实验目录追加 <span class="code">weather_report.txt</span>；<span class="code">WEATHER_REPORT</span> 只用于显式覆盖路径.所有请求必须设置 timeout.</p>
+<p class="note">进入本场景前先确认当前终端已激活 <span class="code">$PROJECT_DIR/.venv</span>，并已成功回读 <span class="code">requests</span>.脚本保存为 <span class="code">$SCRIPTS_DIR/weather.py</span>，本册 mock 保存为 <span class="code">$SCRIPTS_DIR/mock_weather.py</span>.真实网络与本地 mock 的结果分开记录.</p>
+
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="toc-4" class="chapter-start" data-main-section="true">场景 3｜本机巡检工具 v0</h2>
+<div class="task-card" id="q-3-14" data-question-id="q-3-14" data-task-id="3-14" data-required="true"><span class="task-id">3-14 · 本机巡检：磁盘、内存、负载</span> <span class="opt">★ 必做</span><span class="task-evidence"><b>完成证据</b>：三个检查函数分别输出一行；cron 阈值比较保留原始整数</span><a class="answer-link" href="#a-3-14">查看答案</a></div><div class="task-card" id="q-3-15" data-question-id="q-3-15" data-task-id="3-15" data-required="true"><span class="task-id">3-15 · 报告、日志与 v0 产物</span> <span class="opt">★ 必做</span><span class="task-evidence"><b>完成证据</b>：唯一 server-check-* 目录中有带日期报告、日志开始／完成记录和 owner</span><a class="answer-link" href="#a-3-15">查看答案</a></div>
+<div class="box"><b>工单背景</b>：为自有 Ubuntu 做第一版本机巡检，生成一份可留档的报告.</div>
+<div class="table-scroll"><table><thead><tr><th>目标</th><th>要求</th></tr></thead>
+<tr><td>A</td><td>用 <span class="code">subprocess</span> 运行 <span class="code">df -h /</span> 和 <span class="code">free -m</span>，用 <span class="code">os.cpu_count()</span> 与 <span class="code">/proc/loadavg</span> 检查负载</td></tr>
+<tr><td>B</td><td>磁盘、内存超过 80% 或负载超过 CPU 核数时显示“告警”，边界值不四舍五入</td></tr>
+<tr><td>C</td><td>使用 <span class="code">tempfile.mkdtemp</span> 建唯一运行目录并写入 owner；报告不得覆盖既有文件</td></tr>
+<tr><td>D</td><td>命令失败时输出命令、rc、stderr 和本次现场路径，不显示未捕获 Traceback</td></tr>
+<tr><td>E</td><td>正常结束后保留报告供人工核对；验收后按脚本打印的精确命令清理</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<p class="note">脚本保存为 <span class="code">$PROJECT_DIR/server_check.py</span>.完整的命令行阈值与项目 README 分别属于《综合项目》7-02｜v1：把四个检查写进脚本（subprocess＋阈值告警）和《综合项目》7-06｜README 与设计决策记录，本册不提前扩成那一版.</p>
+
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="toc-5" class="chapter-start" data-main-section="true">场景 4｜Nginx 日志分析器</h2>
+<div class="task-card" id="q-3-16" data-question-id="q-3-16" data-task-id="3-16" data-required="true"><span class="task-id">3-16 · Nginx 日志：Top IP＋404 URL</span> <span class="opt">★ 必做</span><span class="task-evidence"><b>完成证据</b>：样例 Top 1 与 4 个 404 正确；坏行继续处理并计数；唯一报告目录路径明确</span><a class="answer-link" href="#a-scene-4">查看答案</a></div>
+<div class="box"><b>工单背景</b>：用样例访问日志生成一份 Top IP、Top 404 和坏行数量的报告.本场景只读日志，不连接真实 Nginx.</div>
+<div class="table-scroll"><table><thead><tr><th>目标</th><th>要求</th></tr></thead>
+<tr><td>A</td><td>逐行读取日志，路径用 argparse 接收</td></tr>
+<tr><td>B</td><td>校验 IP、三段请求行和 100～599 状态码；坏行记录行号与原因并继续</td></tr>
+<tr><td>C</td><td>统计访问量 Top 10 IP 和 404 最多的 5 个 URL</td></tr>
+<tr><td>D</td><td>写入本次唯一 <span class="code">nginx-report-*</span> 目录中的 <span class="code">report.txt</span> 与 owner</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<p class="note">样例日志见附录 B.脚本保存为 <span class="code">$SCRIPTS_DIR/log_analyzer.py</span>.</p>
+
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="toc-6" class="chapter-start" data-main-section="true">场景 5｜paramiko 远程巡检</h2>
+<div class="task-card" id="q-scene-5" data-question-id="q-scene-5" data-required="false">
+<span class="task-id">场景 5 · SSH 远程巡检</span> <span class="opt">☆ 选做</span>
+<span class="task-evidence"><b>边界</b>：只连自有 Ubuntu 或虚拟机.没有 SSH 环境时记录 <span class="code">UNSAFE_NOT_RUN</span>，不影响四个必做场景完成.</span>
+<a class="answer-link" href="#a-scene-5">查看选做答案</a>
+</div>
+<div class="box"><b>工单背景</b>：把场景 3 的只读检查搬到远程主机.paramiko 用来建立 SSH 通道；getpass 用来隐藏密码输入；exec_command 返回 stdout、stderr 和退出码.</div>
+<p>本场景复用书首的 <span class="code">$PROJECT_DIR/.venv</span>.下一块用该 venv 的绝对 Python 路径安装并回读 paramiko；安装失败时原 venv 和已装包都保留.目标主机必须是你自己的 Ubuntu，本册不执行任何生产环境连接.</p>
+<p class="note">脚本保存为 <span class="code">$PROJECT_DIR/remote_check.py</span>.没有自有 SSH 环境或 paramiko 无法安装时记录 <span class="code">UNSAFE_NOT_RUN</span>，不要转向真实生产主机.</p>
+<pre class="course-natural" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 在项目 venv 中安装并回读 paramiko" aria-label="终端命令 · 在项目 venv 中安装并回读 paramiko" tabindex="0" data-code-file="setup_paramiko.sh" id="code-setup-paramiko">set -euo pipefail
+: "${PROJECT_DIR:?先粘贴路径协议，或 source ./setup_paths.sh}"
+VENV_PY="$PROJECT_DIR/.venv/bin/python"
+test -x "$VENV_PY" || {
+    echo "缺少项目 venv，请先运行 setup_venv.sh：$VENV_PY" &gt;&amp;2
+    exit 1
+}
+"$VENV_PY" -m pip install --retries 10 --timeout 60 paramiko || {
+    echo "paramiko 安装失败，原 venv 保留：$PROJECT_DIR/.venv" &gt;&amp;2
+    exit 1
+}
+"$VENV_PY" -c 'import paramiko; print("paramiko=" + paramiko.__version__)' || {
+    echo "paramiko 导入回读失败，原 venv 保留：$PROJECT_DIR/.venv" &gt;&amp;2
+    exit 1
+}</pre>
+
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="sec-h2-008" class="chapter-start" data-main-section="true">附录 A｜场景 1 测试目录</h2>
+<p>下面的 Bash 块会使用书首已创建的 <span class="code">$SCRIPTS_DIR</span> 建立唯一测试根目录，三类样例分别负责正常、回滚和冲突测试.</p>
+<pre class="course-natural" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 创建场景 1 测试目录（粘贴或 source）" aria-label="终端命令 · 创建场景 1 测试目录（粘贴或 source）" tabindex="0" data-code-file="setup_rename_fixture.sh" id="code-rename-fixture" data-shell-route="source-or-paste">_six_setup_rename_fixture() {
+test -d "$SCRIPTS_DIR" &amp;&amp; test ! -L "$SCRIPTS_DIR" || return 1
+RENAMETEST_ROOT="$(mktemp -d "$SCRIPTS_DIR/rename-tests.XXXXXX")" || return 1
+export RENAMETEST_ROOT
+printf '06-rename-test-owner\n' &gt; "$RENAMETEST_ROOT/.owner" || return 1
+renametest_dir="$RENAMETEST_ROOT/normal"; renametest_rollback_dir="$RENAMETEST_ROOT/rollback"; renametest_fail_dir="$RENAMETEST_ROOT/conflict"; mkdir -- "$renametest_dir" "$renametest_rollback_dir" "$renametest_fail_dir" || return 1
+i=0; for name in "照片(1).jpg" IMG_20240601_001.jpg IMG_20240602_002.jpg IMG_20240603_003.jpg 旅游照片_西湖.jpg a.jpg b.jpg 截图2024.png IMG_20240604_004.jpg IMG_20240605_005.jpg; do
+  i=$((i + 1)); printf 'course-rename-sample-%02d\n' "$i" &gt; "$renametest_dir/$name" || return 1
+done
+cp -a -- "$renametest_dir/." "$renametest_rollback_dir/" || return 1
+cp -a -- "$renametest_dir/." "$renametest_fail_dir/" || return 1
+printf 'course-rename-conflict\n' &gt; "$renametest_fail_dir/photo_004.jpg" || return 1
+printf '正常样例：%s\n回滚注入样例：%s\n冲突预检样例：%s\n' "$renametest_dir" "$renametest_rollback_dir" "$renametest_fail_dir"
+printf 'RENAMETEST_ROOT=%s\n' "$RENAMETEST_ROOT"
+}
+_six_setup_rename_fixture
+_six_script_status=$?
+if [ "$_six_script_status" -ne 0 ]; then
+    printf '测试目录准备失败，当前 shell 保持打开\n' &gt;&amp;2
+    printf '恢复命令：source ./setup_rename_fixture.sh\n' &gt;&amp;2
+fi
+if [ -n "${BASH_SOURCE[0]:-}" ]; then
+    if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+        exit "$_six_script_status"
+    fi
+    return "$_six_script_status"
+fi
+if [ "$_six_script_status" -eq 0 ]; then true; else false; fi</pre>
+<p class="note">测试根目录和三个子目录均含可区分内容.回滚样例不带预置冲突；冲突样例另放 <span class="code">photo_004.jpg</span>.本块必须粘贴或 <span class="code">source ./setup_rename_fixture.sh</span>，不要用 <span class="code">bash</span> 执行.换终端时从上一块最后一行复制完整路径：<span class="code">RENAMETEST_ROOT='/实际路径'; export RENAMETEST_ROOT</span>.完成检查后先查看失败 journal，再按答案中的精确清理块删除本次目录.</p>
+
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="sec-h2-009" class="chapter-start" data-main-section="true">附录 B｜场景 4 样例日志</h2>
+<p>下面整块保存为本次测试目录中的 <span class="code">access.log</span>.不要把它与程序输出混在一起.</p>
+<pre class="course-natural" data-code-role="sample-log" data-code-language="text" data-code-label="样例数据 · access.log" aria-label="样例数据 · access.log" tabindex="0" data-code-file="access.log" id="code-access-log">66.249.66.1 - - [18/Aug/2026:10:11:12 +0000] "GET /index.html HTTP/1.1" 200 612 "-" "Mozilla/5.0"
+203.0.113.9 - - [18/Aug/2026:10:11:15 +0000] "GET /style.css HTTP/1.1" 200 1024 "-" "Mozilla/5.0"
+66.249.66.1 - - [18/Aug/2026:10:12:01 +0000] "GET /old-page HTTP/1.1" 404 180 "-" "Mozilla/5.0"
+198.51.100.7 - - [18/Aug/2026:10:12:30 +0000] "GET /index.html HTTP/1.1" 200 612 "-" "curl/8.0"
+66.249.66.1 - - [18/Aug/2026:10:13:02 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "-" "Mozilla/5.0"
+192.0.2.55 - - [18/Aug/2026:10:14:10 +0000] "GET /admin HTTP/1.1" 404 200 "-" "curl/8.0"
+66.249.66.1 - - [18/Aug/2026:10:15:00 +0000] "GET /index.html HTTP/1.1" 200 612 "-" "Mozilla/5.0"
+203.0.113.9 - - [18/Aug/2026:10:16:20 +0000] "GET /login HTTP/1.1" 200 890 "-" "Mozilla/5.0"
+198.51.100.7 - - [18/Aug/2026:10:17:40 +0000] "GET /missing.jpg HTTP/1.1" 404 145 "-" "curl/8.0"
+66.249.66.1 - - [18/Aug/2026:10:18:11 +0000] "GET /about.html HTTP/1.1" 200 700 "-" "Mozilla/5.0"</pre>
+<h3 id="sec-h3-008">3-17 · 阶段 3 累积验收卡</h3>
+<div class="task-card" id="q-3-17" data-question-id="q-3-17" data-task-id="3-17" data-required="true">
+<span class="task-id">3-17 · 本机巡检 v0 累积验收</span> <span class="opt">★ 必做</span>
+<span class="task-evidence"><b>完成证据</b>：直接提交 3-14／3-15 的同一套 <span class="code">server_check.py</span>、报告、日志和一份书面字段说明.本卡不新增第二套代码.</span>
+<a class="answer-link" href="#a-3-17">查看共享答案</a>
+</div>
+<div class="shared-answer-note">3-17 与 3-14、3-15 共用场景 3 答案.书面说明只需写出三个检查函数分别查什么、告警阈值是什么、失败时看哪个日志.本题不要求 argparse、README 或第二阶段扩展.</div>
+
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="sec-h2-010" class="chapter-start" data-main-section="true">参考答案</h2>
+<p class="note">每个场景只给最后可保存的必做脚本.场景 1 的故障验证器是 3-12 必做证据，单独给出运行、journal 核对与清理入口；场景 5 才是选做脚本.先核对文件名、运行前提、输出、rc 和清理，再看代码.</p>
+
+<h3 id="sec-h3-002" data-answer-heading="scene-1">场景 1｜批量文件重命名工具</h3>
+<div class="ans split-ok" id="a-scene-1" data-answer-id="scene-1" data-answer-key="3-11,3-12">
+<p class="answer-nav"><a class="answer-back" href="#q-3-11">返回 3-11</a> <a class="answer-back" href="#q-3-12">返回 3-12</a></p>
+<p id="a-3-11"><span class="step">① 3-11 先想什么</span>：按扩展名收集普通文件并排序，统一生成“前缀＋三位序号”，先用 <span class="code">--dry-run</span> 打印完整旧名到新名的计划.</p>
+<p><span class="step">② 3-12 为什么这么写</span>：正式执行前先校验全部源文件、目标名重复和目标占用，冲突时整体拒绝.唯一 journal 记录完整计划与已完成项目；改名中途失败时按逆序恢复，回滚失败则保留 journal 并给出人工恢复命令.</p>
+<p><span class="step">③ 完整代码（rename_tool.py）</span>：</p>
+<pre class="course-natural pre-split" data-code-role="script" data-code-language="python" data-code-label="Python 脚本 · rename_tool.py" aria-label="Python 脚本 · rename_tool.py" tabindex="0" data-code-file="rename_tool.py" id="pre-rename-tool">import argparse
+import os
+import shlex
+import sys
+import tempfile
+
+def build_plan(directory, ext, prefix):
+    ext = ext.lower().lstrip(".")
+    names = []
+    # follow_symlinks=False：普通文件、文件符号链接和悬空链接不能混为一类
+    with os.scandir(directory) as entries:
+        for entry in entries:
+            if entry.is_file(follow_symlinks=False) and entry.name.lower().endswith("." + ext):
+                names.append(entry.name)
+    names.sort()
+    return [
+        (old, f"{prefix}_{number:03d}.{old.rsplit('.', 1)[-1]}")
+        for number, old in enumerate(names, 1)
+    ]
+
+def is_regular_file(path):
+    try:
+        return os.path.isfile(path) and not os.path.islink(path)
+    except OSError:
+        return False
+
+def validate_plan(directory, plan):
+    targets = [new for old, new in plan if old != new]
+    if len(targets) != len(set(targets)):
+        return False, "目标名重复"
+    base = os.path.realpath(directory)
+    for old, new in plan:
+        source = os.path.join(directory, old)
+        target = os.path.join(directory, new)
+        if os.path.commonpath([base, os.path.realpath(target)]) != base:
+            return False, f"目标越出输入目录：{new}"
+        if not is_regular_file(source):
+            return False, f"源文件不存在、是链接或不是普通文件：{old}"
+        if old != new and (os.path.exists(target) or os.path.islink(target)):
+            return False, f"目标已存在：{new}"
+    return True, ""
+
+def rename_transaction(directory, plan, *, rename_fn=None):
+    if rename_fn is None:
+        rename_fn = os.rename
+    fd, journal_path = tempfile.mkstemp(prefix=".course-rename-journal.", dir=directory)
+    completed = []
+    failed = False
+    reason = ""
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as journal:
+            for old, new in plan:
+                journal.write(f"PLAN\t{old}\t{new}\n")
+            journal.flush()
+            os.fsync(journal.fileno())
+            for old, new in plan:
+                if old == new:
+                    continue
+                source = os.path.join(directory, old)
+                target = os.path.join(directory, new)
+                if os.path.exists(target) or os.path.islink(target):
+                    raise FileExistsError(f"执行前目标已出现：{new}")
+                rename_fn(source, target)
+                completed.append((old, new))
+                journal.write(f"DONE\t{old}\t{new}\n")
+                journal.flush()
+                os.fsync(journal.fileno())
+                print(f"[完成] {old} -&gt; {new}")
+
+    except OSError as exc:
+        failed = True
+        reason = f"{type(exc).__name__}: {exc}"
+        rollback_errors = []
+        recovery_commands = []
+        for old, new in reversed(completed):
+            old_path = os.path.join(directory, old)
+            new_path = os.path.join(directory, new)
+            try:
+                if os.path.lexists(old_path) or not os.path.lexists(new_path):
+                    raise FileExistsError("回滚前后路径状态不符")
+                rename_fn(new_path, old_path)
+            except OSError as rollback_exc:
+                rollback_errors.append(f"{new} -&gt; {old}: {rollback_exc}")
+                recovery_commands.append(
+                    f"mv -- {shlex.quote(new_path)} {shlex.quote(old_path)}"
+                )
+        if rollback_errors:
+            manual_commands = [f"cat -- {shlex.quote(journal_path)}", *recovery_commands]
+            print(f"原始失败原因：{reason}")
+            with open(journal_path, "a", encoding="utf-8") as journal:
+                journal.write(f"ORIGINAL_FAILURE\t{reason}\n")
+                journal.write("ROLLBACK_FAILED\n")
+                for rollback_error in rollback_errors:
+                    journal.write(f"ROLLBACK_ITEM_FAILURE\t{rollback_error}\n")
+                for command in manual_commands:
+                    journal.write(f"MANUAL_RECOVERY_COMMAND\t{command}\n")
+            print(f"执行失败，且回滚未完成；保留 journal：{journal_path}")
+            print("未完成回滚：" + "；".join(rollback_errors))
+            print("人工恢复命令（逐项核对目标不存在、文件哈希与 journal 后执行）：")
+            for command in manual_commands:
+                print(command)
+        else:
+            os.unlink(journal_path)
+            print(f"执行失败，已按逆序恢复全部已完成改名：{reason}")
+    else:
+        os.unlink(journal_path)
+    return not failed
+
+def main():
+    parser = argparse.ArgumentParser(description="批量文件重命名事务版")
+    parser.add_argument("directory")
+    parser.add_argument("--ext", default="jpg")
+    parser.add_argument("--prefix", default="photo")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    if not os.path.isdir(args.directory):
+        print("目录不存在")
+        return 1
+    if not args.prefix or args.prefix in (".", "..") or os.sep in args.prefix:
+        print("前缀不能为空、不能含路径分隔符")
+        return 1
+    plan = build_plan(args.directory, args.ext, args.prefix)
+    if not plan:
+        print("没有找到目标普通文件")
+        return 1
+    ok, reason = validate_plan(args.directory, plan)
+    if not ok:
+        print(f"拒绝执行：{reason}")
+        return 1
+    for old, new in plan:
+        print(f"[计划] {old} -&gt; {new}")
+    if all(old == new for old, new in plan):
+        print(f"已完成：{len(plan)} 个目标扩展名文件都已符合规则")
+        return 0
+    if args.dry_run:
+        print(f"共 {len(plan)} 个目标扩展名普通文件，全部通过冲突预检（未执行）")
+        return 0
+    return 0 if rename_transaction(args.directory, plan) else 1
+
+if __name__ == "__main__":
+    sys.exit(main())</pre>
+<p><span class="step">④ 怎么验证</span>：用附录 A 的三个样例分别核对 dry-run、冲突整体拒绝、正常改名和重复运行幂等.然后必须运行下面的故障验证器，核对单次回滚与双失败 journal；成功时检查 9 个目标扩展名文件全部合规、PNG 和原有内容不变.双失败证据保存后先核对人工恢复命令，再运行精确清理块，测试根残留应为 0.</p>
+<p><b>必做验证命令</b>（先运行附录 A）：</p>
+<pre class="course-natural" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 场景 1 主线验收" aria-label="终端命令 · 场景 1 主线验收" tabindex="0" data-code-file="test_rename_tool.sh" id="code-rename-main-tests">set +e
+python3 "$SCRIPTS_DIR/rename_tool.py" "$RENAMETEST_ROOT/normal" --dry-run
+printf 'dry-run rc=%s\n' "$?"
+python3 "$SCRIPTS_DIR/rename_tool.py" "$RENAMETEST_ROOT/conflict"
+printf 'conflict rc=%s\n' "$?"
+python3 "$SCRIPTS_DIR/rename_tool.py" "$RENAMETEST_ROOT/normal"
+printf 'normal rc=%s\n' "$?"
+python3 "$SCRIPTS_DIR/rename_tool.py" "$RENAMETEST_ROOT/normal"
+printf 'idempotent rc=%s\n' "$?"
+set -e</pre><pre class="course-natural pre-split" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 场景 1 成功路径两阶段盘点与精确清理" aria-label="终端命令 · 场景 1 成功路径两阶段盘点与精确清理" tabindex="0" data-code-file="cleanup_rename_fixture.sh" id="code-rename-cleanup">set -uo pipefail
+RENAMETEST_ROOT="${1:-${RENAMETEST_ROOT:-}}"
+: "${RENAMETEST_ROOT:?先运行附录 A，或把实际路径作为第一个参数传入}"
+case "$RENAMETEST_ROOT" in
+    "$SCRIPTS_DIR"/rename-tests.*) ;;
+    *) echo "路径越界：保留现场" &gt;&amp;2; exit 1 ;;
+esac
+test -d "$RENAMETEST_ROOT" &amp;&amp; test ! -L "$RENAMETEST_ROOT" || exit 1
+known_files=(
+    "照片(1).jpg" "IMG_20240601_001.jpg" "IMG_20240602_002.jpg"
+    "IMG_20240603_003.jpg" "旅游照片_西湖.jpg" "a.jpg" "b.jpg"
+    "截图2024.png" "IMG_20240604_004.jpg" "IMG_20240605_005.jpg"
+    "photo_001.jpg" "photo_002.jpg" "photo_003.jpg" "photo_004.jpg"
+    "photo_005.jpg" "photo_006.jpg" "photo_007.jpg" "photo_008.jpg"
+    "photo_009.jpg"
+)
+
+fail_inventory() {
+    printf '盘点失败：%s\n' "$1" &gt;&amp;2
+    printf '测试根完整保留：%s\n' "$RENAMETEST_ROOT" &gt;&amp;2
+    exit 1
+}
+
+is_known_file() {
+    local candidate="$1"
+    local known
+    for known in "${known_files[@]}"; do
+        [ "$candidate" = "$known" ] &amp;&amp; return 0
+    done
+    return 1
+}
+
+mapfile -d '' root_entries &lt; &lt;(find "$RENAMETEST_ROOT" -mindepth 1 -maxdepth 1 -print0)
+[ "${#root_entries[@]}" -eq 4 ] || fail_inventory "测试根直属对象数量不是 4"
+for entry in "${root_entries[@]}"; do
+    case "$(basename -- "$entry")" in
+        .owner)
+            [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+                || fail_inventory "owner 不是普通文件"
+            ;;
+        normal|rollback|conflict)
+            [ -d "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+                || fail_inventory "子目录状态不符：$entry"
+            ;;
+        *) fail_inventory "发现测试根未知对象：$entry" ;;
+    esac
+done
+[ "$(cat "$RENAMETEST_ROOT/.owner")" = "06-rename-test-owner" ] \
+    || fail_inventory "owner 内容不符"
+
+for child in normal rollback conflict; do
+    directory="$RENAMETEST_ROOT/$child"
+    case "$child" in
+        conflict) expected_count=11 ;;
+        *) expected_count=10 ;;
+    esac
+    mapfile -d '' child_entries &lt; &lt;(find "$directory" -mindepth 1 -maxdepth 1 -print0)
+    [ "${#child_entries[@]}" -eq "$expected_count" ] \
+        || fail_inventory "$child 直属对象数量不是 $expected_count"
+    for entry in "${child_entries[@]}"; do
+        [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+            || fail_inventory "$child 发现非普通文件：$entry"
+        is_known_file "$(basename -- "$entry")" \
+            || fail_inventory "$child 发现未知对象：$entry"
+    done
+    [ -w "$directory" ] || fail_inventory "$child 目录不可写"
+done
+
+printf '只读盘点通过：根对象=%s 个，样例目录=10／10／11 个已知文件\n' \
+    "${#root_entries[@]}"
+for child in normal rollback conflict; do
+    directory="$RENAMETEST_ROOT/$child"
+    mapfile -d '' child_entries &lt; &lt;(find "$directory" -mindepth 1 -maxdepth 1 -type f -print0)
+    for entry in "${child_entries[@]}"; do
+        rm -f -- "$entry"
+    done
+    rmdir -- "$directory"
+done
+rm -f -- "$RENAMETEST_ROOT/.owner"
+rmdir -- "$RENAMETEST_ROOT"
+cd -- "$SCRIPTS_DIR"
+pwd</pre>
+<p><b>场景 1 清理门禁</b>：清理器先只读盘点测试根和 normal／rollback／conflict，要求测试根仅有 owner 与三个普通目录，三个子目录分别恰有 10／10／11 个已知普通文件.出现未知对象、符号链接或数量不符时，在任何删除前 rc=1 并完整保留现场；全部通过后才逐项删除.</p>
+<p><b>必做故障验证器（3-12）</b>：下面的测试器只给上面的 <span class="code">rename_tool.py</span> 注入故障，不另写主程序.它必须生成单次回滚与双失败 journal 两类证据；双失败现场是本题必做证据，不能跳过.</p>
+<pre class="course-natural pre-split" data-code-role="script" data-code-language="python" data-code-label="Python 必做故障验证器 · verify_rename_rollback.py" aria-label="Python 必做故障验证器 · verify_rename_rollback.py" tabindex="0" data-code-file="verify_rename_rollback.py" id="pre-rename-verifier">#!/usr/bin/env python3
+import os
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+from rename_tool import build_plan, rename_transaction
+
+
+def main():
+    source = Path(sys.argv[1]) if len(sys.argv) == 2 else None
+    if source is None or not source.is_dir() or source.is_symlink():
+        print("用法：python3 verify_rename_rollback.py &lt;本次回滚样例目录&gt;")
+        return 1
+
+    def copy_case(label, *, with_owner=False):
+        target = Path(tempfile.mkdtemp(prefix=f"rename-{label}-", dir=source.parent))
+        shutil.copytree(source, target, dirs_exist_ok=True)
+        if with_owner:
+            (target / ".owner").write_text("06-rename-test-owner\n", encoding="utf-8")
+        return target
+
+    def run_case(label, *, rollback_failure=False):
+        work = copy_case(label, with_owner=rollback_failure)
+        calls = {"forward": 0, "rollback": 0}
+
+        def controlled_rename(old, new):
+            direction = (
+                "forward"
+                if os.path.basename(new).startswith("photo_")
+                and not os.path.basename(old).startswith("photo_")
+                else "rollback"
+            )
+            calls[direction] += 1
+            if direction == "forward" and calls[direction] == 2:
+                raise PermissionError("injected-second-forward-failure")
+            if direction == "rollback" and rollback_failure and calls[direction] == 1:
+                raise PermissionError("injected-first-rollback-failure")
+            return os.rename(old, new)
+
+        ok = rename_transaction(
+            work,
+            build_plan(work, "jpg", "photo"),
+            rename_fn=controlled_rename,
+        )
+        return work, calls, ok
+
+    single, calls, ok = run_case("single")
+    assert not ok and calls == {"forward": 2, "rollback": 1}
+    assert sorted(path.name for path in single.iterdir()) == sorted(
+        path.name for path in source.iterdir()
+    )
+    print(f"single rollback: {calls}")
+    shutil.rmtree(single)
+
+    double, calls, ok = run_case("double", rollback_failure=True)
+    journals = list(double.glob(".course-rename-journal.*"))
+    if ok or len(journals) != 1:
+        print(f"双失败证据不足，保留现场：{double}")
+        return 1
+    journal_text = journals[0].read_text(encoding="utf-8")
+    required = ("ORIGINAL_FAILURE", "ROLLBACK_FAILED", "MANUAL_RECOVERY_COMMAND", "mv --")
+    if any(marker not in journal_text for marker in required):
+        print(f"journal 内容不足，保留现场：{double}")
+        return 1
+    print(f"double failure journal={journals[0]}")
+    print(f"双失败现场保留：{double}")
+    print("请先核对 journal 中的原始失败、回滚失败和人工恢复命令，再用页面提供的精确清理块收口.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())</pre><pre class="course-natural pre-split" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 3-12 双失败证据生成与 journal 核对" aria-label="终端命令 · 3-12 双失败证据生成与 journal 核对" tabindex="0" data-code-file="test_rename_rollback.sh" id="code-rename-rollback-verify">set -euo pipefail
+CASE_ROOT="${1:-${RENAMETEST_ROOT:-}}"
+: "${CASE_ROOT:?先运行附录 A，或把 RENAMETEST_ROOT 实际路径作为第一个参数传入}"
+case "$CASE_ROOT" in
+    "$SCRIPTS_DIR"/rename-tests.*) ;;
+    *) echo "路径越界：保留现场" &gt;&amp;2; exit 1 ;;
+esac
+test -d "$CASE_ROOT" &amp;&amp; test ! -L "$CASE_ROOT" || exit 1
+test "$(cat "$CASE_ROOT/.owner")" = "06-rename-test-owner" || exit 1
+test -d "$CASE_ROOT/rollback" &amp;&amp; test ! -L "$CASE_ROOT/rollback" || exit 1
+cd -- "$SCRIPTS_DIR"
+python3 "$SCRIPTS_DIR/verify_rename_rollback.py" "$CASE_ROOT/rollback"
+mapfile -d '' doubles &lt; &lt;(find "$CASE_ROOT" -mindepth 1 -maxdepth 1 -type d -name 'rename-double-*' -print0)
+test "${#doubles[@]}" -eq 1 || {
+    echo "双失败目录数量不是 1：$CASE_ROOT" &gt;&amp;2
+    exit 1
+}
+DOUBLE_DIR="${doubles[0]}"
+mapfile -d '' journals &lt; &lt;(find "$DOUBLE_DIR" -mindepth 1 -maxdepth 1 -type f -name '.course-rename-journal.*' -print0)
+test "${#journals[@]}" -eq 1 || {
+    echo "journal 数量不是 1，保留现场：$DOUBLE_DIR" &gt;&amp;2
+    exit 1
+}
+JOURNAL_PATH="${journals[0]}"
+for marker in ORIGINAL_FAILURE ROLLBACK_FAILED MANUAL_RECOVERY_COMMAND; do
+    grep -Fq "$marker" "$JOURNAL_PATH" || {
+        echo "journal 缺少标记 $marker，保留现场：$DOUBLE_DIR" &gt;&amp;2
+        exit 1
+    }
+done
+printf 'RENAMETEST_ROOT=%s\nDOUBLE_DIR=%s\nJOURNAL_PATH=%s\n' \
+    "$CASE_ROOT" "$DOUBLE_DIR" "$JOURNAL_PATH"
+printf '%s\n' '人工恢复命令如下；先核对目标不存在和文件哈希，再手工执行，页面不自动恢复：'
+sed -n '/MANUAL_RECOVERY_COMMAND/,$p' "$JOURNAL_PATH"
+printf '%s\n' '证据保存完成后，再运行下一块 cleanup_rename_double.sh 精确清理双失败现场.'</pre><pre class="course-natural pre-split" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 核对后两阶段盘点并精确清理 3-12 双失败现场" aria-label="终端命令 · 核对后两阶段盘点并精确清理 3-12 双失败现场" tabindex="0" data-code-file="cleanup_rename_double.sh" id="code-rename-double-cleanup">set -uo pipefail
+TARGET_ROOT="${1:-${RENAMETEST_ROOT:-}}"
+: "${TARGET_ROOT:?把 RENAMETEST_ROOT 实际路径作为第一个参数传入}"
+case "$TARGET_ROOT" in
+    "$SCRIPTS_DIR"/rename-tests.*) ;;
+    *) echo "测试根越界：保留现场" &gt;&amp;2; exit 1 ;;
+esac
+test -d "$TARGET_ROOT" &amp;&amp; test ! -L "$TARGET_ROOT" || exit 1
+known_files=(
+    "照片(1).jpg" "IMG_20240601_001.jpg" "IMG_20240602_002.jpg"
+    "IMG_20240603_003.jpg" "旅游照片_西湖.jpg" "a.jpg" "b.jpg"
+    "截图2024.png" "IMG_20240604_004.jpg" "IMG_20240605_005.jpg"
+    "photo_001.jpg" "photo_002.jpg" "photo_003.jpg" "photo_004.jpg"
+    "photo_005.jpg" "photo_006.jpg" "photo_007.jpg" "photo_008.jpg"
+    "photo_009.jpg"
+)
+
+fail_inventory() {
+    printf '盘点失败：%s\n' "$1" &gt;&amp;2
+    printf '测试根与双失败现场完整保留：%s\n' "$TARGET_ROOT" &gt;&amp;2
+    exit 1
+}
+
+is_known_file() {
+    local candidate="$1"
+    local known
+    for known in "${known_files[@]}"; do
+        [ "$candidate" = "$known" ] &amp;&amp; return 0
+    done
+    return 1
+}
+
+mapfile -d '' root_entries &lt; &lt;(find "$TARGET_ROOT" -mindepth 1 -maxdepth 1 -print0)
+[ "${#root_entries[@]}" -eq 5 ] || fail_inventory "测试根直属对象数量不是 5"
+doubles=()
+for entry in "${root_entries[@]}"; do
+    case "$(basename -- "$entry")" in
+        .owner)
+            [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+                || fail_inventory "测试根 owner 不是普通文件"
+            ;;
+        normal|rollback|conflict)
+            [ -d "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+                || fail_inventory "测试根子目录状态不符：$entry"
+            ;;
+        rename-double-*)
+            [ -d "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+                || fail_inventory "双失败目录状态不符：$entry"
+            doubles+=("$entry")
+            ;;
+        *) fail_inventory "测试根发现未知对象：$entry" ;;
+    esac
+done
+[ "${#doubles[@]}" -eq 1 ] || fail_inventory "双失败目录数量不是 1"
+[ "$(cat "$TARGET_ROOT/.owner")" = "06-rename-test-owner" ] \
+    || fail_inventory "测试根 owner 内容不符"
+DOUBLE_DIR="${doubles[0]}"
+
+mapfile -d '' double_entries &lt; &lt;(find "$DOUBLE_DIR" -mindepth 1 -maxdepth 1 -print0)
+[ "${#double_entries[@]}" -eq 12 ] || fail_inventory "双失败目录直属对象数量不是 12"
+owner_entries=()
+journal_entries=()
+data_entries=()
+for entry in "${double_entries[@]}"; do
+    [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+        || fail_inventory "双失败目录发现非普通文件：$entry"
+    case "$(basename -- "$entry")" in
+        .owner) owner_entries+=("$entry") ;;
+        .course-rename-journal.*) journal_entries+=("$entry") ;;
+        *)
+            is_known_file "$(basename -- "$entry")" \
+                || fail_inventory "双失败目录发现未知对象：$entry"
+            data_entries+=("$entry")
+            ;;
+    esac
+done
+[ "${#owner_entries[@]}" -eq 1 ] || fail_inventory "双失败 owner 数量不是 1"
+[ "${#journal_entries[@]}" -eq 1 ] || fail_inventory "journal 数量不是 1"
+[ "${#data_entries[@]}" -eq 10 ] || fail_inventory "已知数据文件数量不是 10"
+[ "$(cat "${owner_entries[0]}")" = "06-rename-test-owner" ] \
+    || fail_inventory "双失败 owner 内容不符"
+JOURNAL_PATH="${journal_entries[0]}"
+for marker in ORIGINAL_FAILURE ROLLBACK_FAILED MANUAL_RECOVERY_COMMAND; do
+    grep -Fq "$marker" "$JOURNAL_PATH" \
+        || fail_inventory "journal 证据不足"
+done
+
+printf '只读盘点通过：根对象=5，双失败目录=10 个已知文件＋owner＋journal\n'
+for entry in "${data_entries[@]}"; do
+    rm -f -- "$entry"
+done
+rm -f -- "${owner_entries[0]}" "$JOURNAL_PATH"
+rmdir -- "$DOUBLE_DIR"
+printf '已清理核对后的双失败现场：%s\n' "$DOUBLE_DIR"
+printf '下一步运行 cleanup_rename_fixture.sh 清理测试根：%s\n' "$TARGET_ROOT"</pre>
+<p>单次失败验证成功后，测试器清理自己的副本.双失败时输出保留目录和 journal 路径；先核对原始失败、回滚失败、人工恢复命令和实际文件状态，再运行 <span class="code">cleanup_rename_double.sh</span>.该清理器先盘点测试根直属对象、唯一双失败目录、owner、唯一 journal 和 10 个已知数据文件；未知对象、符号链接或数量异常时，在任何删除前 rc=1 并完整保留.全部通过后才精确清理，最后按同样的两阶段门禁清理测试根.</p>
+</div>
+
+<h3 id="sec-h3-003" data-answer-heading="scene-2">场景 2｜天气查询器</h3>
+<div class="ans split-ok" id="a-scene-2" data-answer-id="scene-2" data-answer-key="3-13">
+<p class="answer-nav"><a class="answer-back" href="#q-3-13">返回 3-13</a></p>
+<p><span class="step">① 先想什么</span>：城市→经纬度→完整 URL→请求→HTTP 状态→JSON→结构和字段类型→报告.网络失败、HTTP 非 200、坏 JSON、缺字段和字段类型错误要分别提示.</p>
+<p><span class="step">② 为什么这么写</span>：HTTP 200 不代表数据可用；<span class="code">timeout</span> 防止无限等待；<span class="code">--url</span> 让本册本地六种测试使用同一客户端.</p>
+<p><span class="step">③ 必做程序（weather.py）</span>：</p>
+<pre class="course-natural pre-split" data-code-role="script" data-code-language="python" data-code-label="Python 脚本 · weather.py" aria-label="Python 脚本 · weather.py" tabindex="0" data-code-file="weather.py" id="pre-weather">import argparse
+import os
+import requests
+import sys
+
+CITIES = {
+    "北京": (39.90, 116.40),
+    "上海": (31.23, 121.47),
+    "杭州": (30.25, 120.17),
+    "广州": (23.13, 113.26),
+    "成都": (30.57, 104.06),
+}
+
+def weather_text(code):
+    if code == 0:
+        return "晴"
+    if code == 1:
+        return "晴间多云／大部晴朗"
+    if code == 2:
+        return "多云"
+    if code == 3:
+        return "阴"
+    if code in (45, 48):
+        return "雾"
+    if 51 &lt;= code &lt;= 67 or 80 &lt;= code &lt;= 82:
+        return "有雨"
+    if 71 &lt;= code &lt;= 77:
+        return "有雪"
+    if 85 &lt;= code &lt;= 86:
+        return "阵雪"
+    if code &gt;= 95:
+        return "雷暴"
+    return "未知"
+
+def main():
+    parser = argparse.ArgumentParser(description="命令行天气查询器")
+    parser.add_argument("city", help="城市名")
+    parser.add_argument("--url", help="仅用于受控测试：覆盖完整请求 URL")
+    args = parser.parse_args()
+
+    if args.city not in CITIES:
+        print(f"暂不支持城市：{args.city}，可选：{'、'.join(CITIES)}")
+        return 1
+
+    latitude, longitude = CITIES[args.city]
+    url = args.url or (
+        "https://api.open-meteo.com/v1/forecast?"
+        f"latitude={latitude}&amp;longitude={longitude}&amp;current_weather=true"
+    )
+
+    try:
+        response = requests.get(url, timeout=10)
+        if response.status_code != 200:
+            print(f"接口返回错误：状态码 {response.status_code}")
+            return 1
+        try:
+            data = response.json()
+        except ValueError as exc:
+            print(f"接口数据格式错误：不是有效 JSON（{exc}）")
+            return 1
+    except requests.exceptions.RequestException:
+        print("网络不通，请检查网络后重试")
+        return 1
+
+    current = data.get("current_weather") if isinstance(data, dict) else None
+    if not isinstance(current, dict):
+        print("接口数据格式错误：缺少 current_weather 对象")
+        return 1
+
+    required = ("temperature", "weathercode", "windspeed")
+    # 列表推导式：等价于"for key in required: 满足条件就收进列表"；没学过可直接写 for 循环
+    missing = [key for key in required if key not in current]
+    if missing:
+        print(f"接口数据格式错误：缺少字段 {', '.join(missing)}")
+        return 1
+
+    temperature = current["temperature"]
+    code = current["weathercode"]
+    windspeed = current["windspeed"]
+    valid_number = (int, float)
+    if (
+        not isinstance(temperature, valid_number)
+        or isinstance(temperature, bool)
+        or not isinstance(code, int)
+        or isinstance(code, bool)
+        or not isinstance(windspeed, valid_number)
+        or isinstance(windspeed, bool)
+    ):
+        print("接口数据格式错误：天气字段类型不符合预期")
+        return 1
+
+    line = f"{args.city}当前温度 {temperature}°C，{weather_text(code)}，风速 {windspeed} km/h"
+    print(line)
+    report_path = os.environ.get("WEATHER_REPORT") or "weather_report.txt"
+    try:
+        with open(report_path, "a", encoding="utf-8") as fh:
+            fh.write(line + "\n")
+    except OSError as exc:
+        print(f"天气报告写入失败：{report_path}：{exc}")
+        return 1
+    print(f"已写入 {report_path}")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())</pre>
+<p><b>本册自包含 mock（mock_weather.py）</b>：保存到同一目录.终端 A 运行 <span class="code">python3 "$SCRIPTS_DIR/mock_weather.py" --port 18086</span>，看到 <span class="code">READY http://127.0.0.1:18086</span> 后转到终端 B；停止时在终端 A 按 <span class="code">Ctrl+C</span>，随后确认端口已释放.</p>
+<pre class="course-natural pre-split" data-code-role="script" data-code-language="python" data-code-label="Python 测试工具 · mock_weather.py" aria-label="Python 测试工具 · mock_weather.py" tabindex="0" data-code-file="mock_weather.py" id="pre-mock-weather">#!/usr/bin/env python3
+import argparse
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+
+SUCCESS = {
+    "current_weather": {
+        "temperature": 18.5,
+        "windspeed": 12.3,
+        "weathercode": 2,
+    }
+}
+ROUTES = {
+    "/weather-ok": (200, "application/json", SUCCESS),
+    "/http-error": (503, "application/json", {"error": "temporary failure"}),
+    "/bad-json": (200, "text/plain", "not json"),
+    "/weather-missing": (
+        200,
+        "application/json",
+        {"current_weather": {"temperature": 18.5}},
+    ),
+    "/weather-bool": (
+        200,
+        "application/json",
+        {"current_weather": {"temperature": True, "windspeed": 12.3, "weathercode": 2}},
+    ),
+    "/weather-string": (
+        200,
+        "application/json",
+        {"current_weather": {"temperature": "18.5", "windspeed": 12.3, "weathercode": 2}},
+    ),
+}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        status, content_type, payload = ROUTES.get(
+            self.path,
+            (404, "application/json", {"error": "not found"}),
+        )
+        if isinstance(payload, str):
+            body = payload.encode("utf-8")
+        else:
+            body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", content_type + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, format, *args):
+        return
+
+
+def main():
+    parser = argparse.ArgumentParser(description="06 本地天气接口")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=18086)
+    args = parser.parse_args()
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    print(f"READY http://{args.host}:{args.port}", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("STOPPING", flush=True)
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())</pre><pre class="course-natural pre-split" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 场景 2 本地六路验收（粘贴或 source）" aria-label="终端命令 · 场景 2 本地六路验收（粘贴或 source）" tabindex="0" data-code-file="test_weather_local.sh" id="code-weather-local-tests" data-shell-route="source-or-paste">_six_test_weather_local() {
+    if [ -z "${SCRIPTS_DIR:-}" ]; then
+        printf '缺少 SCRIPTS_DIR，先 source ./setup_paths.sh\n' &gt;&amp;2
+        return 1
+    fi
+    WEATHER_DIR="$(mktemp -d "$SCRIPTS_DIR/weather-tests.XXXXXX")" || {
+        printf '无法创建天气测试目录\n' &gt;&amp;2
+        return 1
+    }
+    export WEATHER_DIR
+    printf 'WEATHER_DIR=%s\n' "$WEATHER_DIR"
+    printf '06-weather-test-owner\n' &gt; "$WEATHER_DIR/.owner" || return 1
+    MOCK_PID=""
+    _six_stop_mock() {
+        if [ -n "$MOCK_PID" ]; then
+            kill "$MOCK_PID" 2&gt;/dev/null || true
+            wait "$MOCK_PID" 2&gt;/dev/null || true
+            MOCK_PID=""
+        fi
+    }
+    _six_weather_fail() {
+        _six_stop_mock
+        printf '%s，失败现场保留：%s\n' "$1" "$WEATHER_DIR" &gt;&amp;2
+        printf '复核后清理：bash cleanup_weather_test.sh %q\n' "$WEATHER_DIR" &gt;&amp;2
+        return 1
+    }
+    python3 "$SCRIPTS_DIR/mock_weather.py" --port 18086 \
+        &gt; "$WEATHER_DIR/mock.log" 2&gt;&amp;1 &amp;
+    MOCK_PID=$!
+    for attempt in $(seq 1 50); do
+        grep -q '^READY ' "$WEATHER_DIR/mock.log" &amp;&amp; break
+        sleep 0.1
+    done
+    if ! grep -q '^READY http://127.0.0.1:18086$' "$WEATHER_DIR/mock.log"; then
+        _six_weather_fail "mock 未 READY"
+        return 1
+    fi
+    cd -- "$WEATHER_DIR" || {
+        _six_weather_fail "无法进入测试目录"
+        return 1
+    }
+    unset WEATHER_REPORT
+    run_weather_case() {
+        local label="$1"
+        local route="$2"
+        local expected="$3"
+        python3 "$SCRIPTS_DIR/weather.py" 杭州 --url "http://127.0.0.1:18086$route"
+        local actual=$?
+        printf '%s rc=%s expected=%s\n' "$label" "$actual" "$expected"
+        test "$actual" -eq "$expected"
+    }
+    run_weather_case ok-1 /weather-ok 0; s1=$?
+    run_weather_case http-error /http-error 1; s2=$?
+    run_weather_case bad-json /bad-json 1; s3=$?
+    run_weather_case missing /weather-missing 1; s4=$?
+    run_weather_case bool /weather-bool 1; s5=$?
+    run_weather_case string /weather-string 1; s6=$?
+    run_weather_case ok-2 /weather-ok 0; s7=$?
+    if [ "$s1$s2$s3$s4$s5$s6$s7" != "0000000" ]; then
+        _six_weather_fail "六路 rc 不符合预期"
+        return 1
+    fi
+    if [ "$(wc -l &lt; weather_report.txt)" -ne 2 ]; then
+        _six_weather_fail "默认报告不是两行"
+        return 1
+    fi
+    _six_stop_mock
+    if (exec 3&lt;&gt;/dev/tcp/127.0.0.1/18086) 2&gt;/dev/null; then
+        _six_weather_fail "18086 仍在监听"
+        return 1
+    fi
+    echo "18086 已释放"
+    cat weather_report.txt || return 1
+    return 0
+}
+_six_test_weather_local
+_six_script_status=$?
+if [ -n "${BASH_SOURCE[0]:-}" ]; then
+    if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+        exit "$_six_script_status"
+    fi
+    return "$_six_script_status"
+fi
+if [ "$_six_script_status" -eq 0 ]; then true; else false; fi</pre><pre class="course-natural" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 场景 2 成功路径两阶段盘点与精确清理" aria-label="终端命令 · 场景 2 成功路径两阶段盘点与精确清理" tabindex="0" data-code-file="cleanup_weather_test.sh" id="code-weather-cleanup">set -uo pipefail
+WEATHER_DIR="${1:-${WEATHER_DIR:-}}"
+: "${WEATHER_DIR:?把测试目录实际路径作为第一个参数传入，或先 source 测试块}"
+case "$WEATHER_DIR" in
+    "$SCRIPTS_DIR"/weather-tests.*) ;;
+    *) echo "路径越界：保留现场" &gt;&amp;2; exit 1 ;;
+esac
+test -d "$WEATHER_DIR" &amp;&amp; test ! -L "$WEATHER_DIR" || exit 1
+mapfile -d '' entries &lt; &lt;(find "$WEATHER_DIR" -mindepth 1 -maxdepth 1 -print0)
+fail_inventory() {
+    printf '盘点失败：%s\n' "$1" &gt;&amp;2
+    printf '天气测试现场完整保留：%s\n' "$WEATHER_DIR" &gt;&amp;2
+    exit 1
+}
+[ "${#entries[@]}" -eq 3 ] || fail_inventory "直属对象数量不是 3"
+for entry in "${entries[@]}"; do
+    [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+        || fail_inventory "发现非普通文件：$entry"
+    case "$(basename -- "$entry")" in
+        .owner|weather_report.txt|mock.log) ;;
+        *) fail_inventory "发现未知对象：$entry" ;;
+    esac
+done
+test "$(cat "$WEATHER_DIR/.owner")" = "06-weather-test-owner" \
+    || fail_inventory "owner 内容不符"
+printf '只读盘点通过：.owner、weather_report.txt、mock.log 各 1 个\n'
+rm -f -- "$WEATHER_DIR/weather_report.txt" "$WEATHER_DIR/mock.log" "$WEATHER_DIR/.owner"
+rmdir -- "$WEATHER_DIR"
+cd -- "$SCRIPTS_DIR"
+pwd</pre>
+<p><span class="step">④ 怎么验证</span>：本地六路 rc 必须是 <span class="code">0,1,1,1,1,1</span>，连续两次成功后默认报告恰好两行；停止 mock 后必须看到“18086 已释放”.清理器先只读盘点天气目录，只允许 `.owner`、`weather_report.txt`、`mock.log` 三个普通文件；数量、类型或 owner 异常时，在任何删除前 rc=1 并完整保留.另在已激活的项目 venv 中单独运行一次真实 Open-Meteo 查询并保存结果，真实网络与本地 mock 分开记录.任何失败都保留本次目录和日志；换终端后把测试块打印的 <span class="code">WEATHER_DIR</span> 实际路径作为清理块第一个参数传入.</p>
+</div>
+
+<h3 id="sec-h3-004" data-answer-heading="scene-3">场景 3｜本机巡检工具雏形</h3>
+<div class="ans split-ok" id="a-scene-3" data-answer-id="scene-3" data-answer-key="3-14,3-15,3-17">
+<p class="answer-nav"><a class="answer-back" href="#q-3-14">返回 3-14</a> <a class="answer-back" href="#q-3-15">返回 3-15</a> <a class="answer-back" href="#q-3-17">返回 3-17</a></p>
+<p id="a-3-14"><span class="step">① 3-14 先想什么</span>：三个检查各自只负责取一项结果；命令统一拿 stdout、stderr 和 rc；命令返回非 0、stderr 非空或输出字段不足时都停止，并在日志里写明失败命令和原因.</p>
+<p id="a-3-15"><span class="step">② 3-15 为什么这么写</span>：报告落到本次唯一目录，不覆盖旧文件；日志分别记录开始和完成；成功报告先保留供核对，失败现场保留并打印精确清理.</p>
+<p><span class="step">③ 完整代码（server_check.py，整块保存）</span>：</p>
+<pre class="course-natural pre-split" data-code-role="script" data-code-language="python" data-code-label="Python 脚本 · server_check.py" aria-label="Python 脚本 · server_check.py" tabindex="0" data-code-file="server_check.py" id="pre-server-check">import logging
+import os
+import pathlib
+import shlex
+import subprocess
+import sys
+import tempfile
+import time
+
+OWNER = "06-health-v0-owner"
+
+
+def run_command(*args):
+    try:
+        result = subprocess.run(
+            args,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError(f"命令无法执行：{args[0]}：{exc}") from exc
+    if result.returncode != 0 or result.stderr.strip():
+        raise RuntimeError(
+            f"命令失败：{' '.join(args)}，rc={result.returncode}，"
+            f"stderr={result.stderr.strip()}"
+        )
+    return result.stdout
+
+
+def check_disk():
+    for line in run_command("df", "-h", "/").splitlines():
+        parts = line.split()
+        if len(parts) &gt;= 6 and parts[5] == "/":
+            used = int(parts[4].rstrip("%"))
+            status = "告警" if used &gt; 80 else "正常"
+            return f"磁盘：使用率 {used}%，状态：{status}"
+    raise RuntimeError("df 输出中没有根分区行")
+
+
+def check_memory():
+    lines = run_command("free", "-m").splitlines()
+    if len(lines) &lt; 2 or len(lines[1].split()) &lt; 3:
+        raise RuntimeError("free 输出缺少内存数据行")
+    total, used = map(int, lines[1].split()[1:3])
+    if total &lt;= 0:
+        raise RuntimeError(f"free 返回的总内存无效：{total}")
+    percent = used * 100 / total
+    status = "告警" if used * 100 &gt; total * 80 else "正常"
+    return f"内存：使用率 {percent:.1f}%，状态：{status}"
+
+
+def check_cpu():
+    try:
+        load_parts = pathlib.Path("/proc/loadavg").read_text(encoding="ascii").split()
+    except OSError as exc:
+        raise RuntimeError(f"无法读取 /proc/loadavg：{exc}") from exc
+    if not load_parts:
+        raise RuntimeError("无法读取 /proc/loadavg 第一列")
+    one_min = float(load_parts[0])
+    cores = os.cpu_count()
+    if not isinstance(cores, int) or cores &lt;= 0:
+        raise RuntimeError(f"无法取得有效 CPU 核数：{cores!r}")
+    status = "告警" if one_min &gt; cores else "正常"
+    return f"负载：1 分钟均值 {one_min:.2f}；阈值 {cores:.1f}，状态：{status}"
+
+
+def cleanup_text(project_dir, run_dir, owner_path, log_path, report_path=None):
+    if run_dir is None:
+        return None
+    run_root = pathlib.Path(run_dir).resolve()
+    safe_paths = []
+    for path in (owner_path, log_path, report_path):
+        if path is None:
+            continue
+        candidate = pathlib.Path(path).resolve()
+        if candidate.parent != run_root:
+            raise ValueError(f"清理路径不属于本次运行目录：{candidate}")
+        safe_paths.append(candidate)
+    pieces = [f"cd -- {shlex.quote(str(project_dir))}"]
+    if safe_paths:
+        files = " ".join(shlex.quote(str(path)) for path in safe_paths)
+        pieces.append(f"rm -f -- {files}")
+    pieces.append(f"rmdir -- {shlex.quote(str(run_root))}")
+    return " &amp;&amp; ".join(pieces)
+
+
+def main():
+    project_dir = pathlib.Path(__file__).resolve().parent
+    run_dir = None
+    owner_path = None
+    log_path = None
+    report_path = None
+    success = False
+    try:
+        run_dir = pathlib.Path(tempfile.mkdtemp(prefix="server-check-", dir=project_dir))
+        owner_path = run_dir / ".owner"
+        owner_path.write_text(OWNER + "\n", encoding="utf-8")
+        log_path = run_dir / "server_check.log"
+        logging.basicConfig(
+            filename=log_path,
+            encoding="utf-8",
+            level=logging.INFO,
+            format="%(asctime)s %(levelname)s %(message)s",
+            force=True,
+        )
+        logging.info("开始巡检")
+        report = "\n".join([check_disk(), check_memory(), check_cpu()])
+        print(report)
+        filename = "server_report_" + time.strftime("%Y-%m-%d") + ".txt"
+        report_path = run_dir / filename
+        report_path.write_text(report + "\n", encoding="utf-8")
+        logging.info("巡检完成，报告写入 %s", report_path)
+        print(f"本次运行目录：{run_dir}")
+        print(f"报告：{report_path}")
+        print(f"日志：{log_path}")
+        success = True
+        return 0
+    except Exception as exc:
+        if log_path is not None:
+            logging.error("巡检失败：%s", exc)
+        print(f"巡检失败：{exc}")
+        if run_dir is not None:
+            print(f"失败现场保留：{run_dir}")
+            command = cleanup_text(project_dir, run_dir, owner_path, log_path, report_path)
+            if command is not None:
+                print("复核后精确清理：" + command)
+        return 1
+    finally:
+        logging.shutdown()
+        if run_dir is not None and success:
+            command = cleanup_text(project_dir, run_dir, owner_path, log_path, report_path)
+            if command is not None:
+                print("验收后精确清理：" + command)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())</pre><pre class="course-natural" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 场景 3 正常路径" aria-label="终端命令 · 场景 3 正常路径" tabindex="0" data-code-file="test_server_check.sh" id="code-server-check-normal">set +e
+cd -- "$PROJECT_DIR"
+python3 "$PROJECT_DIR/server_check.py"
+printf '正常路径 rc=%s\n' "$?"
+set -e</pre><pre class="course-natural" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 场景 3 命令失败注入" aria-label="终端命令 · 场景 3 命令失败注入" tabindex="0" data-code-file="test_server_failure.sh" id="code-server-check-failure">set -euo pipefail
+SERVER_FAIL_BIN="$(mktemp -d "$PROJECT_DIR/fail-bin.XXXXXX")" || exit 1
+printf '#!/usr/bin/env bash\nprintf "forced df failure\\n" &gt;&amp;2\nexit 3\n' &gt; "$SERVER_FAIL_BIN/df"
+chmod 755 "$SERVER_FAIL_BIN/df"
+set +e
+PATH="$SERVER_FAIL_BIN:$PATH" python3 "$PROJECT_DIR/server_check.py" &gt;"$SERVER_FAIL_BIN/stdout.txt" 2&gt;"$SERVER_FAIL_BIN/stderr.txt"
+failure_rc=$?
+set -e
+printf '命令失败注入 rc=%s\n' "$failure_rc"
+cat "$SERVER_FAIL_BIN/stdout.txt"
+cat "$SERVER_FAIL_BIN/stderr.txt"
+test "$failure_rc" -eq 1 || exit 1
+! grep -q 'Traceback' "$SERVER_FAIL_BIN/stdout.txt" "$SERVER_FAIL_BIN/stderr.txt" || exit 1
+rm -f -- "$SERVER_FAIL_BIN/df" "$SERVER_FAIL_BIN/stdout.txt" "$SERVER_FAIL_BIN/stderr.txt"
+rmdir -- "$SERVER_FAIL_BIN"</pre><pre class="course-natural pre-split" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 场景 3 精确清理（可传实际目录和报告路径）" aria-label="终端命令 · 场景 3 精确清理（可传实际目录和报告路径）" tabindex="0" data-code-file="cleanup_server_check.sh" id="code-server-cleanup">set -uo pipefail
+SERVER_RUN_DIR="${1:-${SERVER_RUN_DIR:-}}"
+if [ -z "$SERVER_RUN_DIR" ] || [ -z "${PROJECT_DIR:-}" ]; then
+    echo "缺少运行目录或 PROJECT_DIR，未删除任何对象" &gt;&amp;2
+    exit 1
+fi
+if [ "$(dirname -- "$SERVER_RUN_DIR")" != "$PROJECT_DIR" ]; then
+    echo "运行目录越界，未删除任何对象：$SERVER_RUN_DIR" &gt;&amp;2
+    exit 1
+fi
+case "$(basename -- "$SERVER_RUN_DIR")" in
+    server-check-*) ;;
+    *) echo "运行目录名不符，未删除任何对象：$SERVER_RUN_DIR" &gt;&amp;2; exit 1 ;;
+esac
+if [ ! -d "$SERVER_RUN_DIR" ] || [ -L "$SERVER_RUN_DIR" ]; then
+    echo "运行目录不是普通目录，未删除任何对象" &gt;&amp;2
+    exit 1
+fi
+
+mapfile -d '' entries &lt; &lt;(find "$SERVER_RUN_DIR" -mindepth 1 -maxdepth 1 -print0)
+owner_entries=()
+log_entries=()
+report_entries=()
+unknown_entries=()
+for entry in "${entries[@]}"; do
+    case "$(basename -- "$entry")" in
+        .owner) owner_entries+=("$entry") ;;
+        server_check.log) log_entries+=("$entry") ;;
+        server_report_*.txt) report_entries+=("$entry") ;;
+        *) unknown_entries+=("$entry") ;;
+    esac
+done
+
+fail_inventory() {
+    printf '盘点失败：%s\n' "$1" &gt;&amp;2
+    printf '运行目录完整保留：%s\n' "$SERVER_RUN_DIR" &gt;&amp;2
+    printf '只读盘点：owner=%s 日志=%s 报告=%s 外来对象=%s\n' \
+        "${#owner_entries[@]}" "${#log_entries[@]}" \
+        "${#report_entries[@]}" "${#unknown_entries[@]}" &gt;&amp;2
+    printf '核对后清理命令：bash cleanup_server_check.sh %q &lt;报告绝对路径&gt;\n' \
+        "$SERVER_RUN_DIR" &gt;&amp;2
+    exit 1
+}
+[ "${#owner_entries[@]}" -eq 1 ] || fail_inventory "owner 数量不是 1"
+[ "${#log_entries[@]}" -eq 1 ] || fail_inventory "日志数量不是 1"
+[ "${#unknown_entries[@]}" -eq 0 ] || fail_inventory "发现本次目录外对象"
+[ -f "${owner_entries[0]}" ] &amp;&amp; [ ! -L "${owner_entries[0]}" ] \
+    || fail_inventory "owner 不是普通文件"
+[ -f "${log_entries[0]}" ] &amp;&amp; [ ! -L "${log_entries[0]}" ] \
+    || fail_inventory "日志不是普通文件"
+[ "$(cat "${owner_entries[0]}")" = "06-health-v0-owner" ] \
+    || fail_inventory "owner 内容不符"
+
+SERVER_REPORT="${2:-${SERVER_REPORT:-}}"
+if [ "${#report_entries[@]}" -gt 1 ]; then
+    fail_inventory "报告文件多于 1 个"
+fi
+if [ "${#report_entries[@]}" -eq 1 ]; then
+    if [ -z "$SERVER_REPORT" ]; then
+        fail_inventory "检测到成功报告但缺少第二个报告路径参数"
+    fi
+    [ -f "$SERVER_REPORT" ] &amp;&amp; [ ! -L "$SERVER_REPORT" ] \
+        || fail_inventory "传入报告不是普通文件"
+    [ "$(dirname -- "$SERVER_REPORT")" = "$SERVER_RUN_DIR" ] \
+        || fail_inventory "报告路径越界"
+    case "$(basename -- "$SERVER_REPORT")" in
+        server_report_*.txt) ;;
+        *) fail_inventory "报告文件名不符" ;;
+    esac
+    [ "$(realpath -e -- "$SERVER_REPORT")" = "$(realpath -e -- "${report_entries[0]}")" ] \
+        || fail_inventory "报告参数与盘点对象不一致"
+elif [ -n "$SERVER_REPORT" ]; then
+    fail_inventory "传入报告但目录中没有对应报告"
+fi
+
+printf '只读盘点通过：owner=%s 日志=%s 报告=%s\n' \
+    "${owner_entries[0]}" "${log_entries[0]}" \
+    "${report_entries[0]:-无}"
+if [ "${#report_entries[@]}" -eq 1 ]; then
+    rm -f -- "${report_entries[0]}"
+fi
+rm -f -- "${owner_entries[0]}" "${log_entries[0]}"
+rmdir -- "$SERVER_RUN_DIR"
+cd -- "$PROJECT_DIR"
+pwd</pre>
+<p><span class="step">④ 怎么验证</span>：正常路径必须给出三行、报告路径、日志路径和唯一一条“验收后精确清理”命令；失败注入必须 rc=1，终端不出现 <span class="code">Traceback</span>，并打印失败命令、rc、stderr、现场目录和唯一一条“复核后精确清理”命令.清理块先只读盘点全部直属对象、owner、日志和报告，确认后再两阶段删除.成功现场必须同时传入运行目录和报告绝对路径；只传运行目录时，只要报告仍存在，清理块就在删除任何对象前 rc=1 并完整保留.失败路径没有报告时只传运行目录可以清理；发现外来对象同样在删除前停止.命令行阈值、README 和扩展检查留给《综合项目》7-02｜v1：把四个检查写进脚本（subprocess＋阈值告警）和《综合项目》7-06｜README 与设计决策记录.</p>
+<div class="shared-answer-note" id="a-3-17"><b>3-17 共享答案</b>：本题直接使用上面的 <span class="code">server_check.py</span> 和正常路径证据，不另给第二套代码.书面说明写清：<span class="code">check_disk</span> 查根分区使用率；<span class="code">check_memory</span> 查内存使用率；<span class="code">check_cpu</span> 查 1 分钟负载与 CPU 核数；失败时先看本次目录中的 <span class="code">server_check.log</span>.</div>
+</div>
+
+<h3 id="sec-h3-005" data-answer-heading="scene-4">场景 4｜Nginx 日志分析器</h3>
+<div class="ans split-ok" id="a-scene-4" data-answer-id="scene-4" data-answer-key="3-16">
+<p class="answer-nav"><a class="answer-back" href="#q-3-16">返回 3-16</a></p>
+<p><span class="step">① 先想什么</span>：逐行读取日志，先校验 IP、请求行三段和状态码；坏行记录原因后继续，正常行分别更新 IP 计数与 404 URL 计数.</p>
+<p><span class="step">② 为什么这么写</span>：<span class="code">ipaddress.ip_address</span> 判断整段 IP；<span class="code">re.fullmatch</span> 要求协议整段匹配.<span class="code">top_items</span> 先变成可排序的“次数、名称”元组，再还原输出；报告写入本次唯一目录，不覆盖旧报告.</p>
+<p><span class="step">③ 完整代码（log_analyzer.py，整块保存）</span>：</p>
+<pre class="course-natural pre-split" data-code-role="script" data-code-language="python" data-code-label="Python 脚本 · log_analyzer.py" aria-label="Python 脚本 · log_analyzer.py" tabindex="0" data-code-file="log_analyzer.py" id="pre-log-analyzer">import argparse
+import ipaddress
+import os
+import re
+import shlex
+import sys
+import tempfile
+
+
+def parse_line(line):
+    fields = line.split()
+    if not fields:
+        return None, "空行"
+    try:
+        ip = str(ipaddress.ip_address(fields[0]))
+    except ValueError:
+        return None, "IP 地址格式错误"
+    segments = line.split('"')
+    if len(segments) &lt; 3:
+        return None, "缺少完整引号片段"
+    request_parts = segments[1].split()
+    if len(request_parts) != 3:
+        return None, "请求行必须正好包含方法、URL、协议三段"
+    method, url, protocol = request_parts
+    if not method.isalpha() or not (
+        url.startswith("/") or url.startswith(("http://", "https://"))
+    ):
+        return None, "方法或 URL 形状错误"
+    if re.fullmatch(r"HTTP/\d\.\d", protocol) is None:
+        return None, "协议形状错误"
+    status_parts = segments[2].split()
+    if not status_parts or not status_parts[0].isdigit():
+        return None, "状态码缺失或不是数字"
+    code = int(status_parts[0])
+    if not 100 &lt;= code &lt;= 599:
+        return None, "状态码不在 100~599"
+    return (ip, url, status_parts[0]), ""
+
+
+def add_count(data, key):
+    data[key] = data.get(key, 0) + 1
+
+
+def top_items(data, number):
+    # 白话：先得到 (次数, 名称) 便于排序，再还原为 (名称, 次数)
+    flipped = [(count, key) for key, count in data.items()]
+    flipped.sort(reverse=True)
+    return [(key, count) for count, key in flipped[:number]]
+
+
+def cleanup_text(run_dir, owner_path, report_path):
+    files = " ".join(
+        shlex.quote(str(path))
+        for path in (report_path, owner_path)
+        if path is not None
+    )
+    return f"rm -f -- {files} &amp;&amp; rmdir -- {shlex.quote(str(run_dir))}"
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Nginx 日志分析器")
+    parser.add_argument("logfile", help="日志文件路径")
+    args = parser.parse_args()
+    ip_count = {}
+    url404 = {}
+    bad_count = 0
+    try:
+        source = open(args.logfile, "r", encoding="utf-8")
+    except FileNotFoundError:
+        print(f"日志文件不存在：{args.logfile}")
+        return 1
+    except OSError as exc:
+        print(f"无法读取日志文件：{exc}")
+        return 1
+
+    with source:
+        for line_number, raw_line in enumerate(source, 1):
+            parsed, reason = parse_line(raw_line.strip())
+            if parsed is None:
+                bad_count += 1
+                print(f"[跳过] 第 {line_number} 行：{reason}")
+                continue
+            ip, url, status = parsed
+            add_count(ip_count, ip)
+            if status == "404":
+                add_count(url404, url)
+
+    report = ["== 访问量 Top 10 IP =="]
+    report.extend(f"{ip}  {count} 次" for ip, count in top_items(ip_count, 10))
+    report.extend(["", "== 404 最多的 5 个 URL =="])
+    report.extend(f"{url}  {count} 次" for url, count in top_items(url404, 5))
+    report.extend(["", f"坏行：{bad_count}"])
+    text = "\n".join(report)
+    print(text)
+
+    run_dir = None
+    owner_path = None
+    report_path = None
+    try:
+        run_dir = tempfile.mkdtemp(prefix="nginx-report-", dir=os.getcwd())
+        owner_path = os.path.join(run_dir, ".owner")
+        with open(owner_path, "x", encoding="utf-8") as owner:
+            owner.write("06-3-16-owner\n")
+        report_path = os.path.join(run_dir, "report.txt")
+        with open(report_path, "x", encoding="utf-8") as file:
+            file.write(text + "\n")
+    except OSError as exc:
+        print(f"报告写入失败：{exc}")
+        if run_dir is not None:
+            print(f"失败现场保留：{run_dir}")
+            print("复核后精确清理：" + cleanup_text(run_dir, owner_path, report_path))
+        return 1
+    print(f"本次运行目录：{run_dir}")
+    print(f"报告：{report_path}")
+    print("验收后精确清理：" + cleanup_text(run_dir, owner_path, report_path))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())</pre><pre class="course-natural pre-split" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 场景 4 正常样本（粘贴或 source）" aria-label="终端命令 · 场景 4 正常样本（粘贴或 source）" tabindex="0" data-code-file="test_log_analyzer.sh" id="code-log-tests" data-shell-route="source-or-paste">_six_test_log_analyzer() {
+# 清除上一轮成功测试留下的报告路径，失败现场不得继承旧环境。
+unset REPORT_DIR
+if [ -z "${SCRIPTS_DIR:-}" ]; then
+    printf '缺少 SCRIPTS_DIR，先 source ./setup_paths.sh\n' &gt;&amp;2
+    return 1
+fi
+_six_log_script_path="${BASH_SOURCE[0]:-}"
+_six_log_cleanup_path="$SCRIPTS_DIR/cleanup_log_test.sh"
+if [ -n "$_six_log_script_path" ] &amp;&amp; [ -f "$_six_log_script_path" ] \
+    &amp;&amp; [ "$(basename -- "$_six_log_script_path")" = "test_log_analyzer.sh" ]; then
+    _six_log_script_dir="$(cd -- "$(dirname -- "$_six_log_script_path")" &amp;&amp; pwd)" \
+        || return 1
+    if [ -f "$_six_log_script_dir/cleanup_log_test.sh" ]; then
+        _six_log_cleanup_path="$_six_log_script_dir/cleanup_log_test.sh"
+    fi
+fi
+if [ ! -f "$_six_log_cleanup_path" ]; then
+    printf '找不到清理脚本，保留当前 shell：%s\n' "$_six_log_cleanup_path" &gt;&amp;2
+    return 1
+fi
+LOG_TEST_DIR="$(mktemp -d "$SCRIPTS_DIR/nginx-tests.XXXXXX")" || {
+    printf '无法创建日志测试目录\n' &gt;&amp;2
+    return 1
+}
+export LOG_TEST_DIR
+printf 'LOG_TEST_DIR=%s\n' "$LOG_TEST_DIR"
+printf '06-3-16-test-owner\n' &gt; "$LOG_TEST_DIR/.owner" || return 1
+cd -- "$LOG_TEST_DIR" || return 1
+cat &gt; access.log &lt;&lt;'ACCESS_LOG_EOF'
+66.249.66.1 - - [18/Aug/2026:10:11:12 +0000] "GET /index.html HTTP/1.1" 200 612 "-" "Mozilla/5.0"
+203.0.113.9 - - [18/Aug/2026:10:11:15 +0000] "GET /style.css HTTP/1.1" 200 1024 "-" "Mozilla/5.0"
+66.249.66.1 - - [18/Aug/2026:10:12:01 +0000] "GET /old-page HTTP/1.1" 404 180 "-" "Mozilla/5.0"
+198.51.100.7 - - [18/Aug/2026:10:12:30 +0000] "GET /index.html HTTP/1.1" 200 612 "-" "curl/8.0"
+66.249.66.1 - - [18/Aug/2026:10:13:02 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "-" "Mozilla/5.0"
+192.0.2.55 - - [18/Aug/2026:10:14:10 +0000] "GET /admin HTTP/1.1" 404 200 "-" "curl/8.0"
+66.249.66.1 - - [18/Aug/2026:10:15:00 +0000] "GET /index.html HTTP/1.1" 200 612 "-" "Mozilla/5.0"
+203.0.113.9 - - [18/Aug/2026:10:16:20 +0000] "GET /login HTTP/1.1" 200 890 "-" "Mozilla/5.0"
+198.51.100.7 - - [18/Aug/2026:10:17:40 +0000] "GET /missing.jpg HTTP/1.1" 404 145 "-" "curl/8.0"
+66.249.66.1 - - [18/Aug/2026:10:18:11 +0000] "GET /about.html HTTP/1.1" 200 700 "-" "Mozilla/5.0"
+
+not-an-ip bad request line
+ACCESS_LOG_EOF
+python3 "$SCRIPTS_DIR/log_analyzer.py" access.log &gt; analyzer.stdout 2&gt; analyzer.stderr
+analyzer_rc=$?
+cat analyzer.stdout || return 1
+if [ -s analyzer.stderr ]; then
+    cat analyzer.stderr &gt;&amp;2
+fi
+printf 'log analyzer rc=%s\n' "$analyzer_rc"
+if [ "$analyzer_rc" -ne 0 ]; then
+    printf '日志分析失败，失败现场保留：%s\n' "$LOG_TEST_DIR" &gt;&amp;2
+    printf '复核后清理：env -u REPORT_DIR bash %q %q\n' \
+        "$_six_log_cleanup_path" "$LOG_TEST_DIR" &gt;&amp;2
+    return "$analyzer_rc"
+fi
+REPORT_DIR="$(sed -n 's/^本次运行目录：//p' analyzer.stdout | tail -n 1)"
+if [ -z "$REPORT_DIR" ]; then
+    printf '分析器没有输出本次运行目录，失败现场保留：%s\n' "$LOG_TEST_DIR" &gt;&amp;2
+    return 1
+fi
+case "$REPORT_DIR" in
+    "$LOG_TEST_DIR"/nginx-report-*) ;;
+    *) printf '报告目录越界，保留现场：%s\n' "$LOG_TEST_DIR" &gt;&amp;2; return 1 ;;
+esac
+if [ ! -d "$REPORT_DIR" ] || [ -L "$REPORT_DIR" ]; then
+    printf '报告目录状态异常，保留现场：%s\n' "$LOG_TEST_DIR" &gt;&amp;2
+    return 1
+fi
+export REPORT_DIR
+for expected in '66.249.66.1  5 次' '/old-page  1 次' '/missing.jpg  1 次' \
+    '/favicon.ico  1 次' '/admin  1 次' '坏行：2'; do
+    if ! grep -Fq "$expected" analyzer.stdout; then
+        printf '分析结果缺少：%s，失败现场保留：%s\n' "$expected" "$LOG_TEST_DIR" &gt;&amp;2
+        return 1
+    fi
+done
+printf 'REPORT_DIR=%s\n' "$REPORT_DIR"
+printf '成功证据已生成；核对后运行：env -u REPORT_DIR bash %q %q %q\n' \
+    "$_six_log_cleanup_path" "$LOG_TEST_DIR" "$REPORT_DIR"
+return 0
+}
+_six_test_log_analyzer
+_six_script_status=$?
+if [ -n "${BASH_SOURCE[0]:-}" ]; then
+    if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+        exit "$_six_script_status"
+    fi
+    return "$_six_script_status"
+fi
+if [ "$_six_script_status" -eq 0 ]; then true; else false; fi</pre><pre class="course-natural pre-split" data-code-role="terminal" data-code-language="bash" data-code-label="终端命令 · 场景 4 成功或失败现场精确清理" aria-label="终端命令 · 场景 4 成功或失败现场精确清理" tabindex="0" data-code-file="cleanup_log_test.sh" id="code-log-cleanup">set -uo pipefail
+LOG_TEST_DIR="${1:-${LOG_TEST_DIR:-}}"
+_six_cleanup_script_path="${BASH_SOURCE[0]:-}"
+if [ -z "$LOG_TEST_DIR" ] || [ -z "${SCRIPTS_DIR:-}" ]; then
+    echo "缺少测试目录或 SCRIPTS_DIR，未删除任何对象" &gt;&amp;2
+    exit 1
+fi
+_six_cleanup_script_path="$SCRIPTS_DIR/cleanup_log_test.sh"
+if [ -n "${BASH_SOURCE[0]:-}" ] &amp;&amp; [ -f "${BASH_SOURCE[0]}" ] \
+    &amp;&amp; [ "$(basename -- "${BASH_SOURCE[0]}")" = "cleanup_log_test.sh" ]; then
+    _six_cleanup_script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &amp;&amp; pwd)" \
+        || exit 1
+    _six_cleanup_script_path="$_six_cleanup_script_dir/cleanup_log_test.sh"
+fi
+case "$LOG_TEST_DIR" in
+    "$SCRIPTS_DIR"/nginx-tests.*) ;;
+    *) echo "路径越界，未删除任何对象：$LOG_TEST_DIR" &gt;&amp;2; exit 1 ;;
+esac
+if [ ! -d "$LOG_TEST_DIR" ] || [ -L "$LOG_TEST_DIR" ]; then
+    echo "测试目录不是普通目录，未删除任何对象" &gt;&amp;2
+    exit 1
+fi
+
+mapfile -d '' outer_entries &lt; &lt;(find "$LOG_TEST_DIR" -mindepth 1 -maxdepth 1 -print0)
+outer_owner=()
+outer_files=()
+report_dirs=()
+unknown_entries=()
+for entry in "${outer_entries[@]}"; do
+    case "$(basename -- "$entry")" in
+        .owner|access.log|analyzer.stdout|analyzer.stderr)
+            if [ "$(basename -- "$entry")" = ".owner" ]; then
+                outer_owner+=("$entry")
+            else
+                outer_files+=("$entry")
+            fi
+            ;;
+        nginx-report-*) report_dirs+=("$entry") ;;
+        *) unknown_entries+=("$entry") ;;
+    esac
+done
+
+fail_inventory() {
+    printf '盘点失败：%s\n' "$1" &gt;&amp;2
+    printf '日志测试现场完整保留：%s\n' "$LOG_TEST_DIR" &gt;&amp;2
+    printf '只读盘点：owner=%s 已知文件=%s 报告目录=%s 外来对象=%s\n' \
+        "${#outer_owner[@]}" "${#outer_files[@]}" \
+        "${#report_dirs[@]}" "${#unknown_entries[@]}" &gt;&amp;2
+    printf '核对后清理命令：env -u REPORT_DIR bash %q %q &lt;报告目录绝对路径&gt;\n' \
+        "$_six_cleanup_script_path" "$LOG_TEST_DIR" &gt;&amp;2
+    exit 1
+}
+[ "${#outer_owner[@]}" -eq 1 ] || fail_inventory "外层 owner 数量不是 1"
+[ "${#unknown_entries[@]}" -eq 0 ] || fail_inventory "发现测试目录外对象"
+[ -f "${outer_owner[0]}" ] &amp;&amp; [ ! -L "${outer_owner[0]}" ] \
+    || fail_inventory "外层 owner 不是普通文件"
+[ "$(cat "${outer_owner[0]}")" = "06-3-16-test-owner" ] \
+    || fail_inventory "外层 owner 内容不符"
+for file in "${outer_files[@]}"; do
+    [ -f "$file" ] &amp;&amp; [ ! -L "$file" ] || fail_inventory "外层已知对象不是普通文件"
+done
+
+EXPLICIT_REPORT_DIR="${2:-}"
+ENV_REPORT_DIR="${REPORT_DIR:-}"
+if [ -n "$EXPLICIT_REPORT_DIR" ]; then
+    REPORT_DIR="$EXPLICIT_REPORT_DIR"
+elif [ -n "$ENV_REPORT_DIR" ]; then
+    case "$ENV_REPORT_DIR" in
+        "$LOG_TEST_DIR"/nginx-report-*)
+            REPORT_DIR="$ENV_REPORT_DIR"
+            ;;
+        *)
+            printf '忽略与当前测试目录无关的旧 REPORT_DIR：%s\n' "$ENV_REPORT_DIR" &gt;&amp;2
+            REPORT_DIR=""
+            ;;
+    esac
+else
+    REPORT_DIR=""
+fi
+if [ "${#report_dirs[@]}" -gt 1 ]; then
+    fail_inventory "报告目录多于 1 个"
+fi
+report_files=()
+if [ "${#report_dirs[@]}" -eq 1 ]; then
+    if [ -z "$REPORT_DIR" ]; then
+        fail_inventory "检测到成功报告目录但缺少第二个报告目录参数"
+    fi
+    [ -d "$REPORT_DIR" ] &amp;&amp; [ ! -L "$REPORT_DIR" ] \
+        || fail_inventory "传入报告目录不是普通目录"
+    case "$REPORT_DIR" in
+        "$LOG_TEST_DIR"/nginx-report-*) ;;
+        *) fail_inventory "报告目录越界" ;;
+    esac
+    [ "$(realpath -e -- "$REPORT_DIR")" = "$(realpath -e -- "${report_dirs[0]}")" ] \
+        || fail_inventory "报告目录参数与盘点对象不一致"
+    mapfile -d '' inner_entries &lt; &lt;(find "$REPORT_DIR" -mindepth 1 -maxdepth 1 -print0)
+    for entry in "${inner_entries[@]}"; do
+        case "$(basename -- "$entry")" in
+            report.txt|.owner)
+                [ -f "$entry" ] &amp;&amp; [ ! -L "$entry" ] \
+                    || fail_inventory "报告目录内对象不是普通文件"
+                report_files+=("$entry")
+                ;;
+            *) fail_inventory "报告目录内发现外来对象" ;;
+        esac
+    done
+    [ "${#report_files[@]}" -eq 2 ] || fail_inventory "报告目录内文件数量不是 2"
+    test "$(cat "$REPORT_DIR/.owner")" = "06-3-16-owner" \
+        || fail_inventory "报告目录 owner 内容不符"
+elif [ -n "$REPORT_DIR" ]; then
+    fail_inventory "传入报告目录但测试目录中没有对应目录"
+fi
+
+printf '只读盘点通过：测试目录=%s 报告目录=%s 外层已知文件=%s\n' \
+    "$LOG_TEST_DIR" "${report_dirs[0]:-无}" "${#outer_files[@]}"
+if [ "${#report_dirs[@]}" -eq 1 ]; then
+    rm -f -- "${report_files[@]}"
+    rmdir -- "${report_dirs[0]}"
+fi
+if [ "${#outer_files[@]}" -gt 0 ]; then
+    rm -f -- "${outer_files[@]}"
+fi
+rm -f -- "${outer_owner[0]}"
+rmdir -- "$LOG_TEST_DIR"
+cd -- "$SCRIPTS_DIR"
+pwd</pre>
+<p><span class="step">④ 怎么验证</span>：测试块会把样例日志直接写入空目录，再检查分析器 rc、Top 1、四个 404 和坏行数；分析器失败时测试块自身也必须非 0.测试函数开始时会清除上一轮 <span class="code">REPORT_DIR</span>.清理块先只读盘点外层直属对象、owner、日志和报告目录，再盘点报告目录内部的 owner 与报告；全部验证通过后才删除.成功后测试块直接打印完整命令 <span class="code">env -u REPORT_DIR bash &lt;清理脚本绝对路径&gt; "$LOG_TEST_DIR" "$REPORT_DIR"</span>；失败后只保留测试目录参数.交互粘贴没有 <span class="code">BASH_SOURCE</span> 路径时，清理脚本回退为 <span class="code">$SCRIPTS_DIR/cleanup_log_test.sh</span>.成功现场只传测试目录时，只要报告目录仍存在，清理块就在删除任何对象前 rc=1 并完整保留.失败路径没有报告目录时只传测试目录可以清理；所有提示都使用绝对脚本路径，不依赖当前目录.清理块也会忽略不属于本次测试目录的环境旧值；发现外来对象同样在删除前停止.</p>
+</div>
+
+<h3 id="sec-h3-006" data-answer-heading="scene-5">场景 5｜paramiko 远程巡检雏形</h3>
+<div class="ans split-ok" id="a-scene-5" data-answer-id="scene-5" data-answer-key="scene-5">
+<p class="answer-nav"><a class="answer-back" href="#q-scene-5">返回 scene-5</a></p>
+<p><span class="step">① 先想什么</span>：连接、认证、执行命令、检查退出码、关闭连接.paramiko 用来建立 SSH 通道；getpass 用来隐藏密码输入；exec_command 返回 stdout、stderr 和退出码.</p>
+<p><span class="step">② 为什么这么写</span>：连接与认证都设超时，避免无限等待；<span class="code">try/finally</span> 保证连接关闭；每条远程命令分别检查返回码.主机密钥策略只可在自控练习环境放宽.</p>
+<p><span class="step">③ 完整代码（remote_check.py）</span>：</p>
+<pre class="course-natural pre-split optional-code" data-code-role="optional-script" data-code-language="python" data-code-label="Python 可选脚本 · remote_check.py" aria-label="Python 可选脚本 · remote_check.py" tabindex="0" data-code-file="remote_check.py" id="pre-remote-check" data-optional-code="1">import getpass
+import paramiko
+import sys
+
+
+def main():
+    host = input("Ubuntu IP：").strip()
+    user = input("用户名：").strip()
+    password = getpass.getpass("密码（不回显）：")
+    while True:
+        try:
+            port = int(input("SSH 端口（默认 22）：").strip() or "22")
+            if not 1 &lt;= port &lt;= 65535:
+                raise ValueError
+            break
+        except ValueError:
+            print("端口必须是 1~65535 的整数，请重新输入")
+    client = paramiko.SSHClient()
+    client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+    try:
+        client.connect(host, port=port, username=user, password=password,
+                       timeout=10, auth_timeout=10, banner_timeout=10)
+        for command in ["df -h", "free -m", "cat /proc/loadavg"]:
+            print("=" * 10, command, "=" * 10)
+            stdin, stdout, stderr = client.exec_command(command)
+            output = stdout.read().decode("utf-8", errors="replace")
+            error = stderr.read().decode("utf-8", errors="replace")
+            # errors="replace"：解码遇到坏字节就替换成符号、不抛异常——远程输出有乱码时脚本照样跑
+            code = stdout.channel.recv_exit_status()
+            print("stdout：", output or "（空）")
+            print("stderr：", error or "（空）")
+            print("退出码：", code)
+            if code != 0:
+                print("远程命令失败，请根据 stderr 排查")
+                return 1
+    except paramiko.AuthenticationException:
+        print("认证失败：用户名或密码错误")
+        return 1
+    except (paramiko.SSHException, OSError) as exc:
+        print(f"SSH 连接或协议失败：{exc}")
+        return 1
+    finally:
+        client.close()
+        print("SSH 连接已关闭")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())</pre>
+<p><span class="step">④ 怎么验证</span>：只有在自有 Ubuntu／虚拟机时才运行.应分别记录成功、认证失败、错误端口和远程命令失败；没有环境时写 <span class="code">UNSAFE_NOT_RUN</span>，并确认没有建立任何真实生产连接、没有保存密码.</p>
+<div class="table-scroll"><table class="long-table"><thead><tr><th>边界</th><th>最低记录</th><th>通过条件</th></tr></thead>
+<tr><td>没有自有主机</td><td><span class="code">UNSAFE_NOT_RUN</span></td><td>不尝试生产服务器，不保存密码</td></tr>
+<tr><td>主机或端口不可达</td><td>目标、端口、异常文本、rc</td><td>友好提示，连接最终关闭</td></tr>
+<tr><td>认证失败</td><td>失败类别、rc</td><td>不输出真实密码，可重新核对账号</td></tr>
+<tr><td>远程命令非 0</td><td>命令、stdout、stderr、退出码</td><td>明确失败，不把空输出当成功</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+</div>
+
+<div class="forced-page-break" aria-hidden="true"></div>
+<h2 id="sec-h2-011" class="chapter-start" data-main-section="true">附录 C｜场景、产出与保存位置</h2>
+<p>书首路径协议已创建 <span class="code">$SCRIPTS_DIR</span>、<span class="code">$PROJECT_DIR</span> 和 <span class="code">$EVIDENCE_DIR</span>.本附录只汇总，不重新定义路径.</p>
+<div class="table-scroll"><table><thead><tr><th>场景</th><th>文件</th><th>保存到</th><th>任务</th></tr></thead>
+<tr><td>示范</td><td><span class="code">demo_whoami.py</span></td><td><span class="code">$SCRIPTS_DIR</span></td><td>独立示范</td></tr>
+<tr><td>1</td><td><span class="code">rename_tool.py</span></td><td><span class="code">$SCRIPTS_DIR</span></td><td>3-11、3-12</td></tr>
+<tr><td>2</td><td><span class="code">weather.py</span>＋<span class="code">mock_weather.py</span></td><td><span class="code">$SCRIPTS_DIR</span></td><td>3-13</td></tr>
+<tr><td>3</td><td><span class="code">server_check.py</span></td><td><span class="code">$PROJECT_DIR</span></td><td>3-14、3-15、3-17</td></tr>
+<tr><td>4</td><td><span class="code">log_analyzer.py</span></td><td><span class="code">$SCRIPTS_DIR</span></td><td>3-16</td></tr>
+<tr><td>5</td><td><span class="code">remote_check.py</span></td><td><span class="code">$PROJECT_DIR</span></td><td>选做</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<p><b>换终端与清理索引</b>：下面四个场景使用随机目录，路径必须从实际输出复制.成功证据读完再清理；失败现场先保留并按该场景说明复核.</p>
+<div class="table-scroll"><table class="long-table"><thead><tr><th>场景</th><th>状态变量</th><th>成功清理入口</th><th>失败处理</th></tr></thead>
+<tr><td>1</td><td><span class="code">RENAMETEST_ROOT</span></td><td><span class="code">cleanup_rename_fixture.sh</span></td><td>双失败先核对 journal，再运行 <span class="code">cleanup_rename_double.sh</span></td></tr>
+<tr><td>2</td><td><span class="code">WEATHER_DIR</span></td><td><span class="code">cleanup_weather_test.sh</span></td><td>保留报告、mock 日志和端口状态</td></tr>
+<tr><td>3</td><td><span class="code">SERVER_RUN_DIR</span></td><td><span class="code">cleanup_server_check.sh</span></td><td>保留 owner、日志、stderr 与精确清理文本</td></tr>
+<tr><td>4</td><td><span class="code">LOG_TEST_DIR</span>＋<span class="code">REPORT_DIR</span></td><td><span class="code">cleanup_log_test.sh</span></td><td>分析器非 0 时保留 stdout、stderr 和测试目录</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<div class="forced-page-break" aria-hidden="true"></div><div class="chapter-start" id="sec-h3-007" role="heading" aria-level="2">卷末速查｜五个场景各要什么</div>
+<div class="table-scroll"><table class="tight xtight"><thead><tr><th>场景</th><th>关键接口</th><th>看什么结果</th></tr></thead>
+<tr><td>1 批量重命名</td><td>argparse · os · tempfile · shlex</td><td>dry-run 计划、冲突拒绝、幂等 rc=0、回滚／journal</td></tr>
+<tr><td>2 天气查询</td><td>requests · argparse</td><td>字段类型、六路 rc、报告两行、真实网络另记</td></tr>
+<tr><td>3 本机巡检</td><td>subprocess · logging · pathlib</td><td>三条检查、成功报告、失败无 Traceback 且保留现场</td></tr>
+<tr><td>4 日志分析</td><td>ipaddress · re · argparse</td><td>Top IP、404、坏行计数、唯一报告路径</td></tr>
+<tr><td>5 SSH 巡检</td><td>paramiko · getpass</td><td>ssh 未启动／认证／命令失败的友好提示；无环境记 UNSAFE_NOT_RUN</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+<p><b>交付前对账</b>：下面每行都要有实际文件、输出或 rc 作为证据，不能只写“已完成”.随机目录只在证据核对后清理.</p>
+<div class="table-scroll"><table class="long-table"><thead><tr><th>任务</th><th>必须留下的证据</th><th>清理门</th></tr></thead>
+<tr><td>3-11</td><td>9 项 dry-run 计划与 rc=0，原目录未改</td><td>测试根仍在，供 3-12 继续</td></tr>
+<tr><td>3-12</td><td>冲突 rc=1、正常／幂等 rc=0、单次回滚、双失败 journal</td><td>先清双失败，再清测试根</td></tr>
+<tr><td>3-13</td><td>六路 rc、两行本地报告、真实网络结果</td><td>端口释放后清天气目录</td></tr>
+<tr><td>3-14</td><td>磁盘、内存、负载三行与阈值</td><td>与 3-15 共用本次运行目录</td></tr>
+<tr><td>3-15</td><td>报告、日志开始／完成记录、owner</td><td>核对后按打印路径精确清理</td></tr>
+<tr><td>3-16</td><td>Top IP、四个 404、坏行数与报告目录</td><td>核对报告后清测试目录</td></tr>
+<tr><td>3-17</td><td>复用 3-14／3-15 的脚本、报告、日志和字段说明</td><td>不新增临时目录</td></tr>
+</table></div><p class="mobile-scroll-hint">可横向滑动查看完整表格</p>
+</main>
+<script id="six-v1-7-responsive-hints">
+(() => {
+  const refresh = () => {
+    document.querySelectorAll('pre[data-code-role]').forEach((pre) => {
+      const flowing = pre.scrollWidth > pre.clientWidth + 1;
+      pre.classList.toggle('is-overflowing', flowing);
+      let hint = pre.nextElementSibling;
+      if (!hint || !hint.classList.contains('code-scroll-hint')) {
+        hint = document.createElement('p');
+        hint.className = 'mobile-scroll-hint code-scroll-hint';
+        hint.textContent = '可横向滑动查看完整代码';
+        pre.insertAdjacentElement('afterend', hint);
+      }
+      hint.classList.toggle('is-visible', flowing);
+    });
+    document.querySelectorAll('.table-scroll').forEach((wrapper) => {
+      const flowing = wrapper.scrollWidth > wrapper.clientWidth + 1;
+      wrapper.classList.toggle('is-overflowing', flowing);
+      const hint = wrapper.nextElementSibling;
+      if (hint && hint.classList.contains('mobile-scroll-hint')) {
+        hint.classList.toggle('is-visible', flowing);
+      }
+    });
+  };
+  addEventListener('load', refresh);
+  addEventListener('resize', refresh);
+})();
+</script>
+</body>
+</html>
